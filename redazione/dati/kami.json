@@ -1,0 +1,1593 @@
+[
+  {
+    "nome": "Ame‑no‑Minakanushi (Centro Celeste)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Kami primordiale, principio ordinatore nei miti più arcaici.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Kotoamatsukami"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Takamimusubi (Legame Alto)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Kami creatore e del destino; talvolta patrono della corte.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Musubi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kamimusubi (Legame Divino)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Forza generativa e di connessione; presenza nei riti di fecondità.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Musubi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kagutsuchi (Fuoco)",
+    "categoria": "Fuoco / Focolare",
+    "glifo": "火",
+    "descrizione": "Kami del fuoco, la cui nascita causa la morte di Izanami; venerato e temuto in egual misura.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Fuoco"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Fūjin (Vento)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Kami dei venti; associato a tempeste e cambi di stagione.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Vento"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Shinatsuhiko (Vento pacificante)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Deità che placa i venti e favorisce navigazione e raccolti.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Vento",
+      "Agricoltura"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōyamatsumi (Montagne e Mare)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Kami delle montagne e del mare; santuario noto per armi e armature votive.",
+    "santuari": [
+      "Ōyamazumi Jinja Ōmishima, Pref. Ehime"
+    ],
+    "etichette": [
+      "Montagna",
+      "Tesori"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Toyouke Ōmikami (Cibo e Provvisioni)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Procura il cibo per Amaterasu; culto all’Ise esterno.",
+    "santuari": [
+      "Ise Jingū (Gekū – Santuario Esterno) Ise, Pref. Mie"
+    ],
+    "etichette": [
+      "Agricoltura"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ukanomitama (Spirito del raccolto)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Aspetto alimentare spesso identificato con Inari; riso e granaglie.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Raccolto"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ogetsu‑hime / Uke‑Mochi (Cibo)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Dea del nutrimento; da lei hanno origine i cereali secondo il mito.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Cibo"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kayanohime (Erbe e foreste)",
+    "categoria": "Natura / Foreste",
+    "glifo": "森",
+    "descrizione": "Divinità della vegetazione minuta, canneti e steppe.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Natura"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kukunochi (Alberi)",
+    "categoria": "Natura / Foreste",
+    "glifo": "森",
+    "descrizione": "Spirito degli alberi; tutela boschi e carpentieri.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Foresta"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kanayago‑hime (Metallurgia)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Protettrice dei fabbri e delle fornaci.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Forgia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Mahitotsu (Forgia)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Kami del metallo lavorato e del colpo di martello.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Forgia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Haniyasu‑hime (Argilla e ceramica)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Dea dell’argilla, della ceramica e del suolo fertile.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Ceramica"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Haniyasu‑hiko (Suolo e argilla)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Contropare maschile di Haniyasu‑hime.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Ceramica"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ishikori‑dome (Specchi)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Kami degli specchi e della lavorazione del metallo lucido.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Arti"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Takemikazuchi (Fulmine, Spada)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Kami guerriero, arti marziali e sumō delle origini.",
+    "santuari": [
+      "Kashima Jingū Kashima, Pref. Ibaraki"
+    ],
+    "etichette": [
+      "Arti marziali"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Futsunushi (Spada, Strategia)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Kami della spada; tutela e disciplina militare.",
+    "santuari": [
+      "Katori Jingū (santuario capo) Katori, Pref. Chiba"
+    ],
+    "etichette": [
+      "Arti marziali"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Sumiyoshi Sanjin (Mare / Navigazione)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Triade del mare venerata da marinai e viaggiatori.",
+    "santuari": [
+      "Sumiyoshi Taisha (santuario capo) Osaka"
+    ],
+    "etichette": [
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōyamatsumi (Armi votive)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Aspetto protettivo per armi ed equipaggiamento.",
+    "santuari": [
+      "Ōyamazumi Jinja Ōmishima, Pref. Ehime"
+    ],
+    "etichette": [
+      "Tesori"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Takemikazuchi & Futsunushi (Doppio culto)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Asse Kashima‑Katori, tutela dello Stato e dei guerrieri.",
+    "santuari": [
+      "Kashima Jingū Ibaraki",
+      "Katori Jingū Chiba"
+    ],
+    "etichette": [
+      "Doppio culto"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōmononushi (Monte Miwa)",
+    "categoria": "Relazioni / Nazione",
+    "glifo": "縁",
+    "descrizione": "Aspetto di Ōkuninushi legato al Monte Miwa; culto arcaico senza honden.",
+    "santuari": [
+      "Ōmiwa Jinja (Miwa) Sakurai, Pref. Nara"
+    ],
+    "etichette": [
+      "Montagna",
+      "Arcaico"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kotoshironushi (Oracoli e mare calmo)",
+    "categoria": "Relazioni / Nazione",
+    "glifo": "縁",
+    "descrizione": "Figlio di Ōkuninushi; pacifica l’ordine celeste con il consenso di Izumo.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Oracoli"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Sukunabikona (Medicina, produzione)",
+    "categoria": "Guarigione / Medicina",
+    "glifo": "薬",
+    "descrizione": "Piccolo kami civilizzatore; medicina, sake e artigianato.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Salute",
+      "Sake"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Munakata Sanjojin (Dee del mare)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Triade (Ichikishima‑hime, Tagorihime, Tagitsuhime) protettrici di naviganti e traffici.",
+    "santuari": [
+      "Munakata Taisha (Hetsu‑gū / Nakatsu‑gū / Okitsu‑gū) Pref. Fukuoka",
+      "Itsukushima Jinja Miyajima, Pref. Hiroshima"
+    ],
+    "etichette": [
+      "UNESCO",
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ichikishima‑hime (Arte, acqua)",
+    "categoria": "Arte / Gioia",
+    "glifo": "楽",
+    "descrizione": "Una delle Munakata; spesso identificata con Benzaiten.",
+    "santuari": [
+      "Itsukushima Jinja Miyajima, Hiroshima",
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Acqua",
+      "Arti"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tagorihime (Mare interno)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Dea del mare interno di Chikuzen.",
+    "santuari": [
+      "Munakata Taisha Fukuoka"
+    ],
+    "etichette": [
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tagitsuhime (Onde e correnti)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Dea delle correnti e dei flussi marini.",
+    "santuari": [
+      "Munakata Taisha Fukuoka"
+    ],
+    "etichette": [
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Omoikane (Consiglio e intelligenza)",
+    "categoria": "Sapienza / Studi",
+    "glifo": "学",
+    "descrizione": "Kami del pensiero ponderato; stratega nei miti.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Saggezza"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Uzume (Arti performative, Gioia)",
+    "categoria": "Arte / Gioia",
+    "glifo": "楽",
+    "descrizione": "Dea della danza e della serenità; connessa ai riti kagura.",
+    "santuari": [
+      "Tsubaki Ōkami Yashiro Suzuka, Pref. Mie"
+    ],
+    "etichette": [
+      "Danza",
+      "Kagura"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Sarutahiko Ōkami (Crocevia, Guida)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Kami guida dei crocevia; associato a misogi e arti marziali.",
+    "santuari": [
+      "Tsubaki Ōkami Yashiro (Tsubaki Grand Shrine) Suzuka, Pref. Mie"
+    ],
+    "etichette": [
+      "Guida",
+      "Misogi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ninigi‑no‑Mikoto (Discesa celeste)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Nipote di Amaterasu; discesa a Takachiho, inizio della linea imperiale.",
+    "santuari": [
+      "Kirishima Jingū Kirishima, Pref. Kagoshima",
+      "Takachiho Shrine Miyazaki"
+    ],
+    "etichette": [
+      "Kirishima"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hoori (Yamasachihiko)",
+    "categoria": "Natura / Mare",
+    "glifo": "波",
+    "descrizione": "Eroe della caccia; sposo di Toyotama‑hime.",
+    "santuari": [
+      "Udo Jingū Nichinan, Pref. Miyazaki"
+    ],
+    "etichette": [
+      "Leggende"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hoderi (Umisachihiko)",
+    "categoria": "Natura / Mare",
+    "glifo": "波",
+    "descrizione": "Fratello di Hoori, legato alla pesca e al mare.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Pesca"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ugayafukiaezu (Principe)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Figlio di Hoori e Toyotama‑hime; genealogia mitica verso Jimmu.",
+    "santuari": [
+      "Udo Jingū Nichinan, Miyazaki"
+    ],
+    "etichette": [
+      "Genealogia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Toyotama‑hime (Mare e maternità)",
+    "categoria": "Natura / Mare",
+    "glifo": "波",
+    "descrizione": "Principessa del mare, figlia di Watatsumi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Mare",
+      "Maternità"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Daikokuten (Fortuna, Cucina, Mercati)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Divinità di origine sincretica; prosperità domestica e commerciale.",
+    "santuari": [
+      "Kanda Myōjin Tokyo",
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Ricchezza"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Benzaiten (Arte, Musica, Acque)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Forma sincretica legata a Ichikishima‑hime; musica e acque.",
+    "santuari": [
+      "Enoshima Shrine Fujisawa, Kanagawa",
+      "Chikubushima Tsukubusuma Shrine Lago Biwa, Shiga"
+    ],
+    "etichette": [
+      "Arti",
+      "Acqua"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Bishamonten (Protezione, Guerra)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Protettore guerriero; culto cittadino e di clan.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Protezione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Fukurokuju (Lunga vita e prosperità)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Porta benessere, longevità e fama.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Fortuna"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Jurōjin (Longevità)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Anziano saggio, emblema di lunga vita.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Longevità"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hotei (Contenutezza e allegria)",
+    "categoria": "Sincretici / Shichifukujin",
+    "glifo": "福",
+    "descrizione": "Figura bonaria, abbondanza e buon auspicio.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Allegria"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tōshō Daigongen (Tokugawa Ieyasu)",
+    "categoria": "Sincretici / Gongen",
+    "glifo": "権",
+    "descrizione": "Ieyasu deificato come tutore dello Stato; culto gongen.",
+    "santuari": [
+      "Nikkō Tōshōgū Nikkō, Pref. Tochigi"
+    ],
+    "etichette": [
+      "Storia",
+      "Gongen"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Gozu Tennō (Epidemie, protezione)",
+    "categoria": "Sincretici / Goryō",
+    "glifo": "霊",
+    "descrizione": "Divinità/spirito sincretico contro pestilenze; storicamente legato a Yasaka.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Epidemie"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Taira no Masakado (Goryō)",
+    "categoria": "Sincretici / Goryō",
+    "glifo": "霊",
+    "descrizione": "Spirito apotropaico di un signore ribelle; placato in epoca Heian.",
+    "santuari": [
+      "Kanda Myōjin Tokyo"
+    ],
+    "etichette": [
+      "Apotropaico"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Dōsojin (Strade e viaggi)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Guardiani di strade e villaggi, spesso come pietre di confine.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Confini",
+      "Viaggi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Sae‑no‑kami / Sai‑no‑kami (Cippi di confine)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Divinità dei crocevia e dei confini; protezione dai mali erranti.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Confini"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Chimata‑no‑kami (Incroci)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Spirito degli incroci; purificazione ai passaggi liminali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Liminalità"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōwatatsumi / Ryūjin (Mare profondo)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Signore dei mari profondi; palazzi sottomarini e draghi.",
+    "santuari": [
+      "Ryūgū Shrine Kagoshima (tradiz.)",
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Mare",
+      "Draghi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Suijin (Acque dolci)",
+    "categoria": "Natura / Acque",
+    "glifo": "水",
+    "descrizione": "Kami delle acque di fiumi, laghi e pozzi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Acqua"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kuraokami (Pioggia e nebbie)",
+    "categoria": "Natura / Acque",
+    "glifo": "水",
+    "descrizione": "Drago della pioggia che porta fertilità.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Pioggia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Taki‑tsu‑hime (Cascate)",
+    "categoria": "Natura / Acque",
+    "glifo": "水",
+    "descrizione": "Dea delle cascate e della corrente pura.",
+    "santuari": [
+      "Kumano Nachi Taisha (acque sacre) Nachikatsuura, Wakayama"
+    ],
+    "etichette": [
+      "Cascate"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kasuga (Quartetto)",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Pantheon di Kasuga: Takemikazuchi, Futsunushi, Ame‑no‑Koyane, Himegami.",
+    "santuari": [
+      "Kasuga Taisha Nara"
+    ],
+    "etichette": [
+      "Nanto"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Koyane (Riti e preghiere)",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Antenato dei Fujiwara; maestro di riti e offerte.",
+    "santuari": [
+      "Kasuga Taisha Nara"
+    ],
+    "etichette": [
+      "Riti"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kamo‑wake‑ikazuchi (Fulmine di Kamo)",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Deità di Kamigamo; tutela della capitale antica.",
+    "santuari": [
+      "Kamigamo Jinja Kyoto"
+    ],
+    "etichette": [
+      "Fulmine"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kamo‑Taketsunomi",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Deità di Shimogamo insieme a Tamayori‑hime.",
+    "santuari": [
+      "Shimogamo Jinja Kyoto"
+    ],
+    "etichette": [
+      "Kamo"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tamayori‑hime (Madre e oracoli)",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Dea madre/oracolare; culto a Shimogamo e oltre.",
+    "santuari": [
+      "Shimogamo Jinja Kyoto"
+    ],
+    "etichette": [
+      "Oracoli"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Koyasu (Parto sicuro)",
+    "categoria": "Famiglia / Nascita",
+    "glifo": "産",
+    "descrizione": "Protettrice del parto e della crescita dei bambini.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Nascita"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Awashima‑hime (Salute delle donne)",
+    "categoria": "Guarigione / Medicina",
+    "glifo": "薬",
+    "descrizione": "Guarigione e fertilità femminile; tavolette di bambole votive.",
+    "santuari": [
+      "Awashima Jinja Wakayama"
+    ],
+    "etichette": [
+      "Guarigione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kuebiko (Spaventapasseri sapiente)",
+    "categoria": "Sapienza / Studi",
+    "glifo": "学",
+    "descrizione": "Scarecrow divino che conosce il mondo pur non muovendosi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Sapienza"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Yakuyoke no kami (Sventura‑repellenti)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Titolo generico per kami invocati contro anni infausti.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Apotropaico"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōyamakui (Monte Hiei)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Kami del Monte Hiei; culto connesso a Hiyoshi‑Sannō.",
+    "santuari": [
+      "Hiyoshi Taisha Ōtsu, Shiga"
+    ],
+    "etichette": [
+      "Montagna",
+      "Sannō"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Yatagarasu (Guida a tre zampe)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Messaggero divino che guida sul giusto cammino.",
+    "santuari": [
+      "Kumano Hongū Taisha Tanabe, Wakayama"
+    ],
+    "etichette": [
+      "Guida"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kumano (Sanzan)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Triade di Kumano: Hongū, Hayatama, Nachi – sincretismo e pellegrinaggi.",
+    "santuari": [
+      "Kumano Hongū / Hayatama / Nachi Taisha Wakayama"
+    ],
+    "etichette": [
+      "Pellegrinaggi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Tajikarao (Forza fisica)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Apre la roccia della caverna riportando la luce nel mondo.",
+    "santuari": [
+      "Togakushi Jinja (Okusha) Nagano"
+    ],
+    "etichette": [
+      "Forza"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kushinada‑hime (Riso e matrimonio)",
+    "categoria": "Relazioni / Nazione",
+    "glifo": "縁",
+    "descrizione": "Sposa di Susanoo; protettrice dei raccolti e dei matrimoni.",
+    "santuari": [
+      "Yaegaki Jinja Matsue, Shimane"
+    ],
+    "etichette": [
+      "Matrimonio"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Suseri‑hime (Consorte di Ōkuninushi)",
+    "categoria": "Relazioni / Nazione",
+    "glifo": "縁",
+    "descrizione": "Dea consorte e alleata di Ōkuninushi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Famiglia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Funadama (Spirito della nave)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Spirito protettore delle imbarcazioni; culto a bordo e nei porti.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Yama‑no‑kami (Montagna)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Titolo generico del dio della montagna nelle comunità rurali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Montagna"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ta‑no‑kami (Campi di riso)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Divinità locale delle risaie; stagionale e comunitaria.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Agricoltura"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Umi‑no‑kami (Mare)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Appellativo generico per le divinità marine locali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Mare"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Homusubi (Fuoco domestico)",
+    "categoria": "Fuoco / Focolare",
+    "glifo": "火",
+    "descrizione": "Aspetto benevolo del fuoco in casa e nel forno.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Focolare"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kōjin (Cucine e focolari)",
+    "categoria": "Fuoco / Focolare",
+    "glifo": "火",
+    "descrizione": "Divinità della cucina e del fuoco controllato.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Casa"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kamado‑gami (Forni)",
+    "categoria": "Fuoco / Focolare",
+    "glifo": "火",
+    "descrizione": "Protettore del forno domestico e delle fornaci.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Forno"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ujigami (Divinità di clan)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Tutelare del clan/famiglia; santuario locale di riferimento.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Comunità"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ubusunagami (Divinità natìa)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Protettore del luogo di nascita; identità personale.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Identità"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kitsune (messaggeri di Inari)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Spiriti volpe, emissari di Inari; portano offerte e oracoli.",
+    "santuari": [
+      "Fushimi Inari Taisha Kyoto"
+    ],
+    "etichette": [
+      "Messaggeri"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Toshitokujin (Capodanno)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Deità di inizio anno e buon auspicio.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Stagioni"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Hohi (Inviato a Izumo)",
+    "categoria": "Creazione / Origini",
+    "glifo": "創",
+    "descrizione": "Figlio di Amaterasu mandato a trattare con Ōkuninushi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Diplomazia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōkunitama (Spirito del territorio)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Kami del territorio/metropoli.",
+    "santuari": [
+      "Ōkunitama Jinja Fuchū, Tokyo"
+    ],
+    "etichette": [
+      "Territorio"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ise Jingū – Naikū (Amaterasu)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario interno di Amaterasu; cuore dello Shinto.",
+    "santuari": [
+      "Ise Jingū (Naikū) Ise, Mie"
+    ],
+    "etichette": [
+      "Ise"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ise Jingū – Gekū (Toyouke)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario esterno dedicato a Toyouke Ōmikami.",
+    "santuari": [
+      "Ise Jingū (Gekū) Ise, Mie"
+    ],
+    "etichette": [
+      "Ise"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Izumo Taisha (Ōkuninushi)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Grande santuario dei legami (en‑musubi).",
+    "santuari": [
+      "Izumo Taisha Shimane"
+    ],
+    "etichette": [
+      "Legami"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Fushimi Inari Taisha (Inari)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario capo del culto di Inari; migliaia di torii.",
+    "santuari": [
+      "Fushimi Inari Taisha Kyoto"
+    ],
+    "etichette": [
+      "Torii"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kashima Jingū (Takemikazuchi)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario della spada e del fulmine.",
+    "santuari": [
+      "Kashima Jingū Ibaraki"
+    ],
+    "etichette": [
+      "Spada"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Katori Jingū (Futsunushi)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario di strategia e disciplina.",
+    "santuari": [
+      "Katori Jingū Chiba"
+    ],
+    "etichette": [
+      "Strategia"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Sumiyoshi Taisha (Sumiyoshi Sanjin)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Triplice culto marinaro di Osaka.",
+    "santuari": [
+      "Sumiyoshi Taisha Osaka"
+    ],
+    "etichette": [
+      "Navigazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Nishinomiya Shrine (Ebisu)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario capo di Ebisu.",
+    "santuari": [
+      "Nishinomiya Shrine Hyōgo"
+    ],
+    "etichette": [
+      "Commercio"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōyamazumi Jinja (Ōyamatsumi)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Tesori di armatura e armi votive.",
+    "santuari": [
+      "Ōyamazumi Jinja Ehime"
+    ],
+    "etichette": [
+      "Tesori"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Munakata Taisha (Munakata)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Triade marina e rotte commerciali antiche.",
+    "santuari": [
+      "Munakata Taisha Fukuoka"
+    ],
+    "etichette": [
+      "UNESCO"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Itsukushima Jinja (Isola santuario)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Torii sull’acqua; culto delle Munakata.",
+    "santuari": [
+      "Itsukushima Jinja Hiroshima"
+    ],
+    "etichette": [
+      "Icona"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Suwa Taisha (Takeminakata)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Grande complesso (Kamisha/Shimosha) e festival Onbashira.",
+    "santuari": [
+      "Suwa Taisha Nagano"
+    ],
+    "etichette": [
+      "Onbashira"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kirishima Jingū (Ninigi)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Miti di discesa celeste a Kyushu.",
+    "santuari": [
+      "Kirishima Jingū Kagoshima"
+    ],
+    "etichette": [
+      "Discendenza"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Dazaifu Tenmangū (Tenjin)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Meta di studenti e studiosi.",
+    "santuari": [
+      "Dazaifu Tenmangū Fukuoka"
+    ],
+    "etichette": [
+      "Studi"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ōmiwa Jinja (Monte Miwa)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Culto arcaico senza honden; il monte come shintai.",
+    "santuari": [
+      "Ōmiwa Jinja Nara"
+    ],
+    "etichette": [
+      "Arcaico"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Atsuta Jingū (Tesoro sacro)",
+    "categoria": "Santuari principali",
+    "glifo": "社",
+    "descrizione": "Santuario della spada Kusanagi.",
+    "santuari": [
+      "Atsuta Jingū Nagoya"
+    ],
+    "etichette": [
+      "Tesori"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Omono‑nushi‑wake (Titoli locali)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Titoli locali onorifici per kami tutelari.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Aramitama (Animo ardente)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Aspetto vigoroso e combattivo di un kami.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Aspetto"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Nigimitama (Animo pacificante)",
+    "categoria": "Relazioni / Nazione",
+    "glifo": "縁",
+    "descrizione": "Aspetto benevolo e armonizzante di un kami.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Aspetto"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tatarigami (Forze avverse)",
+    "categoria": "Guarigione / Medicina",
+    "glifo": "薬",
+    "descrizione": "Personificazioni di calamità/epidemie da placare.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Placazione"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Yachimata‑hiko/hime (Crocevia mitici)",
+    "categoria": "Viaggio / Strade",
+    "glifo": "道",
+    "descrizione": "Coppia di kami legati agli incroci e passaggi rituali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Shirayama‑Hime (Hakusan)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Dea di Hakusan (Monte Bianco), acque di sorgente.",
+    "santuari": [
+      "Shirayama‑Hime Jinja Ishikawa"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ame‑no‑Torifune (Navigazione)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Divinità del viaggio per mare, “barca celeste”.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hayatama‑no‑Ōkami (Kumano)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Divinità di Kumano Hayatama; rigenerazione.",
+    "santuari": [
+      "Kumano Hayatama Taisha Shingu, Wakayama"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Ketsumiko‑no‑Ōkami (Kumano Hongū)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Principio centrale del pantheon di Kumano.",
+    "santuari": [
+      "Kumano Hongū Taisha Tanabe, Wakayama"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Musubi‑no‑Kami (Kumano Nachi)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Aspetto di legame e rinascita presso Nachi.",
+    "santuari": [
+      "Kumano Nachi Taisha Wakayama"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Seoritsu‑hime (Purificazione)",
+    "categoria": "Purificazione / Harae",
+    "glifo": "祓",
+    "descrizione": "Deità della grande purificazione (Ōharae).",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Harae"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Haya‑akitsu‑hime (Purificazione)",
+    "categoria": "Purificazione / Harae",
+    "glifo": "祓",
+    "descrizione": "Una delle divinità della purificazione rapida.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Harae"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Haya‑akitsu‑hiko (Purificazione)",
+    "categoria": "Purificazione / Harae",
+    "glifo": "祓",
+    "descrizione": "Contropare maschile in alcuni cicli rituali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [
+      "Harae"
+    ],
+    "approfondimento": false
+  },
+  {
+    "nome": "Takami‑Musubi (Fortuna agricola)",
+    "categoria": "Fertilità / Prosperità",
+    "glifo": "稲",
+    "descrizione": "Aspetto agricolo locale del principio Musubi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Yashima‑no‑Miko (Patroni locali)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Titolo per kami protettori di villaggi insulari.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Isora (Scogli e coste)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Spirito delle scogliere e delle maree.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Mizu‑ha‑no‑me (Sorgenti)",
+    "categoria": "Natura / Acque",
+    "glifo": "水",
+    "descrizione": "Dea delle sorgenti e dei pozzi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hashi‑hime (Ponti)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Deità dei ponti, passaggi liminari sulle acque.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tatsuta‑hime/hiko (Foglie e venti d’autunno)",
+    "categoria": "Natura / Astri",
+    "glifo": "日",
+    "descrizione": "Divinità poetiche del vento autunnale.",
+    "santuari": [
+      "Tatsuta Taisha Nara"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Michishio‑no‑kami (Flussi e riflussi)",
+    "categoria": "Tempeste / Mare",
+    "glifo": "嵐",
+    "descrizione": "Forze delle maree e dei canali.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Tamayori (Maternità locale)",
+    "categoria": "Famiglia / Nascita",
+    "glifo": "産",
+    "descrizione": "Aspetti locali di protezione materna.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Uzumasa (Sete artigiane)",
+    "categoria": "Mestieri / Arti",
+    "glifo": "匠",
+    "descrizione": "Culti di corporazioni artigiane storiche.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Moriya (Suwa – ausiliari)",
+    "categoria": "Guerra / Protezione",
+    "glifo": "弓",
+    "descrizione": "Kami ausiliari del complesso di Suwa.",
+    "santuari": [
+      "Suwa Taisha Nagano"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Kadori‑no‑kami (Santuari d’ingresso)",
+    "categoria": "Città / Comunità",
+    "glifo": "町",
+    "descrizione": "Spiriti degli accessi ai villaggi.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Hitokotonushi (Una‑parola oracolare)",
+    "categoria": "Oracoli / Divinazione",
+    "glifo": "卜",
+    "descrizione": "Kami che esaudisce una singola preghiera ben mirata.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Iwa‑totsu‑no‑o (Rocce e confini)",
+    "categoria": "Natura / Montagne",
+    "glifo": "山",
+    "descrizione": "Spirito delle rocce, guardiano di confini sacri.",
+    "santuari": [
+      "Santuari vari Giappone"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  },
+  {
+    "nome": "Asuka Niimasu (Antiche capitali)",
+    "categoria": "Corte / Antichi santuari",
+    "glifo": "宮",
+    "descrizione": "Culti della prima corte nella piana di Asuka.",
+    "santuari": [
+      "Asuka‑niimasu Jinja Nara"
+    ],
+    "etichette": [],
+    "approfondimento": false
+  }
+]

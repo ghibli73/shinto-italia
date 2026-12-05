@@ -1,0 +1,8 @@
+# GitHub Pages: non pubblicare l'archivio della redazione né gli strumenti.
+exclude:
+  - redazione
+  - tools
+  - CLAUDE.md
+  - README.md
+  - .claude
+  - .github

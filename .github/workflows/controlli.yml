@@ -1,0 +1,35 @@
+name: Controlli del sito
+
+# Gira su ogni pull request, a ogni modifica di main e ogni lunedì alle 7:00 (ora italiana invernale).
+# Non modifica nulla: legge il sito e segnala errori e avvisi.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Controlli SEO, link, menu, media e archivio
+        shell: bash
+        run: python3 tools/controlla_sito.py --seo | tee risultato.txt
+      - name: Dati estratti aggiornati
+        run: |
+          python3 tools/estrai_dati.py
+          git diff --exit-code redazione/dati || (echo "::warning::redazione/dati non è allineata alle pagine: esegui python3 tools/estrai_dati.py" && exit 0)
+      - name: Riepilogo
+        if: always()
+        run: |
+          echo "## Controlli del sito" >> "$GITHUB_STEP_SUMMARY"
+          cat risultato.txt >> "$GITHUB_STEP_SUMMARY" || true

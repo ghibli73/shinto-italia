@@ -1,0 +1,25 @@
+{
+  "nota": "Termini di riferimento. Hepburn con macron. Ogni aggiunta passa dal Fact Checker. 'uso' indica la forma da usare nei testi italiani.",
+  "termini": [
+    {"termine": "kami", "kanji": "神", "uso": "kami (invariabile)", "significato": "divinità, presenze sacre venerate nello Shinto"},
+    {"termine": "jinja", "kanji": "神社", "uso": "santuario", "significato": "santuario shintoista; mai 'tempio'"},
+    {"termine": "jingū", "kanji": "神宮", "uso": "Jingū nei nomi propri", "significato": "santuario di alto rango, spesso legato alla famiglia imperiale"},
+    {"termine": "taisha", "kanji": "大社", "uso": "Taisha nei nomi propri", "significato": "grande santuario"},
+    {"termine": "tera", "kanji": "寺", "uso": "tempio", "significato": "tempio buddhista, da non confondere con il santuario"},
+    {"termine": "torii", "kanji": "鳥居", "uso": "torii (invariabile)", "significato": "portale che segna l'ingresso allo spazio sacro"},
+    {"termine": "shimenawa", "kanji": "注連縄", "uso": "shimenawa", "significato": "corda sacra che delimita uno spazio o un oggetto sacro"},
+    {"termine": "kannushi", "kanji": "神主", "uso": "kannushi, sacerdote shintoista", "significato": "sacerdote del santuario"},
+    {"termine": "miko", "kanji": "巫女", "uso": "miko", "significato": "assistente del santuario, tradizionalmente donna"},
+    {"termine": "harae", "kanji": "祓", "uso": "harae, purificazione", "significato": "rito di purificazione"},
+    {"termine": "misogi", "kanji": "禊", "uso": "misogi", "significato": "purificazione con l'acqua"},
+    {"termine": "omamori", "kanji": "御守", "uso": "omamori, amuleto", "significato": "amuleto protettivo del santuario"},
+    {"termine": "omikuji", "kanji": "御神籤", "uso": "omikuji", "significato": "oracolo su foglietto"},
+    {"termine": "ema", "kanji": "絵馬", "uso": "ema", "significato": "tavoletta votiva di legno"},
+    {"termine": "matsuri", "kanji": "祭", "uso": "matsuri, festa", "significato": "festa religiosa del santuario"},
+    {"termine": "yōkai", "kanji": "妖怪", "uso": "yōkai (invariabile)", "significato": "creature e fenomeni soprannaturali del folklore; non sono kami, ma esistono sovrapposizioni"},
+    {"termine": "Kojiki", "kanji": "古事記", "uso": "Kojiki", "significato": "Cronaca di antichi eventi, 712"},
+    {"termine": "Nihon Shoki", "kanji": "日本書紀", "uso": "Nihon Shoki", "significato": "Annali del Giappone, 720"},
+    {"termine": "Jinja Honchō", "kanji": "神社本庁", "uso": "Jinja Honchō", "significato": "Associazione dei santuari shintoisti, fondata nel 1946"},
+    {"termine": "shinbutsu-shūgō", "kanji": "神仏習合", "uso": "shinbutsu-shūgō", "significato": "fusione di culti dei kami e buddhismo, separati per legge dal 1868"}
+  ]
+}
