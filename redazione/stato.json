@@ -59,10 +59,11 @@
       "slug": "hatsumode",
       "titolo": "Hatsumōde, la prima visita dell'anno al santuario",
       "tipo": "articolo",
-      "stato": "Da verificare",
-      "responsabile": "verifica",
+      "stato": "Da correggere",
+      "responsabile": "ricerca",
       "file": [
-        "redazione/dossier/hatsumode.md"
+        "redazione/dossier/hatsumode.md",
+        "redazione/verifiche/hatsumode.md"
       ],
       "pagina": "rituali.html",
       "uscita_prevista": "2026-12-28",
@@ -76,6 +77,11 @@
           "data": "2026-12-05",
           "stato": "Da verificare",
           "nota": "dossier redazione/dossier/hatsumode.md consegnato da ricerca: 30 fonti (A 14, B 10, C 6); 16 punti aperti"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da correggere",
+          "nota": "verbale redazione/verifiche/hatsumode.md, esito da correggere: 45 fatti controllati, 5 agganci social confermati; correzioni E1-E8 (titolo aggancio 1, mani al tempio, Ise, F14, stemma Meiji, 丁未, fatto 21, data F23); 3 nuove fonti proposte"
         }
       ]
     }
