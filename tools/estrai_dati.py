@@ -28,11 +28,12 @@ def primo(pattern: str, sorgente: str) -> str:
 
 def estrai_kami() -> list:
     pagina = (RADICE / "kami.html").read_text(encoding="utf-8")
-    schede = re.findall(r'<article class="kcard"(.*?)</article>', pagina, re.S)
+    schede = re.findall(r'<article class="kcard( [^"]*)?"(.*?)</article>', pagina, re.S)
     risultato = []
-    for s in schede:
+    for classi, s in schede:
         risultato.append({
             "nome": primo(r"<h3>(.*?)</h3>", s),
+            "in_evidenza": "featured" in classi,
             "categoria": primo(r'<div class="kcat">(.*?)</div>', s),
             "glifo": primo(r'<span class="kt-glifo">(.*?)</span>', s),
             "descrizione": primo(r"</div>\s*<p>(.*?)</p>", s),
