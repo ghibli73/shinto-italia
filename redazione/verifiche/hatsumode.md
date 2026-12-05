@@ -1,8 +1,9 @@
 ---
 slug: hatsumode
-materiale: redazione/dossier/hatsumode.md (50 fatti, fonti F1–F30 in redazione/fonti.json); passi citati di rituali.html, viaggio.html, pillole.html
+materiale: redazione/dossier/hatsumode.md (53 fatti, fonti F1–F33 in redazione/fonti.json); passi citati di rituali.html, viaggio.html, pillole.html
 data: 2026-12-05
-esito: da correggere
+esito: approvato
+esito_prima_verifica: da correggere
 ---
 
 # Verifica: Hatsumōde (初詣), la prima visita dell'anno al santuario
@@ -10,6 +11,8 @@ esito: da correggere
 **Sintesi dell'esito.** Il dossier è solido: tutte le affermazioni centrali e tutti e cinque gli agganci social sono confermati dalle fonti, quasi sempre di livello A o B. Restano da correggere alcune formulazioni: il titolo dell'aggancio 1, la frase "al tempio non si battono le mani", la parte su Ise del fatto 31 e alcune precisazioni sulle fonti (otakiage, stemma di Meiji Jingū, 丁未). Nessuna fonte è inventata e nessun punto è culturalmente scorretto. Non c'è motivo di bloccare.
 
 Controllati 45 fatti su 50, aprendo la fonte citata. Non riaperti: F3, F5, F6, F30 (fatti 22, 33, 39 e la curiosità Jingū taima) e la seconda metà del fatto 50.
+
+> **Aggiornamento:** la seconda verifica dello stesso giorno (in fondo al verbale) dà esito **approvato**, con alcuni dettagli marginali esclusi o da riformulare.
 
 ## Tabella di verifica
 
@@ -114,7 +117,7 @@ Controllati 45 fatti su 50, aprendo la fonte citata. Non riaperti: F3, F5, F6, F
 | rituali.html r. 748, passo 2 "poi si sciacqua il manico" | da qualificare (nuovo) | La procedura del Jinja Honchō (F9), come l'ho consultata, finisce con il risciacquo della mano sinistra e non parla del manico. Il passo omette anche "non portare il mestolo alla bocca". |
 | rituali.html, calendario: doppioni Setsubun (r. 609, 617) e Nagoshi no Harae (r. 649, 657) | **confermati** | Togliendo i doppioni le feste diventano 12: va aggiornato anche il titolo "Quattordici feste da segnare" (r. 592). |
 | rituali.html r. 606, calendario "La prima visita al santuario" | da qualificare (nuovo) | Aggiungere "o al tempio". |
-| viaggio.html r. 1580, "torii di cipresso taiwanese" | **confermato nella sostanza** | JTA H30-00516: l'Ōtorii attuale (1975) è fatto con un hinoki di circa 1.500 anni del monte Dandai, a Taiwan. Non è però il torii d'ingresso: sta all'incrocio dei viali nord e sud. Proposta: "si passa sotto il grande torii (Ōtorii) di cipresso di Taiwan". |
+| viaggio.html r. 1580, "torii di cipresso taiwanese" | **confermato nella sostanza** | JTA H30-00516: l'Ōtorii attuale (1975) è fatto con un hinoki di circa 1.500 anni del monte Dandai, a Taiwan. Non è però il torii d'ingresso: sta all'incrocio dei viali nord e sud. Proposta: "si passa sotto il grande torii (Ōtorii) di cipresso di Taiwan". **Nota della seconda verifica: "Dandai" era un mio errore; la fonte scrive "Danda" (丹大山).** |
 | viaggio.html r. 1580, "Tre milioni di persone in tre giorni" | da qualificare | Ultimo dato ufficiale: 3,19 milioni nel 2009 (F22). Proposta: "oltre tre milioni di persone nei primi tre giorni (ultimo dato ufficiale, 2009)". |
 | viaggio.html r. 1610, "Gli amuleti durano un anno" | da qualificare | Vedi F14. |
 | pillole.html r. 1120–1121, data-i 5: "dura un anno" e "aprirlo annulla tutto" | **confermato: la curiosità non ha fonte** | Togliere "aprirlo annulla tutto" o etichettarlo come credenza popolare dopo averlo verificato. Qualificare "dura un anno". In templi.html (scheda Omamori) la stessa frase è segnalata dal dossier, ma non l'ho ricontrollata riga per riga. |
@@ -146,6 +149,7 @@ Note:
 - Per *otakiage* la grafia お焚き上げ è quella corrente. F14 scrive お炊き上げ: segnalare la variante, che non ho verificato con altre fonti.
 - *ehō* è attestato in F1 con il toshitokujin e in F24 con il toshigami (歳神).
 - I macron sono corretti nel dossier (hatsumōde, Ōyashiro, Jingū, Hachimangū, Tenmangū, Shinshō-ji, Sōbu, Ōedo, Fukutoshin). Il dossier scrive "Ōmike-sai", il sito di Izumo "Ōmike Festival": va bene "Ōmike-sai".
+- **Nota della seconda verifica:** la mia proposta per *kashiwade* ("non si usa nei templi buddhisti") è troppo netta e contraddice E2. Vedi la correzione nella sezione finale.
 
 ## Conformità alle regole del progetto
 
@@ -175,3 +179,96 @@ Note:
 - (e) 2027 anno di 未 (pecora) e 1° gennaio venerdì: **sì** (F28, F29, A). Niente "capra", niente 丁未 senza fonte, niente direzione ehō.
 
 **Da escludere**: le spiegazioni dei quattro battiti a Izumo; "aprire l'omamori annulla tutto"; il 5 yen presentato come regola; la scadenza del 7 o del 15 gennaio; gli amuleti bruciati nel sagichō come regola generale; "capra"; l'anno zodiacale da *risshun*; la direzione ehō del 2027; qualsiasi cifra di affluenza presentata come attuale.
+
+---
+
+## Seconda verifica (2026-12-05)
+
+**Materiale:** `redazione/dossier/hatsumode.md`, versione con la sezione "Correzioni applicate dopo la verifica" (53 fatti, F1–F33); `redazione/fonti.json`; `redazione/glossario.json`.
+
+**Esito finale: approvato.** Tutti gli errori E1–E8 e tutte le precisazioni della prima verifica sono stati applicati. Le tre nuove fonti dicono quello che il dossier attribuisce loro. Le fonti non riaperte la prima volta (F3, F5, F6, F30, seconda metà del fatto 50) confermano i fatti, con due sfumature di formulazione. Restano solo dettagli marginali: sono elencati sotto come **riformulazioni obbligatorie per il redattore** o come **esclusioni dalla pubblicazione**. Nessuno tocca le affermazioni centrali o gli agganci social.
+
+### 1. Controllo delle correzioni E1–E8
+
+| Errore | Stato | Dove l'ho controllato |
+| --- | --- | --- |
+| E1 Titolo aggancio 1 | **corretto** | Agganci, n. 1: "La parola *hatsumōde* è nata con il treno", con la precisazione sulle pratiche antecedenti; pillola proposta in pillole.html allineata. |
+| E2 Mani al tempio | **corretto** | Fatto 29, aggancio 3, "Errori comuni": nessun divieto; c'è l'osservazione di Shimada. **Residuo nel glossario**, vedi R4. |
+| E3 Ise | **corretto** | Fatto 31 solo su Usa Jingū [F32]; fatto 32 su hachidohai sacerdotale [F4]. |
+| E4 F14 | **corretto** | Fatto 37 e aggancio 4: tempi, 破魔矢, otakiage generico, お炊き上げ attribuito al testo giapponese. |
+| E5 Stemma | **corretto** | Fatto 40. |
+| E6 丁未 | **corretto** | Tolto da sintesi e termini; presente negli Esclusi. |
+| E7 Fatto 21 | **corretto** | "templi e santuari locali". |
+| E8 Data F23 | **corretto** | Dossier e `fonti.json` (hatanaka-2016-gendai): 2016-12-31, con nota sui metadati. |
+
+Precisazioni della tabella (fatti 2, 6, 7, 8, 9, 10, 15, 16, 17, 18, 20, 27, 30, 32, 35, 36, 43, 47, 48, 49): **tutte applicate**. Le tre fonti proposte sono in `fonti.json` (eos-hamaya, jta-usa-jogu, jta-meiji-ootorii) con livello e data corretti. Le dieci voci del glossario sono state aggiunte.
+
+### 2. Nuove fonti e fatti 31, 51, 52, 53
+
+| # | Affermazione (n. del dossier) | Esito | Fonte di controllo | Correzione proposta |
+| --- | --- | --- | --- | --- |
+| 49 | (31) Usa Jingū: quattro battiti invece di due; al Jōgū e al Gegū si prega davanti a ciascuno dei tre padiglioni principali | corretta | F32 https://www.mlit.go.jp/tagengo-db/en/R3-00234.html: "clap four times instead of two"; preghiera davanti a ciascuno dei tre santuari, non solo a quello centrale; FY2021 | — |
+| 50 | (51) Hamaya venduta nei santuari a Capodanno contro la sventura e per la fortuna; in Edo–primo Meiji regalo per il primo Capodanno di un neonato maschio, spesso con *hamayumi*; la sola freccia come forma abbreviata successiva | corretta | F31 https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9607 (Suzuki Kentarō) | — |
+| 51 | (52) Etimologia di *hama* incerta (bersaglio / gara di tiro); "freccia che spezza il male" interpretazione diffusa; Ise Sadatake: kanji scelti per il suono | corretta | F31 | Etichetta "interpretazione accademica (etimologia discussa)" corretta. |
+| 52 | (53) Ōtorii di Meiji Jingū: completato il 23 dicembre 1975; il precedente del 1920 colpito da un fulmine nel 1966; hinoki di circa 1.500 anni di un monte di Taiwan; non è il torii d'ingresso, sta all'incrocio dei viali nord e sud | corretta | F33 https://www.mlit.go.jp/tagengo-db/en/H30-00516.html: "destroyed by lightning in 1966", "completed on December 23, 1975"; testo giapponese 「樹齢1500年の檜」 | Facoltativo: "distrutto da un fulmine" è più preciso di "colpito". Ora si può nominare il monte: vedi punto 4b. F33 aggiunge che il primo torii (1920) era di un hinoki di 1.200 anni dei monti Alishan: dettaglio usabile se serve. |
+
+### 3. Fonti non riaperte nella prima verifica
+
+| # | Affermazione (n. del dossier) | Esito | Fonte di controllo | Correzione proposta |
+| --- | --- | --- | --- | --- |
+| 53 | (22) Shōgatsu: hatsumōde e *wakamizu* il 1° gennaio; accoglienza del toshigami, altari anche per l'ehō | corretta | F3 https://d-museum.kokugakuin.ac.jp/eos/detail/?id=8911: hatsumōde e "wakamizu kumi (the first drawing of water)" "on New Year's day itself"; "the ehō (auspicious direction) in the case of shōgatsu" | F3 aggiunge che l'altare (*toshidana*) si allestisce di solito il 28. |
+| 54 | (33) Omikuji: divinazione; bastoncino numerato; responsi favorevoli a casa, sfavorevoli legati ad alberi o corde | corretta | F5 https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9959 | F5 dice che i responsi sfavorevoli si legano **spesso**: aggiungere "spesso" (R3). |
+| 55 | (39) Ema: in origine cavalli, poi statuette, poi immagini su legno; attestate in epoca Nara | corretta | F6 https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9608 | F6 cita reperti archeologici di epoca Nara (Iba, Hamamatsu; Hieda, Yamato-Kōriyama). |
+| 56 | Curiosità: nel 1777 i talismani di Ise arrivavano a circa l'89% delle case; dal 1872 si chiamano *Jingū taima* | corretta, con una nota | F30 https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9634: "eighty-nine percent of all households" (documento del 1777) | F30 non scrive "1872": dice che la riforma del 1871 abolì la distribuzione degli oshi e che **l'anno successivo** un proclama diede il nome *Jingū taima*. Va bene "dal 1872 (l'anno dopo la riforma del 1871)". |
+| 57 | (50, seconda metà) All'Ōmike-sai i sacerdoti pregano per "sicurezza e prosperità" del nuovo anno | **da riformulare** | F10: "The priests pray for safety and success in the New Year, and local agricultural products are offered to the deities." | "Prosperità" non è nella fonte: scrivere "sicurezza e buona riuscita (successo) del nuovo anno"; si può aggiungere l'offerta di prodotti agricoli locali (R2). |
+
+### 4. Punti rimasti aperti: decisioni
+
+| Punto | Decisione | Fonte e formula |
+| --- | --- | --- |
+| a. Meiji Jingū, anno 1920 | **usabile**, con il verbo giusto | Due fonti A: sito ufficiale di Meiji Jingū, https://www.meijijingu.or.jp/en/about/establishment/: "this precinct was completed on the 1st of November, 1920"; JTA *Minami Sando Entrance* (Meiji Jingū, FY2018), https://www.mlit.go.jp/tagengo-db/en/H30-00511.html: "The shrine was dedicated in 1920". Scrivere "completato e dedicato nel 1920 (1° novembre)" invece di "fondato", che è ambiguo (il progetto risale agli anni 1910). R1. Proposta per fonti.json: `meijijingu-establishment` (A) e `jta-meiji-minami-sando` (A), aperte il 2026-12-05. |
+| b. "Danda" o "Dandai" | **usabile: "monte Danda (丹大山)"** | F33, testo inglese: "Danda Mountain in Taiwan"; testo giapponese: 「台湾の丹大山の山腹で」, senza furigana. "Dandai" era un **errore mio** nella prima verifica. Non indicare una lettura giapponese dei kanji: la pagina non la dà. |
+| c. Koshōgatsu | **usabile con la formula di F3; da escludere l'equivalenza con "15 gennaio"** | F3: koshōgatsu ("piccolo Capodanno") è il nome che oggi designa lo shōgatsu del vecchio calendario lunare, "the full moon of the fifteenth day", con celebrazioni "mainly on the 15th". F3 non scrive "15 gennaio" e non collega il termine al sagichō. Nel dossier la riga dei termini ("intorno al 15 gennaio") va riformulata così (R5). Il sagichō "intorno al 15 gennaio" resta usabile con F8, ma senza chiamarlo koshōgatsu. |
+| d. 破魔弓 (hamayumi) | **usabile** | F31 dà solo la traslitterazione. Kanji confermati da *Nihon Daihyakka Zensho* (Nipponica), voce 「破魔弓」 (はまゆみ), autore Takano Osamu, https://kotobank.jp/word/破魔弓?dic=nipponica. La voce conferma anche l'uso per il primo Capodanno di un bambino maschio. Proposta fonte: `nipponica-hamayumi` (B). |
+| e. 縁起物 (engimono) | **usabile** | Kanji e lettura えんぎもの confermati da Kotobank, https://kotobank.jp/word/縁起物 (デジタル大辞泉; 日本国語大辞典; Nipponica; 世界大百科事典, che cita proprio l'hamaya di Capodanno come esempio). Proposta fonte: `kotobank-engimono` (B). |
+
+### Riformulazioni obbligatorie per il redattore (residui marginali)
+
+Non bloccano l'approvazione: il redattore le applica nella bozza; il Project Manager le controlla nel pacchetto.
+
+- **R1.** Fatto 49: "fondato nel 1920" → "completato e dedicato nel 1920 (1° novembre)" [sito ufficiale Meiji Jingū; JTA H30-00511].
+- **R2.** Fatto 50: "sicurezza e prosperità" → "sicurezza e buona riuscita del nuovo anno" [F10].
+- **R3.** Fatto 33: i responsi sfavorevoli si legano "spesso" ad alberi o corde [F5].
+- **R4.** Glossario, voce *kashiwade*: la definizione che avevo proposto io ("non si usa nei templi buddhisti") contraddice E2. Proposta: "battito di mani nella preghiera al santuario; nei templi buddhisti di solito si giungono le mani (gasshō), ma non è un divieto". Stessa sfumatura nella tabella termini del dossier. La modifica a `glossario.json` va fatta da chi gestisce il file.
+- **R5.** Tabella termini del dossier, *koshōgatsu*: "piccolo Capodanno, festa del plenilunio del 15° giorno del vecchio calendario lunare" [F3].
+- **R6.** Ōtorii: "monte Danda (丹大山), a Taiwan" [F33]; vale anche per la correzione proposta per viaggio.html r. 1580.
+
+### Esclusi dalla pubblicazione (aggiunti in questa verifica)
+
+- "Meiji Jingū fondato nel 1920" senza precisazione (usare R1).
+- "Prosperità" nella preghiera dell'Ōmike-sai.
+- Koshōgatsu presentato come "15 gennaio" o come sinonimo di sagichō.
+- Letture giapponesi del nome del monte 丹大山.
+- "Dandai".
+
+Restano validi tutti gli esclusi della prima verifica e della sezione "Esclusi dalla pubblicazione" del dossier.
+
+### Fatti sicuri per articolo e social
+
+- Hatsumōde: prima visita dell'anno a un **santuario o a un tempio**, in senso stretto il 1° gennaio, concentrata dal 31 dicembre al 3 gennaio; nessuna scadenza unica [F1, F19, F20].
+- Antecedenti: *toshigomori* (veglia al santuario dell'ujigami) ed *ehōmairi* (visita nella direzione propizia, diffusa in epoca Edo) [F1, F2].
+- Il nome "hatsumōde" si afferma a metà degli anni 1880, con la ferrovia, per le visite al **tempio** Kawasaki Daishi; stazione di Kawasaki 1872; prima circa un giorno a piedi [F18].
+- Narita: nel 1868 due giorni con una notte, solo andata; 3 ore e mezza dopo il 1894 [F18].
+- Ruolo dello Stato: divergenza fra Shintani (incoraggiamento governativo e ferrovie) [F19] e Hirayama (ferrovie e intellettuali, non politica statale; dalla presentazione del libro) [F21].
+- 2-2-1: forma base del Jinja Honchō [F9], sviluppo del dopoguerra [F4]; quattro battiti a Izumo Ōyashiro (otto per i sacerdoti alla Grande festa di metà maggio) [F10] e a Usa Jingū [F32]; a Ise l'hachidohai è un rito dei sacerdoti [F4].
+- Nei templi non c'è una forma fissa, di solito si giungono le mani; non è un divieto battere le mani [F25].
+- Temizu secondo il Jinja Honchō [F9]; a Meiji Jingū nessun importo raccomandato per l'offerta [F12].
+- Amuleti a Meiji Jingū: si restituiscono una volta svolto il compito o dopo più di un anno, di solito a Capodanno, e si bruciano in un fuoco sacro [F14].
+- Hamaya: freccia decorativa portafortuna; "freccia che spezza il male" è interpretazione diffusa, etimologia discussa; dono per il primo Capodanno di un neonato maschio in Edo–primo Meiji [F31].
+- Ema: in origine cavalli offerti, attestate in epoca Nara [F6]; a Meiji Jingū stemma del santuario o animale dell'anno [F15].
+- Omikuji: responsi sfavorevoli spesso legati ad alberi o corde [F5].
+- 2027: anno di 未, pecora (Japan Post) [F28]; 1° gennaio venerdì [F29].
+- Dati 2009, con attribuzione e anno: 99,39 milioni nei primi tre giorni (Kyodo) [F27]; Meiji Jingū 3,19, Narita-san 2,98, Kawasaki Daishi 2,96 milioni (stime della Polizia nazionale riportate da Hirayama) [F22]; ultimo dato pubblicato [F23].
+- Sumiyoshi Taisha: monete sul tetto, acqua del pozzo alle 5 per i quattro kami [F16].
+- Meiji Jingū completato e dedicato nel 1920; Ōtorii attuale del 1975, hinoki di circa 1.500 anni del monte Danda (Taiwan) [F33].
+- 1777: talismani di Ise in circa l'89% delle case; nome *Jingū taima* dal 1872 [F30].

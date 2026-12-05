@@ -59,8 +59,8 @@
       "slug": "hatsumode",
       "titolo": "Hatsumōde, la prima visita dell'anno al santuario",
       "tipo": "articolo",
-      "stato": "Da verificare",
-      "responsabile": "verifica",
+      "stato": "In lavorazione",
+      "responsabile": "redattore",
       "file": [
         "redazione/dossier/hatsumode.md",
         "redazione/verifiche/hatsumode.md"
@@ -87,6 +87,11 @@
           "data": "2026-12-05",
           "stato": "Da verificare",
           "nota": "correzioni applicate, seconda verifica"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "In lavorazione",
+          "nota": "seconda verifica approvata: E1-E8 corretti; F31-F33 e F3, F5, F6, F30 confermate; riformulazioni R1-R6 a carico del redattore (Meiji Jingū 'completato e dedicato nel 1920', Ōmike-sai 'sicurezza e buona riuscita', omikuji 'spesso', kashiwade nel glossario, koshōgatsu, monte Danda 丹大山); 4 nuove fonti proposte per fonti.json"
         }
       ]
     }
