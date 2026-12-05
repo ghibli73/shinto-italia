@@ -3,7 +3,7 @@ slug: hatsumode-pacchetto
 materiale: rituali.html (sezione <article id="hatsumode"> e JSON-LD Article nell'head); redazione/social/hatsumode.md (sezione 1 carosello, 2a post 30/12, 2b post 2/1, 3 storia 31/12; la sezione "Scartato: carosello treno" non è verificata); redazione/seo/hatsumode.md (solo correttezza dei contenuti). Non verificato, su istruzione: redazione/video/hatsumode.md.
 riferimenti: redazione/dossier/hatsumode.md; redazione/verifiche/hatsumode.md (seconda verifica, esito approvato)
 data: 2026-12-05
-esito: da correggere
+esito: approvato (verifica di chiusura, testi; esito iniziale: da correggere)
 ---
 
 # Verifica finale del pacchetto: Hatsumōde
@@ -238,3 +238,73 @@ Note:
 - Fuori incarico, non toccato: leggende.html r. ~1920 ripete "due per sé e due per la persona che si ama" su Izumo Taisha (stessa spiegazione esclusa dal dossier). Da affidare a una pull request successiva, insieme agli altri punti rinviati (doppioni del calendario e "Quattordici feste", kanji 祩/祓, Kanda Matsuri, "Ottomila divinità", "Nessuno percepisce contraddizione").
 
 Controlli: `python3 tools/controlla_sito.py` → 0 errori, 11 avvisi og:image preesistenti. Screenshot a 390 px controllati a vista: `/home/claude/scripts/allinea_*.png` (glosse Temizu e passaggi, calendario, "Cosa fare", scheda di viaggio, pillole 6 e 7). Testo leggibile, link visibili, nessun problema di impaginazione. La linea colorata sopra il passo 1 è la barra di avanzamento fissa della pagina, non un difetto.
+
+## Verifica di chiusura
+
+Data: 2026-12-05. Ramo `contenuti/hatsumode`, file letti sul disco. Oggetto: pacchetto testuale (articolo, allineamento delle parti esistenti, carosello, post del 30/12 e del 2/1, storia). **Non** oggetto: reel (`redazione/video/hatsumode.md`) e immagini/registro.
+
+Fonti riaperte oggi per questa chiusura: F9 (Jinja Honchō, 参拝方法), F22 (Hirayama, Gendai Business 2021), F33 (JTA, Ootorii di Meiji Jingū). Le altre (F1, F4, F10, F11, F12, F14, F20, F23, F32) sono state controllate nei verbali precedenti; qui ho confrontato il testo nuovo con i fatti già verificati del dossier.
+
+### 1. Correzioni del verbale: applicate
+
+| Correzione | Dove | Esito |
+| --- | --- | --- |
+| A1 (+N1) | rituali.html, step 2 | applicata, testo identico alla proposta |
+| A2 | rituali.html, "Sul ruolo dello Stato" | applicata, testo identico |
+| A3 | rituali.html, "I luoghi più visitati" | applicata, "milioni" su tutte e tre le cifre |
+| A4 | rituali.html, "Da dove viene", terzo paragrafo | applicata, testo identico, attribuita a Shimada |
+| N3 | lista Fonti | applicata (F8 e F16 non compaiono più) |
+| C1 | social, slide 6 e alt text 6 | applicata, Jōgū/Gegū con macron e traduzione |
+| N1 | social, slide 3 | applicata |
+| N4 | social, post 30/12 | applicata |
+| N5 | social, storia schermata 1 | applicata ("polizia giapponese") |
+| N6 | social, storia schermata 3 | applicata ("Risposta: quattro.") |
+
+### 2. Allineamento parti esistenti: 8 modifiche
+
+| # | Esito | Controllo |
+| --- | --- | --- |
+| 1 Glossa Hatsumōde | corretta | F1 (santuario o tempio), F20 (31 dicembre–3 gennaio). Tolta l'affermazione senza fonte "pratica shintoista più diffusa". |
+| 2a Glossa Omamori | corretta | F14 ("una volta svolto il compito o dopo più di un anno"); F7 (sacchetto di stoffa). F14 riguarda Meiji Jingū: la glossa generalizza, ma resta compatibile e coerente con la sezione. |
+| 2b Jichinsai | corretta | refuso risolto. |
+| 3a Glossa Temizu | corretta | F9 riaperta: la sequenza termina con l'acqua versata di nuovo sulla sinistra (「水をもう一度左手に流します」); nessun passaggio sul lavaggio del manico. |
+| 3b "Cosa fare", passo 2 | corretta | F9, fatto 24. |
+| 4a "Cosa fare", intro | corretta | F9 riaperta: 「全国的に再拝(礼)・二拍手・一拝(礼)を基本としていますが、神社によっては特殊な拝礼方法を行っているところもあります」. |
+| 4b "Cosa fare", passo 5 | corretta | F4 (sviluppo del dopoguerra, manuale del Jinja Honchō), F10 (Izumo, quattro), F32 (Usa, quattro). Link `#hatsumode` esistente. |
+| 5 "Cosa fare", passo 3 | corretta | 5 yen ora etichettato come credenza popolare, come prevede la tabella Esclusi del dossier; "nessun importo raccomandato" attribuito a Meiji Jingū (F12). |
+| 6 Calendario | corretta | F1 ("o al tempio"); h4 con link `#hatsumode` esistente; `data-search` allineato al testo. |
+| 7 viaggio.html, "Hatsumōde a mezzanotte" | corretta | Vedi sotto. |
+| 8a pillola 7, link | corretta | La sezione `#hatsumode` tratta le ema (cavalli → statuette → immagini, F6): il rimando è pertinente. |
+| 8b pillola 6, Curiosità | corretta | F10, F11: nessuna spiegazione ufficiale dei quattro battiti. Tolta la spiegazione esclusa dal dossier. |
+
+**Punto 7 in dettaglio (viaggio.html r. 1582).**
+- La scheda è intestata "Meiji Jingū, Tokyo" (`esp-dove`, r. 1580): il dato si riferisce al santuario giusto.
+- "Oltre tre milioni di persone in tre giorni (stima della Polizia nazionale per il 2009…)": F22 riaperta, tabella 「三が日の初詣の人出（全国上位10位、2009年、警察庁まとめ）」, riga 「明治神宮（東京）」 = 319 万人, cioè 3,19 milioni. "Oltre tre milioni" è giustificato; "stima" è corretto (人出, afflusso stimato, non conteggio); l'anno è indicato; il dato non è presentato come attuale.
+- "l'ultima pubblicata": F22 non lo dice; lo dice F23 (Hatanaka: la Polizia ha smesso di pubblicare dopo il 2009), fonte citata nel verbale. Fonte C, ma già accettata nei verbali precedenti per lo stesso fatto (fatti 46–47) e coerente con l'articolo.
+- Ōtorii: F33 riaperta. Il torii attuale è di hinoki (cipresso giapponese), da un albero di circa 1.500 anni del monte Danda, a Taiwan; sta dove si incontrano i viali nord e sud, all'inizio del viale principale verso il santuario; non è il primo torii, quello dell'ingresso sud. Il testo "non è il torii d'ingresso, sta dove i viali nord e sud incontrano quello principale" è conforme (fatto 53). 丹大山 come da R6.
+- Link `rituali.html#hatsumode` esistente.
+
+### 3. Errori formali
+
+Nessuno trovato, quindi nessuna correzione diretta. Controllati: macron (Ōtorii, Ōyashiro, Jingū, Jōgū, Gegū, Honchō, hatsumōde, shinbutsu-shūgō, nōsatsusho), kanji in `<span class="jp">`, ancore interne (`#harae`, `#hatsumode`, `templi.html#percorso`, `#oggetti`, `#t1`, `#t4`, `#t7`, `viaggio.html#esperienze`, `rituali.html#hatsumode`), voce `初 Hatsumōde` nella `rito-nav`. Non ho potuto eseguire `tools/controlla_sito.py` in questa sessione (nessuna shell disponibile): vale il controllo del Content Editor (0 errori).
+
+### Segnalazioni fuori pacchetto (non bloccanti, servono l'autorizzazione del proprietario)
+
+Contenuti esistenti non compresi nelle 8 modifiche che contraddicono la sezione e i post. Il lettore può trovarli a pochi clic dal materiale nuovo: conviene sistemarli nella pull request successiva, prima o subito dopo il 2 gennaio.
+- viaggio.html r. 1613, scheda "Restituire i vecchi omamori" (due schede dopo quella sull'hatsumōde): "Gli amuleti durano un anno". Contraddice F14 e il post del 2/1. Proposta: "Gli amuleti si riportano al santuario una volta svolto il loro compito o dopo più di un anno, e lì vengono bruciati in un fuoco rituale."
+- pillole.html r. 1120–1121, pillola `data-i="5"` "Gli amuleti scadono": "Un omamori dura un anno" (contraddice F14) e "Non va aperto… aprirlo annulla tutto" (escluso dal dossier: senza fonte). Proposta: testo come sopra; Curiosità da sostituire o da etichettare come credenza popolare, se si trova una fonte.
+- leggende.html r. ~1920 (già segnalato): spiegazione esclusa dei quattro battiti a Izumo.
+- rituali.html r. 481, hero: "5 famiglie di riti", mentre ora le sezioni sono sei. È una nota di coerenza, non un errore di contenuto: decide il redattore.
+
+### Esito finale complessivo
+
+| Elemento | Esito |
+| --- | --- |
+| Articolo `rituali.html#hatsumode` | approvato |
+| Allineamento parti esistenti (8 modifiche) | approvato |
+| Carosello del 29/12 | approvato |
+| Post del 30/12 | approvato |
+| Post del 2/1 | approvato |
+| Storia del 31/12 | approvato |
+
+**Esito del pacchetto testuale: approvato.** Reel e immagini esclusi da questa verifica: vanno controllati a parte alla consegna (registro immagini, dichiarazione AI).
