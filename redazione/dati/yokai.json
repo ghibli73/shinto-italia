@@ -1,0 +1,222 @@
+[
+  {
+    "nome": "Kitsune",
+    "kanji": "狐",
+    "categoria": "Animali",
+    "pericolo": 2,
+    "astuzia": 4,
+    "popolarita": 4,
+    "descrizione": "Volpe messaggera di Inari. Con gli anni mette fino a nove code e impara a trasformarsi, spesso in una donna. Le zenko sono benevole, le nogitsune dispettose.",
+    "cultura_pop": "Naruto (Kurama), Pokémon (Ninetales)",
+    "immagine": "media/yokai-kitsune.png"
+  },
+  {
+    "nome": "Tanuki",
+    "kanji": "狸",
+    "categoria": "Animali",
+    "pericolo": 1,
+    "astuzia": 2,
+    "popolarita": 5,
+    "descrizione": "Il procione giapponese: goloso, allegro e trasformista, si mette una foglia sul capo per cambiare aspetto. Le sue statue con cappello di paglia e sakè portano fortuna ai negozi.",
+    "cultura_pop": "Pom Poko, Super Mario Bros. 3",
+    "immagine": "media/yokai-tanuki.png"
+  },
+  {
+    "nome": "Bakeneko",
+    "kanji": "化け猫",
+    "categoria": "Animali",
+    "pericolo": 3,
+    "astuzia": 3,
+    "popolarita": 4,
+    "descrizione": "Il gatto che con gli anni si trasforma: cammina su due zampe e può parlare. Il nekomata ha la coda divisa in due.",
+    "cultura_pop": "Yo-kai Watch (Jibanyan)",
+    "immagine": "media/yokai-bakeneko.png"
+  },
+  {
+    "nome": "Kappa",
+    "kanji": "河童",
+    "categoria": "Acqua",
+    "pericolo": 2,
+    "astuzia": 3,
+    "popolarita": 5,
+    "descrizione": "Creatura dei fiumi con guscio e un piatto d'acqua sulla testa che gli dà forza. Ama i cetrioli, e se ti inchini ricambia l'inchino: l'acqua si versa e perde le forze.",
+    "cultura_pop": "Il sushi kappa-maki, la statua di Kappabashi (Tokyo)",
+    "immagine": "media/yokai-kappa.png"
+  },
+  {
+    "nome": "Karakasa-obake",
+    "kanji": "唐傘お化け",
+    "categoria": "Oggetti",
+    "pericolo": 2,
+    "astuzia": 2,
+    "popolarita": 5,
+    "descrizione": "Un vecchio ombrello che ha preso vita: un occhio solo, una lunga lingua e un piede che saltella. È un tsukumogami, oggetto che dopo cento anni acquista un'anima.",
+    "cultura_pop": "Stampe antiche e manga di Mizuki",
+    "immagine": "media/yokai-karakasa-obake.png"
+  },
+  {
+    "nome": "Chōchin-obake",
+    "kanji": "提灯お化け",
+    "categoria": "Oggetti",
+    "pericolo": 3,
+    "astuzia": 2,
+    "popolarita": 4,
+    "descrizione": "La lanterna di carta che si spalanca in una grande bocca con la lingua fuori. Fra le immagini più riconoscibili dei yōkai.",
+    "cultura_pop": "Matsuri e Halloween giapponese",
+    "immagine": "media/yokai-chochin-obake.png"
+  },
+  {
+    "nome": "Tengu",
+    "kanji": "天狗",
+    "categoria": "Montagna",
+    "pericolo": 3,
+    "astuzia": 4,
+    "popolarita": 3,
+    "descrizione": "Spirito di montagna dal naso lungo o dal becco, con ali e ventaglio di piume. Secondo la leggenda insegnò l'arte della spada a Minamoto no Yoshitsune.",
+    "cultura_pop": "Monte Takao (Tokyo)",
+    "immagine": "media/yokai-tengu.png"
+  },
+  {
+    "nome": "Kodama",
+    "kanji": "木霊",
+    "categoria": "Montagna",
+    "pericolo": 1,
+    "astuzia": 5,
+    "popolarita": 5,
+    "descrizione": "Spirito degli alberi antichi: in giapponese l'eco si chiama kodama perché si credeva fosse la sua voce. Tagliare un albero sacro porta sfortuna.",
+    "cultura_pop": "Principessa Mononoke",
+    "immagine": "media/yokai-kodama.png"
+  },
+  {
+    "nome": "Oni",
+    "kanji": "鬼",
+    "categoria": "Demoni",
+    "pericolo": 5,
+    "astuzia": 2,
+    "popolarita": 2,
+    "descrizione": "Demone con corna, pelle rossa o blu e clava di ferro. A Setsubun si scaccia con i semi di soia: «Oni wa soto, fuku wa uchi!».",
+    "cultura_pop": "Momotarō, Demon Slayer",
+    "immagine": "media/yokai-oni.png"
+  },
+  {
+    "nome": "Yamata no Orochi",
+    "kanji": "八岐大蛇",
+    "categoria": "Demoni",
+    "pericolo": 5,
+    "astuzia": 4,
+    "popolarita": 1,
+    "descrizione": "Serpente a otto teste e otto code che divorava le figlie di una famiglia. Susanoo lo ubriaca con il sakè e lo uccide: nella coda trova la spada Kusanagi.",
+    "cultura_pop": "Kojiki · Atsuta Jingū",
+    "immagine": "media/yokai-yamata-no-orochi.png"
+  },
+  {
+    "nome": "Yuki-onna",
+    "kanji": "雪女",
+    "categoria": "Spiriti",
+    "pericolo": 4,
+    "astuzia": 5,
+    "popolarita": 2,
+    "descrizione": "Donna pallida in kimono bianco che appare nelle notti di tormenta. Nella versione di Hearn risparmia un giovane che le promette il silenzio.",
+    "cultura_pop": "Kwaidan",
+    "immagine": "media/yokai-yuki-onna.png"
+  },
+  {
+    "nome": "Hitodama",
+    "kanji": "人魂",
+    "categoria": "Spiriti",
+    "pericolo": 2,
+    "astuzia": 5,
+    "popolarita": 3,
+    "descrizione": "Fuochi fatui blu o bianchi, ritenuti anime dei defunti. I kitsune-bi sono invece i fuochi accesi dalle volpi.",
+    "cultura_pop": "Le fiammelle blu dei racconti di fantasmi",
+    "immagine": "media/yokai-hitodama.png"
+  },
+  {
+    "nome": "Noppera-bō",
+    "kanji": "のっぺらぼう",
+    "categoria": "Spiriti",
+    "pericolo": 4,
+    "astuzia": 4,
+    "popolarita": 2,
+    "descrizione": "Il «senza faccia»: un volto liscio come un uovo, che spesso si mostra a chi cammina da solo di notte.",
+    "cultura_pop": "Mujina di Hearn · ricorda il Senza Volto de La città incantata",
+    "immagine": "media/yokai-noppera-bo.png"
+  },
+  {
+    "nome": "Nurarihyon",
+    "kanji": "ぬらりひょん",
+    "categoria": "Casa",
+    "pericolo": 2,
+    "astuzia": 4,
+    "popolarita": 4,
+    "descrizione": "Nel folklore moderno è il «capo degli yōkai»: un vecchio che entra in casa come ospite, beve il tè e nessuno riesce a mandarlo via.",
+    "cultura_pop": "Nura: Rise of the Yokai Clan",
+    "immagine": "media/yokai-nurarihyon.png"
+  },
+  {
+    "nome": "Zashiki-warashi",
+    "kanji": "座敷童子",
+    "categoria": "Casa",
+    "pericolo": 1,
+    "astuzia": 4,
+    "popolarita": 5,
+    "descrizione": "Spirito bambino che vive in alcune case, tradizione dell'Iwate. Porta prosperità, ma se se ne va la famiglia decade.",
+    "cultura_pop": "Tōno Monogatari",
+    "immagine": "media/yokai-zashiki-warashi.png"
+  },
+  {
+    "nome": "Nurikabe",
+    "kanji": "ぬりかべ",
+    "categoria": "Casa",
+    "pericolo": 2,
+    "astuzia": 3,
+    "popolarita": 4,
+    "descrizione": "Un muro invisibile che compare di notte e blocca la strada. Il rimedio racconta: colpirlo in basso con un bastone.",
+    "cultura_pop": "GeGeGe no Kitarō",
+    "immagine": "media/yokai-nurikabe.png"
+  },
+  {
+    "nome": "Rokurokubi",
+    "kanji": "ろくろ首",
+    "categoria": "Spiriti",
+    "pericolo": 3,
+    "astuzia": 4,
+    "popolarita": 3,
+    "descrizione": "Donna dall'aspetto normale di giorno: di notte il collo si allunga a dismisura. A volte non sa nemmeno di essere uno yōkai.",
+    "cultura_pop": "Racconti di Hearn e stampe antiche",
+    "immagine": "media/yokai-rokurokubi.png"
+  },
+  {
+    "nome": "Jorōgumo",
+    "kanji": "絡新婦",
+    "categoria": "Demoni",
+    "pericolo": 4,
+    "astuzia": 5,
+    "popolarita": 1,
+    "descrizione": "Ragno che prende l'aspetto di una bellissima donna per attirare gli uomini nella sua tela. Una leggenda lo lega alla cascata Jōren, a Izu.",
+    "cultura_pop": "Folklore di Izu",
+    "immagine": "media/yokai-jorogumo.png"
+  },
+  {
+    "nome": "Baku",
+    "kanji": "獏",
+    "categoria": "Animali",
+    "pericolo": 1,
+    "astuzia": 4,
+    "popolarita": 5,
+    "descrizione": "Divoratore di sogni dal corpo chimerico: proboscide d'elefante, occhi di rinoceronte, coda di bue, zampe di tigre. Lo si invoca contro gli incubi.",
+    "cultura_pop": "Amuleti e cuscini portafortuna",
+    "immagine": "media/yokai-baku.png"
+  },
+  {
+    "nome": "Umibōzu",
+    "kanji": "海坊主",
+    "categoria": "Acqua",
+    "pericolo": 5,
+    "astuzia": 4,
+    "popolarita": 1,
+    "descrizione": "Gigante nero che emerge dal mare in tempesta e può affondare le barche. Il nome significa «monaco del mare».",
+    "cultura_pop": "Racconti dei marinai",
+    "immagine": "media/yokai-umibozu.png"
+  }
+]

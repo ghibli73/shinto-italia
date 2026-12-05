@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t0",
+    "nome": "Ise Jingū",
+    "giapponese": "伊勢神宮",
+    "luogo": "Mie · Kansai",
+    "kami": "Amaterasu-Ōmikami (Naikū) · Toyouke-Ōmikami (Gekū)",
+    "descrizione": "Il santuario più sacro dello Shinto. Ricostruito identico ogni vent'anni dal 690: l'ultimo rinnovo è del 2013, il prossimo è atteso per il 2033.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Ise%20Jing%C5%AB%20Mie%20Japan",
+    "wiki": "Ise Grand Shrine Naiku"
+  },
+  {
+    "id": "t1",
+    "nome": "Izumo Taisha",
+    "giapponese": "出雲大社",
+    "luogo": "Shimane · Chūgoku",
+    "kami": "Ōkuninushi no Ōkami",
+    "descrizione": "Santuario dei legami. Ci si batte le mani quattro volte invece di due. Nel decimo mese lunare tutti i kami del Giappone vi si radunerebbero.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Izumo%20Taisha%20Shimane%20Japan",
+    "wiki": "Izumo taisha honden"
+  },
+  {
+    "id": "t2",
+    "nome": "Fushimi Inari Taisha",
+    "giapponese": "伏見稲荷大社",
+    "luogo": "Kyōto · Kansai",
+    "kami": "Inari Ōkami (Ukanomitama-no-Ōkami)",
+    "descrizione": "Capo di circa trentamila santuari Inari. Ogni torii è la donazione di una persona o di un'azienda, con il nome inciso sul montante destro.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Fushimi%20Inari%20Taisha%20Ky%C5%8Dto%20Japan",
+    "wiki": "Fushimi Inari taisha torii"
+  },
+  {
+    "id": "t3",
+    "nome": "Itsukushima Jinja",
+    "giapponese": "厳島神社",
+    "luogo": "Hiroshima · Chūgoku",
+    "kami": "Le tre dee Munakata",
+    "descrizione": "Costruito sull'acqua perché l'isola era troppo sacra per essere calpestata. Il grande torii non è infisso nel fondale: sta in piedi per il proprio peso.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Itsukushima%20Jinja%20Hiroshima%20Japan",
+    "wiki": "Itsukushima Shrine Miyajima torii"
+  },
+  {
+    "id": "t4",
+    "nome": "Meiji Jingū",
+    "giapponese": "明治神宮",
+    "luogo": "Tokyo · Kantō",
+    "kami": "Imperatore Meiji e imperatrice Shōken",
+    "descrizione": "I centomila alberi della foresta furono donati da tutto il Giappone e piantati a mano negli anni Venti, progettati per diventare un bosco autosufficiente in un secolo.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Meiji%20Jing%C5%AB%20Tokyo%20Japan",
+    "wiki": "Meiji Jingu shrine torii Yoyogi -stadium -baseball"
+  },
+  {
+    "id": "t5",
+    "nome": "Kasuga Taisha",
+    "giapponese": "春日大社",
+    "luogo": "Nara · Kansai",
+    "kami": "Takemikazuchi, Futsunushi, Ame-no-Koyane, Himegami",
+    "descrizione": "Circa tremila lanterne di pietra e bronzo, accese due volte l'anno nella festa Mantōrō. I cervi del parco sono considerati messaggeri dei kami.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Kasuga%20Taisha%20Nara%20Japan",
+    "wiki": "Kasuga taisha lanterns"
+  },
+  {
+    "id": "t6",
+    "nome": "Atsuta Jingū",
+    "giapponese": "熱田神宮",
+    "luogo": "Aichi · Chūbu",
+    "kami": "Atsuta-no-Ōkami",
+    "descrizione": "Custodisce Kusanagi-no-Tsurugi, la spada trovata da Susanoo nella coda di Yamata no Orochi. Nessuno può vederla.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Atsuta%20Jing%C5%AB%20Aichi%20Japan",
+    "wiki": "Atsuta Jingu Nagoya"
+  },
+  {
+    "id": "t7",
+    "nome": "Usa Jingū",
+    "giapponese": "宇佐神宮",
+    "luogo": "Ōita · Kyūshū",
+    "kami": "Hachiman-Ōkami, Himegami, imperatrice Jingū",
+    "descrizione": "Casa madre di oltre quarantamila santuari Hachiman, e primo grande laboratorio della fusione fra Shinto e buddhismo.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Usa%20Jing%C5%AB%20%C5%8Cita%20Japan",
+    "wiki": "Usa Jingu Hachiman shrine"
+  },
+  {
+    "id": "t8",
+    "nome": "Kumano Hongū Taisha",
+    "giapponese": "熊野本宮大社",
+    "luogo": "Wakayama · Kansai",
+    "kami": "Ketsumiko-no-Ōkami",
+    "descrizione": "Arrivo dei cammini Kumano Kodō, patrimonio UNESCO gemellati con il Cammino di Santiago. Il torii Ōyunohara è il più grande del mondo: 34 metri.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Kumano%20Hong%C5%AB%20Taisha%20Wakayama%20Japan",
+    "wiki": "Kumano Hongu Taisha"
+  },
+  {
+    "id": "t9",
+    "nome": "Nikkō Tōshō-gū",
+    "giapponese": "日光東照宮",
+    "luogo": "Tochigi · Kantō",
+    "kami": "Tokugawa Ieyasu (Tōshō-Daigongen)",
+    "descrizione": "L'opposto esatto della sobrietà di Ise: oro e intagli ovunque. Qui si trovano le tre scimmie che non vedono, non sentono, non parlano.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Nikk%C5%8D%20T%C5%8Dsh%C5%8D-g%C5%AB%20Tochigi%20Japan",
+    "wiki": "Nikko Toshogu Yomeimon"
+  },
+  {
+    "id": "t10",
+    "nome": "Dazaifu Tenmangū",
+    "giapponese": "太宰府天満宮",
+    "luogo": "Fukuoka · Kyūshū",
+    "kami": "Sugawara no Michizane (Tenjin)",
+    "descrizione": "Michizane fu esiliato qui e morì in disgrazia. Dopo fulmini e morti sospette la corte lo divinizzò per placarlo: oggi è il kami degli studenti.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Dazaifu%20Tenmang%C5%AB%20Fukuoka%20Japan",
+    "wiki": "Dazaifu Tenmangu Fukuoka"
+  },
+  {
+    "id": "t11",
+    "nome": "Suwa Taisha",
+    "giapponese": "諠訪大社",
+    "luogo": "Nagano · Chūbu",
+    "kami": "Takeminakata, Yasakatome",
+    "descrizione": "Quattro complessi attorno al lago Suwa. Ogni sei anni l'Onbashira: tronchi enormi trascinati giù dalla montagna con uomini a cavalcioni.",
+    "mappa": "https://www.google.com/maps/search/?api=1&query=Suwa%20Taisha%20Nagano%20Japan",
+    "wiki": "Suwa taisha Nagano"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "nota": "Registro delle consegne. Formato e stati nella skill .claude/skills/redazione/SKILL.md.",
+  "voci": [
+    {
+      "slug": "redazione-ai-fondamenta",
+      "titolo": "Fondamenta della redazione AI: agenti, skill, archivio, SEO tecnica, controlli",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": ["CLAUDE.md", ".claude/", "redazione/", "tools/", ".github/workflows/controlli.yml", "sitemap.xml", "robots.txt"],
+      "pagina": null,
+      "uscita_prevista": null,
+      "storico": [{"data": "2026-12-05", "stato": "Da approvare", "nota": "pull request sul ramo redazione-ai"}]
+    },
+    {
+      "slug": "media-social-separati",
+      "titolo": "Spostare i media social nel repository shinto-italia-social",
+      "tipo": "sviluppo",
+      "stato": "Da iniziare",
+      "responsabile": "sviluppo",
+      "file": [],
+      "pagina": null,
+      "uscita_prevista": null,
+      "storico": [{"data": "2026-12-05", "stato": "Da iniziare", "nota": "approvato dal proprietario; serve che crei il repository vuoto"}]
+    }
+  ]
+}

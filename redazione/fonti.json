@@ -1,0 +1,7 @@
+{
+  "nota": "Archivio fonti. attendibilita: A primaria/istituzionale, B accademica, C divulgazione seria, D debole. Ogni dossier aggiunge qui le fonti che cita. ultimo_controllo = data in cui il link è stato aperto e funzionava.",
+  "fonti": [
+    {"id": "jinja-honcho", "titolo": "Jinja Honchō (sito ufficiale)", "autore": "Jinja Honchō", "url": "https://www.jinjahoncho.or.jp/", "lingua": "ja/en", "attendibilita": "A", "temi": ["santuari", "riti", "organizzazione"], "ultimo_controllo": null},
+    {"id": "eos-kokugakuin", "titolo": "Encyclopedia of Shinto", "autore": "Kokugakuin University", "url": "https://eos.kokugakuin.ac.jp/", "lingua": "en", "attendibilita": "B", "temi": ["kami", "riti", "storia", "termini"], "ultimo_controllo": null}
+  ]
+}

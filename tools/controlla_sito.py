@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Controlli del sito Shinto in Italia. Solo libreria standard.
+
+Uso (dalla radice del repository):
+  python3 tools/controlla_sito.py            controlli; esce con codice 1 se ci sono errori
+  python3 tools/controlla_sito.py --seo      aggiunge una tabella SEO per pagina
+  python3 tools/controlla_sito.py --sitemap  rigenera sitemap.xml, poi controlla
+
+Errori = da correggere prima di una pull request. Avvisi = da valutare.
+"""
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parent.parent
+BASE = "https://shintoinitalia.it/"
+PAGINE = ["index.html", "storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
+          "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
+VECCHIE = ["index_old.html", "leggende-2.html"]
+MENU = ["storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
+        "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
+STATI = {"Da iniziare", "In lavorazione", "Da verificare", "Da approvare", "Approvato", "Pubblicato", "Da correggere"}
+LIMITE_MB = 10
+
+errori, avvisi = [], []
+
+
+def err(msg): errori.append(msg)
+def avv(msg): avvisi.append(msg)
+
+
+def leggi(nome):
+    return (RADICE / nome).read_text(encoding="utf-8")
+
+
+def controlla_pagina(nome, s):
+    info = {"pagina": nome}
+    titolo = re.search(r"<title>(.*?)</title>", s, re.S)
+    descr = re.search(r'<meta name="description" content="([^"]*)"', s)
+    info["title"] = len(titolo.group(1).strip()) if titolo else 0
+    info["description"] = len(descr.group(1)) if descr else 0
+    if not titolo: err(f"{nome}: manca <title>")
+    elif info["title"] > 65: avv(f"{nome}: title lungo ({info['title']} caratteri)")
+    if not descr: err(f"{nome}: manca meta description")
+    elif not 70 <= info["description"] <= 170: avv(f"{nome}: description di {info['description']} caratteri (ideale 140–160)")
+    if not re.search(r'<html[^>]*lang="it"', s): err(f"{nome}: manca lang=\"it\"")
+    h1 = len(re.findall(r"<h1[\s>]", s)); info["h1"] = h1
+    if h1 != 1: err(f"{nome}: {h1} tag H1 (deve essere 1)")
+    atteso = BASE if nome == "index.html" else BASE + nome
+    can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+    info["canonical"] = bool(can)
+    if not can: err(f"{nome}: manca canonical")
+    elif can.group(1) != atteso: err(f"{nome}: canonical {can.group(1)} invece di {atteso}")
+    og = set(re.findall(r'property="(og:[a-z_]+)"', s)); info["og"] = len(og)
+    for k in ("og:title", "og:description", "og:url", "og:type"):
+        if k not in og: err(f"{nome}: manca {k}")
+    if "og:image" not in og: avv(f"{nome}: manca og:image (anteprima social senza immagine)")
+    info["jsonld"] = len(re.findall(r"application/ld\+json", s))
+    for blocco in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try: json.loads(blocco)
+        except json.JSONDecodeError as e: err(f"{nome}: JSON-LD non valido ({e})")
+    if "cloudflareinsights" not in s: avv(f"{nome}: manca Cloudflare Web Analytics")
+    for img in re.findall(r"<img\b[^>]*>", s):
+        if "alt=" not in img: err(f"{nome}: immagine senza alt: {img[:80]}")
+    # menu: tutte le sezioni presenti
+    nav = re.search(r"<nav\b.*?</nav>", s, re.S)
+    if nav:
+        presenti = set(re.findall(r'href="([a-z0-9-]+\.html)"', nav.group(0)))
+        mancanti = [p for p in MENU if p not in presenti]
+        if mancanti: err(f"{nome}: menu senza {', '.join(mancanti)}")
+    else:
+        err(f"{nome}: manca <nav>")
+    return info
+
+
+def controlla_link(nome, s):
+    rif = re.findall(r'(?:src|href|poster)="([^"#?]+)', s) + re.findall(r"url\(['\"]?([^'\")]+)", s)
+    for r in rif:
+        if r.startswith(("#", "http:", "https:", "data:", "mailto:", "tel:", "//", "javascript:")) or "${" in r or "+" in r:
+            continue
+        if not (RADICE / r).exists():
+            err(f"{nome}: collegamento a file inesistente {r}")
+        elif r.startswith("media/") and (RADICE / r).stat().st_size > LIMITE_MB * 2**20:
+            avv(f"{nome}: {r} pesa {(RADICE / r).stat().st_size / 2**20:.1f} MB")
+    for vecchia in VECCHIE:
+        if f'href="{vecchia}"' in s: err(f"{nome}: link alla vecchia pagina {vecchia}")
+
+
+def controlla_media():
+    totale = 0
+    for f in (RADICE / "media").iterdir():
+        mb = f.stat().st_size / 2**20; totale += mb
+        if mb > LIMITE_MB: avv(f"media/{f.name}: {mb:.1f} MB (sopra {LIMITE_MB} MB)")
+    if totale > 500: avv(f"media/ pesa {totale:.0f} MB in tutto")
+    return totale
+
+
+def controlla_redazione():
+    for f in sorted((RADICE / "redazione").rglob("*.json")):
+        try: dati = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            err(f"{f.relative_to(RADICE)}: JSON non valido ({e})"); continue
+        if f.name == "stato.json":
+            for v in dati.get("voci", []):
+                if v.get("stato") not in STATI: err(f"stato.json: {v.get('slug')} ha stato non ammesso {v.get('stato')!r}")
+    for p in VECCHIE:
+        if (RADICE / p).exists() and 'name="robots" content="noindex"' not in leggi(p):
+            err(f"{p}: vecchia pagina senza noindex")
+
+
+def sitemap_attesa():
+    oggi = datetime.date.today().isoformat()
+    righe = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p in PAGINE:
+        url = BASE if p == "index.html" else BASE + p
+        righe.append(f"  <url><loc>{url}</loc><lastmod>{oggi}</lastmod></url>")
+    righe.append("</urlset>")
+    return "\n".join(righe) + "\n"
+
+
+def controlla_sitemap():
+    f = RADICE / "sitemap.xml"
+    if not f.exists(): err("manca sitemap.xml (python3 tools/controlla_sito.py --sitemap)"); return
+    locs = set(re.findall(r"<loc>(.*?)</loc>", f.read_text(encoding="utf-8")))
+    for p in PAGINE:
+        url = BASE if p == "index.html" else BASE + p
+        if url not in locs: err(f"sitemap.xml: manca {url}")
+    for vecchia in VECCHIE:
+        if BASE + vecchia in locs: err(f"sitemap.xml: contiene la vecchia pagina {vecchia}")
+    r = RADICE / "robots.txt"
+    if not r.exists() or "sitemap.xml" not in r.read_text(encoding="utf-8"): err("robots.txt mancante o senza riga Sitemap")
+
+
+def main():
+    args = set(sys.argv[1:])
+    if "--sitemap" in args:
+        (RADICE / "sitemap.xml").write_text(sitemap_attesa(), encoding="utf-8")
+        print("sitemap.xml rigenerata")
+    tabella = []
+    for p in PAGINE:
+        s = leggi(p)
+        tabella.append(controlla_pagina(p, s))
+        controlla_link(p, s)
+    mb = controlla_media()
+    controlla_redazione()
+    controlla_sitemap()
+    if "--seo" in args:
+        print("| Pagina | Title | Description | H1 | Canonical | OG | JSON-LD |")
+        print("| --- | --- | --- | --- | --- | --- | --- |")
+        for i in tabella:
+            print(f"| {i['pagina']} | {i['title']} | {i['description']} | {i['h1']} | {'sì' if i['canonical'] else 'no'} | {i['og']} | {i['jsonld']} |")
+        print()
+    print(f"Pagine controllate: {len(PAGINE)} · media/: {mb:.0f} MB")
+    for a in avvisi: print("AVVISO ", a)
+    for e in errori: print("ERRORE ", e)
+    print(f"\n{len(errori)} errori, {len(avvisi)} avvisi")
+    sys.exit(1 if errori else 0)
+
+
+if __name__ == "__main__":
+    main()
