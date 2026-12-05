@@ -5,23 +5,55 @@
       "slug": "redazione-ai-fondamenta",
       "titolo": "Fondamenta della redazione AI: agenti, skill, archivio, SEO tecnica, controlli",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
-      "file": ["CLAUDE.md", ".claude/", "redazione/", "tools/", ".github/workflows/controlli.yml", "sitemap.xml", "robots.txt"],
+      "file": [
+        "CLAUDE.md",
+        ".claude/",
+        "redazione/",
+        "tools/",
+        ".github/workflows/controlli.yml",
+        "sitemap.xml",
+        "robots.txt"
+      ],
       "pagina": null,
       "uscita_prevista": null,
-      "storico": [{"data": "2026-12-05", "stato": "Da approvare", "nota": "pull request sul ramo redazione-ai"}]
+      "storico": [
+        {
+          "data": "2026-12-05",
+          "stato": "Da approvare",
+          "nota": "pull request sul ramo redazione-ai"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Pubblicato",
+          "nota": "pull request n. 2 unita dal proprietario"
+        }
+      ]
     },
     {
       "slug": "media-social-separati",
       "titolo": "Spostare i media social nel repository shinto-italia-social",
       "tipo": "sviluppo",
-      "stato": "Da iniziare",
+      "stato": "Da approvare",
       "responsabile": "sviluppo",
-      "file": [],
+      "file": [
+        "shinto-italia-social/media/ (56 file)"
+      ],
       "pagina": null,
       "uscita_prevista": null,
-      "storico": [{"data": "2026-12-05", "stato": "Da iniziare", "nota": "approvato dal proprietario; serve che crei il repository vuoto"}]
+      "storico": [
+        {
+          "data": "2026-12-05",
+          "stato": "Da iniziare",
+          "nota": "approvato dal proprietario; serve che crei il repository vuoto"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da approvare",
+          "nota": "56 file copiati e verificati nel repo social; pull request di rimozione dal sito"
+        }
+      ]
     }
   ]
 }
