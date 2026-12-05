@@ -212,3 +212,29 @@ Social `redazione/social/hatsumode.md`:
 Glossario `redazione/glossario.json`: aggiunte le sei voci proposte (saisen, ofuda, ehōmairi, joya no kane, hamayumi, Jōgū / Gegū), testo identico alla proposta; JSON valido.
 
 Controllo: `python3 tools/controlla_sito.py` → 0 errori (11 avvisi og:image preesistenti).
+
+## Allineamento parti esistenti
+
+Applicato dal Content Editor il 2026-12-05, sul ramo `contenuti/hatsumode`, su autorizzazione del proprietario. Sono state corrette solo le parti esistenti che contraddicevano la sezione `#hatsumode`, con il minimo cambiamento. Classi e struttura sono invariate. Per dare uno stile ai nuovi link interni sono state aggiunte due regole CSS: in rituali.html `.step p a, .fest h4 a`, in viaggio.html `.esp p a`, con lo stesso stile di `.prose a`.
+
+| # | Pagina, punto | Prima | Dopo | Fonti |
+| --- | --- | --- | --- | --- |
+| 1 | rituali.html `#passaggi`, glossa Hatsumōde | La prima visita dell'anno, fra il 1° e il 3 gennaio: la pratica shintoista più diffusa in assoluto. | La prima visita dell'anno a un santuario o a un tempio, concentrata fra il 31 dicembre e il 3 gennaio. | F1, F20 |
+| 2a | rituali.html `#passaggi`, glossa Omamori | Amuleti in sacchetto di stoffa, comprati per un anno e poi restituiti al santuario per essere bruciati. | Amuleti in sacchetto di stoffa, restituiti al santuario una volta svolto il loro compito o dopo più di un anno, per essere bruciati. | F7, F14 |
+| 2b | rituali.html `#passaggi`, titolo glossa | Jich̄insai | Jichinsai | refuso |
+| 3a | rituali.html `#harae`, glossa Temizu | Sinistra, destra, bocca con la sinistra, poi si inclina il mestolo per lavare il manico. Mai bere direttamente dal mestolo. | Sinistra, destra, bocca con la sinistra, poi di nuovo la sinistra. Mai portare il mestolo alle labbra. | F9 (fatto 24) |
+| 3b | rituali.html "Cosa fare", passo 2 Temizu | Mano sinistra, mano destra, un sorso d'acqua versato nella sinistra, poi si sciacqua il manico. | Mano sinistra, mano destra, poi acqua versata nella sinistra per sciacquare la bocca, senza portare il mestolo alle labbra; infine di nuovo la sinistra. | F9 (fatto 24) |
+| 4a | rituali.html "Cosa fare", intro | La sequenza standard di una visita, valida in quasi tutto il Giappone. | La sequenza di base di una visita al santuario. Alcuni santuari hanno forme proprie: vedi il passo 5. | F9 |
+| 4b | rituali.html "Cosa fare", passo 5 | Due inchini profondi, due battiti di mani, la preghiera in silenzio, un ultimo inchino. | … un ultimo inchino. È la forma base diffusa nel dopoguerra dal Jinja Honchō; a Izumo Ōyashiro e a Usa Jingū si battono le mani quattro volte (link "vedi Hatsumōde" → `#hatsumode`). | F4, F9, F10, F32 |
+| 5 | rituali.html "Cosa fare", passo 3 | Si depone una moneta nella cassetta. Cinque yen porta bene per assonanza con "legame". | Si depone una moneta nella cassetta. Per credenza popolare cinque yen portano bene, per assonanza con "legame"; per Meiji Jingū, però, non c'è un importo raccomandato. | F12; credenza popolare senza fonte, ora etichettata |
+| 6 | rituali.html `#calendario`, voce Hatsumōde | h4 "Hatsumōde" senza link; testo e data-search: "La prima visita al santuario dell'anno: code enormi a Meiji Jingū e Fushimi Inari." | h4 con link a `#hatsumode`; testo e data-search: "La prima visita dell'anno al santuario o al tempio: code enormi a Meiji Jingū e Fushimi Inari." | F1 |
+| 7 | viaggio.html `#esperienze`, scheda "Hatsumōde a mezzanotte" | Tre milioni di persone in tre giorni, e nonostante questo un silenzio che sorprende. Si entra dal grande torii di cipresso taiwanese e si avanza al passo della folla, sulla ghiaia, fino alla cassetta delle offerte. | Oltre tre milioni di persone in tre giorni (stima della Polizia nazionale per il 2009, l'ultima pubblicata), e nonostante questo un silenzio che sorprende. Si passa sotto il grande torii (Ōtorii) di cipresso del monte Danda (丹大山), a Taiwan: non è il torii d'ingresso, sta dove i viali nord e sud incontrano quello principale. Si avanza al passo della folla, sulla ghiaia, fino alla cassetta delle offerte. + nuovo paragrafo con link "Origini e gesti dell'hatsumōde" → `rituali.html#hatsumode` | F22, F23, F33; proposta SEO n. 1 |
+| 8a | pillole.html, pillola ema (`data-i="7"`), link | `href="rituali.html"` | `href="rituali.html#hatsumode"` (testo invariato) | proposta SEO n. 2 |
+| 8b | pillole.html, pillola `data-i="6"`, Curiosità | Due per sé e due per la persona che si ama: è il santuario dei legami. | Le pagine ufficiali del santuario non spiegano il perché dei quattro battiti. (Il testo "A Izumo però si batte quattro volte" resta.) | F10, F11 |
+
+Note:
+- Punto 5: non ho scritto "credenza popolare **diffusa**" perché il dossier non documenta quanto sia diffusa (la riporta come credenza popolare senza fonte). Anche l'assonanza con "legame" resta senza fonte: è ora presentata solo come credenza.
+- Punto 3b: tolto anche "un sorso", perché faceva pensare al bere; F9 parla di sciacquare la bocca.
+- Fuori incarico, non toccato: leggende.html r. ~1920 ripete "due per sé e due per la persona che si ama" su Izumo Taisha (stessa spiegazione esclusa dal dossier). Da affidare a una pull request successiva, insieme agli altri punti rinviati (doppioni del calendario e "Quattordici feste", kanji 祩/祓, Kanda Matsuri, "Ottomila divinità", "Nessuno percepisce contraddizione").
+
+Controlli: `python3 tools/controlla_sito.py` → 0 errori, 11 avvisi og:image preesistenti. Screenshot a 390 px controllati a vista: `/home/claude/scripts/allinea_*.png` (glosse Temizu e passaggi, calendario, "Cosa fare", scheda di viaggio, pillole 6 e 7). Testo leggibile, link visibili, nessun problema di impaginazione. La linea colorata sopra il passo 1 è la barra di avanzamento fissa della pagina, non un difetto.
