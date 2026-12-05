@@ -110,6 +110,16 @@ def controlla_redazione():
             err(f"{p}: vecchia pagina senza noindex")
 
 
+def controlla_conteggio_kami():
+    """Il numero di kami scritto nelle pagine deve coincidere con le schede di kami.html."""
+    schede = len(re.findall(r'<article class="kcard[ "]', leggi("kami.html")))
+    for p in ("kami.html", "index.html"):
+        for n in re.findall(r"(\d+)(?:</b>)? (?:voci sui )?kami", leggi(p)):
+            if int(n) > 20 and int(n) != schede:
+                err(f"{p}: scritto {n} kami ma kami.html ha {schede} schede")
+    return schede
+
+
 def sitemap_attesa():
     oggi = datetime.date.today().isoformat()
     righe = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -146,13 +156,14 @@ def main():
     mb = controlla_media()
     controlla_redazione()
     controlla_sitemap()
+    n_kami = controlla_conteggio_kami()
     if "--seo" in args:
         print("| Pagina | Title | Description | H1 | Canonical | OG | JSON-LD |")
         print("| --- | --- | --- | --- | --- | --- | --- |")
         for i in tabella:
             print(f"| {i['pagina']} | {i['title']} | {i['description']} | {i['h1']} | {'sì' if i['canonical'] else 'no'} | {i['og']} | {i['jsonld']} |")
         print()
-    print(f"Pagine controllate: {len(PAGINE)} · media/: {mb:.0f} MB")
+    print(f"Pagine controllate: {len(PAGINE)} · media/: {mb:.0f} MB · schede kami: {n_kami}")
     for a in avvisi: print("AVVISO ", a)
     for e in errori: print("ERRORE ", e)
     print(f"\n{len(errori)} errori, {len(avvisi)} avvisi")

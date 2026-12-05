@@ -22,6 +22,8 @@ Ogni scheda è un `<article class="kcard">` dentro la griglia della sua categori
     </div>
   </article>
 ```
+- Le 12 schede dei kami principali usano `class="kcard featured"`: per un nuovo kami usa `kcard` semplice, salvo indicazione del proprietario.
+- Ogni scheda deve avere una voce corrispondente negli elenchi JS `window.CARTE` e `var LIST` di kami.html (stesso nome dell'`<h3>`): senza, la scheda non compare nella banda dei cinque kami e nell'omikuji. Se aggiungi una scheda, aggiorna anche i "136" scritti nelle pagine: `tools/controlla_sito.py` segnala se non coincidono.
 - `data-cat`: usa una categoria già esistente (elenco in `redazione/dati/kami.json`, campo `categoria`). Usa lo stesso `--kc` e lo stesso glifo delle altre schede della categoria.
 - `data-search`: nome, traduzione, categoria, descrizione e santuari, tutto minuscolo, senza HTML.
 - Alcune schede hanno un `<details>` con approfondimento dopo `ktags`: imitane la struttura se aggiungi un mito.
