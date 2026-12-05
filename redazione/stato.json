@@ -59,8 +59,8 @@
       "slug": "hatsumode",
       "titolo": "Hatsumōde, la prima visita dell'anno al santuario",
       "tipo": "articolo",
-      "stato": "Da verificare",
-      "responsabile": "verifica",
+      "stato": "Da approvare",
+      "responsabile": "proprietario",
       "file": [
         "redazione/dossier/hatsumode.md",
         "redazione/verifiche/hatsumode.md"
@@ -97,6 +97,11 @@
           "data": "2026-12-05",
           "stato": "Da verificare",
           "nota": "articolo in rituali.html#hatsumode (circa 1000 parole, pill 初 Hatsumōde); R1-R6 applicate (dossier e glossario); 4 fonti aggiunte a fonti.json"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da approvare",
+          "nota": "correzioni A1–A4, C1, N1, N4–N6 applicate; pacchetto pronto (reel animato in lavorazione)"
         }
       ]
     }

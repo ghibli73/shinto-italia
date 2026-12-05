@@ -44,10 +44,10 @@ Linea grafica: palette del sito, testo grande su fondo scuro. Le slide sono divi
 | --- | --- | --- | --- |
 | 1 | **Santuario o tempio?** <br> Come si fa l'*hatsumōde*. <br> Il gesto cambia. Scorri → | Schermo diviso: a sinistra due mani che battono davanti a un santuario di notte; a destra due mani giunte davanti a un tempio con il fumo dell'incenso. Freccia "scorri" in basso a destra. | 1 (F1) |
 | 2 | L'*hatsumōde* (初詣) è la prima visita dell'anno a un santuario **o a un tempio**. <br> Meiji Jingū è un santuario (*jinja*). Narita-san e Kawasaki Daishi sono templi buddhisti (*tera*). | Due colonne con i nomi: "santuario" con torii, "tempio" con portale buddhista e incensiere. Kanji 初詣 in trasparenza. | 1 (F1), 44 (F20) |
-| 3 | Prima, l'acqua: al *temizuya* ci si lava mani e bocca. A Meiji Jingū può farlo chiunque, **a prescindere dalla fede**. <br> E l'offerta? Meiji Jingū scrive: **nessun importo raccomandato**. | Primo piano di un mestolo d'acqua sopra la vasca di pietra; accanto una cassetta delle offerte. Nessuna moneta con valore leggibile. | 24 (F9), 25 (F13), 27 (F12) |
+| 3 | Prima, l'acqua: al *temizuya* ci si lava mani e bocca. A Meiji Jingū può farlo chiunque, **a prescindere dalla fede**. <br> E l'offerta? Per Meiji Jingū: **nessun importo raccomandato**. | Primo piano di un mestolo d'acqua sopra la vasca di pietra; accanto una cassetta delle offerte. Nessuna moneta con valore leggibile. | 24 (F9), 25 (F13), 27 (F12) |
 | 4 | Due inchini, due battiti, un inchino. <br> È la **forma base** indicata dall'associazione dei santuari (Jinja Honchō), diventata la norma nel **dopoguerra**. <br> Ma dove un santuario ha una forma sua, si segue quella. | Tre icone in sequenza (inchino, mani, inchino) con "2 · 2 · 1" grande; un punto interrogativo che anticipa la slide successiva. Una sola slide: la procedura completa è nel reel di novembre. | 26 (F9), 28 (F4) |
 | 5 | **Izumo Ōyashiro: quattro battiti.** <br> Due inchini, quattro battiti, un inchino. <br> Nella Grande festa di metà maggio i sacerdoti arrivano a otto. | "4" grande al centro; mani a metà battito; sullo sfondo, stilizzata, una grande corda sacra (*shimenawa*) di un santuario. Nessuna scritta "foto". | 30 (F10, F11) |
-| 6 | **Usa Jingū: quattro battiti anche qui.** <br> E nei due santuari principali si prega davanti a **ciascuno dei tre padiglioni**, non solo a quello centrale. | Tre padiglioni stilizzati in fila, tre piccole sagome di mani davanti a ognuno; "4" ripetuto. | 31 (F32) |
+| 6 | **Usa Jingū: quattro battiti anche qui.** <br> E al Jōgū (santuario superiore) e al Gegū (santuario inferiore) si prega davanti a **ciascuno dei tre padiglioni**, non solo a quello centrale. | Tre padiglioni stilizzati in fila, tre piccole sagome di mani davanti a ognuno; "4" ripetuto. | 31 (F32) |
 | 7 | **E al tempio?** <br> Nessuna forma fissa: di solito si giungono le mani (*gasshō*). Battere le mani è l'uso dei santuari, ma **non è un divieto**: c'è chi lo fa anche al Kawasaki Daishi. <br> *(lo studioso Shimada Hiromi)* | Mani giunte davanti a un tempio con il fumo dell'incenso. Nessun simbolo di "vietato", nessuna X sulle mani che battono. | 29 (F25) |
 | 8 | Poi l'oracolo: *omikuji*. Dal *daikichi* (grande fortuna) al *kyō* (sfortuna). I responsi sfavorevoli spesso si legano ad alberi o corde, lì nel recinto. <br> Santuario o tempio, la visita cambia gesto: tutto su **shintoinitalia.it/rituali.html#hatsumode** · Link in bio | Foglietti di carta bianca annodati a una corda; sotto, l'indirizzo del sito ben leggibile e il logo. | 33 (F5), 34 (F20) |
 
@@ -67,7 +67,7 @@ Note per il Fact Checker:
 3. Un mestolo d'acqua sopra una vasca di pietra per la purificazione e, accanto, una cassetta delle offerte. Il testo dice che a Meiji Jingū chiunque può purificarsi e che non c'è un importo raccomandato per l'offerta.
 4. Tre icone in sequenza, inchino, battito di mani, inchino, con la scritta "2 · 2 · 1": la forma base diventata norma nel dopoguerra.
 5. Il numero 4 in grande e due mani a metà battito, con una grande corda sacra stilizzata sullo sfondo: a Izumo Ōyashiro si battono le mani quattro volte.
-6. Tre padiglioni stilizzati in fila con un paio di mani davanti a ciascuno: a Usa Jingū si battono le mani quattro volte e si prega davanti a ognuno dei tre padiglioni principali.
+6. Tre padiglioni stilizzati in fila con un paio di mani davanti a ciascuno: a Usa Jingū si battono le mani quattro volte e, nel santuario superiore e in quello inferiore, si prega davanti a ognuno dei tre padiglioni.
 7. Due mani giunte davanti a un tempio buddhista con il fumo dell'incenso: al tempio non c'è una forma fissa e battere le mani non è vietato.
 8. Foglietti di carta bianca degli omikuji annodati a una corda, con l'indirizzo shintoinitalia.it, pagina Rituali, sezione Hatsumōde.
 
@@ -112,7 +112,7 @@ Formato: post singolo 1080×1350. File proposto: `hatsumode-portare-via.png`.
 > Dopo la prima visita dell'anno si prende un amuleto o una *hamaya* e si restituiscono quelli dell'anno prima.
 > *Omamori*: piccolo amuleto da portare con sé, di solito in un sacchetto di stoffa: protegge la salute, la casa, il parto, chi viaggia nel traffico.
 > *Hamaya*: freccia decorativa portafortuna. "Freccia che spezza il male" è la lettura diffusa, ma l'etimologia è discussa.
-> *Ema*: la tavoletta votiva non si porta via. A Meiji Jingū, nel periodo di Capodanno, mostra l'animale dell'anno: nel 2027 la pecora (未). Si appende, viene benedetta e infine bruciata.
+> *Ema*: la tavoletta votiva, invece, di solito si lascia appesa al santuario. A Meiji Jingū, nel periodo di Capodanno, mostra l'animale dell'anno: nel 2027 la pecora (未). Si appende, viene benedetta e infine bruciata.
 >
 > Tutto sull'hatsumōde su shintoinitalia.it (link in bio), pagina Rituali.
 >
@@ -161,7 +161,7 @@ Formato: storia 1080×1920, 3 schermate. Sticker Quiz e Sondaggio da inserire a 
 **Schermata 1, sticker Quiz**
 - Domanda: "L'hatsumōde si fa…"
 - Opzioni: A) solo nei santuari shintoisti · B) solo nei templi buddhisti · **C) in santuari e templi** (corretta)
-- Testo dopo lo sticker: "Si fa in tutti e due. Nel 2009, secondo le stime della Polizia nazionale, due dei tre luoghi più visitati erano templi."
+- Testo dopo lo sticker: "Si fa in tutti e due. Nel 2009, secondo le stime della polizia giapponese, due dei tre luoghi più visitati erano templi."
 - Sfondo: folla notturna in coda, illustrata.
 - Fatti: 1 (F1), 47 (F22, con attribuzione e anno).
 
@@ -173,7 +173,7 @@ Formato: storia 1080×1920, 3 schermate. Sticker Quiz e Sondaggio da inserire a 
 - Fatti: 30 (F10), 31 (F32).
 
 **Schermata 3, rilancio**
-- Testo: "Era quattro. Santuario o tempio? Il gesto cambia. Scorri il carosello ⛩️"
+- Testo: "Risposta: quattro. Santuario o tempio? Il gesto cambia. Scorri il carosello ⛩️"
 - Sticker Link: https://shintoinitalia.it/rituali.html#hatsumode
 - Sfondo: la slide 1 del carosello "Santuario o tempio?".
 - Fatti: 1 (F1), 30 (F10).
