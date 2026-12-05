@@ -54,6 +54,30 @@
           "nota": "56 file copiati e verificati nel repo social; pull request di rimozione dal sito"
         }
       ]
+    },
+    {
+      "slug": "hatsumode",
+      "titolo": "Hatsumōde, la prima visita dell'anno al santuario",
+      "tipo": "articolo",
+      "stato": "Da verificare",
+      "responsabile": "verifica",
+      "file": [
+        "redazione/dossier/hatsumode.md"
+      ],
+      "pagina": "rituali.html",
+      "uscita_prevista": "2026-12-28",
+      "storico": [
+        {
+          "data": "2026-12-05",
+          "stato": "In lavorazione",
+          "nota": "via del proprietario; pacchetto: articolo Rituali, carosello, reel"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da verificare",
+          "nota": "dossier redazione/dossier/hatsumode.md consegnato da ricerca: 30 fonti (A 14, B 10, C 6); 16 punti aperti"
+        }
+      ]
     }
   ]
 }
