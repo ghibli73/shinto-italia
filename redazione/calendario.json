@@ -422,6 +422,51 @@
         "instagram": "https://www.instagram.com/reel/DgalNV1AbO7/",
         "facebook": "https://facebook.com/reel/1320745320192952"
       }
+    },
+    {
+      "data": "2026-12-28 19:00",
+      "formato": "reel",
+      "aggancio": "Due inchini, due battiti, un inchino? Non ovunque. (proposta, da confermare con l'agente video)",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "Slot per l'agente video. Fatti dossier 26, 28, 30, 31, 32. Uscire solo se la sezione #hatsumode è online."
+    },
+    {
+      "data": "2026-12-29 19:00",
+      "formato": "carosello",
+      "aggancio": "La parola hatsumōde è nata con il treno. 🚂",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 1. 9 slide 4:5, immagini da produrre."
+    },
+    {
+      "data": "2026-12-30 19:00",
+      "formato": "post",
+      "aggancio": "Cosa si porta a casa dall'hatsumōde? 🏹",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 2a. Omamori, hamaya, ema 2027 (pecora)."
+    },
+    {
+      "data": "2026-12-31 12:00",
+      "formato": "story",
+      "aggancio": "Quiz: l'hatsumōde si fa nei santuari, nei templi o in entrambi?",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 3. Sticker quiz e sondaggio da inserire a mano."
+    },
+    {
+      "data": "2027-01-02 19:00",
+      "formato": "post",
+      "aggancio": "Gli amuleti non si buttano: si restituiscono. 🔥",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 2b."
     }
   ]
 }

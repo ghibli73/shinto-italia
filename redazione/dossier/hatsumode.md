@@ -2,7 +2,7 @@
 slug: hatsumode
 titolo: Hatsumōde (初詣), la prima visita dell'anno al santuario
 aggiornato: 2026-12-05
-stato_verifica: da verificare
+stato_verifica: approvato
 ---
 
 # Hatsumōde (初詣), la prima visita dell'anno al santuario
@@ -46,7 +46,7 @@ Hatsumōde (初詣) è la prima visita dell'anno a un santuario shintoista **o a
 | 30 | Izumo Ōyashiro: la preghiera standard è due inchini, **quattro** battiti, un inchino; solo durante la Grande festa di metà maggio (tre giorni) i sacerdoti passano a otto battiti. Le pagine ufficiali del santuario non spiegano il perché. | storia (pratica del santuario) | [F10][F11] | A |
 | 31 | Usa Jingū: la tradizione è battere le mani quattro volte invece di due; al Jōgū e al Gegū si invita a pregare davanti a ciascuno dei tre padiglioni principali, non solo a quello centrale. | storia (pratica del santuario) | [F32] | A |
 | 32 | Ise: gli otto battiti (*hachidohai*: quattro inchini in piedi, otto battiti, l'insieme ripetuto due volte, poi un battito leggero e un inchino da seduti) sono un rito dei **sacerdoti**, non la preghiera dei visitatori. | storia | [F4] | B |
-| 33 | Omikuji: forma di divinazione; oggi si estrae un bastoncino numerato e si riceve il responso corrispondente; i responsi favorevoli si portano a casa, quelli sfavorevoli si legano ad alberi o corde nel recinto. | storia / credenza popolare | [F5] | B |
+| 33 | Omikuji: forma di divinazione; oggi si estrae un bastoncino numerato e si riceve il responso corrispondente; i responsi favorevoli si portano a casa, quelli sfavorevoli si legano spesso ad alberi o corde nel recinto. | storia / credenza popolare | [F5] | B |
 | 34 | Gli omikuji riportano gradi come *daikichi* (grande fortuna), *kichi*, *kyō* (sfortuna). | storia (pratica attuale) | [F20] | A |
 | 35 | Amuleti: i *mamorifuda* (omamori) sono piccoli amuleti da portare addosso, di solito in sacchetto di stoffa ma anche di legno o metallo; le loro origini sono nell'*onmyōdō* e negli amuleti dei templi buddhisti; proteggono da malattie, per sicurezza domestica, parto, traffico. | storia | [F7] | B |
 | 36 | Dopo la visita si acquista un amuleto o una *hamaya* (freccia decorativa portafortuna, vedi fatti 51–52) e si restituiscono quelli dell'anno precedente. | storia (pratica attuale) | [F20] | A |
@@ -62,11 +62,11 @@ Hatsumōde (初詣) è la prima visita dell'anno a un santuario shintoista **o a
 | 46 | Secondo Hatanaka, la Polizia nazionale ha pubblicato i dati fino al 2009 e poi ha smesso: l'ultimo dato pubblicato è quello del 2009, che resta anche il massimo registrato. | storia (riportata) | [F23] | C |
 | 47 | Dati della Polizia nazionale, 2009, ultimo anno pubblicato, riportati dallo storico Hirayama Noboru (stime di afflusso, 人出, nei primi tre giorni, non conteggi): Meiji Jingū 3,19 milioni, Narita-san Shinshō-ji 2,98 milioni, Kawasaki Daishi 2,96 milioni. Nel 2009 due dei tre primi luoghi erano templi buddhisti. | storia (statistica ufficiale, riportata da Hirayama) | [F22] | C |
 | 48 | Sumiyoshi Taisha (Osaka): circa due milioni di persone nei primi tre giorni di gennaio (anno non indicato); code prima della mezzanotte al Daiichi Hongū, alcune monete finiscono sul tetto; alle 5 del 1° gennaio i sacerdoti attingono acqua dal pozzo sacro e la offrono ai quattro kami del santuario. | storia (pratica del santuario) | [F16] | A |
-| 49 | Meiji Jingū è fondato nel 1920. Secondo Hirayama, la sua posizione di primo santuario per affluenza si lega all'accessibilità ferroviaria cresciuta dagli anni Venti in poi (Odakyū 1927, linea Ginza 1938, Chiyoda 1972, Ōedo 2000, Fukutoshin 2008). | storia / interpretazione d'autore | [F22] | C |
-| 50 | Izumo Ōyashiro apre il calendario rituale con l'Ōmike-sai del 1° gennaio, in cui i sacerdoti pregano per sicurezza e prosperità del nuovo anno. | storia | [F10] | A |
+| 49 | Meiji Jingū è completato e dedicato nel 1920 (1° novembre) [sito ufficiale Meiji Jingū; JTA H30-00511]. Secondo Hirayama, la sua posizione di primo santuario per affluenza si lega all'accessibilità ferroviaria cresciuta dagli anni Venti in poi (Odakyū 1927, linea Ginza 1938, Chiyoda 1972, Ōedo 2000, Fukutoshin 2008). | storia / interpretazione d'autore | [F22]; data: [F34][F35] | C / A |
+| 50 | Izumo Ōyashiro apre il calendario rituale con l'Ōmike-sai del 1° gennaio, in cui i sacerdoti pregano per la sicurezza e la buona riuscita del nuovo anno e si offrono ai kami prodotti agricoli locali. | storia | [F10] | A |
 | 51 | Hamaya: freccia decorativa venduta nei santuari a Capodanno per allontanare la sventura e attirare la fortuna (*engimono*). Fra epoca Edo e primo Meiji si regalava, spesso con l'arco decorativo *hamayumi*, per il primo Capodanno di un neonato maschio; la vendita della sola freccia è ritenuta una forma abbreviata successiva. | storia | [F31] | B |
 | 52 | L'etimologia di *hama* è incerta: forse un'antica parola per il bersaglio o la gara di tiro con l'arco. La lettura "freccia che spezza il male" (dai kanji 破魔) è l'**interpretazione diffusa**, ma già in epoca Edo lo studioso Ise Sadatake la respingeva, sostenendo che i kanji fossero scelti solo per il suono. | interpretazione accademica (etimologia discussa) | [F31] | B |
-| 53 | Meiji Jingū, Ōtorii: l'attuale grande torii (completato il 23 dicembre 1975, dopo che il precedente del 1920 fu colpito da un fulmine nel 1966) è di hinoki ricavato da un albero di circa 1.500 anni di un monte di Taiwan; non è il torii d'ingresso ma sta dove i viali nord e sud incontrano il viale principale. | storia | [F33] | A |
+| 53 | Meiji Jingū, Ōtorii: l'attuale grande torii (completato il 23 dicembre 1975, dopo che il precedente del 1920 fu colpito da un fulmine nel 1966) è di hinoki ricavato da un albero di circa 1.500 anni del monte Danda (丹大山), a Taiwan; non è il torii d'ingresso ma sta dove i viali nord e sud incontrano il viale principale. | storia | [F33] | A |
 
 ## Interpretazioni divergenti
 
@@ -103,11 +103,11 @@ Hatsumōde (初詣) è la prima visita dell'anno a un santuario shintoista **o a
 | joyasai | 除夜祭 | rito shintoista della notte del 31 dicembre |
 | joya no kane | 除夜の鐘 | campane di fine anno (dei templi buddhisti) |
 | shōgatsu | 正月 | Capodanno |
-| koshōgatsu | 小正月 | "piccolo Capodanno" intorno al 15 gennaio (termine non presente in [F8]: fonte da trovare, vedi Punti aperti) |
+| koshōgatsu | 小正月 | "piccolo Capodanno", festa del plenilunio del 15° giorno del vecchio calendario lunare [F3]; non equivale al "15 gennaio" e non è sinonimo di sagichō |
 | ganjitsu | 元日 | 1° gennaio |
 | temizuya (chōzuya) | 手水舎 | padiglione per la purificazione con l'acqua |
 | saisen | 賽銭 | offerta in denaro nella cassetta |
-| kashiwade | 柏手 | battito di mani nella preghiera shintoista; non è l'uso dei templi buddhisti |
+| kashiwade | 柏手 | battito di mani nella preghiera al santuario; nei templi buddhisti di solito si giungono le mani (gasshō), ma non è un divieto [F25] |
 | nihai nihakushu ippai | 二拝二拍手一拝 | due inchini, due battiti, un inchino |
 | Jinja saishiki gyōji sahō | 神社祭式行事作法 | manuale rituale del Jinja Honchō |
 | hachidohai | 八度拝 | rito sacerdotale di Ise a otto battiti |
@@ -117,8 +117,8 @@ Hatsumōde (初詣) è la prima visita dell'anno a un santuario shintoista **o a
 | omamori (mamorifuda) | 御守 | amuleto personale, di solito in sacchetto di stoffa |
 | ofuda (shinsatsu) | 御札 / 神札 | talismano per la casa |
 | hamaya | 破魔矢 | freccia decorativa portafortuna venduta a Capodanno; "freccia che spezza il male" è l'interpretazione diffusa, etimologia discussa [F31] |
-| hamayumi | 破魔弓 | arco decorativo abbinato alla hamaya [F31] (kanji non verificati nella voce: vedi Punti aperti) |
-| engimono | 縁起物 | oggetto portafortuna [F31] (kanji non verificati nella voce: vedi Punti aperti) |
+| hamayumi | 破魔弓 | arco decorativo abbinato alla hamaya [F31]; kanji confermati da Nipponica [F36] |
+| engimono | 縁起物 | oggetto portafortuna [F31]; kanji confermati da Kotobank [F37] |
 | ema | 絵馬 | tavoletta votiva |
 | koshinpu nōsatsusho | 古神符納所 | cassetta per restituire gli amuleti vecchi |
 | otakiage | お焚き上げ (variante お炊き上げ, usata in [F14]) | rogo rituale degli oggetti sacri restituiti; termine generico |
@@ -258,6 +258,10 @@ I dieci termini proposti dal verbale sono stati aggiunti a `redazione/glossario.
 - [F31] Suzuki Kentarō, "Hamaya", *Encyclopedia of Shinto*, Kokugakuin University, https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9607, consultato 2026-12-05. Attendibilità B.
 - [F32] Japan Tourism Agency, banca dati dei testi multilingue (Usa Jingū), *Jogu (Upper Shrine)*, FY2021, https://www.mlit.go.jp/tagengo-db/en/R3-00234.html, consultato 2026-12-05. Attendibilità A.
 - [F33] Japan Tourism Agency, banca dati dei testi multilingue (Meiji Jingū), *Ootorii, Great or Second Torii Gate*, FY2018, https://www.mlit.go.jp/tagengo-db/en/H30-00516.html, consultato 2026-12-05. Attendibilità A.
+- [F34] Meiji Jingū (sito ufficiale), *Establishment*, https://www.meijijingu.or.jp/en/about/establishment/, consultato 2026-12-05. Attendibilità A. ("this precinct was completed on the 1st of November, 1920")
+- [F35] Japan Tourism Agency, banca dati dei testi multilingue (Meiji Jingū), *Minami Sando Entrance*, FY2018, https://www.mlit.go.jp/tagengo-db/en/H30-00511.html, consultato 2026-12-05. Attendibilità A. ("The shrine was dedicated in 1920")
+- [F36] Takano Osamu, 「破魔弓」, *Nihon Daihyakka Zensho* (Nipponica), Kotobank, https://kotobank.jp/word/破魔弓?dic=nipponica, consultato 2026-12-05. Attendibilità B.
+- [F37] 「縁起物」, Kotobank (デジタル大辞泉; 日本国語大辞典; Nipponica; 世界大百科事典), https://kotobank.jp/word/縁起物, consultato 2026-12-05. Attendibilità B.
 
 ## Correzioni applicate dopo la verifica
 Riferimento: verbale `redazione/verifiche/hatsumode.md` del 2026-12-05, esito "da correggere".
@@ -307,3 +311,12 @@ Riferimento: verbale `redazione/verifiche/hatsumode.md` del 2026-12-05, esito "d
 **Dati 2009**: nei fatti 45–47, nell'aggancio 3, nelle curiosità e negli Esclusi sono indicati come "dati della Polizia nazionale, 2009, ultimo anno pubblicato", con attribuzione (Kyodo, Hirayama, Hatanaka).
 
 **Glossario**: aggiunte a `redazione/glossario.json` le 10 righe proposte (hatsumōde, toshigomori con variante toshikomori, ujigami, ehō, toshigami, temizuya, kashiwade, hamaya, otakiage con le grafie お焚き上げ / お炊き上げ, gasshō).
+
+## Riformulazioni R1–R6 applicate (seconda verifica, 2026-12-05)
+- **R1** Fatto 49: "fondato nel 1920" → "completato e dedicato nel 1920 (1° novembre)", fonti [F34][F35]. Punto aperto 9 risolto.
+- **R2** Fatto 50: "sicurezza e prosperità" → "sicurezza e buona riuscita del nuovo anno", con l'offerta di prodotti agricoli locali [F10].
+- **R3** Fatto 33: i responsi sfavorevoli si legano "spesso" ad alberi o corde [F5].
+- **R4** Voce *kashiwade*: riformulata nella tabella termini e in `redazione/glossario.json` ("nei templi buddhisti di solito si giungono le mani, ma non è un divieto").
+- **R5** Termine *koshōgatsu*: "festa del plenilunio del 15° giorno del vecchio calendario lunare" [F3]; non equivale al 15 gennaio né al sagichō. Punto aperto 5 risolto.
+- **R6** Fatto 53: "monte Danda (丹大山), a Taiwan" [F33]; nessuna lettura giapponese dei kanji. Punto aperto 8 risolto.
+- Punto aperto 7 risolto: kanji di hamayumi [F36] ed engimono [F37]. Le quattro fonti F34–F37 sono in `redazione/fonti.json`.
