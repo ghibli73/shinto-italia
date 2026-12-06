@@ -109,6 +109,35 @@
           "nota": "verifica di chiusura approvata (testi)"
         }
       ]
+    },
+    {
+      "slug": "testi-dicembre",
+      "titolo": "Correzioni dei testi esistenti dai verbali di dicembre (social e hatsumōde)",
+      "tipo": "correzione",
+      "stato": "Da verificare",
+      "responsabile": "verifica",
+      "file": [
+        "yokai.html",
+        "pillole.html",
+        "viaggio.html",
+        "leggende.html",
+        "kami.html",
+        "storia.html",
+        "rituali.html",
+        "templi.html",
+        "redazione/glossario.json",
+        "redazione/dati/kami.json",
+        "redazione/dati/yokai.json"
+      ],
+      "pagina": null,
+      "uscita_prevista": "2026-12-14",
+      "storico": [
+        {
+          "data": "2026-12-06",
+          "stato": "Da verificare",
+          "nota": "ramo fix/testi-dicembre, autorizzazione del proprietario a una PR di correzioni; fonti: verbali social-dicembre (settimana1, settimana1-bis, settimane2-3, settimana2, settimana3), tabella incoerenze di piano.md, verbali hatsumode e hatsumode-pacchetto; Kanda Matsuri non verificato (sito ufficiale bloccato dal proxy)"
+        }
+      ]
     }
   ]
 }
