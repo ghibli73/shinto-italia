@@ -17,7 +17,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 BASE = "https://shintoinitalia.it/"
 PAGINE = ["index.html", "storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
-          "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
+          "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html", "sostieni.html"]
 VECCHIE = ["index_old.html", "leggende-2.html"]
 MENU = ["storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
         "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]

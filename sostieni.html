@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sostieni il progetto — Shinto in Italia</title>
+<meta name="description" content="Sostieni Shinto in Italia: un progetto personale, gratuito e senza pubblicità. Contributi volontari, a cosa servono e come aiutare anche senza spendere.">
+<link rel="canonical" href="https://shintoinitalia.it/sostieni.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shinto in Italia">
+<meta property="og:title" content="Sostieni il progetto — Shinto in Italia">
+<meta property="og:description" content="Sostieni Shinto in Italia: un progetto personale, gratuito e senza pubblicità. Contributi volontari, a cosa servono e come aiutare anche senza spendere.">
+<meta property="og:url" content="https://shintoinitalia.it/sostieni.html">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shinto in Italia", "item": "https://shintoinitalia.it/"}, {"@type": "ListItem", "position": 2, "name": "Sostieni il progetto", "item": "https://shintoinitalia.it/sostieni.html"}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#f3e9d2;
+  --washi-2:#ece0c3;
+  --paper:#fff8ea;
+  --sumi:#201a14;
+  --sumi-soft:#4a3f31;
+  --torii:#c8402a;
+  --torii-deep:#9c2e1d;
+  --gold:#bb9138;
+  --gold-soft:#d9bd7e;
+  --matcha:#5c6e4a;
+  --night:#171225;
+  --night-2:#241b34;
+  --sakura:#f0b9c4;
+  --paper-line: rgba(32,26,20,.14);
+  --shadow: 0 18px 40px rgba(32,20,10,.14);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --oro-testo:#7d5c1a; /* oro per testi piccoli su fondo chiaro (contrasto >= 4.5:1); #bb9138 resta per decorazioni e titoli grandi */
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--washi);
+  color:var(--sumi);
+  font-family:'Zen Maru Gothic', sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%; display:block;}
+h1,h2,h3,h4{ font-family:'Shippori Mincho B1', serif; line-height:1.18; font-weight:700; }
+
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--torii-deep);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.eyebrow::before{ content:""; width:14px; height:1px; background:var(--torii-deep); display:inline-block; }
+
+
+
+/* ---------- Page hero ---------- */
+.phero{
+  padding:76px 22px 58px; text-align:center; position:relative; overflow:hidden;
+  background:linear-gradient(180deg,#f6ecd6 0%, #efe0bd 100%);
+  border-bottom:1px solid var(--paper-line);
+}
+.phero::before{
+  content:attr(data-mon);
+  position:absolute; top:-46px; left:50%; transform:translateX(-50%);
+  font-family:'Shippori Mincho B1', serif; font-size:330px;
+  color:var(--sumi); opacity:.045; line-height:1; pointer-events:none;
+}
+.phero-inner{ position:relative; z-index:1; max-width:660px; margin:0 auto; }
+.phero h1{ font-size:clamp(34px,8vw,56px); margin-top:14px; }
+.phero p{ margin-top:16px; color:var(--sumi-soft); line-height:1.75; font-size:15.5px; }
+.hero-stats{ margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero-stats span{
+  font-family:'JetBrains Mono', monospace; font-size:12px;
+  border:1px solid var(--paper-line); background:var(--paper);
+  padding:8px 15px; border-radius:20px; color:var(--sumi-soft);
+}
+.hero-stats b{ color:var(--torii-deep); }
+
+/* ---------- Layout ---------- */
+.wrap{ max-width:1060px; margin:0 auto; padding:64px 22px; }
+.wrap-narrow{ max-width:820px; margin:0 auto; padding:64px 22px; }
+.sec-head{ max-width:600px; margin:0 auto 42px; text-align:center; }
+.sec-head h2{ font-size:clamp(25px,5.5vw,36px); margin-top:12px; }
+.sec-head p{ margin-top:13px; color:var(--sumi-soft); line-height:1.7; font-size:14.5px; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:.03em;
+  padding:13px 24px; border-radius:3px; border:1px solid transparent;
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:9px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s var(--ease);
+}
+.btn-primary{ background:var(--torii); color:#fff8ee; box-shadow:0 10px 24px rgba(156,46,29,.3); }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 30px rgba(156,46,29,.38); }
+.btn-ghost{ border-color:var(--sumi); color:var(--sumi); }
+.btn-ghost:hover{ transform:translateY(-3px); background:rgba(32,26,20,.05); }
+.cta-row{ display:flex; gap:13px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+.blocco{ background:var(--paper); border:1px solid var(--paper-line); border-radius:10px; padding:28px 26px; margin-top:22px; box-shadow:var(--shadow); }
+.blocco h2{ font-size:clamp(22px,5vw,28px); }
+.blocco p, .blocco li{ margin-top:12px; color:var(--sumi-soft); line-height:1.75; font-size:15.5px; }
+.blocco ul{ padding-left:20px; }
+.blocco a{ color:var(--torii-deep); }
+.nota{ font-size:13.5px !important; border-left:3px solid var(--gold); padding-left:12px; }
+.btn-dona{ margin-top:18px !important; }
+</style>
+<style id="blocco-comune">
+/* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
+   Identico in tutte le pagine pubblicate. I colori del menu si adattano al tema
+   della pagina tramite le variabili --menu-* (vedi yokai.html, tema notte). */
+.salta{
+  position:absolute; left:12px; top:-60px; z-index:200;
+  padding:10px 16px; border-radius:6px;
+  background:#201a14; color:#fff8ea; text-decoration:none;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  transition:top .2s;
+}
+.salta:focus{ top:10px; }
+:focus-visible{ outline:2px solid var(--menu-focus,#c8402a) !important; outline-offset:2px; }
+footer.pie :focus-visible{ outline-color:#d9bd7e !important; }
+
+/* ---- menu ---- */
+nav.nav-sito{
+  position:sticky; top:0; z-index:50;
+  background:var(--menu-fondo,rgba(243,233,210,.94));
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--menu-bordo,rgba(32,26,20,.12));
+  padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; text-align:left;
+}
+nav.nav-sito .brand{
+  font:500 16px 'Shippori Mincho B1',serif; color:var(--menu-marchio,#9c2e1d);
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.brand .nin, .pie-brand .nin{
+  font-size:.58em; font-style:normal; font-weight:400; letter-spacing:.04em;
+  opacity:.72; margin:0 .12em; vertical-align:.08em;
+}
+nav.nav-sito .nav-links{ display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end; }
+nav.nav-sito .nav-links a{
+  color:var(--menu-testo,#4a3f31); text-decoration:none;
+  font:12px 'JetBrains Mono',monospace; letter-spacing:.04em; text-shadow:none;
+  padding:8px 11px; border-radius:20px;
+  transition:background .3s, color .3s;
+}
+nav.nav-sito .nav-links a:hover{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.09)); }
+nav.nav-sito .nav-links a.active{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.12)); font-weight:700; }
+nav.nav-sito .nav-links a[href="yokai.html"]::after{
+  content:"NEW"; margin-left:6px; font-size:9px; font-weight:400; letter-spacing:.1em;
+  color:#ff7ad9; background:#241b34; border:1px solid #ff7ad9; border-radius:8px;
+  padding:1px 5px; vertical-align:middle;
+}
+nav.nav-sito .nav-sep{ width:1px; height:18px; background:var(--menu-bordo,rgba(32,26,20,.12)); margin:0 6px; }
+nav.nav-sito .nav-links a.nav-social{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; padding:0; border-radius:50%;
+}
+nav.nav-sito .nav-links a.nav-social svg{ width:16px; height:16px; }
+.nav-burger{ display:none; }
+@media (max-width:1100px){
+  nav.nav-sito{ padding:10px 16px; justify-content:space-between; }
+  .nav-burger{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px;
+    border:1px solid currentColor; background:none; border-radius:22px;
+    color:var(--menu-testo,#4a3f31); font:12px 'JetBrains Mono',monospace; letter-spacing:.06em; cursor:pointer;
+  }
+  .nav-burger i{ width:16px; height:2px; background:currentColor; box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor; display:block; }
+  nav.nav-sito .nav-links{ display:none; width:100%; margin-top:4px; grid-template-columns:1fr 1fr; gap:6px; }
+  nav.nav-sito.open .nav-links{ display:grid; }
+  nav.nav-sito .nav-links a{
+    min-height:44px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--menu-bordo,rgba(32,26,20,.12)); border-radius:10px; font-size:12.5px;
+  }
+  nav.nav-sito .nav-sep{ display:none; }
+  nav.nav-sito .nav-links a.nav-social{ width:auto; height:44px; border-radius:10px; }
+}
+@media (min-width:700px) and (max-width:1100px){
+  nav.nav-sito .nav-links{ grid-template-columns:repeat(4,1fr); }
+}
+
+/* ---- torna su ---- */
+.torna-su{
+  position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:60;
+  width:46px; height:46px; border-radius:50%; border:0;
+  background:#c8402a; color:#fff8ee; font-size:20px; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(156,46,29,.4);
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.torna-su.on{ opacity:1; pointer-events:auto; }
+
+/* ---- piè di pagina comune ---- */
+footer.pie{
+  background:#0e0a1c; color:#c9c2d6; text-align:left;
+  font:14px/1.6 'Zen Maru Gothic',sans-serif; letter-spacing:0;
+  padding:48px 22px calc(84px + env(safe-area-inset-bottom,0px));
+  border-top:3px solid #c8402a;
+}
+footer.pie a{ color:#f3e9d2; text-decoration:none; }
+footer.pie a:hover{ color:#f0b9c4; text-decoration:underline; }
+.pie-in{
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:34px;
+}
+.pie-brand{ font:500 24px 'Shippori Mincho B1',serif; color:#f3e9d2 !important; }
+.pie-missione{ margin-top:10px; max-width:320px; color:#c9c2d6; font-size:14px; }
+.pie-tit{
+  display:block; margin-bottom:12px;
+  font:11.5px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#d9bd7e;
+}
+.pie-sezioni{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
+.pie-sezioni a, .pie-contatti a{ display:inline-flex; align-items:center; gap:8px; min-height:32px; }
+.pie-contatti{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.pie-contatti svg{ width:16px; height:16px; flex:none; }
+.pie-mail{ word-break:break-all; }
+.pie-sostieni{ grid-column:1/-1; padding-top:22px; border-top:1px solid rgba(243,233,210,.14); }
+.pie-sostieni p{ max-width:640px; color:#c9c2d6; }
+.pie-sostieni p a{ text-decoration:underline !important; }
+/* link semplice a PayPal: nessuno script, nessuna immagine esterna */
+a.pie-dona, a.btn-dona{
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px; min-height:44px; padding:0 22px;
+  border-radius:24px; background:#c8402a; color:#fff8ea !important; text-decoration:none !important;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  box-shadow:0 8px 20px rgba(156,46,29,.35); transition:background .25s, transform .25s;
+}
+a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2px); }
+.pie-note{
+  max-width:1100px; margin:34px auto 0; padding-top:20px;
+  border-top:1px solid rgba(243,233,210,.14);
+  font:11.5px/1.9 'JetBrains Mono',monospace; letter-spacing:.03em; color:#a59cb6; text-align:center;
+}
+.pie-note a{ color:#f0b9c4 !important; }
+@media (max-width:760px){
+  .pie-in{ grid-template-columns:1fr; gap:28px; }
+}
+@media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<nav class="nav-sito" aria-label="Menu principale">
+  <a class="brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+  <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links"><i aria-hidden="true"></i>Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="storia.html">Storia</a>
+    <a href="leggende.html">Leggende</a>
+    <a href="templi.html">Templi</a>
+    <a href="kami.html">Kami</a>
+    <a href="rituali.html">Rituali</a>
+    <a href="manga.html">Manga</a>
+    <a href="oltremare.html">Oltremare</a>
+    <a href="viaggio.html">Viaggio</a>
+    <a href="pillole.html">Pillole</a>
+    <a href="yokai.html">Yōkai</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="nav-social" href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg></a>
+    <a class="nav-social" href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg></a>
+  </div>
+</nav>
+<main id="contenuto">
+
+<section class="phero" data-mon="縁">
+  <div class="phero-inner">
+    <span class="eyebrow">Sostegno</span>
+    <h1>Sostieni il progetto</h1>
+    <p>Shinto in Italia è un progetto personale e indipendente che racconta in italiano lo Shinto: Kami, miti, santuari, riti e Yōkai. Il sito è e resterà gratuito e senza pubblicità.</p>
+  </div>
+</section>
+
+<div class="wrap-narrow">
+
+  <section class="blocco" aria-labelledby="t-contributo">
+    <h2 id="t-contributo">Un contributo volontario</h2>
+    <p>Se il progetto ti è utile, puoi offrire un piccolo contributo, anche di pochi euro. È del tutto volontario: non ci sono ricompense, contenuti riservati o contropartite, perché qui tutto è e resterà gratuito per tutti.</p>
+    <a class="btn-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕</a>
+    <p class="nota">Il pulsante apre PayPal, un sito esterno: il pagamento avviene lì e i dati sono trattati da PayPal secondo la propria informativa sulla privacy. Questo sito non raccoglie dati di pagamento: riceviamo solo le informazioni che PayPal mostra a chi riceve un pagamento.</p>
+  </section>
+
+  <section class="blocco" aria-labelledby="t-uso">
+    <h2 id="t-uso">A cosa servono</h2>
+    <ul>
+      <li>a coprire le spese del progetto: il rinnovo del dominio e gli strumenti di lavoro;</li>
+      <li>se avanza qualcosa, a far conoscere i contenuti a più persone.</li>
+    </ul>
+    <p><strong>Trasparenza.</strong> Ogni anno pubblicheremo su questa pagina un breve resoconto: quanto abbiamo ricevuto e come lo abbiamo usato.</p>
+  </section>
+
+  <section class="blocco" aria-labelledby="t-gratis">
+    <h2 id="t-gratis">Aiutare senza spendere nulla</h2>
+    <ul>
+      <li><strong>Condividi</strong> una pagina che ti è piaciuta con chi ama il Giappone.</li>
+      <li><strong>Segnala un errore</strong>: lo Shinto è un tema complesso e ogni correzione conta. Scrivici a <a href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a>, se puoi indicando la fonte.</li>
+      <li><strong>Suggerisci una fonte</strong>: un libro, un articolo accademico, un museo.</li>
+      <li><strong>Seguici</strong> su <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener">Facebook</a> e <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener">Instagram</a>.</li>
+    </ul>
+  </section>
+
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="index.html">← Torna alla home</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-marchio">
+      <a class="pie-brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+      <p class="pie-missione">Piattaforma culturale indipendente e gratuita che racconta lo Shinto in italiano.</p>
+    </div>
+    <div>
+      <span class="pie-tit">Sezioni</span>
+      <ul class="pie-sezioni">
+        <li><a href="storia.html">Storia</a></li>
+        <li><a href="leggende.html">Leggende</a></li>
+        <li><a href="templi.html">Templi</a></li>
+        <li><a href="kami.html">Kami</a></li>
+        <li><a href="rituali.html">Rituali</a></li>
+        <li><a href="manga.html">Manga</a></li>
+        <li><a href="oltremare.html">Oltremare</a></li>
+        <li><a href="viaggio.html">Viaggio</a></li>
+        <li><a href="pillole.html">Pillole</a></li>
+        <li><a href="yokai.html">Yōkai</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="pie-tit">Contatti</span>
+      <div class="pie-contatti">
+        <a class="pie-mail" href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a>
+        <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg>Facebook</a>
+        <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="pie-sostieni" id="sostieni">
+      <span class="pie-tit">Sostieni il progetto</span>
+      <p>Shinto in Italia è gratuito, indipendente e senza pubblicità. Se ti è utile puoi offrire un contributo volontario: <a href="sostieni.html">come funziona e come aiutare anche senza soldi</a>.</p>
+      <a class="pie-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕</a>
+    </div>
+  </div>
+  <div class="pie-note">
+    Shinto in Italia · progetto personale · fatto con cura in Italia<br>
+    Statistiche anonime senza cookie (Cloudflare) · nessun dato personale raccolto<br>
+    <a href="https://github.com/ghibli73/shinto-italia" target="_blank" rel="noopener">github.com/ghibli73/shinto-italia</a>
+  </div>
+</footer>
+<button class="torna-su" id="torna-su" type="button" aria-label="Torna in alto">↑</button>
+
+<!-- Statistiche anonime, senza cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22016cb5c00c41e98bd7780d317aa837"}'></script>
+<script>
+/* ---------- Blocco comune: menu a scomparsa, altezza del menu, torna su ---------- */
+(function(){
+  var nav = document.querySelector('nav.nav-sito');
+  if(nav){
+    var bb = nav.querySelector('.nav-burger');
+    /* --nav = altezza del menu chiuso: la usano le barre fisse e lo scorrimento alle ancore */
+    var misura = function(){
+      if(!nav.classList.contains('open')) document.documentElement.style.setProperty('--nav', nav.offsetHeight + 'px');
+    };
+    var apri = function(o){
+      nav.classList.toggle('open', o);
+      bb.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
+    bb.addEventListener('click', function(){ apri(!nav.classList.contains('open')); });
+    nav.querySelector('.nav-links').addEventListener('click', function(e){
+      if(e.target.closest('a') && nav.classList.contains('open')) apri(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && nav.classList.contains('open')){ apri(false); bb.focus(); }
+    });
+    window.addEventListener('resize', misura);
+    misura();
+  }
+  /* "torna su" solo sulle pagine lunghe, dopo quasi due schermate */
+  var su = document.getElementById('torna-su');
+  if(su){
+    var aggiorna = function(){
+      var lunga = document.documentElement.scrollHeight > innerHeight * 3;
+      su.classList.toggle('on', lunga && scrollY > innerHeight * 1.6);
+    };
+    addEventListener('scroll', aggiorna, { passive:true });
+    su.addEventListener('click', function(){
+      var piano = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top:0, behavior: piano ? 'auto' : 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
