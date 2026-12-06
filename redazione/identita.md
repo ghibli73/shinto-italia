@@ -26,5 +26,9 @@ Storia, Leggende, Templi (santuari), Kami, Rituali, Manga, Oltremare, Viaggio, P
 ## Palette
 Rosso torii `#c8402a`, rosso scuro `#9c2e1d`, oro `#bb9138`, carta `#fff8ea`, inchiostro `#201a14`.
 
+Oro testo `#7d5c1a` (variabile CSS `--oro-testo`): solo per testi piccoli in oro su fondo chiaro (etichette, numeri, categorie), dove `#bb9138` ha un contrasto di 2,75:1 sulla carta. Con `#7d5c1a` il contrasto è 5,8:1 sulla carta `#fff8ea` e 5,1:1 su `#f3e9d2` (soglia WCAG AA 4,5:1). L'oro `#bb9138` resta per decorazioni, bordi, filetti e titoli grandi. Introdotto nel dicembre 2026 con la revisione di menu e piè di pagina.
+
+Tema notte (pagina Yōkai, fasce scure della home): fondo `#0e0a1c`/`#1a1330`, testo `#f3e9d2`, accenti in oro `#bb9138` e oro chiaro `#d9bd7e`. Il ciano `#6fdcff` non è nella palette: in yokai.html resta solo come colore delle lanterne-fiamma.
+
 ## Regole editoriali e copyright
 Sono in `CLAUDE.md`, sezione "Regole obbligatorie", e valgono per tutti i ruoli.

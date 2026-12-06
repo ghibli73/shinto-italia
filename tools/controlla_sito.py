@@ -17,7 +17,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 BASE = "https://shintoinitalia.it/"
 PAGINE = ["index.html", "storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
-          "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
+          "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html", "sostieni.html"]
 VECCHIE = ["index_old.html", "leggende-2.html"]
 MENU = ["storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
         "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
@@ -97,13 +97,13 @@ def voci_menu(s):
 
 def controlla_menu_uguale(testi):
     """Il menu deve avere le stesse voci nello stesso ordine su tutte le pagine (vincolo di CLAUDE.md).
-    Per ora solo avvisi: diventera' un errore quando il markup del menu sara' unificato."""
+    Il markup del menu e' unificato (blocco comune): ogni differenza e' un errore."""
     for nome, s in testi.items():
         voci, completo = voci_menu(s)
         if not completo:
-            avv(f"{nome}: menu senza <div class=\"nav-links\"> (markup diverso dalle altre pagine)")
+            err(f"{nome}: menu senza <div class=\"nav-links\"> (markup diverso dalle altre pagine)")
         if voci != MENU:
-            avv(f"{nome}: voci del menu diverse o in ordine diverso: {', '.join(v[:-5] for v in voci)}")
+            err(f"{nome}: voci del menu diverse o in ordine diverso: {', '.join(v[:-5] for v in voci)}")
 
 
 def controlla_link(nome, s):

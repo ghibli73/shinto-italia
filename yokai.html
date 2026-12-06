@@ -16,15 +16,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--n:#0e0a1c;--n2:#1a1330;--fire:#6fdcff;--t:#c8402a;--g:#d9bd7e;--w:#f3e9d2;--l:rgba(243,233,210,.14)}
+:root{--n:#0e0a1c;--n2:#1a1330;--fire:#bb9138;--t:#c8402a;--g:#d9bd7e;--w:#f3e9d2;--l:rgba(243,233,210,.14);
+  /* accento: oro della palette al posto del ciano #6fdcff (il ciano resta solo nelle lanterne-fiamma) */
+  /* menu comune adattato al tema notte */
+  --menu-fondo:rgba(14,10,28,.92);--menu-bordo:rgba(243,233,210,.16);--menu-testo:#f3e9d2;--menu-marchio:#d9bd7e;
+  --menu-attivo:#d9bd7e;--menu-attivo-fondo:rgba(217,189,126,.14);--menu-focus:#d9bd7e}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--n);color:var(--w);font-family:'Zen Maru Gothic',sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:'Shippori Mincho B1',serif;line-height:1.15}
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fire)}
 nav{position:sticky;top:0;z-index:50;background:rgba(14,10,28,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--l);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-nav>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px}nav a{color:var(--w);text-decoration:none;font:12px 'JetBrains Mono',monospace;padding:7px 10px;border-radius:20px}
-nav a:hover{background:rgba(111,220,255,.12);color:var(--fire)}
-nav .b{font:16px 'Shippori Mincho B1',serif;color:var(--g)}nav .b small{font-size:.6em}
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px;overflow:hidden}
 .bg{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(14,10,28,.55),rgba(14,10,28,.95)),url(media/Yokai.png) center/cover;animation:z 26s ease-in-out infinite alternate}
 /* WebP (290 KB invece di 2,6 MB); i browser senza image-set() tengono il PNG qui sopra */
@@ -33,18 +34,18 @@ nav .b{font:16px 'Shippori Mincho B1',serif;color:var(--g)}nav .b small{font-siz
 #fx{position:absolute;inset:0;width:100%;height:100%}
 .moon{position:absolute;top:8%;right:10%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e9e2ff 55%,#b9b0e0);box-shadow:0 0 90px 30px rgba(190,180,255,.35)}
 .hero div.in{position:relative;z-index:2;max-width:700px}
-.hero h1{font-size:clamp(56px,16vw,120px);text-shadow:0 0 30px rgba(111,220,255,.55)}
+.hero h1{font-size:clamp(56px,16vw,120px);text-shadow:0 0 30px rgba(200,64,42,.55)}
 .hero h1 span{display:block;font-size:.4em;color:var(--t);text-shadow:0 0 24px rgba(200,64,42,.7);letter-spacing:.2em}
 .hero p{margin:18px auto 0;max-width:520px;line-height:1.7;color:#d8d0e8;font-size:17px}
 .btn{display:inline-block;margin-top:30px;padding:14px 28px;border:1px solid var(--fire);color:var(--fire);text-decoration:none;font:13px 'JetBrains Mono',monospace;border-radius:3px;transition:.3s}
-.btn:hover{background:var(--fire);color:var(--n);box-shadow:0 0 30px rgba(111,220,255,.6)}
+.btn:hover{background:var(--fire);color:var(--n);box-shadow:0 0 30px rgba(187,145,56,.6)}
 section.s{max-width:1040px;margin:0 auto;padding:90px 20px}
 .hd{text-align:center;max-width:560px;margin:0 auto 44px}.hd h2{font-size:clamp(28px,6vw,42px);margin-top:12px}
 .hd p{margin-top:12px;color:#c9c2d6;line-height:1.7}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .box{border:1px solid var(--l);border-radius:8px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
-.box.k{border-color:rgba(217,189,126,.5)}.box.y{border-color:rgba(111,220,255,.5)}
-.box h3{font-size:26px}.box.k h3{color:var(--g)}.box.y h3{color:var(--fire)}
+.box.k{border-color:rgba(217,189,126,.5)}.box.y{border-color:rgba(200,64,42,.6)}
+.box h3{font-size:26px}.box.k h3{color:var(--g)}.box.y h3{color:var(--t)}
 .box li{margin:10px 0 0 18px;line-height:1.55;color:#d8d0e8;font-size:15px}
 .edge{margin-top:18px;border:1px dashed var(--g);border-radius:8px;padding:22px;line-height:1.7;color:#d8d0e8;font-size:15px}
 .edge b{color:var(--g)}
@@ -56,12 +57,12 @@ section.s{max-width:1040px;margin:0 auto;padding:90px 20px}
 .lan:nth-child(3n){background:radial-gradient(circle at 50% 40%,#c9f4ff,#3fa6d6 70%,#1b4f78);box-shadow:0 0 36px rgba(111,220,255,.6);color:#06222f}
 .fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .chip{font:12px 'JetBrains Mono',monospace;padding:8px 15px;border:1px solid var(--l);border-radius:20px;background:none;color:var(--w);cursor:pointer;transition:.3s}
-.chip:hover,.chip.on{border-color:var(--fire);color:var(--fire);background:rgba(111,220,255,.1)}
+.chip:hover,.chip.on{border-color:var(--fire);color:var(--fire);background:rgba(187,145,56,.1)}
 .pick{display:block;margin:0 auto 34px;background:var(--t);border:0;color:#fff8ee;padding:12px 24px;border-radius:3px;font:13px 'JetBrains Mono',monospace;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 .card{position:relative;overflow:hidden;border:1px solid var(--l);border-radius:8px;padding:22px;background:linear-gradient(160deg,var(--n2),var(--n));transition:.35s}
-.card:hover{transform:translateY(-4px);border-color:var(--fire);box-shadow:0 14px 34px rgba(111,220,255,.18)}
-.card.pulse{animation:p 1.4s}@keyframes p{50%{box-shadow:0 0 50px 8px rgba(111,220,255,.7)}}
+.card:hover{transform:translateY(-4px);border-color:var(--fire);box-shadow:0 14px 34px rgba(187,145,56,.18)}
+.card.pulse{animation:p 1.4s}@keyframes p{50%{box-shadow:0 0 50px 8px rgba(187,145,56,.7)}}
 .card .kj{position:absolute;right:10px;top:-4px;font:800 74px 'Shippori Mincho B1',serif;color:var(--w);opacity:.07}
 .card .ct{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--fire);text-transform:uppercase}
 .card h3{font-size:25px;margin-top:6px}.card h3 small{font:400 12px 'JetBrains Mono',monospace;color:var(--g);margin-left:8px}
@@ -84,26 +85,178 @@ footer{padding:30px 20px;text-align:center;background:var(--n);color:#8b8299;fon
 .lr{display:flex;gap:30px;justify-content:center;margin-bottom:26px}
 .lt{border:0;cursor:pointer;transform-origin:top center;animation:sw 3.4s ease-in-out infinite;color:#2a0d06}.lt:nth-child(2){animation-delay:-1.1s}.lt:nth-child(3){animation-delay:-2.2s}
 @keyframes sw{50%{transform:rotate(5deg)}}.lt:hover{filter:brightness(1.25)}.lt.sel{animation:none;transform:scale(1.15);filter:brightness(1.4)}.lt:disabled:not(.sel){opacity:.25;filter:blur(1px)}
-.rs{max-width:460px;margin:0 auto;text-align:center;opacity:0;pointer-events:none;border:1px solid rgba(111,220,255,.5);border-radius:10px;padding:26px;background:rgba(26,19,48,.9);box-shadow:0 0 40px rgba(111,220,255,.2)}
+.rs{max-width:460px;margin:0 auto;text-align:center;opacity:0;pointer-events:none;border:1px solid rgba(187,145,56,.5);border-radius:10px;padding:26px;background:rgba(26,19,48,.9);box-shadow:0 0 40px rgba(187,145,56,.2)}
 .rs.show{opacity:1;pointer-events:auto;animation:fg 1s}@keyframes fg{from{opacity:0;filter:blur(14px);transform:scale(.94)}}
 .rs small{font:12px 'JetBrains Mono',monospace;color:var(--fire);letter-spacing:.08em}.rs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-top:14px}
 /* nel risultato della lanterna l'immagine sta dentro il riquadro: niente margini negativi della scheda */
 .rs .im{width:100%;margin:14px 0 0;border-bottom:0}
 .rs h3{font-size:32px;margin-top:14px}.rs h3 span{font-size:.5em;color:var(--g);margin-left:8px}.rs .cs{margin:12px 0;color:#ddd6ee;font-style:italic;line-height:1.6}.rs .af{font:12px 'JetBrains Mono',monospace;color:#ff7ad9}
 .rb{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.rb button{background:var(--t);border:0;color:#fff8ee;padding:11px 20px;border-radius:3px;font:12px 'JetBrains Mono',monospace;cursor:pointer}.rb button+button{background:none;border:1px solid var(--fire);color:var(--fire)}
-#cq{display:block;width:100%;max-width:460px;margin:0 auto 28px;padding:13px 18px;border-radius:30px;border:1px solid var(--l);background:var(--n2);color:var(--w);font:15px 'Zen Maru Gothic',sans-serif}#cq:focus{outline:0;border-color:var(--fire);box-shadow:0 0 18px rgba(111,220,255,.35)}
+#cq{display:block;width:100%;max-width:460px;margin:0 auto 28px;padding:13px 18px;border-radius:30px;border:1px solid var(--l);background:var(--n2);color:var(--w);font:15px 'Zen Maru Gothic',sans-serif}#cq:focus{outline:0;border-color:var(--fire);box-shadow:0 0 18px rgba(187,145,56,.35)}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.cr{border:1px solid var(--l);border-radius:6px;padding:13px 15px;background:rgba(255,255,255,.03)}.cr b{font:700 17px 'Shippori Mincho B1',serif}.cr i{font:normal 12px 'JetBrains Mono',monospace;color:var(--g);margin-left:8px}.cr span{display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:#c9c2d6}.cr:hover{border-color:var(--fire)}
 .card{cursor:pointer}.card .more,.card.open .tz{display:none}.card.open .more{display:block}.tz{color:#d0c8df}
 .card .cs{font-style:italic;color:#ddd6ee;border-left:2px solid var(--fire);padding-left:10px}
 .ex{margin-top:14px;background:none;border:1px solid var(--l);color:var(--fire);border-radius:20px;padding:7px 16px;font:11px 'JetBrains Mono',monospace;cursor:pointer}.card:hover .ex{border-color:var(--fire)}
 .bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}.bt .btn{margin-top:0}
 .ci{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:10px;display:block}
-@media(max-width:600px){nav{padding:10px 14px;justify-content:center}nav>div{justify-content:center}nav a{padding:6px 9px}.hero{padding:70px 16px}.lr{gap:18px}.lan{width:70px;height:104px;font-size:28px}.card{padding:18px}.im{width:calc(100% + 36px);margin:-18px -18px 12px}.rs{padding:20px 16px}.cg{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{padding:70px 16px}.lr{gap:18px}.lan{width:70px;height:104px;font-size:28px}.card{padding:18px}.im{width:calc(100% + 36px);margin:-18px -18px 12px}.rs{padding:20px 16px}.cg{grid-template-columns:1fr}}
 /* width/height nell'HTML riservano lo spazio; l'altezza resta quella data da aspect-ratio */
 .im,.ci{height:auto}
-</style></head><body>
-<nav><a class="b" href="index.html">⛩ Shinto <small>in</small> Italia</a>
-<div><a href="storia.html">Storia</a><a href="leggende.html">Leggende</a><a href="templi.html">Templi</a><a href="kami.html">Kami</a><a href="rituali.html">Rituali</a><a href="manga.html">Manga</a><a href="oltremare.html">Oltremare</a><a href="viaggio.html">Viaggio</a><a href="pillole.html">Pillole</a><a href="yokai.html" aria-current="page">Yōkai</a></div></nav>
+</style><style id="blocco-comune">
+/* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
+   Identico in tutte le pagine pubblicate. I colori del menu si adattano al tema
+   della pagina tramite le variabili --menu-* (vedi yokai.html, tema notte). */
+.salta{
+  position:absolute; left:12px; top:-60px; z-index:200;
+  padding:10px 16px; border-radius:6px;
+  background:#201a14; color:#fff8ea; text-decoration:none;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  transition:top .2s;
+}
+.salta:focus{ top:10px; }
+:focus-visible{ outline:2px solid var(--menu-focus,#c8402a) !important; outline-offset:2px; }
+footer.pie :focus-visible{ outline-color:#d9bd7e !important; }
+
+/* ---- menu ---- */
+nav.nav-sito{
+  position:sticky; top:0; z-index:50;
+  background:var(--menu-fondo,rgba(243,233,210,.94));
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--menu-bordo,rgba(32,26,20,.12));
+  padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; text-align:left;
+}
+nav.nav-sito .brand{
+  font:500 16px 'Shippori Mincho B1',serif; color:var(--menu-marchio,#9c2e1d);
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.brand .nin, .pie-brand .nin{
+  font-size:.58em; font-style:normal; font-weight:400; letter-spacing:.04em;
+  opacity:.72; margin:0 .12em; vertical-align:.08em;
+}
+nav.nav-sito .nav-links{ display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end; }
+nav.nav-sito .nav-links a{
+  color:var(--menu-testo,#4a3f31); text-decoration:none;
+  font:12px 'JetBrains Mono',monospace; letter-spacing:.04em; text-shadow:none;
+  padding:8px 11px; border-radius:20px;
+  transition:background .3s, color .3s;
+}
+nav.nav-sito .nav-links a:hover{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.09)); }
+nav.nav-sito .nav-links a.active{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.12)); font-weight:700; }
+nav.nav-sito .nav-links a[href="yokai.html"]::after{
+  content:"NEW"; margin-left:6px; font-size:9px; font-weight:400; letter-spacing:.1em;
+  color:#ff7ad9; background:#241b34; border:1px solid #ff7ad9; border-radius:8px;
+  padding:1px 5px; vertical-align:middle;
+}
+nav.nav-sito .nav-sep{ width:1px; height:18px; background:var(--menu-bordo,rgba(32,26,20,.12)); margin:0 6px; }
+nav.nav-sito .nav-links a.nav-social{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; padding:0; border-radius:50%;
+}
+nav.nav-sito .nav-links a.nav-social svg{ width:16px; height:16px; }
+.nav-burger{ display:none; }
+@media (max-width:1100px){
+  nav.nav-sito{ padding:10px 16px; justify-content:space-between; }
+  .nav-burger{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px;
+    border:1px solid currentColor; background:none; border-radius:22px;
+    color:var(--menu-testo,#4a3f31); font:12px 'JetBrains Mono',monospace; letter-spacing:.06em; cursor:pointer;
+  }
+  .nav-burger i{ width:16px; height:2px; background:currentColor; box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor; display:block; }
+  nav.nav-sito .nav-links{ display:none; width:100%; margin-top:4px; grid-template-columns:1fr 1fr; gap:6px; }
+  nav.nav-sito.open .nav-links{ display:grid; }
+  nav.nav-sito .nav-links a{
+    min-height:44px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--menu-bordo,rgba(32,26,20,.12)); border-radius:10px; font-size:12.5px;
+  }
+  nav.nav-sito .nav-sep{ display:none; }
+  nav.nav-sito .nav-links a.nav-social{ width:auto; height:44px; border-radius:10px; }
+}
+@media (min-width:700px) and (max-width:1100px){
+  nav.nav-sito .nav-links{ grid-template-columns:repeat(4,1fr); }
+}
+
+/* ---- torna su ---- */
+.torna-su{
+  position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:60;
+  width:46px; height:46px; border-radius:50%; border:0;
+  background:#c8402a; color:#fff8ee; font-size:20px; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(156,46,29,.4);
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.torna-su.on{ opacity:1; pointer-events:auto; }
+
+/* ---- piè di pagina comune ---- */
+footer.pie{
+  background:#0e0a1c; color:#c9c2d6; text-align:left;
+  font:14px/1.6 'Zen Maru Gothic',sans-serif; letter-spacing:0;
+  padding:48px 22px calc(84px + env(safe-area-inset-bottom,0px));
+  border-top:3px solid #c8402a;
+}
+footer.pie a{ color:#f3e9d2; text-decoration:none; }
+footer.pie a:hover{ color:#f0b9c4; text-decoration:underline; }
+.pie-in{
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:34px;
+}
+.pie-brand{ font:500 24px 'Shippori Mincho B1',serif; color:#f3e9d2 !important; }
+.pie-missione{ margin-top:10px; max-width:320px; color:#c9c2d6; font-size:14px; }
+.pie-tit{
+  display:block; margin-bottom:12px;
+  font:11.5px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#d9bd7e;
+}
+.pie-sezioni{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
+.pie-sezioni a, .pie-contatti a{ display:inline-flex; align-items:center; gap:8px; min-height:32px; }
+.pie-contatti{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.pie-contatti svg{ width:16px; height:16px; flex:none; }
+.pie-mail{ word-break:break-all; }
+.pie-sostieni{ grid-column:1/-1; padding-top:22px; border-top:1px solid rgba(243,233,210,.14); }
+.pie-sostieni p{ max-width:640px; color:#c9c2d6; }
+.pie-sostieni p a{ text-decoration:underline !important; }
+/* link semplice a PayPal: nessuno script, nessuna immagine esterna */
+a.pie-dona, a.btn-dona{
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px; min-height:44px; padding:0 22px;
+  border-radius:24px; background:#c8402a; color:#fff8ea !important; text-decoration:none !important;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  box-shadow:0 8px 20px rgba(156,46,29,.35); transition:background .25s, transform .25s;
+}
+a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2px); }
+.pie-note{
+  max-width:1100px; margin:34px auto 0; padding-top:20px;
+  border-top:1px solid rgba(243,233,210,.14);
+  font:11.5px/1.9 'JetBrains Mono',monospace; letter-spacing:.03em; color:#a59cb6; text-align:center;
+}
+.pie-note a{ color:#f0b9c4 !important; }
+@media (max-width:760px){
+  .pie-in{ grid-template-columns:1fr; gap:28px; }
+}
+@media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
+</style>
+</head><body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+
+<nav class="nav-sito" aria-label="Menu principale">
+  <a class="brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+  <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links"><i aria-hidden="true"></i>Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="storia.html">Storia</a>
+    <a href="leggende.html">Leggende</a>
+    <a href="templi.html">Templi</a>
+    <a href="kami.html">Kami</a>
+    <a href="rituali.html">Rituali</a>
+    <a href="manga.html">Manga</a>
+    <a href="oltremare.html">Oltremare</a>
+    <a href="viaggio.html">Viaggio</a>
+    <a href="pillole.html">Pillole</a>
+    <a href="yokai.html" class="active" aria-current="page">Yōkai</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="nav-social" href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg></a>
+    <a class="nav-social" href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg></a>
+  </div>
+</nav>
+<main id="contenuto">
 
 <header class="hero"><div class="bg"></div><div class="moon"></div><canvas id="fx"></canvas>
 <div class="in"><span class="mono">Sentiero · Folklore</span>
@@ -144,7 +297,48 @@ footer{padding:30px 20px;text-align:center;background:var(--n);color:#8b8299;fon
 <div class="cta"><span class="mono">Continua il sentiero</span><h2 style="margin:12px 0 22px">Kami, leggende, manga</h2>
 <a href="kami.html">Kami →</a><a href="leggende.html">Leggende →</a><a href="manga.html">Manga →</a>
 <p style="margin-top:20px;font-size:14px;color:#a99fc7">Seguici su <a style="border:0;padding:0;font:inherit;color:#f0b9c4" href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener">Instagram</a> e <a style="border:0;padding:0;font:inherit;color:#f0b9c4" href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener">Facebook</a></p></div>
-<footer>Shinto in Italia · progetto personale · fatto con cura in Italia<br>Illustrazione di apertura: elaborazione propria con IA<br><a href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a> · <a href="index.html">torna alla home</a></footer>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-marchio">
+      <a class="pie-brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+      <p class="pie-missione">Piattaforma culturale indipendente e gratuita che racconta lo Shinto in italiano.</p>
+    </div>
+    <div>
+      <span class="pie-tit">Sezioni</span>
+      <ul class="pie-sezioni">
+        <li><a href="storia.html">Storia</a></li>
+        <li><a href="leggende.html">Leggende</a></li>
+        <li><a href="templi.html">Templi</a></li>
+        <li><a href="kami.html">Kami</a></li>
+        <li><a href="rituali.html">Rituali</a></li>
+        <li><a href="manga.html">Manga</a></li>
+        <li><a href="oltremare.html">Oltremare</a></li>
+        <li><a href="viaggio.html">Viaggio</a></li>
+        <li><a href="pillole.html">Pillole</a></li>
+        <li><a href="yokai.html">Yōkai</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="pie-tit">Contatti</span>
+      <div class="pie-contatti">
+        <a class="pie-mail" href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a>
+        <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg>Facebook</a>
+        <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="pie-sostieni" id="sostieni">
+      <span class="pie-tit">Sostieni il progetto</span>
+      <p>Shinto in Italia è gratuito, indipendente e senza pubblicità. Se ti è utile puoi offrire un contributo volontario: <a href="sostieni.html">come funziona e come aiutare anche senza soldi</a>.</p>
+      <a class="pie-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕</a>
+    </div>
+  </div>
+  <div class="pie-note">
+    Shinto in Italia · progetto personale · fatto con cura in Italia<br>Illustrazione di apertura: elaborazione propria con IA
+  </div>
+</footer>
+<button class="torna-su" id="torna-su" type="button" aria-label="Torna in alto">↑</button>
 
 <script>
 const D=[
@@ -303,4 +497,43 @@ r();f=Array.from({length:w<600?18:34},mk);addEventListener('resize',r);
 const gr=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*5);gr.addColorStop(0,`rgba(180,240,255,${p.o})`);gr.addColorStop(.35,`rgba(80,200,255,${p.o*.5})`);gr.addColorStop(1,'rgba(80,200,255,0)');
 x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,p.s*5,0,7);x.fill()});requestAnimationFrame(t)})()})();
 </script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22016cb5c00c41e98bd7780d317aa837"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* ---------- Blocco comune: menu a scomparsa, altezza del menu, torna su ---------- */
+(function(){
+  var nav = document.querySelector('nav.nav-sito');
+  if(nav){
+    var bb = nav.querySelector('.nav-burger');
+    /* --nav = altezza del menu chiuso: la usano le barre fisse e lo scorrimento alle ancore */
+    var misura = function(){
+      if(!nav.classList.contains('open')) document.documentElement.style.setProperty('--nav', nav.offsetHeight + 'px');
+    };
+    var apri = function(o){
+      nav.classList.toggle('open', o);
+      bb.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
+    bb.addEventListener('click', function(){ apri(!nav.classList.contains('open')); });
+    nav.querySelector('.nav-links').addEventListener('click', function(e){
+      if(e.target.closest('a') && nav.classList.contains('open')) apri(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && nav.classList.contains('open')){ apri(false); bb.focus(); }
+    });
+    window.addEventListener('resize', misura);
+    misura();
+  }
+  /* "torna su" solo sulle pagine lunghe, dopo quasi due schermate */
+  var su = document.getElementById('torna-su');
+  if(su){
+    var aggiorna = function(){
+      var lunga = document.documentElement.scrollHeight > innerHeight * 3;
+      su.classList.toggle('on', lunga && scrollY > innerHeight * 1.6);
+    };
+    addEventListener('scroll', aggiorna, { passive:true });
+    su.addEventListener('click', function(){
+      var piano = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top:0, behavior: piano ? 'auto' : 'smooth' });
+    });
+  }
+})();
+</script>
 </body></html>
