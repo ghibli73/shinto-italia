@@ -189,7 +189,7 @@ nav .brand{
   border-color:transparent transparent transparent #fff8ee; margin-left:4px;
 }
 .vid .vmeta{ padding:13px 15px; border-top:1px solid var(--paper-line); }
-.vid .vmeta b{ font-family:'Shippori Mincho B1', serif; font-size:14.5px; display:block; }
+.vid .vmeta b{ font-family:'Shippori Mincho B1', serif; font-size:14.5px; display:block; color:var(--sumi); }
 .vid .vmeta span{
   font-family:'JetBrains Mono', monospace; font-size:11px;
   color:var(--sumi-soft); display:block; margin-top:5px; line-height:1.5;
@@ -371,7 +371,9 @@ footer a:hover{ text-decoration:underline; }
   margin-top:12px; padding:11px 13px; border-radius:6px;
   background:rgba(187,145,56,.11); font-size:12.5px; line-height:1.65; color:var(--sumi-soft);
 }
-.tl-shinto b{
+.tl-shinto b{ font-weight:700; color:var(--sumi); }
+/* solo il primo grassetto e' l'etichetta "Rilievo shintoista" */
+.tl-shinto b:first-child{
   display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--torii-deep); margin-bottom:5px;
 }

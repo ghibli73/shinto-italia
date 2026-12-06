@@ -784,6 +784,7 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   transform-style:preserve-3d;
 }
 .slip:hover{ transform:translateY(-6px) rotate(-1deg); }
+.slip:focus-visible{ outline:3px solid var(--gold); outline-offset:6px; }
 .slip .kanji{
   font-family:'Shippori Mincho B1', serif;
   font-size:20px;
@@ -1145,8 +1146,14 @@ footer a{ color:var(--sakura); text-decoration:none; }
 
 /* ============ YOKAI: nuova sezione con effetto neon ============ */
 .yokai-new{position:relative;overflow:hidden;padding:110px 20px;text-align:center;color:#f3e9d2;
-  background:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),url(media/Yokai.png) center 25%/cover;
+  background:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)) center 25%/cover #0e0a1c;
   border-bottom:3px solid #6fdcff;box-shadow:0 6px 40px rgba(111,220,255,.45)}
+/* lo sfondo illustrato arriva solo quando la sezione si avvicina (classe aggiunta da uno script in fondo alla pagina):
+   prima si scaricavano 2,6 MB di PNG all'apertura della home. WebP dove supportato, PNG come ricaduta. */
+.yokai-new.sfondo-on{
+  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),url(media/Yokai.png);
+  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),image-set(url(media/Yokai.webp) type("image/webp"),url(media/Yokai.png) type("image/png"));
+}
 .yokai-new::before,.yokai-new::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;
   background:radial-gradient(circle,#d8f8ff,#6fdcff 45%,transparent 70%);box-shadow:0 0 28px 12px rgba(111,220,255,.55);animation:ykfloat 9s ease-in-out infinite}
 .yokai-new::before{left:12%;bottom:12%}.yokai-new::after{right:14%;bottom:22%;animation-delay:-4s}
@@ -1711,12 +1718,12 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <h2>Estrai il tuo kami del giorno</h2>
     <p class="desc">Nella sezione Kami trovi il profilo completo di ogni divinità. Qui una piccola anteprima: tocca il fudo e scopri chi ti accompagna oggi.</p>
     <div class="slip-zone">
-      <div class="slip" id="slip">
+      <div class="slip" id="slip" role="button" tabindex="0" aria-label="Estrai il tuo kami del giorno" aria-controls="kamiResult">
         <span class="tie"></span>
         <span class="kanji">御籤</span>
       </div>
       <span class="slip-hint" id="slipHint">TOCCA IL FUDO PER ESTRARRE</span>
-      <div class="kami-result" id="kamiResult">
+      <div class="kami-result" id="kamiResult" aria-live="polite">
         <div class="kr-eyebrow">Kami del giorno</div>
         <h4 id="krName">—</h4>
         <div class="domain" id="krDomain">—</div>
@@ -1925,7 +1932,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <p class="desc">Shinto in Italia è un progetto personale, nato per rendere accessibile in italiano un tema poco raccontato. Il repository contiene il codice sorgente di ogni pagina del sito.</p>
     <div class="stack-row">
       <span class="stack-chip">HTML · CSS · JS</span>
-      <span class="stack-chip">9 sentieri · 230+ schede</span>
+      <span class="stack-chip">10 sentieri · 300+ schede</span>
       <span class="stack-chip">100% gratuito</span>
     </div>
     <div class="contatto">
@@ -2048,7 +2055,15 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     : ['media/hero.webm', 'media/hero.mp4', 'media/hero-mobile.mp4'];
   if(!vp9) sorgenti = sorgenti.filter(function(s){ return s.indexOf('.webm') < 0; });
 
-  var quale = 0, partito = false, attesa = null;
+  var quale = 0, partito = false, attesa = null, finita = false;
+
+  /* Lo script "Il video si controlla da solo" (piu' sotto) ascolta anche lui
+     gli errori del video: gli diciamo se la catena ha ancora sorgenti da
+     provare, cosi' un file mancante non fa nascondere il video per sempre. */
+  window.__catenaVideo = {
+    inCorso: function(){ return !partito && !finita; },
+    tentativi: function(){ return quale; }
+  };
 
   function acceso(){
     if(partito) return;
@@ -2060,7 +2075,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 
   function arrenditi(){
     clearTimeout(attesa);
-    if(!partito) v.remove();     /* resta il fotogramma fisso, che e' identico */
+    finita = true;
+    if(!partito){
+      if(window.__rinunciaVideo) window.__rinunciaVideo('nessuna sorgente');
+      v.remove();                /* resta il fotogramma fisso, che e' identico */
+    }
   }
 
   function prova(){
@@ -2547,6 +2566,10 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   const krText = document.getElementById('krText');
   let drawn = false;
 
+  /* da tastiera: Invio o barra spaziatrice estraggono come il tocco */
+  slip.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); slip.click(); }
+  });
   slip.addEventListener('click', ()=>{
     slip.classList.remove('drawn');
     void slip.offsetWidth;
@@ -2597,17 +2620,29 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   }
 
   v.addEventListener('playing', function(){ partito = true; });
-  v.addEventListener('error', function(){ rinuncia('errore'); });
+  /* Un errore conta solo quando la catena di sorgenti (webm -> mp4) e'
+     esaurita: finche' ci sono file da provare decide lo script della hero. */
+  function catenaInCorso(){
+    return !!(window.__catenaVideo && window.__catenaVideo.inCorso());
+  }
+  v.addEventListener('error', function(){ if(!catenaInCorso()) rinuncia('errore'); });
 
-  setTimeout(function(){
+  /* se la prima sorgente e' fallita e la successiva si sta ancora caricando,
+     si aspetta ancora un po' prima di giudicare (al massimo 12 secondi) */
+  function controllaAvvio(attese){
     if(resi === -1) return;                 /* non misurabile: lo lascio stare */
+    if(!partito && attese < 4 && catenaInCorso() && window.__catenaVideo.tentativi() > 1){
+      setTimeout(function(){ controllaAvvio(attese + 1); }, 2000);
+      return;
+    }
     if(!partito){ rinuncia('non parte'); return; }
     if(resi < 8){
       /* decodifica ma non si vede: prima di rinunciare, proviamo la tela */
       if(window.__attivaTela){ window.__attivaTela(); }
       else { rinuncia('non disegna'); }
     }
-  }, 4000);
+  }
+  setTimeout(function(){ controllaAvvio(0); }, 4000);
 
   /* secondo controllo piu' avanti: alcuni dispositivi si bloccano dopo */
   setTimeout(function(){
@@ -2689,6 +2724,20 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     }, 3000);
   };
   window.addEventListener('resize', function(){ if(attiva) dimensiona(); });
+})();
+</script>
+
+<script>
+/* ---------- Sfondo della sezione Yōkai caricato solo quando serve ---------- */
+(function(){
+  var sez = document.getElementById('yokai');
+  if(!sez) return;
+  function accendi(){ sez.classList.add('sfondo-on'); }
+  if(!('IntersectionObserver' in window)){ accendi(); return; }
+  var oss = new IntersectionObserver(function(voci){
+    if(voci.some(function(v){ return v.isIntersecting; })){ accendi(); oss.disconnect(); }
+  }, { rootMargin:'800px 0px' });
+  oss.observe(sez);
 })();
 </script>
 

@@ -2,6 +2,7 @@
 <html lang="it"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yōkai — Shinto in Italia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A9%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Yōkai: kitsune, kappa, tengu, oni e gli spiriti del folklore giapponese. Enciclopedia in italiano e confine con i kami.">
 <link rel="canonical" href="https://shintoinitalia.it/yokai.html">
 <meta property="og:type" content="article">
@@ -27,6 +28,8 @@ h1,h2,h3{font-family:'Shippori Mincho B1',serif;line-height:1.15}
 nav{position:sticky;top:0;z-index:50;background:rgba(14,10,28,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--l);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px;overflow:hidden}
 .bg{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(14,10,28,.55),rgba(14,10,28,.95)),url(media/Yokai.png) center/cover;animation:z 26s ease-in-out infinite alternate}
+/* WebP (290 KB invece di 2,6 MB); i browser senza image-set() tengono il PNG qui sopra */
+.bg{background-image:linear-gradient(180deg,rgba(14,10,28,.55),rgba(14,10,28,.95)),image-set(url(media/Yokai.webp) type("image/webp"),url(media/Yokai.png) type("image/png"))}
 @keyframes z{to{transform:scale(1.1)}}
 #fx{position:absolute;inset:0;width:100%;height:100%}
 .moon{position:absolute;top:8%;right:10%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e9e2ff 55%,#b9b0e0);box-shadow:0 0 90px 30px rgba(190,180,255,.35)}
@@ -85,6 +88,8 @@ footer{padding:30px 20px;text-align:center;background:var(--n);color:#8b8299;fon
 .rs{max-width:460px;margin:0 auto;text-align:center;opacity:0;pointer-events:none;border:1px solid rgba(187,145,56,.5);border-radius:10px;padding:26px;background:rgba(26,19,48,.9);box-shadow:0 0 40px rgba(187,145,56,.2)}
 .rs.show{opacity:1;pointer-events:auto;animation:fg 1s}@keyframes fg{from{opacity:0;filter:blur(14px);transform:scale(.94)}}
 .rs small{font:12px 'JetBrains Mono',monospace;color:var(--fire);letter-spacing:.08em}.rs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-top:14px}
+/* nel risultato della lanterna l'immagine sta dentro il riquadro: niente margini negativi della scheda */
+.rs .im{width:100%;margin:14px 0 0;border-bottom:0}
 .rs h3{font-size:32px;margin-top:14px}.rs h3 span{font-size:.5em;color:var(--g);margin-left:8px}.rs .cs{margin:12px 0;color:#ddd6ee;font-style:italic;line-height:1.6}.rs .af{font:12px 'JetBrains Mono',monospace;color:#ff7ad9}
 .rb{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.rb button{background:var(--t);border:0;color:#fff8ee;padding:11px 20px;border-radius:3px;font:12px 'JetBrains Mono',monospace;cursor:pointer}.rb button+button{background:none;border:1px solid var(--fire);color:var(--fire)}
 #cq{display:block;width:100%;max-width:460px;margin:0 auto 28px;padding:13px 18px;border-radius:30px;border:1px solid var(--l);background:var(--n2);color:var(--w);font:15px 'Zen Maru Gothic',sans-serif}#cq:focus{outline:0;border-color:var(--fire);box-shadow:0 0 18px rgba(187,145,56,.35)}
@@ -95,6 +100,8 @@ footer{padding:30px 20px;text-align:center;background:var(--n);color:#8b8299;fon
 .bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}.bt .btn{margin-top:0}
 .ci{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:10px;display:block}
 @media(max-width:600px){.hero{padding:70px 16px}.lr{gap:18px}.lan{width:70px;height:104px;font-size:28px}.card{padding:18px}.im{width:calc(100% + 36px);margin:-18px -18px 12px}.rs{padding:20px 16px}.cg{grid-template-columns:1fr}}
+/* width/height nell'HTML riservano lo spazio; l'altezza resta quella data da aspect-ratio */
+.im,.ci{height:auto}
 </style><style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
    Identico in tutte le pagine pubblicate. I colori del menu si adattano al tema
@@ -357,7 +364,9 @@ const D=[
 ["Umibōzu","海坊主","Acqua",5,4,1,"Gigante nero che emerge dal mare in tempesta e può affondare le barche. Il nome significa «monaco del mare».","Racconti dei marinai"]];
 const X={"Kitsune":"Porta un'offerta di tofu fritto e la giornata ti sorriderà.","Tanuki":"Concediti una pausa golosa: la serietà può aspettare.","Bakeneko":"Ignora il mondo per un'ora, come ogni gatto che si rispetti.","Kappa":"Inchinati a tutti, oggi: la cortesia ti rende invincibile.","Karakasa-obake":"Salta su un piede solo e fai la linguaccia: cambia prospettiva.","Chōchin-obake":"Fai luce su un dubbio: la paura sparisce quando si illumina.","Tengu":"Cerca un maestro: oggi si impara più in alto che in basso.","Kodama":"Fai cinque minuti di silenzio: il bosco ti risponde.","Oni":"Scaccia un fastidio con una risata: Setsubun dura tutto l'anno.","Yamata no Orochi":"Un brindisi risolve molti guai, chiedilo a Susanoo.","Yuki-onna":"Mantieni una promessa: il silenzio vale oro.","Hitodama":"Segui una piccola luce, ma non allontanarti troppo.","Noppera-bō":"Mostra il tuo vero volto: poche cose spaventano di più.","Nurarihyon":"Entra con sicurezza, bevi il tè e nessuno ti manderà via.","Zashiki-warashi":"Rendi felice qualcuno di casa: la fortuna resta dove è accolta.","Nurikabe":"Se un muro ti blocca, colpiscilo in basso: è lì che cede.","Rokurokubi":"Allunga lo sguardo oltre l'ostacolo: oggi vedi più lontano.","Jorōgumo":"Tessi una rete di contatti, ma non lasciarti incantare.","Baku":"Racconta il tuo incubo: Baku se lo mangia.","Umibōzu":"Non sfidare il mare: aspetta la calma."};
 const sl=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const im=n=>`<img class="im" src="media/yokai-${sl(n)}.png" loading="lazy" alt="Illustrazione: ${n}" onerror="this.remove()">`;
+/* illustrazioni in WebP; se il WebP non si carica si riprova col PNG, poi si toglie l'immagine */
+const imgErr="if(!this.dataset.png){this.dataset.png=1;this.src=this.src.replace('.webp','.png')}else this.remove()";
+const im=n=>`<img class="im" src="media/yokai-${sl(n)}.webp" width="600" height="400" loading="lazy" decoding="async" alt="Illustrazione: ${n}" onerror="${imgErr}">`;
 const sc=n=>'●'.repeat(n)+'○'.repeat(5-n);
 const g=document.getElementById('grid'),fl=document.getElementById('fl');
 const cats=['Tutti',...new Set(D.map(d=>d[2]))];
@@ -478,7 +487,7 @@ Sazae-oni|栄螺鬼|Spirito di una conchiglia sazae che prende l'aspetto di una 
 Nobusuma|野衾|Pipistrello-scoiattolo volante che spegne le fiamme e copre il volto`.split('\n').map(r=>r.split('|')).sort((a,b)=>a[0].localeCompare(b[0],'it'));
 const CI=new Set(['gashadokuro','mujina']);
 const cg=document.getElementById('cg'),cq=document.getElementById('cq'),nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function cd(q){q=nz(q).trim();if(q.length>3)q=q.slice(0,-1);let n=0;cg.innerHTML=C.filter(r=>!q||nz(r.join(' ')).includes(q)).map(r=>{n++;return `<div class="cr">${CI.has(sl(r[0]))?`<img class="ci" src="media/yokai-${sl(r[0])}.png" loading="lazy" alt="Illustrazione: ${r[0]}">`:''}<b>${r[0]}</b><i>${r[1]}</i><span>${r[2]}</span></div>`}).join('')||'<p style="grid-column:1/-1;text-align:center;color:#a99fc7">Nessun yōkai con questo nome… forse si nasconde.</p>';document.getElementById('ch').textContent=q?n+' yōkai trovati':C.length+' yōkai, in ordine alfabetico'}
+function cd(q){q=nz(q).trim();if(q.length>3)q=q.slice(0,-1);let n=0;cg.innerHTML=C.filter(r=>!q||nz(r.join(' ')).includes(q)).map(r=>{n++;return `<div class="cr">${CI.has(sl(r[0]))?`<img class="ci" src="media/yokai-${sl(r[0])}.webp" width="600" height="400" loading="lazy" decoding="async" alt="Illustrazione: ${r[0]}" onerror="${imgErr}">`:''}<b>${r[0]}</b><i>${r[1]}</i><span>${r[2]}</span></div>`}).join('')||'<p style="grid-column:1/-1;text-align:center;color:#a99fc7">Nessun yōkai con questo nome… forse si nasconde.</p>';document.getElementById('ch').textContent=q?n+' yōkai trovati':C.length+' yōkai, in ordine alfabetico'}
 cq.oninput=()=>cd(cq.value);cd('');
 (function(){const c=document.getElementById('fx'),x=c.getContext('2d');let w,h,f=[];
 function r(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}

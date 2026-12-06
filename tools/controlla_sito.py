@@ -75,6 +75,37 @@ def controlla_pagina(nome, s):
     return info
 
 
+def voci_menu(s):
+    """Elenco ordinato delle sezioni linkate nel menu (blocco nav-links, altrimenti tutto il <nav>)."""
+    i = s.find('class="nav-links"')
+    if i >= 0:
+        inizio = s.rfind("<", 0, i)
+        livello, pos = 0, inizio
+        for m in re.finditer(r"<(/?)div\b", s[inizio:]):
+            livello += -1 if m.group(1) else 1
+            if livello == 0:
+                pos = inizio + m.end(); break
+        blocco, completo = s[inizio:pos], True
+    else:
+        nav = re.search(r"<nav\b.*?</nav>", s, re.S)
+        blocco, completo = (nav.group(0) if nav else ""), False
+    voci = []
+    for h in re.findall(r'href="([a-z0-9-]+\.html)', blocco):
+        if h in MENU and h not in voci: voci.append(h)
+    return voci, completo
+
+
+def controlla_menu_uguale(testi):
+    """Il menu deve avere le stesse voci nello stesso ordine su tutte le pagine (vincolo di CLAUDE.md).
+    Il markup del menu e' unificato (blocco comune): ogni differenza e' un errore."""
+    for nome, s in testi.items():
+        voci, completo = voci_menu(s)
+        if not completo:
+            err(f"{nome}: menu senza <div class=\"nav-links\"> (markup diverso dalle altre pagine)")
+        if voci != MENU:
+            err(f"{nome}: voci del menu diverse o in ordine diverso: {', '.join(v[:-5] for v in voci)}")
+
+
 def controlla_link(nome, s):
     rif = re.findall(r'(?:src|href|poster)="([^"#?]+)', s) + re.findall(r"url\(['\"]?([^'\")]+)", s)
     for r in rif:
@@ -148,11 +179,12 @@ def main():
     if "--sitemap" in args:
         (RADICE / "sitemap.xml").write_text(sitemap_attesa(), encoding="utf-8")
         print("sitemap.xml rigenerata")
-    tabella = []
+    tabella, testi = [], {}
     for p in PAGINE:
-        s = leggi(p)
+        s = testi[p] = leggi(p)
         tabella.append(controlla_pagina(p, s))
         controlla_link(p, s)
+    controlla_menu_uguale(testi)
     mb = controlla_media()
     controlla_redazione()
     controlla_sitemap()
