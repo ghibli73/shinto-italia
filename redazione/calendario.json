@@ -422,6 +422,51 @@
         "instagram": "https://www.instagram.com/reel/DgalNV1AbO7/",
         "facebook": "https://facebook.com/reel/1320745320192952"
       }
+    },
+    {
+      "data": "2026-12-28 19:00",
+      "formato": "reel",
+      "aggancio": "Questa parola è nata con il treno",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "Pacchetto reel in redazione/video/hatsumode.md (variante A). Fatti dossier 5, 7, 14 [F1, F2, F18]. Clip generate con AI: flag AI di Instagram attivo. Uscire solo se la sezione #hatsumode è online."
+    },
+    {
+      "data": "2026-12-29 19:00",
+      "formato": "carosello",
+      "aggancio": "Santuario o tempio? Il gesto cambia. ⛩️",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 1. 8 slide 4:5, immagini da produrre (file hatsumode-gesti-01…08.png). Temizuya e offerta a Meiji Jingū, 2-2-1 forma base del dopoguerra, eccezioni Izumo Ōyashiro e Usa Jingū (4 battiti), al tempio nessuna forma fissa, omikuji. Fatti 1, 24–31, 33, 34, 44. Il vecchio carosello sul treno è scartato (aggancio assegnato al reel del 28/12)."
+    },
+    {
+      "data": "2026-12-30 19:00",
+      "formato": "post",
+      "aggancio": "Cosa si porta a casa dall'hatsumōde? 🏹",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 2a. Omamori, hamaya, ema 2027 (pecora)."
+    },
+    {
+      "data": "2026-12-31 12:00",
+      "formato": "story",
+      "aggancio": "Quiz: l'hatsumōde si fa nei santuari, nei templi o in entrambi?",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 3. Sticker quiz e sondaggio da inserire a mano. Il sondaggio su Izumo Ōyashiro rimanda al carosello del 29/12 (slide 5), non al reel; la schermata 3 rilancia il carosello."
+    },
+    {
+      "data": "2027-01-02 19:00",
+      "formato": "post",
+      "aggancio": "Gli amuleti non si buttano: si restituiscono. 🔥",
+      "pagina": "rituali.html#hatsumode",
+      "stato": "bozza",
+      "id_metricool": null,
+      "note": "redazione/social/hatsumode.md, sezione 2b."
     }
   ]
 }

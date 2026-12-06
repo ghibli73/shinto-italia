@@ -20,6 +20,22 @@
     {"termine": "Kojiki", "kanji": "古事記", "uso": "Kojiki", "significato": "Cronaca di antichi eventi, 712"},
     {"termine": "Nihon Shoki", "kanji": "日本書紀", "uso": "Nihon Shoki", "significato": "Annali del Giappone, 720"},
     {"termine": "Jinja Honchō", "kanji": "神社本庁", "uso": "Jinja Honchō", "significato": "Associazione dei santuari shintoisti, fondata nel 1946"},
-    {"termine": "shinbutsu-shūgō", "kanji": "神仏習合", "uso": "shinbutsu-shūgō", "significato": "fusione di culti dei kami e buddhismo, separati per legge dal 1868"}
+    {"termine": "shinbutsu-shūgō", "kanji": "神仏習合", "uso": "shinbutsu-shūgō", "significato": "fusione di culti dei kami e buddhismo, separati per legge dal 1868"},
+    {"termine": "hatsumōde", "kanji": "初詣", "uso": "hatsumōde (invariabile)", "significato": "prima visita dell'anno a un santuario o a un tempio; forma di massa moderna (dagli anni 1880)"},
+    {"termine": "toshigomori", "kanji": "年籠り", "uso": "toshigomori (variante: toshikomori)", "significato": "veglia della notte di fine anno al santuario del kami tutelare"},
+    {"termine": "ujigami", "kanji": "氏神", "uso": "ujigami", "significato": "kami tutelare di una comunità locale"},
+    {"termine": "ehō", "kanji": "恵方", "uso": "ehō, direzione propizia", "significato": "direzione propizia dell'anno, legata al kami dell'anno (toshitokujin/toshigami)"},
+    {"termine": "toshigami", "kanji": "年神 / 歳神", "uso": "toshigami", "significato": "kami dell'anno accolto nelle case a Capodanno (credenza popolare)"},
+    {"termine": "temizuya", "kanji": "手水舎", "uso": "temizuya (anche chōzuya)", "significato": "padiglione per la purificazione di mani e bocca con l'acqua"},
+    {"termine": "kashiwade", "kanji": "柏手", "uso": "kashiwade, battito di mani", "significato": "battito di mani nella preghiera al santuario; nei templi buddhisti di solito si giungono le mani (gasshō), ma non è un divieto"},
+    {"termine": "hamaya", "kanji": "破魔矢", "uso": "hamaya", "significato": "freccia decorativa venduta a Capodanno come portafortuna; l'etimologia 'freccia che spezza il male' è diffusa ma discussa"},
+    {"termine": "otakiage", "kanji": "お焚き上げ / お炊き上げ", "uso": "otakiage", "significato": "rogo rituale degli oggetti sacri restituiti (amuleti, talismani); grafie varianti: お焚き上げ corrente, お炊き上げ usata nel testo di Meiji Jingū per la JTA (non verificata con altre fonti)"},
+    {"termine": "gasshō", "kanji": "合掌", "uso": "gasshō, mani giunte", "significato": "gesto di preghiera a mani giunte, tipico dei templi buddhisti"},
+    {"termine": "saisen", "kanji": "賽銭", "uso": "saisen, offerta", "significato": "offerta in denaro deposta nella cassetta (saisen-bako, 賽銭箱) davanti al luogo di preghiera"},
+    {"termine": "ofuda", "kanji": "御札", "uso": "ofuda (anche shinsatsu)", "significato": "talismano del santuario da tenere in casa"},
+    {"termine": "ehōmairi", "kanji": "恵方詣り", "uso": "ehōmairi (anche ehōmōde)", "significato": "visita di inizio anno al santuario o tempio nella direzione propizia (ehō), diffusa in epoca Edo"},
+    {"termine": "joya no kane", "kanji": "除夜の鐘", "uso": "joya no kane", "significato": "rintocchi delle campane dei templi buddhisti nella notte di fine anno"},
+    {"termine": "hamayumi", "kanji": "破魔弓", "uso": "hamayumi", "significato": "arco decorativo abbinato alla hamaya, regalato per il primo Capodanno di un neonato maschio (Edo–primo Meiji)"},
+    {"termine": "Jōgū / Gegū", "kanji": "上宮 / 下宮", "uso": "Jōgū (santuario superiore), Gegū (santuario inferiore)", "significato": "le due aree principali di un santuario, per esempio a Usa Jingū"}
   ]
 }

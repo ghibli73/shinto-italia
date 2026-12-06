@@ -54,6 +54,61 @@
           "nota": "56 file copiati e verificati nel repo social; pull request di rimozione dal sito"
         }
       ]
+    },
+    {
+      "slug": "hatsumode",
+      "titolo": "Hatsumōde, la prima visita dell'anno al santuario",
+      "tipo": "articolo",
+      "stato": "Da approvare",
+      "responsabile": "proprietario",
+      "file": [
+        "redazione/dossier/hatsumode.md",
+        "redazione/verifiche/hatsumode.md"
+      ],
+      "pagina": "rituali.html",
+      "uscita_prevista": "2026-12-28",
+      "storico": [
+        {
+          "data": "2026-12-05",
+          "stato": "In lavorazione",
+          "nota": "via del proprietario; pacchetto: articolo Rituali, carosello, reel"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da verificare",
+          "nota": "dossier redazione/dossier/hatsumode.md consegnato da ricerca: 30 fonti (A 14, B 10, C 6); 16 punti aperti"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da correggere",
+          "nota": "verbale redazione/verifiche/hatsumode.md, esito da correggere: 45 fatti controllati, 5 agganci social confermati; correzioni E1-E8 (titolo aggancio 1, mani al tempio, Ise, F14, stemma Meiji, 丁未, fatto 21, data F23); 3 nuove fonti proposte"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da verificare",
+          "nota": "correzioni applicate, seconda verifica"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "In lavorazione",
+          "nota": "seconda verifica approvata: E1-E8 corretti; F31-F33 e F3, F5, F6, F30 confermate; riformulazioni R1-R6 a carico del redattore (Meiji Jingū 'completato e dedicato nel 1920', Ōmike-sai 'sicurezza e buona riuscita', omikuji 'spesso', kashiwade nel glossario, koshōgatsu, monte Danda 丹大山); 4 nuove fonti proposte per fonti.json"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da verificare",
+          "nota": "articolo in rituali.html#hatsumode (circa 1000 parole, pill 初 Hatsumōde); R1-R6 applicate (dossier e glossario); 4 fonti aggiunte a fonti.json"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da approvare",
+          "nota": "correzioni A1–A4, C1, N1, N4–N6 applicate; pacchetto pronto (reel animato in lavorazione)"
+        },
+        {
+          "data": "2026-12-05",
+          "stato": "Da approvare",
+          "nota": "verifica di chiusura approvata (testi)"
+        }
+      ]
     }
   ]
 }
