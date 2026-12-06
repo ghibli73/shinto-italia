@@ -783,6 +783,7 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   transform-style:preserve-3d;
 }
 .slip:hover{ transform:translateY(-6px) rotate(-1deg); }
+.slip:focus-visible{ outline:3px solid var(--gold); outline-offset:6px; }
 .slip .kanji{
   font-family:'Shippori Mincho B1', serif;
   font-size:20px;
@@ -1573,12 +1574,12 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
     <h2>Estrai il tuo kami del giorno</h2>
     <p class="desc">Nella sezione Kami trovi il profilo completo di ogni divinità. Qui una piccola anteprima: tocca il fudo e scopri chi ti accompagna oggi.</p>
     <div class="slip-zone">
-      <div class="slip" id="slip">
+      <div class="slip" id="slip" role="button" tabindex="0" aria-label="Estrai il tuo kami del giorno" aria-controls="kamiResult">
         <span class="tie"></span>
         <span class="kanji">御籤</span>
       </div>
       <span class="slip-hint" id="slipHint">TOCCA IL FUDO PER ESTRARRE</span>
-      <div class="kami-result" id="kamiResult">
+      <div class="kami-result" id="kamiResult" aria-live="polite">
         <div class="kr-eyebrow">Kami del giorno</div>
         <h4 id="krName">—</h4>
         <div class="domain" id="krDomain">—</div>
@@ -1787,7 +1788,7 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
     <p class="desc">Shinto in Italia è un progetto personale, nato per rendere accessibile in italiano un tema poco raccontato. Il repository contiene il codice sorgente di ogni pagina del sito.</p>
     <div class="stack-row">
       <span class="stack-chip">HTML · CSS · JS</span>
-      <span class="stack-chip">9 sentieri · 230+ schede</span>
+      <span class="stack-chip">10 sentieri · 300+ schede</span>
       <span class="stack-chip">100% gratuito</span>
     </div>
     <div class="contatto">
@@ -1874,7 +1875,15 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
     : ['media/hero.webm', 'media/hero.mp4', 'media/hero-mobile.mp4'];
   if(!vp9) sorgenti = sorgenti.filter(function(s){ return s.indexOf('.webm') < 0; });
 
-  var quale = 0, partito = false, attesa = null;
+  var quale = 0, partito = false, attesa = null, finita = false;
+
+  /* Lo script "Il video si controlla da solo" (piu' sotto) ascolta anche lui
+     gli errori del video: gli diciamo se la catena ha ancora sorgenti da
+     provare, cosi' un file mancante non fa nascondere il video per sempre. */
+  window.__catenaVideo = {
+    inCorso: function(){ return !partito && !finita; },
+    tentativi: function(){ return quale; }
+  };
 
   function acceso(){
     if(partito) return;
@@ -1886,7 +1895,11 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
 
   function arrenditi(){
     clearTimeout(attesa);
-    if(!partito) v.remove();     /* resta il fotogramma fisso, che e' identico */
+    finita = true;
+    if(!partito){
+      if(window.__rinunciaVideo) window.__rinunciaVideo('nessuna sorgente');
+      v.remove();                /* resta il fotogramma fisso, che e' identico */
+    }
   }
 
   function prova(){
@@ -2373,6 +2386,10 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
   const krText = document.getElementById('krText');
   let drawn = false;
 
+  /* da tastiera: Invio o barra spaziatrice estraggono come il tocco */
+  slip.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); slip.click(); }
+  });
   slip.addEventListener('click', ()=>{
     slip.classList.remove('drawn');
     void slip.offsetWidth;
@@ -2423,17 +2440,29 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
   }
 
   v.addEventListener('playing', function(){ partito = true; });
-  v.addEventListener('error', function(){ rinuncia('errore'); });
+  /* Un errore conta solo quando la catena di sorgenti (webm -> mp4) e'
+     esaurita: finche' ci sono file da provare decide lo script della hero. */
+  function catenaInCorso(){
+    return !!(window.__catenaVideo && window.__catenaVideo.inCorso());
+  }
+  v.addEventListener('error', function(){ if(!catenaInCorso()) rinuncia('errore'); });
 
-  setTimeout(function(){
+  /* se la prima sorgente e' fallita e la successiva si sta ancora caricando,
+     si aspetta ancora un po' prima di giudicare (al massimo 12 secondi) */
+  function controllaAvvio(attese){
     if(resi === -1) return;                 /* non misurabile: lo lascio stare */
+    if(!partito && attese < 4 && catenaInCorso() && window.__catenaVideo.tentativi() > 1){
+      setTimeout(function(){ controllaAvvio(attese + 1); }, 2000);
+      return;
+    }
     if(!partito){ rinuncia('non parte'); return; }
     if(resi < 8){
       /* decodifica ma non si vede: prima di rinunciare, proviamo la tela */
       if(window.__attivaTela){ window.__attivaTela(); }
       else { rinuncia('non disegna'); }
     }
-  }, 4000);
+  }
+  setTimeout(function(){ controllaAvvio(0); }, 4000);
 
   /* secondo controllo piu' avanti: alcuni dispositivi si bloccano dopo */
   setTimeout(function(){
@@ -2537,6 +2566,8 @@ html{scroll-padding-top:var(--nav,58px)}
   .ck-btn{display:block;margin:6px auto 0;min-height:44px;padding:0 26px;border:1px solid currentColor;border-radius:24px;background:rgba(255,248,234,.85);color:var(--torii-deep);font:12.5px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;position:relative;z-index:2}
   .up{display:flex;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;border-radius:50%;border:0;background:var(--torii);color:#fff8ee;font-size:20px;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(156,46,29,.4);opacity:0;pointer-events:none;transition:opacity .3s}
   .up.on{opacity:1;pointer-events:auto}
+  /* spazio per il pulsante "torna su": non deve coprire l'ultima riga del piè di pagina */
+  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 <button class="up" id="up" type="button" aria-label="Torna in alto">↑</button>
