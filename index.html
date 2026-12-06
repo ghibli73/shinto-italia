@@ -1145,8 +1145,14 @@ footer a{ color:var(--sakura); text-decoration:none; }
 
 /* ============ YOKAI: nuova sezione con effetto neon ============ */
 .yokai-new{position:relative;overflow:hidden;padding:110px 20px;text-align:center;color:#f3e9d2;
-  background:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),url(media/Yokai.png) center 25%/cover;
+  background:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)) center 25%/cover #0e0a1c;
   border-bottom:3px solid #6fdcff;box-shadow:0 6px 40px rgba(111,220,255,.45)}
+/* lo sfondo illustrato arriva solo quando la sezione si avvicina (classe aggiunta da uno script in fondo alla pagina):
+   prima si scaricavano 2,6 MB di PNG all'apertura della home. WebP dove supportato, PNG come ricaduta. */
+.yokai-new.sfondo-on{
+  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),url(media/Yokai.png);
+  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),image-set(url(media/Yokai.webp) type("image/webp"),url(media/Yokai.png) type("image/png"));
+}
 .yokai-new::before,.yokai-new::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;
   background:radial-gradient(circle,#d8f8ff,#6fdcff 45%,transparent 70%);box-shadow:0 0 28px 12px rgba(111,220,255,.55);animation:ykfloat 9s ease-in-out infinite}
 .yokai-new::before{left:12%;bottom:12%}.yokai-new::after{right:14%;bottom:22%;animation-delay:-4s}
@@ -2544,6 +2550,20 @@ nav .nav-links a.nav-social svg{ width:16px; height:16px; }
     }, 3000);
   };
   window.addEventListener('resize', function(){ if(attiva) dimensiona(); });
+})();
+</script>
+
+<script>
+/* ---------- Sfondo della sezione Yōkai caricato solo quando serve ---------- */
+(function(){
+  var sez = document.getElementById('yokai');
+  if(!sez) return;
+  function accendi(){ sez.classList.add('sfondo-on'); }
+  if(!('IntersectionObserver' in window)){ accendi(); return; }
+  var oss = new IntersectionObserver(function(voci){
+    if(voci.some(function(v){ return v.isIntersecting; })){ accendi(); oss.disconnect(); }
+  }, { rootMargin:'800px 0px' });
+  oss.observe(sez);
 })();
 </script>
 
