@@ -138,6 +138,25 @@
           "nota": "ramo fix/testi-dicembre, autorizzazione del proprietario a una PR di correzioni; fonti: verbali social-dicembre (settimana1, settimana1-bis, settimane2-3, settimana2, settimana3), tabella incoerenze di piano.md, verbali hatsumode e hatsumode-pacchetto; Kanda Matsuri non verificato (sito ufficiale bloccato dal proxy)"
         }
       ]
+    },
+    {
+      "slug": "viaggio-pratico",
+      "titolo": "Viaggio pratico: galateo, stagioni e feste, informazioni pratiche 2026, controllo dei 20 itinerari",
+      "tipo": "aggiornamento",
+      "stato": "Da verificare",
+      "responsabile": "verifica",
+      "file": [
+        "redazione/dossier/viaggio-pratico.md"
+      ],
+      "pagina": "viaggio.html",
+      "uscita_prevista": null,
+      "storico": [
+        {
+          "data": "2026-12-07",
+          "stato": "Da verificare",
+          "nota": "dossier consegnato da ricerca: 37 fonti (A 33, B 3, C 1; 28 nuove in fonti.json); errori negli itinerari E1-E6, da qualificare Q1-Q14, Hepburn H1-H15; itinerari letti dalla versione pubblicata su main (riga TOURS non leggibile in locale); 17 punti aperti; prezzi JR Pass e regole d'ingresso da riverificare prima della pubblicazione"
+        }
+      ]
     }
   ]
 }
