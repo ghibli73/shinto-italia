@@ -541,6 +541,46 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-07",
       "uso": "Pagina sostieni.html, sezione \"Un contributo volontario\". Se cambia il link PayPal va rigenerato."
+    },
+    {
+      "file": "media/og-viaggio.png",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice (SVG renderizzato con Playwright, quantizzato a 256 colori): coste ricavate dai tracciati già presenti in viaggio.html e arrotondate, numeri degli itinerari, fila di torii e cedri; nessuna immagine esterna",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "og:image di viaggio.html, 1200×630, 148 KB."
+    },
+    {
+      "file": "viaggio.html#mappa (SVG inline)",
+      "tipo": "illustrazione",
+      "origine": "mappa del Giappone non in scala disegnata con codice: coste dai tracciati già nella pagina, arrotondate a runtime (Chaikin); motivo seigaiha; fila di torii e cedri sul bordo dell'hero",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Hero di viaggio.html, minimappe delle schede e della modale."
+    },
+    {
+      "file": "viaggio.html#elenco (SVG generati in JS)",
+      "tipo": "illustrazione",
+      "origine": "20 scene delle schede itinerario composte con codice da pochi elementi (torii, sala, shimenawa, cedri, cascata, mare, monti, lanterne, figura di spalle senza volto) su 4 cieli stagionali; scene generiche, non luoghi reali",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Testate delle schede itinerario, con l'etichetta Illustrazione."
+    },
+    {
+      "file": "viaggio.html#visita (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "infografica disegnata con codice e animata con GSAP: torii, tōrō, temizuya, sala, cassetta delle offerte, figura di profilo senza volto; nessun simbolo buddhista; non rappresenta un santuario reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Sezione Come si visita un santuario di viaggio.html."
+    },
+    {
+      "file": "viaggio.html (simboli i-yen, i-aereo, i-auto, i-passo, i-piedi, i-cassetta, i-cal, i-orologio, i-monete, i-passaporto)",
+      "tipo": "illustrazione",
+      "origine": "icone SVG disegnate con codice nello stile degli sticker già presenti",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Schede itinerario e consigli Prima di partire."
     }
   ]
 }
