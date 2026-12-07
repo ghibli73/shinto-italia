@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rituali — Shinto in Italia</title>
-<meta name="description" content="Purificazione, offerte, norito, matsuri e riti di passaggio dello Shinto, con calendario delle feste, foto e video.">
+<meta name="description" content="Purificazione, offerte, norito, matsuri e riti di passaggio dello Shinto, con calendario delle feste e video.">
 <link rel="canonical" href="https://shintoinitalia.it/rituali.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shinto in Italia">
 <meta property="og:title" content="Rituali — Shinto in Italia">
-<meta property="og:description" content="Purificazione, offerte, norito, matsuri e riti di passaggio dello Shinto, con calendario delle feste, foto e video.">
+<meta property="og:description" content="Purificazione, offerte, norito, matsuri e riti di passaggio dello Shinto, con calendario delle feste e video.">
 <meta property="og:url" content="https://shintoinitalia.it/rituali.html">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="https://shintoinitalia.it/media/og-hatsumode.png">
+<meta property="og:image" content="https://shintoinitalia.it/media/og-rituali.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hatsumōde: santuario o tempio? Illustrazione di Shinto in Italia">
+<meta property="og:image:alt" content="Rituali: un santuario disegnato con il chinowa di Nagoshi no Harae. Illustrazione di Shinto in Italia">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shinto in Italia", "item": "https://shintoinitalia.it/"}, {"@type": "ListItem", "position": 2, "name": "Rituali", "item": "https://shintoinitalia.it/rituali.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hatsumōde, la prima visita dell'anno", "description": "La prima visita dell'anno a un santuario shintoista o a un tempio buddhista in Giappone: origini, come si prega, omikuji, omamori, hamaya ed ema.", "inLanguage": "it", "datePublished": "2026-12-28", "author": {"@type": "Organization", "name": "Shinto in Italia", "url": "https://shintoinitalia.it/"}, "publisher": {"@type": "Organization", "name": "Shinto in Italia", "url": "https://shintoinitalia.it/"}, "url": "https://shintoinitalia.it/rituali.html#hatsumode", "about": {"@type": "Thing", "name": "Hatsumōde"}}</script>
@@ -150,55 +150,13 @@ nav .brand{
   background:linear-gradient(140deg,#efe0bd,#e3d0a6);
   position:relative;
 }
-.figure .ph{
-  width:100%; aspect-ratio:16/10;
-  background-size:cover; background-position:center;
-  background-color:#e6d5ae;
-  display:flex; align-items:center; justify-content:center;
-  transition:transform .8s var(--ease);
-}
-.figure:hover .ph{ transform:scale(1.03); }
-.figure .ph::after{
-  content:attr(data-fallback);
-  font-family:'Shippori Mincho B1', serif; font-size:70px;
-  color:var(--torii); opacity:.22;
-}
-.figure .ph.has-img::after{ content:""; }
+.figure .vignetta{ width:100%; height:auto; display:block; aspect-ratio:16/10; }
 .figure figcaption{
   padding:11px 14px; font-size:12px; color:var(--sumi-soft);
   background:var(--paper); border-top:1px solid var(--paper-line);
   font-family:'JetBrains Mono', monospace; line-height:1.5;
 }
 
-/* video card (click-to-load, no autoplay) */
-.vid{
-  border:1px solid var(--paper-line); border-radius:8px; overflow:hidden;
-  background:var(--paper); box-shadow:var(--shadow);
-}
-.vid .frame{
-  position:relative; width:100%; aspect-ratio:16/9;
-  background:#1c1a17 center/cover no-repeat; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-}
-.vid .frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-.vid .play{
-  width:64px; height:64px; border-radius:50%;
-  background:rgba(200,64,42,.92); position:relative; z-index:2;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 8px 26px rgba(0,0,0,.45);
-  transition:transform .3s var(--ease), background .3s var(--ease);
-}
-.vid .frame:hover .play{ transform:scale(1.1); background:var(--torii-deep); }
-.vid .play::after{
-  content:""; border-style:solid; border-width:11px 0 11px 18px;
-  border-color:transparent transparent transparent #fff8ee; margin-left:4px;
-}
-.vid .vmeta{ padding:13px 15px; border-top:1px solid var(--paper-line); }
-.vid .vmeta b{ font-family:'Shippori Mincho B1', serif; font-size:14.5px; display:block; color:var(--sumi); }
-.vid .vmeta span{
-  font-family:'JetBrains Mono', monospace; font-size:11px;
-  color:var(--sumi-soft); display:block; margin-top:5px; line-height:1.5;
-}
 .vid-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
 
 /* ---------- Cards ---------- */
@@ -358,8 +316,7 @@ footer a:hover{ text-decoration:underline; }
 .pager b{ display:block; font-family:'Shippori Mincho B1', serif; font-size:16px; margin-top:5px; }
 .pager .nx{ text-align:right; }
 
-.reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.in{ opacity:1; transform:translateY(0); }
+/* .reveal: nessuno stato nascosto nel CSS. La comparsa la fa GSAP (gsap.from) solo se JS è attivo e senza 'meno movimento'. */
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition-duration:.01ms !important; }
 }
@@ -451,12 +408,103 @@ footer a:hover{ text-decoration:underline; }
 h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 .brand .nin{ font-size:.58em; vertical-align:.08em; }
 
-.vid-cerca{
-  display:block; margin-top:7px;
-  font-family:'JetBrains Mono',monospace; font-size:10.5px;
-  color:var(--torii-deep); text-decoration:none; opacity:.75;
+/* ================= HERO: l'anno dei riti ================= */
+.rhero{ position:relative; overflow:hidden; color:var(--paper);
+  background:radial-gradient(120% 80% at 75% 35%, var(--night-2) 0%, var(--night-2) 40%, var(--night) 100%); }
+.rhero::after{ content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 72% 40%, rgba(217,189,126,.10), transparent 55%); }
+.rh-in{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:56px 28px 64px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); grid-template-areas:"testo palco" "comandi palco"; column-gap:40px; align-items:center; }
+.rh-testo{ grid-area:testo; align-self:end; }
+.rh-comandi{ grid-area:comandi; align-self:start; }
+.rh-palco{ grid-area:palco; position:relative; }
+.rhero .eyebrow{ color:var(--gold-soft); } .rhero .eyebrow::before{ background:var(--gold-soft); }
+.rhero h1{ font-size:clamp(34px,4.8vw,58px); margin-top:16px; letter-spacing:-.01em; }
+.rhero h1 em{ font-style:normal; color:var(--gold); display:block; }
+.rhero .lead{ margin-top:18px; max-width:470px; line-height:1.75; font-size:16px; color:#e4dccb; }
+.rh-stats{ display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+.rh-stats div{ border:1px solid rgba(217,189,126,.35); background:rgba(255,248,234,.05); border-radius:12px; padding:10px 16px; min-width:96px; text-align:center; }
+.rh-stats b{ display:block; font-family:'Shippori Mincho B1',serif; font-size:28px; color:var(--gold-soft); line-height:1.1; }
+.rh-stats span{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#cfc6b4; }
+.rh-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+.rh-btn{ font:13px 'JetBrains Mono',monospace; letter-spacing:.04em; text-decoration:none; padding:13px 22px; border-radius:6px; display:inline-flex; align-items:center; min-height:44px; }
+.rh-btn-p{ background:var(--torii); color:var(--paper); box-shadow:0 10px 30px rgba(200,64,42,.35); }
+.rh-btn-s{ border:1px solid rgba(255,248,234,.5); color:var(--paper); }
+.palco-svg{ width:100%; height:auto; display:block; border-radius:22px; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+.rh-did{ position:relative; margin:-30px 18px 0 auto; max-width:440px; background:var(--paper); color:var(--sumi); border-radius:14px;
+  padding:14px 18px 15px 20px; border-left:5px solid var(--torii); box-shadow:0 18px 40px rgba(0,0,0,.35); }
+.rh-did small{ font:11px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--oro-testo); }
+.rh-did b{ display:block; font:700 19px/1.25 'Shippori Mincho B1',serif; margin:4px 0 5px; }
+.rh-did p{ font-size:13.5px; line-height:1.55; color:var(--sumi-soft); }
+.rh-did a{ font:11.5px 'JetBrains Mono',monospace; color:var(--torii-deep); display:inline-block; margin-top:6px; }
+.rh-barra{ display:flex; align-items:center; gap:10px; margin-top:14px; }
+.rh-pausa{ white-space:nowrap; font:12px 'JetBrains Mono',monospace; color:var(--paper); background:transparent; border:1px solid rgba(255,248,234,.35); border-radius:22px; min-height:36px; padding:0 14px; cursor:pointer; }
+.rh-pausa:focus-visible{ outline:2px solid var(--gold-soft); outline-offset:2px; }
+.mesi{ flex:1; display:grid; grid-template-columns:repeat(12,1fr); gap:3px; list-style:none; }
+.mesi li{ position:relative; text-align:center; font:10px 'JetBrains Mono',monospace; letter-spacing:.06em; color:#a99f8d; padding-top:14px; }
+.mesi li::before{ content:""; position:absolute; left:0; right:0; top:0; height:6px; border-radius:3px; background:rgba(255,248,234,.12); }
+.mesi li i{ position:absolute; top:-1px; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:var(--gold-soft); }
+.mesi li i + i{ margin-left:3px; } .mesi li i + i + i{ margin-left:10px; }
+.mesi button{ all:unset; cursor:pointer; position:absolute; inset:-8px 0 -6px; border-radius:4px; }
+.mesi button:focus-visible{ outline:2px solid var(--gold-soft); }
+.mesi li.on{ color:var(--paper); } .mesi li.on::before{ background:var(--torii); }
+.rh-nota{ margin-top:10px; font:10.5px/1.5 'JetBrains Mono',monospace; color:#a99f8d; }
+@media (max-width:860px){
+  .rh-in{ grid-template-columns:1fr; grid-template-areas:"testo" "palco" "comandi"; padding:34px 18px 44px; row-gap:24px; }
+  .rh-did{ max-width:none; margin:-10px 10px 0; }
+  .rh-barra{ flex-wrap:wrap; } .mesi{ flex-basis:100%; order:-1; margin-bottom:6px; }
+  .rhero .lead{ font-size:15px; }
+  .rh-stats div{ min-width:0; flex:1; padding:8px 6px; } .rh-stats b{ font-size:23px; } .rh-stats span{ font-size:9.5px; letter-spacing:.06em; }
+  .rh-btn{ flex:1; justify-content:center; padding:12px 10px; font-size:12px; }
 }
-.vid-cerca:hover{ opacity:1; text-decoration:underline; }
+
+/* ================= Video a richiesta ================= */
+.yt{ border:1px solid var(--paper-line); border-radius:10px; overflow:hidden; background:var(--paper); box-shadow:var(--shadow); text-align:left; }
+.yt-schermo{ position:relative; aspect-ratio:16/9; background:var(--night); }
+.yt-schermo iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.yt-anteprima{ position:absolute; inset:0; width:100%; border:0; cursor:pointer; color:var(--paper); text-align:left; font:inherit;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding:16px 18px;
+  background:
+    radial-gradient(circle at 100% 150%, transparent 22px, rgba(217,189,126,.14) 23px, rgba(217,189,126,.14) 24px, transparent 25px) 0 0/48px 24px,
+    radial-gradient(circle at 0 150%, transparent 22px, rgba(217,189,126,.14) 23px, rgba(217,189,126,.14) 24px, transparent 25px) 0 0/48px 24px,
+    radial-gradient(120% 90% at 80% 20%, var(--night-2), var(--night)); }
+.yt-anteprima:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:-3px; }
+.yt-etich{ position:absolute; top:12px; left:16px; font:10.5px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-soft); }
+.yt-tit{ font:700 17px/1.25 'Shippori Mincho B1',serif; max-width:78%; }
+.yt-ja{ font-size:12px; color:#cfc6b4; max-width:78%; }
+.yt-can{ font:10.5px 'JetBrains Mono',monospace; color:#cfc6b4; }
+.yt-play{ position:absolute; top:50%; left:50%; width:62px; height:62px; margin:-46px 0 0 -31px; border-radius:50%; background:rgba(200,64,42,.94); box-shadow:0 8px 26px rgba(0,0,0,.45); transition:transform .3s var(--ease); }
+.yt-play::after{ content:""; position:absolute; left:25px; top:20px; border-style:solid; border-width:11px 0 11px 18px; border-color:transparent transparent transparent var(--paper); }
+.yt-anteprima:hover .yt-play, .yt-anteprima:focus-visible .yt-play{ transform:scale(1.08); }
+.yt-torii{ position:absolute; right:16px; bottom:14px; width:58px; height:auto; opacity:.8; }
+.yt figcaption{ padding:13px 15px; border-top:1px solid var(--paper-line); }
+.yt figcaption b{ font-family:'Shippori Mincho B1',serif; font-size:15px; display:block; color:var(--sumi); }
+.yt .canale{ display:block; margin-top:3px; font:11px 'JetBrains Mono',monospace; color:var(--matcha); }
+.yt .perche{ margin-top:7px; font-size:13.5px; line-height:1.55; color:var(--sumi-soft); }
+.yt .priv{ display:block; margin-top:8px; font:10.5px/1.5 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.yt .priv a{ color:var(--torii-deep); }
+.yt-sez{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+
+/* ================= Calendario: fascia dell'anno ================= */
+.anno{ margin:0 auto 28px; max-width:1000px; }
+.anno-scorri{ overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:12px 2px 8px; }
+.anno-griglia{ display:grid; grid-template-columns:repeat(12,minmax(64px,1fr)); gap:4px; }
+.am{ scroll-snap-align:start; position:relative; display:flex; flex-direction:column; gap:6px; min-height:96px; padding:8px 6px 7px;
+  background:var(--paper); border:1px solid var(--paper-line); border-radius:8px; cursor:pointer; font:inherit; color:var(--sumi); text-align:left; }
+.am:hover{ border-color:rgba(200,64,42,.45); }
+.am:focus-visible{ outline:2px solid var(--torii); outline-offset:2px; }
+.am[aria-pressed="true"]{ background:var(--sumi); color:var(--paper); border-color:var(--sumi); }
+.am-n{ font:11px 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+.am-segni{ position:relative; height:48px; border-bottom:1px dashed var(--paper-line); }
+.seg{ position:absolute; height:8px; min-width:8px; border-radius:4px; }
+.t-purificazione{ background:var(--matcha); } .t-matsuri{ background:var(--torii); } .t-vita{ background:var(--sakura); } .t-capodanno{ background:var(--gold); }
+.am-c{ font:10px 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.am[aria-pressed="true"] .am-c{ color:#e4dccb; }
+.am.oggi::after{ content:"oggi"; position:absolute; top:-9px; right:6px; font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; background:var(--torii); color:var(--paper); border-radius:8px; padding:1px 6px; }
+.anno-leg{ display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center; list-style:none; margin-top:10px; font:11px 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.anno-leg i{ display:inline-block; width:14px; height:8px; border-radius:4px; margin-right:6px; vertical-align:middle; }
+.fest[data-tipo]{ border-left-width:4px; }
+.fest[data-tipo="purificazione"]{ border-left-color:var(--matcha); } .fest[data-tipo="matsuri"]{ border-left-color:var(--torii); }
+.fest[data-tipo="vita"]{ border-left-color:var(--sakura); } .fest[data-tipo="capodanno"]{ border-left-color:var(--gold); }
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -590,6 +638,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 }
 @media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Salta al contenuto</a>
@@ -618,12 +667,47 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </nav>
 <main id="contenuto">
 
-<section class="phero" data-mon="祭">
-  <div class="phero-inner">
-    <span class="eyebrow">Sentiero 05 · Rituali</span>
-    <h1>I gesti che tengono aperto il canale</h1>
-    <p>Lo Shinto è una religione di pratiche più che di dottrine: non chiede di credere qualcosa, chiede di fare qualcosa. Purificarsi, offrire, pronunciare, festeggiare, accompagnare i passaggi della vita.</p>
-      <div class="hero-stats"><span><b>6</b> sezioni di riti</span><span><b>14</b> feste in calendario</span><span><b>927</b> anno dell'Engishiki</span></div>
+<section class="rhero" aria-labelledby="rh-tit">
+  <div class="rh-in">
+    <div class="rh-testo">
+      <span class="eyebrow">Sentiero 05 · Rituali</span>
+      <h1 id="rh-tit">I gesti che tengono <em>aperto il canale</em></h1>
+      <p class="lead">Si dice spesso che lo Shinto sia una religione di pratiche più che di dottrine, in cui conta più il fare che il credere. Purificarsi, offrire, pronunciare, festeggiare, accompagnare i passaggi della vita.</p>
+    </div>
+    <div class="rh-palco">
+      <svg class="palco-svg" id="palco" viewBox="0 0 640 560" role="img" aria-labelledby="pa-t pa-d">
+        <title id="pa-t">Un santuario nell'anno dei riti</title>
+        <desc id="pa-d">Illustrazione animata disegnata con codice, non rappresenta un santuario reale. Lo stesso santuario cambia stagione: Hatsumōde a gennaio, Aoi Matsuri a maggio, Nagoshi no Harae con il chinowa a giugno, Shichi-Go-San a novembre, Ōharae a dicembre.</desc>
+        <defs>
+          <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98c" stop-opacity=".9"></stop><stop offset="1" stop-color="#ffd98c" stop-opacity="0"></stop></radialGradient>
+          <linearGradient id="cielo0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171225"></stop><stop offset=".75" stop-color="#2e2a55"></stop><stop offset="1" stop-color="#5a4a78"></stop></linearGradient>
+          <linearGradient id="cielo1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b34"></stop><stop offset=".6" stop-color="#5c6e4a"></stop><stop offset="1" stop-color="#d9bd7e"></stop></linearGradient>
+          <linearGradient id="cielo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b34"></stop><stop offset=".55" stop-color="#9c2e1d"></stop><stop offset="1" stop-color="#bb9138"></stop></linearGradient>
+          <linearGradient id="cielo3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171225"></stop><stop offset=".6" stop-color="#7a3a2a"></stop><stop offset="1" stop-color="#d9bd7e"></stop></linearGradient>
+          <linearGradient id="cielo4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0c1a"></stop><stop offset=".7" stop-color="#241b34"></stop><stop offset="1" stop-color="#3b3060"></stop></linearGradient>
+          <linearGradient id="suolo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9aa8a"></stop><stop offset="1" stop-color="#e9dcc0"></stop></linearGradient>
+          <clipPath id="clipPalco"><rect width="640" height="560" rx="22"></rect></clipPath>
+        </defs>
+        <g clip-path="url(#clipPalco)">
+          <g id="cieli"><rect class="cielo" data-i="0" width="640" height="560" fill="url(#cielo0)" opacity="1"></rect><rect class="cielo" data-i="1" width="640" height="560" fill="url(#cielo1)" opacity="0"></rect><rect class="cielo" data-i="2" width="640" height="560" fill="url(#cielo2)" opacity="0"></rect><rect class="cielo" data-i="3" width="640" height="560" fill="url(#cielo3)" opacity="0"></rect><rect class="cielo" data-i="4" width="640" height="560" fill="url(#cielo4)" opacity="0"></rect></g><g id="astri"><circle id="luna" cx="520" cy="96" r="30" fill="#fff8ea" opacity=".9"></circle><circle cx="520" cy="96" r="70" fill="url(#gGlow)" opacity=".35"></circle></g><g id="fondo"><path d="M0 370 Q120 290 230 340 T470 320 T640 340 L640 440 L0 440 Z" fill="#1b1530" opacity=".8"></path><rect x="25" y="423.2" width="9.9" height="24.8" fill="#0c0a18"></rect><path d="M-13.4 429.4 Q30 355 73.4 429.4 Q30 417 -13.4 429.4 Z" fill="#141026"></path><path d="M-6 395.3 Q30 320.9 66 395.3 Q30 382.9 -6 395.3 Z" fill="#141026"></path><path d="M1.5 361.2 Q30 286.8 58.5 361.2 Q30 348.8 1.5 361.2 Z" fill="#141026"></path><path d="M8.9 327.1 Q30 252.7 51.1 327.1 Q30 314.7 8.9 327.1 Z" fill="#141026"></path><rect x="89.6" y="428.8" width="10.9" height="27.2" fill="#0c0a18"></rect><path d="M47.4 435.6 Q95 354 142.6 435.6 Q95 422 47.4 435.6 Z" fill="#141026"></path><path d="M55.6 398.2 Q95 316.6 134.4 398.2 Q95 384.6 55.6 398.2 Z" fill="#141026"></path><path d="M63.7 360.8 Q95 279.2 126.3 360.8 Q95 347.2 63.7 360.8 Z" fill="#141026"></path><path d="M71.9 323.4 Q95 241.8 118.1 323.4 Q95 309.8 71.9 323.4 Z" fill="#141026"></path><rect x="154.1" y="418.4" width="11.8" height="29.6" fill="#0c0a18"></rect><path d="M108.2 425.8 Q160 337 211.8 425.8 Q160 411 108.2 425.8 Z" fill="#141026"></path><path d="M117.1 385.1 Q160 296.3 202.9 385.1 Q160 370.3 117.1 385.1 Z" fill="#141026"></path><path d="M126 344.4 Q160 255.6 194 344.4 Q160 329.6 126 344.4 Z" fill="#141026"></path><path d="M134.8 303.7 Q160 214.9 185.2 303.7 Q160 288.9 134.8 303.7 Z" fill="#141026"></path><rect x="475" y="431.2" width="9.9" height="24.8" fill="#0c0a18"></rect><path d="M436.6 437.4 Q480 363 523.4 437.4 Q480 425 436.6 437.4 Z" fill="#141026"></path><path d="M444 403.3 Q480 328.9 516 403.3 Q480 390.9 444 403.3 Z" fill="#141026"></path><path d="M451.5 369.2 Q480 294.8 508.5 369.2 Q480 356.8 451.5 369.2 Z" fill="#141026"></path><path d="M458.9 335.1 Q480 260.7 501.1 335.1 Q480 322.7 458.9 335.1 Z" fill="#141026"></path><rect x="539.6" y="420.8" width="10.9" height="27.2" fill="#0c0a18"></rect><path d="M497.4 427.6 Q545 346 592.6 427.6 Q545 414 497.4 427.6 Z" fill="#141026"></path><path d="M505.6 390.2 Q545 308.6 584.4 390.2 Q545 376.6 505.6 390.2 Z" fill="#141026"></path><path d="M513.7 352.8 Q545 271.2 576.3 352.8 Q545 339.2 513.7 352.8 Z" fill="#141026"></path><path d="M521.9 315.4 Q545 233.8 568.1 315.4 Q545 301.8 521.9 315.4 Z" fill="#141026"></path><rect x="604.1" y="426.4" width="11.8" height="29.6" fill="#0c0a18"></rect><path d="M558.2 433.8 Q610 345 661.8 433.8 Q610 419 558.2 433.8 Z" fill="#141026"></path><path d="M567.1 393.1 Q610 304.3 652.9 393.1 Q610 378.3 567.1 393.1 Z" fill="#141026"></path><path d="M576 352.4 Q610 263.6 644 352.4 Q610 337.6 576 352.4 Z" fill="#141026"></path><path d="M584.8 311.7 Q610 222.9 635.2 311.7 Q610 296.9 584.8 311.7 Z" fill="#141026"></path></g><g id="sala"><g transform="translate(320 442) scale(0.42)"><g transform="translate(-540 -1110)"><ellipse cx="540" cy="1000" rx="320" ry="160" fill="url(#gGlow)" opacity=".6"></ellipse><rect x="330" y="1060" width="420" height="50" rx="8" fill="#4b5670"></rect><rect x="370" y="960" width="340" height="105" fill="#6e3420"></rect><rect x="400" y="985" width="80" height="76" rx="4" fill="#ffcf73"></rect><rect x="500" y="985" width="80" height="76" rx="4" fill="#ffd98c"></rect><rect x="600" y="985" width="80" height="76" rx="4" fill="#ffcf73"></rect><rect x="372" y="960" width="16" height="105" fill="#c8402a"></rect><rect x="692" y="960" width="16" height="105" fill="#c8402a"></rect><rect x="482" y="960" width="14" height="105" fill="#c8402a"></rect><rect x="584" y="960" width="14" height="105" fill="#c8402a"></rect><path d="M290 968 Q330 946 360 944 L720 944 Q750 946 790 968 Q760 958 720 958 L360 958 Q320 958 290 968 Z" fill="#241d2c"></path><path d="M330 950 Q420 900 470 860 L610 860 Q660 900 750 950 Z" fill="#2c2433"></path><path d="M455 862 L625 862" stroke="#bb9138" stroke-width="8" stroke-linecap="round"></path><path d="M380 978 Q540 1010 700 978" stroke="#d8b66a" stroke-width="13" fill="none" stroke-linecap="round"></path><path d="M430 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"></path><path d="M490 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"></path><path d="M590 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"></path><path d="M650 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"></path></g></g></g><g id="terra"><path d="M0 430 L640 430 L640 560 L0 560 Z" fill="url(#suolo)"></path><path d="M262 430 L378 430 L450 560 L190 560 Z" fill="#f3e9d2" opacity=".55"></path><rect id="neve" x="0" y="430" width="640" height="130" fill="#fff8ea" opacity="0"></rect><rect id="ombra" x="0" y="430" width="640" height="130" fill="#171225" opacity=".22"></rect></g>
+          <g id="scene"><g class="sc" data-i="0"><g transform="translate(196 392) scale(0.3)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"></ellipse><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"></ellipse><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"></rect><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"></rect></g><g transform="translate(444 392) scale(0.3)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"></ellipse><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"></ellipse><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"></rect><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"></rect></g><g id="fila"><ellipse cx="290" cy="492" rx="8.8" ry="2.1" fill="#000" opacity=".22"></ellipse><rect x="284.8" y="480.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"></rect><rect x="291.3" y="480.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"></rect><path d="M282.2 456.1 Q290 453 297.8 456.1 L301.4 481.6 Q290 484.2 278.6 481.6 Z" fill="#3b4a6b"></path><rect x="283.2" y="454" width="13.5" height="4.2" rx="2.1" fill="#c8402a"></rect><circle cx="290" cy="449.1" r="6.2" fill="#201a14"></circle><ellipse cx="345" cy="502" rx="9.2" ry="2.2" fill="#000" opacity=".22"></ellipse><rect x="339.6" y="490.1" width="4.1" height="11.9" rx="1.6" fill="#201a14"></rect><rect x="346.4" y="490.1" width="4.1" height="11.9" rx="1.6" fill="#201a14"></rect><path d="M336.9 464.7 Q345 461.5 353.1 464.7 L356.9 491.2 Q345 493.9 333.1 491.2 Z" fill="#6e3420"></path><rect x="338" y="462.6" width="14" height="4.3" rx="2.2" fill="#d9bd7e"></rect><circle cx="345" cy="457.5" r="6.5" fill="#201a14"></circle><ellipse cx="305" cy="526" rx="10.2" ry="2.4" fill="#000" opacity=".22"></ellipse><rect x="299" y="512.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><rect x="306.5" y="512.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><path d="M296 484.6 Q305 481 314 484.6 L318.2 514 Q305 517 291.8 514 Z" fill="#5c6e4a"></path><rect x="297.2" y="482.2" width="15.6" height="4.8" rx="2.4" fill="#fff8ea"></rect><circle cx="305" cy="476.5" r="7.2" fill="#201a14"></circle><ellipse cx="356" cy="548" rx="10.9" ry="2.6" fill="#000" opacity=".22"></ellipse><rect x="349.6" y="533.9" width="4.8" height="14.1" rx="1.9" fill="#201a14"></rect><rect x="357.6" y="533.9" width="4.8" height="14.1" rx="1.9" fill="#201a14"></rect><path d="M346.4 503.8 Q356 500 365.6 503.8 L370.1 535.2 Q356 538.4 341.9 535.2 Z" fill="#241b34"></path><rect x="347.7" y="501.3" width="16.6" height="5.1" rx="2.6" fill="#c8402a"></rect><circle cx="356" cy="495.2" r="7.7" fill="#201a14"></circle></g></g><g class="sc" data-i="1" opacity="0"><g id="foglie"><g class="fx" transform="translate(40 440) rotate(0) scale(0.8)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(83 477) rotate(25) scale(1)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(126 514) rotate(50) scale(1.2000000000000002)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(169 441) rotate(75) scale(0.8)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(212 478) rotate(100) scale(1)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(255 515) rotate(125) scale(1.2000000000000002)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(298 442) rotate(150) scale(0.8)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(341 479) rotate(175) scale(1)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(384 516) rotate(200) scale(1.2000000000000002)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(427 443) rotate(225) scale(0.8)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(470 480) rotate(250) scale(1)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(513 517) rotate(275) scale(1.2000000000000002)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(556 444) rotate(300) scale(0.8)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#7d8a4f"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g><g class="fx" transform="translate(599 481) rotate(325) scale(1)"><path d="M0 16 C-22 2 -18 -16 -6 -14 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -14 C18 -16 22 2 0 16 Z" fill="#5c6e4a"></path><path d="M0 -7 L0 16" stroke="#3f4d33" stroke-width="1.2"></path></g></g><ellipse cx="296" cy="530" rx="10.2" ry="2.4" fill="#000" opacity=".22"></ellipse><rect x="290" y="516.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><rect x="297.5" y="516.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><path d="M287 488.6 Q296 485 305 488.6 L309.2 518 Q296 521 282.8 518 Z" fill="#fff8ea"></path><rect x="288.2" y="486.2" width="15.6" height="4.8" rx="2.4" fill="#5c6e4a"></rect><circle cx="296" cy="480.5" r="7.2" fill="#201a14"></circle><ellipse cx="346" cy="540" rx="10.2" ry="2.4" fill="#000" opacity=".22"></ellipse><rect x="340" y="526.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><rect x="347.5" y="526.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><path d="M337 498.6 Q346 495 355 498.6 L359.2 528 Q346 531 332.8 528 Z" fill="#c8402a"></path><rect x="338.2" y="496.2" width="15.6" height="4.8" rx="2.4" fill="#d9bd7e"></rect><circle cx="346" cy="490.5" r="7.2" fill="#201a14"></circle></g><g class="sc" data-i="2" opacity="0"><ellipse class="cw-anello" cx="320" cy="466" rx="54" ry="70" fill="none" stroke="#8f9a55" stroke-width="16"></ellipse><ellipse cx="320" cy="466" rx="54" ry="70" fill="none" stroke="#a7ad6a" stroke-width="4" stroke-dasharray="3 9" class="cw-trama"></ellipse><rect x="262" y="466" width="8" height="88" fill="#6e5a3a"></rect><rect x="370" y="466" width="8" height="88" fill="#6e5a3a"></rect><g id="passante"><ellipse cx="320" cy="536" rx="8.8" ry="2.1" fill="#000" opacity=".22"></ellipse><rect x="314.8" y="524.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"></rect><rect x="321.3" y="524.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"></rect><path d="M312.2 500.1 Q320 497 327.8 500.1 L331.4 525.6 Q320 528.2 308.6 525.6 Z" fill="#3b4a6b"></path><rect x="313.2" y="498" width="13.5" height="4.2" rx="2.1" fill="#d9bd7e"></rect><circle cx="320" cy="493.1" r="6.2" fill="#201a14"></circle></g></g><g class="sc" data-i="3" opacity="0"><g id="aceri"><g class="fx" transform="translate(20 -20) rotate(0) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g><g class="fx" transform="translate(60 -73) rotate(31) scale(0.8999999999999999)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(100 -126) rotate(62) scale(1.1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(140 -179) rotate(93) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g><g class="fx" transform="translate(180 -232) rotate(124) scale(0.8999999999999999)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(220 -285) rotate(155) scale(1.1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(260 -338) rotate(186) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g><g class="fx" transform="translate(300 -71) rotate(217) scale(0.8999999999999999)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(340 -124) rotate(248) scale(1.1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(380 -177) rotate(279) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g><g class="fx" transform="translate(420 -230) rotate(310) scale(0.8999999999999999)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(460 -283) rotate(341) scale(1.1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(500 -336) rotate(372) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g><g class="fx" transform="translate(540 -69) rotate(403) scale(0.8999999999999999)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(580 -122) rotate(434) scale(1.1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"></path></g><g class="fx" transform="translate(620 -175) rotate(465) scale(0.7)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"></path></g></g><g id="coppia"><ellipse cx="300" cy="540" rx="10.2" ry="2.4" fill="#000" opacity=".22"></ellipse><rect x="294" y="526.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><rect x="301.5" y="526.8" width="4.5" height="13.2" rx="1.8" fill="#201a14"></rect><path d="M291 498.6 Q300 495 309 498.6 L313.2 528 Q300 531 286.8 528 Z" fill="#241b34"></path><rect x="292.2" y="496.2" width="15.6" height="4.8" rx="2.4" fill="#d9bd7e"></rect><circle cx="300" cy="490.5" r="7.2" fill="#201a14"></circle><ellipse cx="340" cy="548" rx="6.1" ry="1.4" fill="#000" opacity=".22"></ellipse><rect x="336.4" y="540.1" width="2.7" height="7.9" rx="1.1" fill="#201a14"></rect><rect x="340.9" y="540.1" width="2.7" height="7.9" rx="1.1" fill="#201a14"></rect><path d="M334.6 523.2 Q340 521 345.4 523.2 L347.9 540.8 Q340 542.6 332.1 540.8 Z" fill="#c8402a"></path><rect x="335.3" y="521.7" width="9.4" height="2.9" rx="1.4" fill="#bb9138"></rect><circle cx="340" cy="518.3" r="4.3" fill="#201a14"></circle></g></g><g class="sc" data-i="4" opacity="0"><g id="sacerdote"><g transform="translate(250 520) scale(0.2)"><ellipse cx="0" cy="0" rx="64" ry="10" fill="#000" opacity=".25"></ellipse><path d="M-34 -150 L34 -150 L46 0 L-46 0 Z" fill="#8ea3b8"></path><path d="M-44 -300 Q0 -318 40 -300 L52 -150 Q0 -138 -50 -150 Z" fill="#fff8ea"></path><path d="M-44 -300 L-62 -190 L-30 -186 Z" fill="#e8dfcc"></path><circle cx="4" cy="-334" r="34" fill="#201a14"></circle><path d="M-14 -364 L-6 -414 L22 -410 L24 -360 Z" fill="#201a14"></path><g transform="rotate(30 40 -230)"><g transform="translate(40 -230) scale(1)"><rect x="-4" y="-150" width="8" height="190" rx="4" fill="#c9a26a"></rect><path class="shide" d="M0 -150 Q-26 -120 -36.4 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q-17 -120 -23.8 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q-8 -120 -11.2 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q1 -120 1.4 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q10 -120 14 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q19 -120 26.6 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path><path class="shide" d="M0 -150 Q28 -120 39.2 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"></path></g></g><circle cx="40" cy="-230" r="11" fill="#e9c9a3"></circle></g></g><ellipse cx="330" cy="512" rx="8.5" ry="2" fill="#000" opacity=".22"></ellipse><rect x="325" y="501" width="3.8" height="11" rx="1.5" fill="#201a14"></rect><rect x="331.3" y="501" width="3.8" height="11" rx="1.5" fill="#201a14"></rect><path d="M322.5 477.5 Q330 474.5 337.5 477.5 L341 502 Q330 504.5 319 502 Z" fill="#3b4a6b"></path><rect x="323.5" y="475.5" width="13" height="4" rx="2" fill="#c8402a"></rect><circle cx="330" cy="470.8" r="6" fill="#201a14"></circle><ellipse cx="380" cy="518" rx="8.5" ry="2" fill="#000" opacity=".22"></ellipse><rect x="375" y="507" width="3.8" height="11" rx="1.5" fill="#201a14"></rect><rect x="381.3" y="507" width="3.8" height="11" rx="1.5" fill="#201a14"></rect><path d="M372.5 483.5 Q380 480.5 387.5 483.5 L391 508 Q380 510.5 369 508 Z" fill="#6e3420"></path><rect x="373.5" y="481.5" width="13" height="4" rx="2" fill="#d9bd7e"></rect><circle cx="380" cy="476.8" r="6" fill="#201a14"></circle><ellipse cx="350" cy="546" rx="9.5" ry="2.2" fill="#000" opacity=".22"></ellipse><rect x="344.4" y="533.7" width="4.2" height="12.3" rx="1.7" fill="#201a14"></rect><rect x="351.4" y="533.7" width="4.2" height="12.3" rx="1.7" fill="#201a14"></rect><path d="M341.6 507.4 Q350 504 358.4 507.4 L362.3 534.8 Q350 537.6 337.7 534.8 Z" fill="#5c6e4a"></path><rect x="342.7" y="505.1" width="14.6" height="4.5" rx="2.2" fill="#fff8ea"></rect><circle cx="350" cy="499.8" r="6.7" fill="#201a14"></circle><ellipse cx="404" cy="552" rx="9.5" ry="2.2" fill="#000" opacity=".22"></ellipse><rect x="398.4" y="539.7" width="4.2" height="12.3" rx="1.7" fill="#201a14"></rect><rect x="405.4" y="539.7" width="4.2" height="12.3" rx="1.7" fill="#201a14"></rect><path d="M395.6 513.4 Q404 510 412.4 513.4 L416.3 540.8 Q404 543.6 391.7 540.8 Z" fill="#241b34"></path><rect x="396.7" y="511.1" width="14.6" height="4.5" rx="2.2" fill="#d9bd7e"></rect><circle cx="404" cy="505.8" r="6.7" fill="#201a14"></circle></g></g><g id="davanti"><g transform="translate(320 650) scale(1.22)"><g transform="translate(-540 -1034)"><rect x="372" y="700" width="40" height="330" fill="#c8402a"></rect><rect x="668" y="700" width="40" height="330" fill="#c8402a"></rect><rect x="366" y="1000" width="52" height="34" fill="#201a14"></rect><rect x="662" y="1000" width="52" height="34" fill="#201a14"></rect><rect x="340" y="752" width="400" height="26" fill="#c8402a"></rect><rect x="524" y="700" width="32" height="54" fill="#c8402a"></rect><path d="M300 676 Q400 694 540 692 Q680 694 780 676 L774 704 Q680 718 540 716 Q400 718 306 704 Z" fill="#c8402a"></path><path d="M290 660 Q400 682 540 680 Q680 682 790 660 L786 678 Q680 698 540 696 Q400 698 294 678 Z" fill="#201a14"></path></g></g></g><g id="meteo"></g>
+        </g></svg>
+      <div class="rh-did" id="rh-did">
+        <small id="did-quando">1–3 gennaio · tutto il Giappone</small>
+        <b id="did-tit">Hatsumōde</b>
+        <p id="did-testo">La prima visita dell'anno al santuario o al tempio.</p>
+        <a id="did-link" href="#hatsumode">Leggi il rito →</a>
+      </div>
+    </div>
+    <div class="rh-comandi">
+      <div class="rh-stats"><div><b>6</b><span>riti</span></div><div><b>14</b><span>feste</span></div><div><b>927</b><span>Engishiki</span></div></div>
+      <div class="rh-cta"><a class="rh-btn rh-btn-p" href="#riti">Scopri i riti ↓</a><a class="rh-btn rh-btn-s" href="#calendario">Il calendario delle feste</a></div>
+      <div class="rh-barra">
+        <button class="rh-pausa" id="rh-pausa" type="button" aria-pressed="false" hidden>❚❚ Pausa</button>
+        <ol class="mesi" id="mesi" aria-label="L'anno dei riti: i mesi con una scena si possono scegliere"><li data-m="0">gen<i></i></li><li data-m="1">feb<i></i></li><li data-m="2">mar</li><li data-m="3">apr</li><li data-m="4">mag<i></i><i></i><i></i></li><li data-m="5">giu<i></i></li><li data-m="6">lug<i></i><i></i></li><li data-m="7">ago<i></i></li><li data-m="8">set</li><li data-m="9">ott</li><li data-m="10">nov<i></i></li><li data-m="11">dic<i></i><i></i><i></i></li></ol>
+      </div>
+      <p class="rh-nota">I punti sono le 14 feste del calendario. Date indicative, come nel calendario della pagina.</p>
+    </div>
   </div>
 </section>
 
@@ -636,10 +720,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <a href="#passaggi">生 Riti di vita</a>
     <a href="#hatsumode">初 Hatsumōde</a>
     <a href="#calendario">暦 Calendario</a>
+    <a href="#video">映 Video</a>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="riti">
 <article class="rito reveal" id="harae">
   <div class="rito-head">
     <span class="rito-mon">祓</span>
@@ -649,13 +734,13 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <div class="rito-grid">
-    <div class="prose"><p>Nello Shinto non c'è il peccato originale: gli esseri umani non sono considerati peccatori per natura. Ci sono invece <b>tsumi</b> (trasgressione: nell'uso comune la parola è vicina a "peccato") e <b>kegare</b> (impurità, una condizione dovuta per lo più a cause naturali, come il contatto con la morte, la malattia, il sangue). Trasgressioni e impurità <b>si possono lavare via</b> con la purificazione. Da qui l'enorme importanza dei riti di purificazione.</p><p><b>Misogi</b> è l'abluzione con l'acqua: nel mare, in un fiume, sotto una cascata gelata. Nasce dal mito: Izanagi, tornato da Yomi contaminato dalla morte, si immerge in un fiume in Kyūshū e dai suoi lavacri nascono Amaterasu, Tsukuyomi e Susanoo. La versione quotidiana e abbreviata è il <b>temizu</b> alla vasca all'ingresso di ogni santuario.</p><p><b>Harae</b> è l'insieme più ampio dei riti purificatori celebrati dal sacerdote: agitare l'<i>ōnusa</i> (l'asta con strisce di carta bianca) sopra le persone, gli oggetti, perfino le automobili nuove. Due volte l'anno, il 30 giugno e il 31 dicembre, si celebra il grande <b>Ōharae</b> che purifica l'intera comunità.</p></div>
+    <div class="prose"><p>Nello Shinto non c'è il peccato originale: gli esseri umani non sono considerati peccatori per natura. Ci sono invece <b>tsumi</b> (trasgressione: nell'uso comune la parola è vicina a "peccato") e <b>kegare</b> (impurità, una condizione dovuta per lo più a cause naturali, come il contatto con la morte, la malattia, il sangue). Trasgressioni e impurità <b>si possono lavare via</b> con la purificazione. Da qui l'enorme importanza dei riti di purificazione.</p><p><b>Misogi</b> è l'abluzione con l'acqua: nel mare, in un fiume, sotto una cascata gelata. Nasce dal mito: Izanagi, tornato da Yomi contaminato dalla morte, si purifica nell'acqua ad Awagihara; secondo il Kojiki, dai suoi lavacri nascono Amaterasu, Tsukuyomi e Susanoo. La versione quotidiana e abbreviata è il <b>temizu</b> alla vasca all'ingresso di ogni santuario.</p><p><b>Harae</b> è l'insieme più ampio dei riti purificatori celebrati dal sacerdote: agitare l'<i>ōnusa</i> (il bastone di purificazione con strisce di carta o di fibra) a sinistra, a destra e di nuovo a sinistra sopra le persone e gli oggetti. Due volte l'anno, a fine giugno e a fine dicembre, si celebra il grande <b>Ōharae</b> che purifica l'intera comunità.</p></div>
     <aside>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Misogi" data-lang="it" data-fallback="祓"></div>
-  <figcaption>Abluzioni rituali sotto una cascata (misogi)</figcaption>
+      <figure class="figure">
+  <svg class="vignetta" viewBox="0 0 400 250" role="img" aria-label="Illustrazione: un sacerdote agita l'ōnusa; accanto, il chinowa"><rect width="400" height="250" fill="#efe0bd"/><rect y="208" width="400" height="42" fill="#e3d0a6"/><circle cx="330" cy="58" r="26" fill="#fff8ea" opacity=".7"/><ellipse class="cw-anello" cx="278" cy="132" rx="50" ry="64" fill="none" stroke="#8f9a55" stroke-width="16"/><ellipse cx="278" cy="132" rx="50" ry="64" fill="none" stroke="#a7ad6a" stroke-width="4" stroke-dasharray="3 9" class="cw-trama"/><rect x="224" y="132" width="8" height="82" fill="#6e5a3a"/><rect x="324" y="132" width="8" height="82" fill="#6e5a3a"/><g transform="translate(130 222) scale(0.4)"><ellipse cx="0" cy="0" rx="64" ry="10" fill="#000" opacity=".25"/><path d="M-34 -150 L34 -150 L46 0 L-46 0 Z" fill="#8ea3b8"/><path d="M-44 -300 Q0 -318 40 -300 L52 -150 Q0 -138 -50 -150 Z" fill="#fff8ea"/><path d="M-44 -300 L-62 -190 L-30 -186 Z" fill="#e8dfcc"/><circle cx="4" cy="-334" r="34" fill="#201a14"/><path d="M-14 -364 L-6 -414 L22 -410 L24 -360 Z" fill="#201a14"/><g transform="rotate(-24 40 -230)"><g transform="translate(40 -230) scale(1)"><rect x="-4" y="-150" width="8" height="190" rx="4" fill="#c9a26a"/><path class="shide" d="M0 -150 Q-26 -120 -36.4 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q-17 -120 -23.8 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q-8 -120 -11.2 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q1 -120 1.4 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q10 -120 14 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q19 -120 26.6 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="shide" d="M0 -150 Q28 -120 39.2 -40 l8 -14 l-6 -12 l8 -14 l-6 -12" stroke="#fff8ea" stroke-width="6" fill="none" stroke-linejoin="round"/></g></g><circle cx="40" cy="-230" r="11" fill="#e9c9a3"/></g></svg>
+  <figcaption>Il sacerdote agita l'ōnusa; accanto, il chinowa. Illustrazione disegnata con codice, non è una fotografia.</figcaption>
 </figure>
-      <div class="gloss-wrap"><div class="gloss"><b>Chinowa</b><span>L'anello di canne alto più di un uomo che si attraversa a fine giugno, tre volte, seguendo un otto: ogni passaggio lascia dietro una porzione di impurità.</span></div><div class="gloss"><b>Shide</b><span>Le strisce di carta bianca piegate a zigzag: segnano il confine del sacro e, agitate, lo purificano.</span></div><div class="gloss"><b>Temizu</b><span>Sinistra, destra, bocca con la sinistra, poi di nuovo la sinistra. Mai portare il mestolo alle labbra.</span></div></div>
+      <div class="gloss-wrap"><div class="gloss"><b>Chinowa</b><span>Il grande anello posto sotto il torii o davanti all'haiden per il Nagoshi no harae di fine giugno: attraversarlo purifica dalle impurità e protegge dalle sventure.</span></div><div class="gloss"><b>Shide</b><span>Le strisce di carta bianca piegate a zigzag: segnano il confine del sacro e, agitate, lo purificano.</span></div><div class="gloss"><b>Temizu</b><span>Sinistra, destra, bocca con la sinistra, poi di nuovo la sinistra. Mai portare il mestolo alle labbra.</span></div></div>
     </aside>
   </div>
 </article>
@@ -668,11 +753,22 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <div class="rito-grid">
-    <div class="prose"><p><b>Shinsen</b> è il cibo offerto ai kami: riso, <i>sake</i>, sale, acqua, alghe, verdure, frutta, pesce e, in certi santuari, carne. Non è un gesto simbolico ma un'ospitalità concreta: si offre al kami ciò che si mangerebbe.</p><p>La tradizione distingue tre modi: <b>seisen</b> (crudo, gli ingredienti nella loro forma naturale), <b>jukusen</b> (cotto e preparato) e <b>sosen</b> (interamente vegetale). La disposizione sui vassoi <i>sanbō</i> segue un ordine gerarchico preciso: il riso per primo, sempre al centro.</p><p>Il rito culmina nel <b>naorai</b>: dopo la cerimonia le offerte vengono ritirate e <b>condivise</b> dai partecipanti. Mangiare ciò che il kami ha gradito significa entrare in comunione con lui. È la ragione per cui il sake bevuto al santuario si chiama <i>omiki</i>, sake divino.</p></div>
+    <div class="prose"><p><b>Shinsen</b> è il cibo offerto ai kami: riso, <i>sake</i>, sale, acqua, verdure, frutta, pesce. In antico si offrivano anche carne e pollame; nel 1875 le offerte furono uniformate, ma molti santuari conservano offerte particolari legate alla propria storia. Fin dall'antichità si riteneva di poter invitare i kami, offrire loro cibo e condividere con loro il pasto: per questo le offerte riflettevano l'alimentazione del tempo.</p><p>La tradizione distingue tre modi: <b>seisen</b> (crudo, gli ingredienti nella loro forma naturale), <b>jukusen</b> (cotto e preparato) e <b>sosen</b> (interamente vegetale). Le offerte si preparano in una cucina consacrata e si dispongono sui <i>sanbō</i>, supporti di legno di hinoki non verniciato.</p><p>Il rito si chiude con il <b>naorai</b>: dopo la cerimonia le offerte vengono ritirate e <b>condivise</b> dai partecipanti, come pasto in comunione con il kami. Nei riti privati di Meiji Jingū, per esempio, il naorai è un sorso di sake sacro. È la ragione per cui il sake bevuto al santuario si chiama <i>omiki</i>, sake divino.</p><div style="margin-top:26px;"><figure class="yt reveal" data-yt="_FNCAXZWMEM" data-titolo="Higoto asayū ōmikesai: le offerte di ogni giorno" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: Higoto asayū ōmikesai: le offerte di ogni giorno, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">Higoto asayū ōmikesai: le offerte di ogni giorno</span><span class="yt-ja" lang="ja">【伊勢神宮】日別朝夕大御饌祭 ‐日々の祈り‐</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>Higoto asayū ōmikesai: le offerte di ogni giorno</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">Offerta di cibo ai kami, mattina e sera, al Gekū di Ise.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=_FNCAXZWMEM" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure></div></div>
     <aside>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Shinsen" data-lang="it" data-fallback="食"></div>
-  <figcaption>Offerte di cibo disposte davanti all'altare (shinsen)</figcaption>
+      <figure class="figure">
+  <svg class="vignetta" viewBox="0 0 400 250" role="img" aria-label="Illustrazione: offerte disposte sui sanbō sotto una shimenawa"><rect width="400" height="250" fill="#f3e9d2"/><rect y="208" width="400" height="42" fill="#e3d0a6"/><g transform="translate(200 30)"><path d="M-138 15.2 L-90 15.2 L-98 28.4 Q-114 42.4 -130 28.4 Z" fill="#c9a557"/><path d="M-77.2 25.2 L-29.2 25.2 L-37.2 44.4 Q-53.2 58.4 -69.2 44.4 Z" fill="#c9a557"/><path d="M-24 28 L24 28 L16 41.2 Q0 55.2 -16 41.2 Z" fill="#c9a557"/><path d="M29.2 25.2 L77.2 25.2 L69.2 44.4 Q53.2 58.4 37.2 44.4 Z" fill="#c9a557"/><path d="M90 15.2 L138 15.2 L130 28.4 Q114 42.4 98 28.4 Z" fill="#c9a557"/><path d="M-190 -2.2 L-180.5 -0.9 L-171 0.5 L-161.5 2 L-152 3.4 L-142.5 4.7 L-133 5.9 L-123.5 7 L-114 8 L-104.5 9 L-95 9.9 L-85.5 10.7 L-76 11.4 L-66.5 12 L-57 12.5 L-47.5 13 L-38 13.3 L-28.5 13.6 L-19 13.8 L-9.5 14 L0 14 L9.5 14 L19 13.8 L28.5 13.6 L38 13.3 L47.5 13 L57 12.5 L66.5 12 L76 11.4 L85.5 10.7 L95 9.9 L104.5 9 L114 8 L123.5 7 L133 5.9 L142.5 4.7 L152 3.4 L161.5 2 L171 0.5 L180.5 -0.9 L190 -2.2 L190 2.2 L180.5 6 L171 9.3 L161.5 12.4 L152 15.4 L142.5 18.1 L133 20.7 L123.5 23 L114 25.2 L104.5 27.3 L95 29.1 L85.5 30.8 L76 32.3 L66.5 33.6 L57 34.8 L47.5 35.8 L38 36.6 L28.5 37.2 L19 37.6 L9.5 37.9 L0 38 L-9.5 37.9 L-19 37.6 L-28.5 37.2 L-38 36.6 L-47.5 35.8 L-57 34.8 L-66.5 33.6 L-76 32.3 L-85.5 30.8 L-95 29.1 L-104.5 27.3 L-114 25.2 L-123.5 23 L-133 20.7 L-142.5 18.1 L-152 15.4 L-161.5 12.4 L-171 9.3 L-180.5 6 L-190 2.2 Z" fill="#d8b66a"/><path d="M-174.2 3.3 Q-170.9 4.5 -173.2 5.7" stroke="#a9853f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-157.5 5.9 Q-152.9 8.6 -156 11.3" stroke="#a9853f" stroke-width="3.7" fill="none" stroke-linecap="round"/><path d="M-140.7 8.2 Q-135.1 12.2 -138.9 16.3" stroke="#a9853f" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M-123.9 10.3 Q-117.3 15.5 -121.7 20.6" stroke="#a9853f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-106.9 12.1 Q-99.6 18.3 -104.6 24.4" stroke="#a9853f" stroke-width="4.1" fill="none" stroke-linecap="round"/><path d="M-90 13.6 Q-82 20.6 -87.4 27.7" stroke="#a9853f" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M-73 14.8 Q-64.4 22.6 -70.2 30.3" stroke="#a9853f" stroke-width="4.3" fill="none" stroke-linecap="round"/><path d="M-55.9 15.8 Q-46.9 24.1 -52.9 32.3" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M-38.8 16.5 Q-29.4 25.1 -35.7 33.8" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M-21.6 16.9 Q-12 25.8 -18.5 34.7" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M-4.3 17 Q5.3 26 -1.2 35" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M13 16.9 Q22.5 25.8 16.1 34.7" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M30.3 16.5 Q39.7 25.1 33.4 33.8" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M47.8 15.8 Q56.8 24.1 50.7 32.3" stroke="#a9853f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M65.2 14.8 Q73.8 22.6 68 30.3" stroke="#a9853f" stroke-width="4.3" fill="none" stroke-linecap="round"/><path d="M82.8 13.6 Q90.8 20.6 85.4 27.7" stroke="#a9853f" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M100.3 12.1 Q107.7 18.3 102.7 24.4" stroke="#a9853f" stroke-width="4.1" fill="none" stroke-linecap="round"/><path d="M118 10.3 Q124.5 15.5 120.1 20.6" stroke="#a9853f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M135.7 8.2 Q141.3 12.2 137.5 16.3" stroke="#a9853f" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M153.4 5.9 Q158 8.6 154.9 11.3" stroke="#a9853f" stroke-width="3.7" fill="none" stroke-linecap="round"/><path d="M171.2 3.3 Q174.6 4.5 172.3 5.7" stroke="#a9853f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-87.4 24.5 l24 26 l-24 20 l24 26 l-24 20 l24 26" stroke="#fff8ea" stroke-width="13" fill="none"/><path d="M87.4 24.5 l24 26 l-24 20 l24 26 l-24 20 l24 26" stroke="#fff8ea" stroke-width="13" fill="none"/></g><path d="M60.6 220 L119.4 220 L126.8 169.4 L53.2 169.4 Z" fill="#e6cf98" stroke="#b9965a" stroke-width="2"/><ellipse cx="90" cy="194.7" rx="9.2" ry="9.1" fill="#b9965a" opacity=".55"/><rect x="44" y="159.4" width="92" height="10" rx="2" fill="#efdcaa" stroke="#b9965a" stroke-width="2"/><path d="M71 158 Q66 138 74 124 L82 124 Q90 138 85 158 Z" fill="#fff8ea" stroke="#cdbb93" stroke-width="1.5"/><rect x="73" y="118" width="10" height="7" fill="#fff" stroke="#cdbb93"/><path d="M95 158 Q90 138 98 124 L106 124 Q114 138 109 158 Z" fill="#fff8ea" stroke="#cdbb93" stroke-width="1.5"/><rect x="97" y="118" width="10" height="7" fill="#fff" stroke="#cdbb93"/><path d="M170.6 220 L229.4 220 L236.8 169.4 L163.2 169.4 Z" fill="#e6cf98" stroke="#b9965a" stroke-width="2"/><ellipse cx="200" cy="194.7" rx="9.2" ry="9.1" fill="#b9965a" opacity=".55"/><rect x="154" y="159.4" width="92" height="10" rx="2" fill="#efdcaa" stroke="#b9965a" stroke-width="2"/><path d="M168 158 Q200 112 232 158 Z" fill="#fff" stroke="#d8ccb0" stroke-width="2"/><path d="M280.6 220 L339.4 220 L346.8 169.4 L273.2 169.4 Z" fill="#e6cf98" stroke="#b9965a" stroke-width="2"/><ellipse cx="310" cy="194.7" rx="9.2" ry="9.1" fill="#b9965a" opacity=".55"/><rect x="264" y="159.4" width="92" height="10" rx="2" fill="#efdcaa" stroke="#b9965a" stroke-width="2"/><path d="M286 158 L298 136 L310 158 Z" fill="#fff" stroke="#d8ccb0" stroke-width="1.5"/><rect x="316" y="140" width="22" height="18" rx="3" fill="#a9cdee" stroke="#7aa6cc"/></svg>
+  <figcaption>Offerte sui sanbō: sake, riso, sale e acqua. Illustrazione disegnata con codice, non è una fotografia.</figcaption>
 </figure>
       <div class="gloss-wrap"><div class="gloss"><b>Omiki</b><span>Il sake offerto e poi bevuto: nei matrimoni shintoisti gli sposi ne bevono tre sorsi da tre coppe, il san-san-kudō.</span></div><div class="gloss"><b>Kagami-mochi</b><span>Le due focacce di riso sovrapposte con il mandarino in cima, offerte a Capodanno.</span></div><div class="gloss"><b>Ema</b><span>Tavolette di legno su cui si scrive una richiesta. Il nome significa 'cavallo dipinto': in origine si offrivano cavalli veri.</span></div></div>
     </aside>
@@ -687,13 +783,24 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <div class="rito-grid">
-    <div class="prose"><p>I <b>norito</b> sono i testi liturgici recitati dal sacerdote. Non sono preghiere di richiesta personale ma <b>formule di parola efficace</b>: la lingua giapponese antica riteneva che le parole avessero un potere intrinseco, il <i>kotodama</i>, lo spirito della parola.</p><p>Per questo i norito si recitano in giapponese arcaico, con una cantillazione lenta e senza inflessioni emotive, e sono scritti in una grafia particolare che ne conserva la pronuncia antica. Il corpus classico è raccolto nell'<b>Engishiki</b> (927), che ne codifica ventisette.</p><p>Il più noto è l'<b>Ōharae no kotoba</b>, la grande formula di purificazione, che elenca le trasgressioni e le dichiara spazzate via — portate dalle correnti fino al mare, inghiottite, soffiate via fino al mondo sotterraneo e lì fatte sparire. È un testo che agisce descrivendo l'azione.</p></div>
+    <div class="prose"><p>I <b>norito</b> sono i testi liturgici recitati dal sacerdote. Non sono preghiere personali spontanee ma <b>formule fisse</b>. Vi si collega spesso il <i>kotodama</i>, l'idea che le parole abbiano un potere spirituale.</p><p>I norito si recitano in giapponese antico e sono scritti in una grafia particolare (stile <i>senmyō</i>): caratteri cinesi in ordine giapponese, con particelle e desinenze in piccoli caratteri fonetici. Il corpus classico è nel libro 8 dell'<b>Engishiki</b>, completato nel 927, che ne raccoglie ventisette.</p><p>Il più noto è l'<b>Ōharae no kotoba</b>, la grande formula di purificazione, che elenca le trasgressioni e le dichiara spazzate via — portate dalle correnti fino al mare, inghiottite, soffiate via fino al mondo sotterraneo e lì fatte sparire. È un testo che agisce descrivendo l'azione.</p><div style="margin-top:26px;"><figure class="yt reveal" data-yt="eL1EOEBYXk4" data-titolo="Gokitō: la preghiera su richiesta, con mikagura" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: Gokitō: la preghiera su richiesta, con mikagura, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">Gokitō: la preghiera su richiesta, con mikagura</span><span class="yt-ja" lang="ja">【伊勢神宮】神宮のご祈禱 御神楽</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>Gokitō: la preghiera su richiesta, con mikagura</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">La preghiera su richiesta (<i>gokitō</i>) al Jingū di Ise, accompagnata da <i>mikagura</i>.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=eL1EOEBYXk4" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure></div></div>
     <aside>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Norito" data-lang="it" data-fallback="祝"></div>
-  <figcaption>Recitazione di formule liturgiche da parte di un sacerdote (kannushi)</figcaption>
+      <figure class="figure">
+  <svg class="vignetta" viewBox="0 0 400 250" role="img" aria-label="Illustrazione: un sacerdote, inchinato, legge il norito davanti alla sala"><rect width="400" height="250" fill="#2e2a45"/><rect y="208" width="400" height="42" fill="#b9aa8a"/><g transform="translate(250 214) scale(0.36)"><g transform="translate(-540 -1110)"><ellipse cx="540" cy="1000" rx="320" ry="160" fill="url(#gGlow)" opacity=".6"/><rect x="330" y="1060" width="420" height="50" rx="8" fill="#4b5670"/><rect x="370" y="960" width="340" height="105" fill="#6e3420"/><rect x="400" y="985" width="80" height="76" rx="4" fill="#ffcf73"/><rect x="500" y="985" width="80" height="76" rx="4" fill="#ffd98c"/><rect x="600" y="985" width="80" height="76" rx="4" fill="#ffcf73"/><rect x="372" y="960" width="16" height="105" fill="#c8402a"/><rect x="692" y="960" width="16" height="105" fill="#c8402a"/><rect x="482" y="960" width="14" height="105" fill="#c8402a"/><rect x="584" y="960" width="14" height="105" fill="#c8402a"/><path d="M290 968 Q330 946 360 944 L720 944 Q750 946 790 968 Q760 958 720 958 L360 958 Q320 958 290 968 Z" fill="#241d2c"/><path d="M330 950 Q420 900 470 860 L610 860 Q660 900 750 950 Z" fill="#2c2433"/><path d="M455 862 L625 862" stroke="#bb9138" stroke-width="8" stroke-linecap="round"/><path d="M380 978 Q540 1010 700 978" stroke="#d8b66a" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M430 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"/><path d="M490 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"/><path d="M590 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"/><path d="M650 990 l10 10 l-10 8 l10 10 l-10 8" stroke="#fff8ea" stroke-width="5" fill="none"/></g></g><g transform="translate(120 228) scale(0.42)"><ellipse cx="0" cy="0" rx="60" ry="10" fill="#000" opacity=".25"/><path d="M-34 -150 L34 -150 L46 0 L-46 0 Z" fill="#8ea3b8"/><g transform="rotate(14 0 -140)"><path d="M-40 -140 L40 -140 L32 -290 Q0 -305 -32 -290 Z" fill="#fff8ea"/><circle cx="2" cy="-330" r="36" fill="#201a14"/><path d="M-14 -358 L-6 -406 L22 -402 L24 -354 Z" fill="#201a14"/><path d="M18 -270 L44 -190" stroke="#e8dfcc" stroke-width="24" stroke-linecap="round"/><rect x="40" y="-230" width="58" height="40" rx="3" fill="#fff" stroke="#cdbb93" stroke-width="3" transform="rotate(-30 40 -210)"/><circle cx="46" cy="-188" r="11" fill="#e9c9a3"/></g></g></svg>
+  <figcaption>Il sacerdote recita il norito davanti alla sala. Illustrazione disegnata con codice, non è una fotografia.</figcaption>
 </figure>
-      <div class="gloss-wrap"><div class="gloss"><b>Kotodama</b><span>Lo 'spirito della parola': la convinzione che pronunciare correttamente produca l'effetto nominato.</span></div><div class="gloss"><b>Engishiki</b><span>Il codice del 927 che fissa procedure rituali e testi: la fonte principale sui riti antichi.</span></div><div class="gloss"><b>Yogoto</b><span>Formule augurali distinte dalle purificatorie: si recitano per intronizzazioni e inaugurazioni.</span></div></div>
+      <div class="gloss-wrap"><div class="gloss"><b>Kotodama</b><span>Lo 'spirito della parola': l'idea che le parole abbiano un potere spirituale. Per alcuni è un aspetto dell'animismo antico, per altri studiosi una credenza nata al tempo del Man'yōshū.</span></div><div class="gloss"><b>Engishiki</b><span>Il codice del 927 che fissa procedure rituali e testi: la fonte principale sui riti antichi.</span></div><div class="gloss"><b>Yogoto</b><span>Parole augurali: i Nakatomi no yogoto si recitavano per l'ascesa al trono e per il daijōsai.</span></div></div>
     </aside>
   </div>
 </article>
@@ -706,16 +813,24 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <div class="rito-grid">
-    <div class="prose"><p>Il <b>matsuri</b> è il momento in cui il kami esce. Lo spirito viene trasferito dall'honden a un <b>mikoshi</b>, un palanchino portatile, e portato in processione per le strade del quartiere: il santuario si sposta nel mondo, e il quartiere diventa per un giorno spazio sacro.</p><p>Il mikoshi viene <b>scosso e sballottato</b> di proposito, spesso violentemente, tra grida ritmiche. Non è mancanza di rispetto: agitare il kami ne aumenta l'energia, e quell'energia si riversa sulla comunità che lo porta.</p><p>Attorno alla processione si dispone tutto il resto: bancarelle di <i>takoyaki</i> e mele candite, giochi con i pesci rossi, danze <b>kagura</b>, musica di corte <b>gagaku</b>, tamburi <i>taiko</i>, fuochi d'artificio. La distinzione fra sacro e festa popolare, qui, semplicemente non esiste.</p><div style="margin-top:26px;"><div class="vid reveal">
-  <div class="frame" data-yt="0XH9TrQaVvU"><div class="play"></div></div>
-  <div class="vmeta"><b>Gion Matsuri — Kyoto</b><span>I carri yamaboko, tra i più grandi del Giappone, trainati per le vie di Kyoto in luglio.</span><a class="vid-cerca" href="https://www.youtube.com/results?search_query=Gion%20Matsuri%20matsuri%20Giappone" target="_blank" rel="noopener">Non si apre? Cerca altri video &rarr;</a></div>
-</div></div></div>
+    <div class="prose"><p>In quasi tutte le feste dei santuari il kami esce in processione. Lo spirito viene trasferito dall'honden a un <b>mikoshi</b>, un palanchino portatile, e portato per le strade del quartiere: il santuario si sposta nel mondo, e il quartiere diventa per un giorno spazio sacro.</p><p>In molte feste il mikoshi viene <b>scosso e sballottato</b> di proposito, tra grida ritmiche: non è mancanza di rispetto, fa parte della festa.</p><p>Attorno alla processione si dispone tutto il resto: bancarelle di <i>takoyaki</i> e mele candite, giochi con i pesci rossi, danze <b>kagura</b>, musica di corte <b>gagaku</b>, tamburi <i>taiko</i>, fuochi d'artificio. Di solito il matsuri ha due momenti: prima i riti solenni (offerte, norito, musica, preghiera), poi la festa della comunità, dove sacro e divertimento convivono.</p><div style="margin-top:26px;"><figure class="yt reveal" data-yt="kgXWKe4DSz0" data-titolo="Bugaku al Kagurasai di Ise" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: Bugaku al Kagurasai di Ise, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">Bugaku al Kagurasai di Ise</span><span class="yt-ja" lang="ja">【伊勢神宮】神楽祭の公開舞楽</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>Bugaku al Kagurasai di Ise</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">Danze di corte (<i>bugaku</i>) mostrate in pubblico durante il Kagurasai. Attenzione: è bugaku, non kagura.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=kgXWKe4DSz0" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure></div></div>
     <aside>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Matsuri" data-lang="it" data-fallback="祭"></div>
-  <figcaption>Yukata e lanterne durante un matsuri estivo</figcaption>
+      <figure class="figure">
+  <svg class="vignetta" viewBox="0 0 400 250" role="img" aria-label="Illustrazione: un mikoshi portato a spalla in processione"><rect width="400" height="250" fill="#f1dfbd"/><rect y="208" width="400" height="42" fill="#e3d0a6"/><path d="M0 34 Q200 64 400 34" stroke="#201a14" stroke-width="1.5" fill="none"/><g transform="translate(60 52) scale(0.32)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"/><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"/><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"/><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"/></g><g transform="translate(160 60) scale(0.32)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"/><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"/><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"/><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"/></g><g transform="translate(260 60) scale(0.32)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"/><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"/><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"/><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"/></g><g transform="translate(350 50) scale(0.32)"><ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#gGlow)"/><ellipse cx="0" cy="0" rx="30" ry="40" fill="#c8402a"/><rect x="-20" y="-44" width="40" height="8" rx="2" fill="#201a14"/><rect x="-20" y="36" width="40" height="8" rx="2" fill="#201a14"/></g><ellipse cx="78" cy="240" rx="12.9" ry="3" fill="#000" opacity=".22"/><rect x="70.4" y="223.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><rect x="79.9" y="223.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><path d="M66.6 187.6 Q78 183 89.4 187.6 L94.7 224.8 Q78 228.6 61.3 224.8 Z" fill="#3b4a6b"/><rect x="68.1" y="184.5" width="19.8" height="6.1" rx="3" fill="#fff8ea"/><circle cx="78" cy="177.3" r="9.1" fill="#201a14"/><ellipse cx="140" cy="244" rx="12.9" ry="3" fill="#000" opacity=".22"/><rect x="132.4" y="227.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><rect x="141.9" y="227.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><path d="M128.6 191.6 Q140 187 151.4 191.6 L156.7 228.8 Q140 232.6 123.3 228.8 Z" fill="#3b4a6b"/><rect x="130.1" y="188.5" width="19.8" height="6.1" rx="3" fill="#fff8ea"/><circle cx="140" cy="181.3" r="9.1" fill="#201a14"/><rect x="50" y="176" width="300" height="9" rx="4" fill="#6e3420"/><rect x="152" y="164" width="96" height="12" fill="#201a14"/><rect x="164" y="116" width="72" height="48" fill="#c8402a"/><rect x="172" y="122" width="56" height="36" fill="#bb9138"/><path d="M198 122 L198 158 M184 122 L184 158 M212 122 L212 158" stroke="#8a6a26" stroke-width="2"/><path d="M138 118 Q180 106 200 72 Q220 106 262 118 Q200 110 138 118 Z" fill="#201a14"/><circle cx="200" cy="66" r="7" fill="#d9bd7e"/><g transform="translate(148 118) scale(0.35)"><path d="M0 0 l14 14 l-14 12 l14 14 l-14 12 l14 14" stroke="#fff8ea" stroke-width="6" fill="none"/></g><g transform="translate(248 118) scale(0.35)"><path d="M0 0 l14 14 l-14 12 l14 14 l-14 12 l14 14" stroke="#fff8ea" stroke-width="6" fill="none"/></g><ellipse cx="262" cy="244" rx="12.9" ry="3" fill="#000" opacity=".22"/><rect x="254.4" y="227.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><rect x="263.9" y="227.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><path d="M250.6 191.6 Q262 187 273.4 191.6 L278.7 228.8 Q262 232.6 245.3 228.8 Z" fill="#3b4a6b"/><rect x="252.1" y="188.5" width="19.8" height="6.1" rx="3" fill="#fff8ea"/><circle cx="262" cy="181.3" r="9.1" fill="#201a14"/><ellipse cx="322" cy="240" rx="12.9" ry="3" fill="#000" opacity=".22"/><rect x="314.4" y="223.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><rect x="323.9" y="223.3" width="5.7" height="16.7" rx="2.3" fill="#201a14"/><path d="M310.6 187.6 Q322 183 333.4 187.6 L338.7 224.8 Q322 228.6 305.3 224.8 Z" fill="#3b4a6b"/><rect x="312.1" y="184.5" width="19.8" height="6.1" rx="3" fill="#fff8ea"/><circle cx="322" cy="177.3" r="9.1" fill="#201a14"/></svg>
+  <figcaption>Il mikoshi portato a spalla in processione. Illustrazione disegnata con codice, non è una fotografia.</figcaption>
 </figure>
-      <div class="gloss-wrap"><div class="gloss"><b>Mikoshi</b><span>Il palanchino portatile del kami: può pesare oltre una tonnellata e richiedere cinquanta portatori.</span></div><div class="gloss"><b>Kagura</b><span>Danza sacra. Secondo l'etimologia più diffusa il nome viene da kamukura, 'seggio del kami': la danzatrice è il luogo dove il kami scende.</span></div><div class="gloss"><b>Dashi / Yamaboko</b><span>I carri monumentali del Gion Matsuri, alti fino a 25 metri e mossi senza chiodi.</span></div></div>
+      <div class="gloss-wrap"><div class="gloss"><b>Mikoshi</b><span>Il palanchino del kami, spesso tradotto 'santuario portatile'. Il peso varia molto: a Hiyoshi Taisha i mikoshi attuali pesano circa 800 kg e richiedono una trentina di portatori.</span></div><div class="gloss"><b>Kagura</b><span>Musica e danza offerte ai kami, che vengono invitati, intrattenuti e poi congedati. Secondo la tesi prevalente il nome viene da kamukura, 'seggio del kami'.</span></div><div class="gloss"><b>Yamaboko</b><span>I carri del Gion Matsuri (yama e hoko), montati con legature di corda (nawagarami) senza un solo chiodo. I hoko arrivano a circa 25 metri da terra alla punta.</span></div></div>
     </aside>
   </div>
 </article>
@@ -728,13 +843,13 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <div class="rito-grid">
-    <div class="prose"><p>Lo Shinto presidia gli inizi, il Buddhismo le fini: è il compromesso pratico che struttura la vita religiosa giapponese. Si nasce shintoisti, ci si sposa spesso in stile cristiano o shintoista, si muore buddhisti. Per molti non c'è contraddizione.</p><p><b>Miyamairi</b>: circa un mese dopo la nascita il neonato viene portato al santuario del quartiere. Il sacerdote ne pronuncia il nome davanti al kami e chiede protezione: è la presentazione ufficiale del nuovo membro alla comunità divina del luogo.</p><p><b>Shichi-Go-San</b>: il 15 novembre bambini di tre e cinque anni (maschi) e di tre e sette (femmine) vengono condotti al santuario in kimono. Le età dispari sono considerate propizie; la festa conserva antiche usanze come il <i>kamioki</i>, il primo giorno in cui si smetteva di rasare i capelli ai bambini.</p><p><b>Shinzen kekkon</b>: le nozze davanti al kami, con i sacerdoti che officiano e il momento centrale del <b>san-san-kudō</b>, tre sorsi da tre coppe per ciascuno degli sposi. È una forma moderna, codificata in epoca Meiji e diffusasi dopo il matrimonio del futuro imperatore Taishō nel 1900.</p></div>
+    <div class="prose"><p>Lo Shinto presidia gli inizi, il Buddhismo le fini: è il compromesso pratico che struttura la vita religiosa giapponese. Si nasce shintoisti, ci si sposa spesso in stile cristiano o shintoista, si muore buddhisti. Per molti non c'è contraddizione.</p><p><b>Miyamairi</b>: circa un mese dopo la nascita il neonato viene portato al santuario del quartiere. Il sacerdote ne pronuncia il nome davanti al kami e chiede protezione: è la presentazione ufficiale del nuovo membro alla comunità divina del luogo.</p><p><b>Shichi-Go-San</b>: il 15 novembre, o nei giorni vicini, i bambini vengono condotti al santuario in kimono: di solito i maschi a 5 anni (alcune fonti indicano anche i 3) e le femmine a 3 e 7. Le età vengono da antichi riti di crescita: il <i>kamioki</i> (3 anni), quando si smetteva di rasare i capelli ai bambini, l'<i>hakamagi</i> (5 anni, maschi) e l'<i>obitoki</i> (7 anni, femmine).</p><p><b>Shinzen kekkon</b>: le nozze davanti al kami, con i sacerdoti che officiano e il momento centrale del <b>san-san-kudō</b>, tre sorsi da tre coppe per ciascuno degli sposi. È una forma moderna, codificata in epoca Meiji e diffusasi dopo il matrimonio del futuro imperatore Taishō nel 1900.</p></div>
     <aside>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Shichi-Go-San" data-lang="it" data-fallback="生"></div>
-  <figcaption>Shichi-Go-San: bambini condotti al santuario in abito tradizionale</figcaption>
+      <figure class="figure">
+  <svg class="vignetta" viewBox="0 0 400 250" role="img" aria-label="Illustrazione: un adulto e un bambino camminano verso il torii"><rect width="400" height="250" fill="#f6e7cc"/><rect y="208" width="400" height="42" fill="#e3d0a6"/><g transform="translate(290 222) scale(0.34)"><g transform="translate(-540 -1034)"><rect x="372" y="700" width="40" height="330" fill="#c8402a"/><rect x="668" y="700" width="40" height="330" fill="#c8402a"/><rect x="366" y="1000" width="52" height="34" fill="#201a14"/><rect x="662" y="1000" width="52" height="34" fill="#201a14"/><rect x="340" y="752" width="400" height="26" fill="#c8402a"/><rect x="524" y="700" width="32" height="54" fill="#c8402a"/><path d="M300 676 Q400 694 540 692 Q680 694 780 676 L774 704 Q680 718 540 716 Q400 718 306 704 Z" fill="#c8402a"/><path d="M290 660 Q400 682 540 680 Q680 682 790 660 L786 678 Q680 698 540 696 Q400 698 294 678 Z" fill="#201a14"/></g></g><g class="fx" transform="translate(40 40) rotate(0) scale(0.8)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"/></g><g class="fx" transform="translate(90 120) rotate(40) scale(1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"/></g><g class="fx" transform="translate(340 30) rotate(80) scale(1.2000000000000002)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"/></g><g class="fx" transform="translate(372 130) rotate(120) scale(0.8)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"/></g><g class="fx" transform="translate(200 24) rotate(160) scale(1)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"/></g><g class="fx" transform="translate(30 170) rotate(200) scale(1.2000000000000002)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#c8402a"/></g><g class="fx" transform="translate(250 96) rotate(20) scale(0.8)"><path d="M0 -20 L5 -8 L16 -12 L10 0 L20 6 L6 8 L4 18 L0 10 L-4 18 L-6 8 L-20 6 L-10 0 L-16 -12 L-5 -8 Z" fill="#bb9138"/></g><ellipse cx="130" cy="232" rx="14.3" ry="3.4" fill="#000" opacity=".22"/><rect x="121.6" y="213.5" width="6.3" height="18.5" rx="2.5" fill="#201a14"/><rect x="132.1" y="213.5" width="6.3" height="18.5" rx="2.5" fill="#201a14"/><path d="M117.4 174 Q130 169 142.6 174 L148.5 215.2 Q130 219.4 111.5 215.2 Z" fill="#241b34"/><rect x="119.1" y="170.7" width="21.8" height="6.7" rx="3.4" fill="#d9bd7e"/><circle cx="130" cy="162.7" r="10.1" fill="#201a14"/><ellipse cx="170" cy="236" rx="8.8" ry="2.1" fill="#000" opacity=".22"/><rect x="164.8" y="224.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"/><rect x="171.3" y="224.6" width="3.9" height="11.4" rx="1.6" fill="#201a14"/><path d="M162.2 200.1 Q170 197 177.8 200.1 L181.4 225.6 Q170 228.2 158.6 225.6 Z" fill="#c8402a"/><rect x="163.2" y="198" width="13.5" height="4.2" rx="2.1" fill="#bb9138"/><circle cx="170" cy="193.1" r="6.2" fill="#201a14"/></svg>
+  <figcaption>Un adulto e un bambino verso il torii. Illustrazione disegnata con codice, non è una fotografia.</figcaption>
 </figure>
-      <div class="gloss-wrap"><div class="gloss"><b>Hatsumōde</b><span>La prima visita dell'anno a un santuario o a un tempio, concentrata fra il 31 dicembre e il 3 gennaio.</span></div><div class="gloss"><b>Omamori</b><span>Amuleti in sacchetto di stoffa, restituiti al santuario una volta svolto il loro compito o dopo più di un anno, per essere bruciati.</span></div><div class="gloss"><b>Jichinsai</b><span>La purificazione del terreno prima di costruire: ancora oggi celebrata su quasi ogni cantiere giapponese.</span></div></div>
+      <div class="gloss-wrap"><div class="gloss"><b>Hatsumōde</b><span>La prima visita dell'anno a un santuario o a un tempio, concentrata fra il 31 dicembre e il 3 gennaio.</span></div><div class="gloss"><b>Omamori</b><span>Amuleti in sacchetto di stoffa, restituiti al santuario una volta svolto il loro compito o dopo più di un anno, per essere bruciati.</span></div><div class="gloss"><b>Jichinsai</b><span>Il rito per il terreno all'avvio dei lavori: si rivolge al kami che governa quella terra, di solito senza nominarlo. Ancora oggi si celebra all'avvio di molti cantieri.</span></div></div>
     </aside>
   </div>
 </article>
@@ -817,13 +932,17 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <h2>Quattordici feste da segnare</h2>
       <p>Le date sono indicative: molte seguono il calendario lunare o vengono spostate al fine settimana più vicino.</p>
     </div>
+    <div class="anno" id="anno">
+      <div class="anno-scorri"><div class="anno-griglia" role="group" aria-label="Le feste nell'anno: scegli un mese per filtrare l'elenco"><button class="am" type="button" data-mese="Gennaio" aria-pressed="false" aria-label="Gennaio: 1 festa (Hatsumōde)"><span class="am-n">gen</span><span class="am-segni" aria-hidden="true"><i class="seg t-capodanno" style="left:0.0%;width:9.7%;top:0px" title="Hatsumōde · 1–3"></i></span><span class="am-c" aria-hidden="true">1 festa</span></button><button class="am" type="button" data-mese="Febbraio" aria-pressed="false" aria-label="Febbraio: 1 festa (Setsubun)"><span class="am-n">feb</span><span class="am-segni" aria-hidden="true"><i class="seg t-capodanno" style="left:6.5%;width:3.2%;top:0px" title="Setsubun · 3 (variabile)"></i></span><span class="am-c" aria-hidden="true">1 festa</span></button><button class="am" type="button" data-mese="Marzo" aria-pressed="false" aria-label="Marzo: nessuna festa in calendario"><span class="am-n">mar</span><span class="am-segni" aria-hidden="true"></span><span class="am-c" aria-hidden="true">—</span></button><button class="am" type="button" data-mese="Aprile" aria-pressed="false" aria-label="Aprile: nessuna festa in calendario"><span class="am-n">apr</span><span class="am-segni" aria-hidden="true"></span><span class="am-c" aria-hidden="true">—</span></button><button class="am" type="button" data-mese="Maggio" aria-pressed="false" aria-label="Maggio: 3 feste (Aoi Matsuri, Kanda Matsuri, Sanja Matsuri)"><span class="am-n">mag</span><span class="am-segni" aria-hidden="true"><i class="seg t-matsuri" style="left:45.2%;width:3.2%;top:0px" title="Aoi Matsuri · 15"></i><i class="seg t-matsuri" style="left:22.6%;width:22.6%;top:12px" title="Kanda Matsuri · 2° weekend (anni pari)"></i><i class="seg t-matsuri" style="left:45.2%;width:22.6%;top:24px" title="Sanja Matsuri · 3° weekend"></i></span><span class="am-c" aria-hidden="true">3 feste</span></button><button class="am" type="button" data-mese="Giugno" aria-pressed="false" aria-label="Giugno: 1 festa (Nagoshi no Harae)"><span class="am-n">giu</span><span class="am-segni" aria-hidden="true"><i class="seg t-purificazione" style="left:93.5%;width:3.2%;top:0px" title="Nagoshi no Harae · 30"></i></span><span class="am-c" aria-hidden="true">1 festa</span></button><button class="am" type="button" data-mese="Luglio" aria-pressed="false" aria-label="Luglio: 2 feste (Gion Matsuri, Tenjin Matsuri)"><span class="am-n">lug</span><span class="am-segni" aria-hidden="true"><i class="seg t-matsuri" style="left:0.0%;width:100.0%;top:0px" title="Gion Matsuri · 1–31 (clou 17 &amp; 24)"></i><i class="seg t-matsuri" style="left:74.2%;width:6.5%;top:12px" title="Tenjin Matsuri · 24–25"></i></span><span class="am-c" aria-hidden="true">2 feste</span></button><button class="am" type="button" data-mese="Agosto" aria-pressed="false" aria-label="Agosto: 1 festa (Nebuta Matsuri)"><span class="am-n">ago</span><span class="am-segni" aria-hidden="true"><i class="seg t-matsuri" style="left:3.2%;width:19.4%;top:0px" title="Nebuta Matsuri · 2–7"></i></span><span class="am-c" aria-hidden="true">1 festa</span></button><button class="am" type="button" data-mese="Settembre" aria-pressed="false" aria-label="Settembre: nessuna festa in calendario"><span class="am-n">set</span><span class="am-segni" aria-hidden="true"></span><span class="am-c" aria-hidden="true">—</span></button><button class="am" type="button" data-mese="Ottobre" aria-pressed="false" aria-label="Ottobre: nessuna festa in calendario"><span class="am-n">ott</span><span class="am-segni" aria-hidden="true"></span><span class="am-c" aria-hidden="true">—</span></button><button class="am" type="button" data-mese="Novembre" aria-pressed="false" aria-label="Novembre: 1 festa (Shichi-Go-San)"><span class="am-n">nov</span><span class="am-segni" aria-hidden="true"><i class="seg t-vita" style="left:45.2%;width:3.2%;top:0px" title="Shichi-Go-San · 15"></i></span><span class="am-c" aria-hidden="true">1 festa</span></button><button class="am" type="button" data-mese="Dicembre" aria-pressed="false" aria-label="Dicembre: 4 feste (Chichibu Yomatsuri, Shōgatsu kotohajime, Kasuga Wakamiya On-matsuri, Ōharae)"><span class="am-n">dic</span><span class="am-segni" aria-hidden="true"><i class="seg t-matsuri" style="left:3.2%;width:6.5%;top:0px" title="Chichibu Yomatsuri · 2–3"></i><i class="seg t-purificazione" style="left:38.7%;width:3.2%;top:12px" title="Shōgatsu kotohajime · 13"></i><i class="seg t-matsuri" style="left:45.2%;width:12.9%;top:24px" title="Kasuga Wakamiya On-matsuri · 15–18"></i><i class="seg t-purificazione" style="left:96.8%;width:3.2%;top:36px" title="Ōharae · fine mese"></i></span><span class="am-c" aria-hidden="true">4 feste</span></button></div></div>
+      <ul class="anno-leg" aria-label="Legenda"><li><i class="t-purificazione"></i>purificazione</li><li><i class="t-matsuri"></i>matsuri e processioni</li><li><i class="t-vita"></i>riti di vita</li><li><i class="t-capodanno"></i>Capodanno</li></ul>
+    </div>
     <div class="controls">
       <input type="search" id="fq" placeholder="Cerca festa o città…" aria-label="Cerca festa">
       <select id="fm" aria-label="Filtra per mese"><option value="all">Tutti i mesi</option><option value="Gennaio">Gennaio</option><option value="Febbraio">Febbraio</option><option value="Marzo">Marzo</option><option value="Aprile">Aprile</option><option value="Maggio">Maggio</option><option value="Giugno">Giugno</option><option value="Luglio">Luglio</option><option value="Agosto">Agosto</option><option value="Settembre">Settembre</option><option value="Ottobre">Ottobre</option><option value="Novembre">Novembre</option><option value="Dicembre">Dicembre</option></select>
     </div>
     <div class="count" id="fcount"></div>
     <div class="fest-list" id="flist">
-    <div class="fest" data-mese="Gennaio" data-search="hatsumōde tutto il giappone gennaio la prima visita dell&#x27;anno al santuario o al tempio: code enormi a meiji jingū e fushimi inari.">
+    <div class="fest" data-mese="Gennaio" data-tipo="capodanno" data-search="hatsumōde tutto il giappone gennaio la prima visita dell&#x27;anno al santuario o al tempio: code enormi a meiji jingū e fushimi inari.">
       <div class="f-when"><b>Gennaio</b><span>1–3</span></div>
       <div class="f-body">
         <h4><a href="#hatsumode">Hatsumōde</a></h4>
@@ -831,7 +950,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>La prima visita dell&#x27;anno al santuario o al tempio: code enormi a Meiji Jingū e Fushimi Inari.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Febbraio" data-search="setsubun vari santuari febbraio lancio dei fagioli (mamemaki) e benedizioni.">
+    <div class="fest" data-mese="Febbraio" data-tipo="capodanno" data-search="setsubun vari santuari febbraio lancio dei fagioli (mamemaki) e benedizioni.">
       <div class="f-when"><b>Febbraio</b><span>3 (variabile)</span></div>
       <div class="f-body">
         <h4>Setsubun</h4>
@@ -839,7 +958,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Lancio dei fagioli (mamemaki) e benedizioni.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Maggio" data-search="aoi matsuri kyoto (kamigamo &amp; shimogamo) maggio corteo in abiti di corte e riti presso i santuari kamo.">
+    <div class="fest" data-mese="Maggio" data-tipo="matsuri" data-search="aoi matsuri kyoto (kamigamo &amp; shimogamo) maggio corteo in abiti di corte e riti presso i santuari kamo.">
       <div class="f-when"><b>Maggio</b><span>15</span></div>
       <div class="f-body">
         <h4>Aoi Matsuri</h4>
@@ -847,7 +966,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Corteo in abiti di corte e riti presso i santuari Kamo.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Maggio" data-search="kanda matsuri tokyo (kanda myōjin) maggio sfilate di mikoshi nel quartiere chiyoda (alternanza con sannō).">
+    <div class="fest" data-mese="Maggio" data-tipo="matsuri" data-search="kanda matsuri tokyo (kanda myōjin) maggio sfilate di mikoshi nel quartiere chiyoda (alternanza con sannō).">
       <div class="f-when"><b>Maggio</b><span>2° weekend (anni pari)</span></div>
       <div class="f-body">
         <h4>Kanda Matsuri</h4>
@@ -855,23 +974,23 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Sfilate di mikoshi nel quartiere Chiyoda (alternanza con Sannō).</p>
       </div>
     </div>
-    <div class="fest" data-mese="Maggio" data-search="sanjā matsuri tokyo (asakusa jinja) maggio popolare festival con mikoshi e processioni.">
+    <div class="fest" data-mese="Maggio" data-tipo="matsuri" data-search="sanja matsuri tokyo (asakusa jinja) maggio popolare festival con mikoshi e processioni.">
       <div class="f-when"><b>Maggio</b><span>3° weekend</span></div>
       <div class="f-body">
-        <h4>Sanjā Matsuri</h4>
+        <h4>Sanja Matsuri</h4>
         <div class="f-loc">Tokyo (Asakusa Jinja)</div>
         <p>Popolare festival con mikoshi e processioni.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Giugno" data-search="nagoshi no harae tutto il giappone giugno grande purificazione di metà anno: si attraversa il chinowa, l&#x27;anello di canne intrecciate.">
+    <div class="fest" data-mese="Giugno" data-tipo="purificazione" data-search="nagoshi no harae tutto il giappone giugno grande purificazione di metà anno: si attraversa un grande anello d&#x27;erba (chinowa).">
       <div class="f-when"><b>Giugno</b><span>30</span></div>
       <div class="f-body">
         <h4>Nagoshi no Harae</h4>
         <div class="f-loc">Tutto il Giappone</div>
-        <p>Grande purificazione di metà anno: si attraversa il chinowa, l&#x27;anello di canne intrecciate.</p>
+        <p>Grande purificazione di metà anno: si attraversa un grande anello d&#x27;erba (chinowa).</p>
       </div>
     </div>
-    <div class="fest" data-mese="Luglio" data-search="gion matsuri kyoto (yasaka jinja) luglio processioni yamaboko, riti a yasaka jinja.">
+    <div class="fest" data-mese="Luglio" data-tipo="matsuri" data-search="gion matsuri kyoto (yasaka jinja) luglio processioni yamaboko, riti a yasaka jinja.">
       <div class="f-when"><b>Luglio</b><span>1–31 (clou 17 &amp; 24)</span></div>
       <div class="f-body">
         <h4>Gion Matsuri</h4>
@@ -879,7 +998,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Processioni Yamaboko, riti a Yasaka Jinja.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Luglio" data-search="tenjin matsuri osaka (ōsaka tenmangū) luglio processione terrestre e fluviale con fuochi.">
+    <div class="fest" data-mese="Luglio" data-tipo="matsuri" data-search="tenjin matsuri osaka (ōsaka tenmangū) luglio processione terrestre e fluviale con fuochi.">
       <div class="f-when"><b>Luglio</b><span>24–25</span></div>
       <div class="f-body">
         <h4>Tenjin Matsuri</h4>
@@ -887,7 +1006,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Processione terrestre e fluviale con fuochi.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Agosto" data-search="nebuta matsuri aomori agosto carri con enormi lanterne di carta illuminate raffiguranti guerrieri e demoni.">
+    <div class="fest" data-mese="Agosto" data-tipo="matsuri" data-search="nebuta matsuri aomori agosto carri con enormi lanterne di carta illuminate raffiguranti guerrieri e demoni.">
       <div class="f-when"><b>Agosto</b><span>2–7</span></div>
       <div class="f-body">
         <h4>Nebuta Matsuri</h4>
@@ -895,7 +1014,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Carri con enormi lanterne di carta illuminate raffiguranti guerrieri e demoni.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Novembre" data-search="shichi-go-san tutto il giappone novembre bambini di 3, 5 e 7 anni portati al santuario in abito tradizionale per invocare crescita e salute.">
+    <div class="fest" data-mese="Novembre" data-tipo="vita" data-search="shichi-go-san tutto il giappone novembre bambini di 3, 5 e 7 anni portati al santuario in abito tradizionale per invocare crescita e salute.">
       <div class="f-when"><b>Novembre</b><span>15</span></div>
       <div class="f-body">
         <h4>Shichi-Go-San</h4>
@@ -903,15 +1022,15 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Bambini di 3, 5 e 7 anni portati al santuario in abito tradizionale per invocare crescita e salute.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Dicembre" data-search="chichibu yomatsuri saitama (chichibu) dicembre carri illuminati e fuochi; tra i tre grandi festival di carri.">
+    <div class="fest" data-mese="Dicembre" data-tipo="matsuri" data-search="chichibu yomatsuri saitama (chichibu) dicembre carri illuminati e fuochi d&#x27;artificio.">
       <div class="f-when"><b>Dicembre</b><span>2–3</span></div>
       <div class="f-body">
         <h4>Chichibu Yomatsuri</h4>
         <div class="f-loc">Saitama (Chichibu)</div>
-        <p>Carri illuminati e fuochi; tra i tre grandi festival di carri.</p>
+        <p>Carri illuminati e fuochi d&#x27;artificio.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Dicembre" data-search="shōgatsu kotohajime molte zone del giappone dicembre nella tradizione cominciano i preparativi del capodanno: le pulizie di fine anno (susuharai) e il pino per il kadomatsu.">
+    <div class="fest" data-mese="Dicembre" data-tipo="purificazione" data-search="shōgatsu kotohajime molte zone del giappone dicembre nella tradizione cominciano i preparativi del capodanno: le pulizie di fine anno (susuharai) e il pino per il kadomatsu.">
       <div class="f-when"><b>Dicembre</b><span>13</span></div>
       <div class="f-body">
         <h4>Shōgatsu kotohajime</h4>
@@ -919,7 +1038,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Nella tradizione cominciano i preparativi del Capodanno: le pulizie di fine anno (susuharai) e il pino per il kadomatsu.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Dicembre" data-search="kasuga wakamiya on-matsuri nara (kasuga taisha) dicembre il kami della wakamiya viene trasferito di notte all&#x27;otabisho e riceve danze e musiche antiche; secondo la tradizione dal 1136.">
+    <div class="fest" data-mese="Dicembre" data-tipo="matsuri" data-search="kasuga wakamiya on-matsuri nara (kasuga taisha) dicembre il kami della wakamiya viene trasferito di notte all&#x27;otabisho e riceve danze e musiche antiche; secondo la tradizione dal 1136.">
       <div class="f-when"><b>Dicembre</b><span>15–18</span></div>
       <div class="f-body">
         <h4>Kasuga Wakamiya On-matsuri</h4>
@@ -927,11 +1046,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Il kami della Wakamiya viene trasferito di notte all&#x27;Otabisho e riceve danze e musiche antiche; secondo la tradizione dal 1136.</p>
       </div>
     </div>
-    <div class="fest" data-mese="Dicembre" data-search="ōharae tutto il giappone dicembre purificazione di fine anno che cancella le impurità accumulate nei sei mesi precedenti.">
-      <div class="f-when"><b>Dicembre</b><span>31</span></div>
+    <div class="fest" data-mese="Dicembre" data-tipo="purificazione" data-search="ōharae molti santuari fine mese dicembre purificazione di fine anno che cancella le impurità accumulate nei sei mesi precedenti.">
+      <div class="f-when"><b>Dicembre</b><span>fine mese</span></div>
       <div class="f-body">
         <h4>Ōharae</h4>
-        <div class="f-loc">Tutto il Giappone</div>
+        <div class="f-loc">Molti santuari</div>
         <p>Purificazione di fine anno che cancella le impurità accumulate nei sei mesi precedenti.</p>
       </div>
     </div>
@@ -940,24 +1059,48 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
 </section>
 
-<section class="dark">
+<section class="dark" id="video">
   <div class="dark-inner" style="text-align:center;">
     <span class="eyebrow">Video</span>
     <h2>Vedere i riti</h2>
-    <p style="max-width:520px;margin-left:auto;margin-right:auto;">Tre filmati per capire come questi gesti appaiono davvero, fuori dalla pagina scritta.</p>
-    <div class="vid-grid" style="margin-top:38px;text-align:left;">
-<div class="vid reveal">
-  <div class="frame" data-yt="awtM4Payd4A"><div class="play"></div></div>
-  <div class="vmeta"><b>Shintoismo, la religione giapponese</b><span>Introduzione in italiano ai concetti di kami, purezza e pratica quotidiana.</span><a class="vid-cerca" href="https://www.youtube.com/results?search_query=Shintoismo%2C%20la%20religione%20giapponese%20matsuri%20Giappone" target="_blank" rel="noopener">Non si apre? Cerca altri video &rarr;</a></div>
-</div>
-<div class="vid reveal">
-  <div class="frame" data-yt="PL0mUjl0iyg"><div class="play"></div></div>
-  <div class="vmeta"><b>Religione in Giappone: shintoismo e buddhismo</b><span>Come si combinano le due tradizioni nella vita di una persona giapponese.</span><a class="vid-cerca" href="https://www.youtube.com/results?search_query=Religione%20in%20Giappone%3A%20shintoismo%20e%20buddhismo%20matsuri%20Giappone" target="_blank" rel="noopener">Non si apre? Cerca altri video &rarr;</a></div>
-</div>
-<div class="vid reveal">
-  <div class="frame" data-yt="0XH9TrQaVvU"><div class="play"></div></div>
-  <div class="vmeta"><b>Gion Matsuri — il grande festival di Kyoto</b><span>Il matsuri più famoso del Giappone, in corso per tutto il mese di luglio.</span><a class="vid-cerca" href="https://www.youtube.com/results?search_query=Gion%20Matsuri%20matsuri%20Giappone" target="_blank" rel="noopener">Non si apre? Cerca altri video &rarr;</a></div>
-</div>
+    <p style="max-width:520px;margin-left:auto;margin-right:auto;">Filmati dei canali ufficiali dei santuari e degli enti pubblici, per vedere come appaiono davvero questi gesti.</p>
+    <div class="yt-sez" style="margin-top:38px;">
+<figure class="yt reveal" data-yt="78ChsMgncJ8" data-titolo="FEEL JINGU: «Inori», la preghiera" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: FEEL JINGU: «Inori», la preghiera, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">FEEL JINGU: «Inori», la preghiera</span><span class="yt-ja" lang="ja">【伊勢神宮】神宮を感じる FEEL JINGU「祈り」4K</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>FEEL JINGU: «Inori», la preghiera</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">Un video d'atmosfera girato al Jingū di Ise.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=78ChsMgncJ8" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure>
+<figure class="yt reveal" data-yt="PDm8kVxYaYw" data-titolo="Kannamesai: l'offerta del primo riso" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: Kannamesai: l'offerta del primo riso, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">Kannamesai: l'offerta del primo riso</span><span class="yt-ja" lang="ja">【伊勢神宮】神嘗祭 ‐新穀をささげる‐</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>Kannamesai: l'offerta del primo riso</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">Il Kannamesai, dal 15 al 25 ottobre: al Jingū si offre il riso del nuovo raccolto.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=PDm8kVxYaYw" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure>
+<figure class="yt reveal" data-yt="_ttXjy_IZ6w" data-titolo="Shikinen sengū: il rinnovamento ogni vent’anni" data-stato="ok">
+  <div class="yt-schermo">
+    <button class="yt-anteprima" type="button" aria-label="Riproduci il video: Shikinen sengū: il rinnovamento ogni vent’anni, canale ufficiale di Ise Jingū. Il lettore si carica da YouTube.">
+      <span class="yt-etich">Video · YouTube</span><span class="yt-play" aria-hidden="true"></span><svg class="yt-torii" viewBox="0 0 60 44" aria-hidden="true"><path d="M2 6 Q30 11 58 6 L57 11 Q30 15 3 11 Z" fill="#c8402a"/><rect x="8" y="16" width="44" height="4" fill="#c8402a"/><rect x="12" y="11" width="5" height="33" fill="#c8402a"/><rect x="43" y="11" width="5" height="33" fill="#c8402a"/></svg>
+      <span class="yt-tit">Shikinen sengū: il rinnovamento ogni vent’anni</span><span class="yt-ja" lang="ja">【伊勢神宮】式年遷宮 ‐永遠の祈り‐</span><span class="yt-can">Canale: 伊勢神宮 公式チャンネル (ISE-JINGU)</span>
+    </button>
+  </div>
+  <figcaption><b>Shikinen sengū: il rinnovamento ogni vent’anni</b><span class="canale">Canale ufficiale di Ise Jingū · <span lang="ja">伊勢神宮 公式チャンネル (ISE-JINGU)</span></span>
+    <p class="perche">Lo Shikinen sengū, che si celebra ogni 20 anni.</p>
+    <small class="priv">Fino al clic questa pagina non contatta YouTube. Al clic il lettore si carica da youtube-nocookie.com (Google). <a href="https://www.youtube.com/watch?v=_ttXjy_IZ6w" target="_blank" rel="noopener">Apri su YouTube ↗</a></small>
+  </figcaption>
+</figure>
     </div>
   </div>
 </section>
@@ -1043,76 +1186,114 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   document.addEventListener('scroll',on,{passive:true}); on();
 })();
 
-/* ---------- Reveal on scroll ---------- */
-function observeReveal(sel){
-  var els=document.querySelectorAll(sel||'.card, .tl-item, .reveal');
-  if(!('IntersectionObserver' in window)){
-    els.forEach(function(e){e.classList.add('in');}); return;
-  }
+
+
+
+var MENO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Comparsa allo scroll: solo da JS, con gsap.from, mai con stati nascosti nel CSS ---------- */
+function comparsa(){
+  if(!window.gsap || MENO || !('IntersectionObserver' in window)) return;
+  var vh=window.innerHeight;
+  var els=[].slice.call(document.querySelectorAll('.reveal')).filter(function(e){ return e.getBoundingClientRect().top>vh; });
   var io=new IntersectionObserver(function(en){
-    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.12});
-  els.forEach(function(e){io.observe(e);});
-}
-observeReveal();
-
-/* ---------- Immagini da Wikipedia (con fallback grafico) ----------
-   Nessuna chiave API: usa l'endpoint pubblico REST che consente CORS.
-   Se l'immagine non esiste, resta il placeholder con il kanji.        */
-function setBg(el, src){
-  var pre=new Image();
-  pre.onload=function(){ el.style.backgroundImage='url("'+src+'")'; el.classList.add('has-img'); };
-  pre.src=src;
+    en.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target);
+      gsap.from(e.target,{y:16, opacity:0, duration:.7, ease:'power2.out', clearProps:'transform,opacity'}); });
+  },{threshold:0});
+  els.forEach(function(e){ io.observe(e); });
 }
 
-/* Usa l'API di ricerca invece del titolo esatto: se il titolo non combacia
-   perfettamente, Wikipedia trova comunque la voce piu' pertinente.        */
-function loadWikiImage(el, title, lang){
-  if(!el || !title) return;
-  lang = lang || 'it';
-  var api='https://'+lang+'.wikipedia.org/w/api.php?action=query&generator=search'+
-          '&gsrsearch='+encodeURIComponent(title)+'&gsrlimit=1'+
-          '&prop=pageimages&piprop=thumbnail&pithumbsize=900'+
-          '&format=json&origin=*';
-  fetch(api).then(function(r){ if(!r.ok) throw new Error('nf'); return r.json(); })
-  .then(function(d){
-    var pages=d && d.query && d.query.pages;
-    if(!pages) throw new Error('nopage');
-    var k=Object.keys(pages)[0];
-    var th=pages[k] && pages[k].thumbnail && pages[k].thumbnail.source;
-    if(!th) throw new Error('noimg');
-    setBg(el, th);
-  })
-  .catch(function(){
-    if(lang!=='en'){ loadWikiImage(el,title,'en'); }
+/* ---------- Video a richiesta: nessuna richiesta a YouTube prima del clic ---------- */
+function videoARichiesta(){
+  function chiudi(f){
+    var ifr=f.querySelector('iframe'); if(!ifr) return;
+    ifr.parentNode.removeChild(ifr); f.querySelector('.yt-anteprima').hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('.yt-anteprima'); if(!b) return;
+    var f=b.closest('.yt'), id=f.getAttribute('data-yt');
+    document.querySelectorAll('.yt').forEach(function(o){ if(o!==f) chiudi(o); });
+    var ifr=document.createElement('iframe');
+    ifr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+    ifr.title=f.getAttribute('data-titolo')+' (video YouTube)';
+    ifr.allow='autoplay; encrypted-media; picture-in-picture';
+    ifr.allowFullscreen=true;
+    b.hidden=true; f.querySelector('.yt-schermo').appendChild(ifr); ifr.focus();
   });
 }
 
-function hydrateWikiImages(root){
-  (root||document).querySelectorAll('[data-wiki]').forEach(function(el){
-    loadWikiImage(el, el.getAttribute('data-wiki'), el.getAttribute('data-lang')||'it');
+/* ---------- Hero: il santuario nell'anno dei riti (illustrazione già nell'HTML, qui solo l'animazione) ---------- */
+function heroAnno(){
+  var palco=document.getElementById('palco'), ol=document.getElementById('mesi'); if(!palco||!ol) return;
+  var Q=new URLSearchParams(location.search);
+  var $=function(x){ return document.querySelector(x); };
+  var SCENE=[
+    { m:0,  quando:'1–3 gennaio · tutto il Giappone', tit:'Hatsumōde', link:'#hatsumode', testo:"La prima visita dell'anno al santuario o al tempio." },
+    { m:4,  quando:'15 maggio · Kyoto', tit:'Aoi Matsuri', link:'#calendario', testo:'Corteo in abiti di corte e riti presso i santuari Kamo.' },
+    { m:5,  quando:'30 giugno · tutto il Giappone', tit:'Nagoshi no Harae', link:'#harae', testo:"Grande purificazione di metà anno: si attraversa un grande anello d'erba (chinowa)." },
+    { m:10, quando:'15 novembre · tutto il Giappone', tit:'Shichi-Go-San', link:'#passaggi', testo:'Bambini di 3, 5 e 7 anni portati al santuario in abito tradizionale per invocare crescita e salute.' },
+    { m:11, quando:'fine dicembre · molti santuari', tit:'Ōharae', link:'#harae', testo:"Il sacerdote agita l'ōnusa: la purificazione di fine anno cancella le impurità accumulate nei sei mesi precedenti." }
+  ];
+  var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'], D=4;
+  SCENE.forEach(function(s,i){
+    var li=ol.querySelector('li[data-m="'+s.m+'"]'), b=document.createElement('button');
+    b.type='button'; b.setAttribute('data-s',i); b.setAttribute('aria-label',MESI[s.m]+': '+s.tit); li.appendChild(b);
   });
-}
-hydrateWikiImages();
-
-/* ---------- Video: caricamento su click (niente autoplay, niente cookie finché non serve) ---------- */
-function hydrateVideos(root){
-  (root||document).querySelectorAll('.vid .frame[data-yt]').forEach(function(f){
-    var id=f.getAttribute('data-yt');
-    f.style.backgroundImage='url("https://i.ytimg.com/vi/'+id+'/hqdefault.jpg")';
-    f.addEventListener('click',function(){
-      if(f.querySelector('iframe')) return;
-      var ifr=document.createElement('iframe');
-      ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
-      ifr.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';
-      ifr.allowFullscreen=true;
-      ifr.loading='lazy';
-      f.appendChild(ifr);
-      var p=f.querySelector('.play'); if(p) p.style.display='none';
+  var corrente=-1;
+  function didascalia(i){
+    if(i===corrente) return; corrente=i; var s=SCENE[i];
+    $('#did-quando').textContent=s.quando; $('#did-tit').textContent=s.tit; $('#did-testo').textContent=s.testo; $('#did-link').setAttribute('href',s.link);
+    ol.querySelectorAll('li').forEach(function(li){ li.classList.toggle('on', +li.getAttribute('data-m')===s.m); });
+  }
+  function scegli(cb){ ol.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; $('#rh-did').setAttribute('aria-live','polite'); cb(+b.getAttribute('data-s')); }); }
+  if(!window.gsap){   /* senza GSAP: scene ferme, i mesi cambiano scena */
+    var mostra=function(i){ palco.querySelectorAll('.sc,.cielo').forEach(function(el){ el.setAttribute('opacity', +el.getAttribute('data-i')===i?1:0); }); didascalia(i); };
+    scegli(mostra); didascalia(0); return;
+  }
+  var neve=''; for(var k=0;k<46;k++) neve+='<circle class="fiocco" r="'+(1.2+(k%3)*.7)+'" fill="#fff8ea"/>';
+  document.getElementById('meteo').innerHTML=neve;
+  var fiocchi=[].slice.call(palco.querySelectorAll('.fiocco')), passante=document.getElementById('passante');
+  function meteo(t){
+    var i=Math.min(4,Math.floor(t/D)), loc=t-i*D, a=(i===0||i===4)?1:0;
+    if(loc<.8&&(i===1||i===4)) a=i===4?loc/.8:1-loc/.8;
+    fiocchi.forEach(function(f,k){
+      var sp=26+(k%5)*9, x=(k*97)%640+Math.sin(t*1.3+k)*8, y=((k*61)%560+t*sp)%580-10;
+      f.setAttribute('cx',x.toFixed(1)); f.setAttribute('cy',y.toFixed(1)); f.setAttribute('opacity',(a*(.5+(k%4)*.12)).toFixed(2));
     });
-  });
+    /* Nagoshi no Harae: la figura avanza e attraversa il chinowa */
+    var u=Math.max(0,Math.min(1,(t-2*D)/D));
+    passante.setAttribute('transform','translate(0 '+(60-74*u).toFixed(1)+')');
+    didascalia(i);
+  }
+  var tl=gsap.timeline({ paused:true, repeat:-1, onUpdate:function(){ meteo(tl.time()); } });
+  var G0=function(i){ return '#palco .sc[data-i="'+i+'"]'; }, C0=function(i){ return '#palco .cielo[data-i="'+i+'"]'; };
+  SCENE.forEach(function(s,i){ var t0=i*D, n=i+1; if(n<SCENE.length) tl.to([G0(i),C0(i)],{opacity:0,duration:.8},t0+D-.8).to([G0(n),C0(n)],{opacity:1,duration:.8},t0+D-.8); });
+  tl.to('#neve',{opacity:.75,duration:.8},0).to('#neve',{opacity:0,duration:.8},D-.8).to('#neve',{opacity:.6,duration:.8},4*D-.8)
+    .to('#luna',{attr:{cy:150},opacity:0,duration:.8},D-.8).to('#luna',{attr:{cy:96},opacity:.9,duration:.8},4*D-.8)
+    .fromTo('#fila',{y:10},{y:-6,duration:D-.8,ease:'none'},0)
+    .fromTo('#foglie .fx',{y:40},{y:-120,x:'+=30',rotation:'+=80',duration:D+.8,ease:'none',stagger:.02},D-.8)
+    .from('#palco .cw-anello',{scale:.6,transformOrigin:'50% 100%',opacity:0,duration:.7,ease:'back.out(1.7)'},2*D-.6)
+    .fromTo('#aceri .fx',{y:0},{y:420,x:'-=40',rotation:'+=200',duration:D+.8,ease:'none',stagger:.03},3*D-.8)
+    .fromTo('#coppia',{y:16},{y:-14,duration:D,ease:'none'},3*D-.8)
+    .to('#sacerdote g g',{rotation:-10,svgOrigin:'40 -230',duration:.45,ease:'sine.inOut',yoyo:true,repeat:5},4*D+.2)
+    .to({}, {duration:.01}, 5*D);
+  tl.to([G0(4),C0(4)],{opacity:0,duration:.6},5*D-.6).to([G0(0),C0(0)],{opacity:1,duration:.6},5*D-.6);
+  function vai(t){ tl.time(t); meteo(t); }
+  var pausa=$('#rh-pausa'), fermo=Q.has('t');
+  function setPausa(p){ fermo=p; pausa.setAttribute('aria-pressed',String(p)); pausa.textContent=p?'▶ Riprendi':'❚❚ Pausa'; p?tl.pause():tl.play(); }
+  pausa.addEventListener('click',function(){ setPausa(!fermo); });
+  scegli(function(i){ vai(i*D+.9); if(MENO) tl.pause(); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(en){ en.forEach(function(e){ if(fermo||MENO) return; e.isIntersecting?tl.play():tl.pause(); }); }).observe(palco);
+  if(Q.has('t')){ tl.pause(); vai(+Q.get('t')); return; }   /* fotogramma fisso, per controlli e anteprime */
+  if(MENO){ tl.pause(); vai(2*D+1.6); return; }               /* meno movimento: scena ferma su Nagoshi no Harae */
+  pausa.hidden=false;
+  gsap.from('.rh-testo > *',{y:18,opacity:0,duration:.7,stagger:.1,ease:'power2.out',clearProps:'transform,opacity'});
+  tl.play(0);
 }
-hydrateVideos();
+
+/* GSAP è caricato con defer: si parte a DOM pronto */
+document.addEventListener('DOMContentLoaded',function(){ heroAnno(); comparsa(); });
+videoARichiesta();
 
 /* ---------- Calendario feste ---------- */
 (function(){
@@ -1120,7 +1301,7 @@ hydrateVideos();
   if(!list) return;
   var items=[].slice.call(list.querySelectorAll('.fest'));
   var count=document.getElementById('fcount'), empty=document.getElementById('fempty');
-  function apply(){
+  var apply=function(){
     var term=(q.value||'').toLowerCase().trim(), m=sel.value, n=0;
     items.forEach(function(c){
       var okM = m==='all' || c.getAttribute('data-mese')===m;
@@ -1129,8 +1310,26 @@ hydrateVideos();
     });
     count.textContent = n + (n===1?' festa':' feste');
     empty.hidden = n>0;
-  }
+  };
+  /* fascia dell'anno: un mese scelto = filtro del select; il select aggiorna la fascia */
+  var anno=document.getElementById('anno'), bott=anno?[].slice.call(anno.querySelectorAll('.am')):[];
+  function sync(){ bott.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mese')===sel.value)); }); }
+  if(anno) anno.addEventListener('click',function(e){
+    var b=e.target.closest('.am'); if(!b) return;
+    var m=b.getAttribute('data-mese'); sel.value=(sel.value===m)?'all':m; apply();
+  });
+  var apply0=apply; apply=function(){ apply0(); sync(); };
   q.addEventListener('input',apply); sel.addEventListener('change',apply); apply();
+  if(anno && bott.length===12){
+    var oggi=bott[new Date().getMonth()]; oggi.classList.add('oggi');
+    var scorri=anno.querySelector('.anno-scorri'), visto=false;
+    var entra=function(){
+      if(visto) return; visto=true;
+      if(scorri.scrollWidth>scorri.clientWidth) scorri.scrollTo({left:Math.max(0,oggi.offsetLeft-12), behavior:MENO?'auto':'smooth'});
+      if(window.gsap && !MENO) gsap.from(anno.querySelectorAll('.seg'),{scaleY:0, transformOrigin:'50% 100%', duration:.5, ease:'back.out(2)', stagger:.05, clearProps:'transform'});
+    };
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ entra(); io.disconnect(); } },{threshold:.3}); io.observe(anno); } else entra();
+  }
 })();
 
 </script>

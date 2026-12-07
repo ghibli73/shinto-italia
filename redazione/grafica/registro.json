@@ -581,6 +581,46 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-07",
       "uso": "Schede itinerario e consigli Prima di partire."
+    },
+    {
+      "file": "rituali.html#hero (SVG animato \"L'anno dei riti\")",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice e animata con GSAP: torii, sala con shimenawa, cedri, lanterne, chinowa, sacerdote con ōnusa, figure di spalle senza volto; nessun simbolo buddhista; non rappresenta un santuario reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Hero della pagina Rituali (Hatsumōde, Aoi Matsuri, Nagoshi no Harae, Shichi-Go-San, Ōharae)."
+    },
+    {
+      "file": "rituali.html#harae, #shinsen, #norito, #matsuri, #passaggi (vignette SVG)",
+      "tipo": "illustrazione",
+      "origine": "disegnate con codice con le primitive di viaggio e di rituali (sacerdote, ōnusa, chinowa, sanbō, mikoshi, figure senza volto); sostituiscono le immagini prese in automatico da Wikipedia",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Figure delle cinque schede dei riti."
+    },
+    {
+      "file": "rituali.html#calendario (fascia dell'anno SVG/CSS)",
+      "tipo": "illustrazione",
+      "origine": "fascia dei 12 mesi disegnata con codice dalle 14 date già pubblicate nel calendario",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Calendario delle feste, sincronizzato con il filtro per mese."
+    },
+    {
+      "file": "rituali.html (anteprime dei video a richiesta)",
+      "tipo": "illustrazione",
+      "origine": "anteprime disegnate con codice (motivo seigaiha, torii, pulsante play); nessuna miniatura di YouTube",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Componente video a richiesta, 6 video del canale ufficiale di Ise Jingū."
+    },
+    {
+      "file": "media/og-rituali.png",
+      "tipo": "illustrazione",
+      "origine": "fotogramma statico dell'hero (scena Nagoshi no Harae) con titolo e indirizzo, generato con codice e Playwright, 1200×630",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "og:image di rituali.html."
     }
   ]
 }
