@@ -355,6 +355,39 @@ footer a:hover{ text-decoration:underline; }
 
 .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ---------- Fine articolo: invito sobrio al sostegno (dopo le fonti, mai a metà testo) ---------- */
+.sost-fine{
+  --menu-focus:#201a14; /* contorno di focus inchiostro: ben visibile anche sul pulsante rosso */
+  width:calc(100% - 44px); max-width:776px; margin:48px auto 36px;
+  background:var(--paper); border:1px solid var(--paper-line); border-left:3px solid var(--gold);
+  border-radius:8px; padding:22px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px 24px; flex-wrap:wrap;
+}
+.sost-fine-tit{
+  display:block; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--oro-testo);
+}
+.sost-fine p{ flex:1 1 300px; margin:0; font-size:15px; line-height:1.7; color:var(--sumi-soft); }
+.sost-fine p strong{ color:var(--sumi); }
+.sost-fine-azioni{ display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; }
+.sost-fine-btn{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:24px;
+  background:var(--torii); color:#fff8ea; text-decoration:none;
+  font:13px 'JetBrains Mono', monospace; letter-spacing:.04em;
+  transition:background .25s var(--ease), transform .25s var(--ease);
+}
+.sost-fine-btn:hover{ background:var(--torii-deep); transform:translateY(-2px); }
+.sost-fine-link{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:13.5px; color:var(--torii-deep); text-underline-offset:3px;
+}
+@media (max-width:560px){
+  .sost-fine{ margin:36px auto 28px; padding:20px 18px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .sost-fine-btn:hover{ transform:none; }
+}
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition-duration:.01ms !important; }
 }
@@ -3539,6 +3572,15 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
 </section>
 
+
+<aside class="sost-fine reveal" aria-labelledby="sost-fine-t">
+  <p><span class="sost-fine-tit" id="sost-fine-t">Sostieni il progetto</span>
+  <strong>Progetto indipendente e gratuito:</strong> se ti è stato utile, puoi sostenerlo.</p>
+  <div class="sost-fine-azioni">
+    <a class="sost-fine-btn" href="sostieni.html">Come sostenerlo</a>
+    <a class="sost-fine-link" href="mailto:shintoinitalia@gmail.com?subject=Segnalazione%20di%20un%20errore">o segnala un errore</a>
+  </div>
+</aside>
 
 <div class="pager">
   <a href="storia.html"><small>← SENTIERO PRECEDENTE</small><b>史 Storia</b></a>

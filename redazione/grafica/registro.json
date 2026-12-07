@@ -533,6 +533,14 @@
       "data": "2026-12-05",
       "uso": "Anteprima Open Graph 1200×630 per la condivisione di rituali.html#hatsumode. Non ancora copiata in media/ né collegata nella pagina.",
       "posizione_attuale": "/home/claude/grafica-hatsumode/out/og-hatsumode.png"
+    },
+    {
+      "file": "media/qr-paypal-shintoinitalia.svg",
+      "tipo": "illustrazione",
+      "origine": "codice QR generato in locale con la libreria Python segno (script /home/claude/scripts/genera_qr_paypal.py, fuori dal repository); contiene il link https://paypal.me/Shintoinitalia",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Pagina sostieni.html, sezione \"Un contributo volontario\". Se cambia il link PayPal va rigenerato."
     }
   ]
 }

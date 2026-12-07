@@ -109,6 +109,50 @@ h1,h2,h3,h4{ font-family:'Shippori Mincho B1', serif; line-height:1.18; font-wei
 .blocco a{ color:var(--torii-deep); }
 .nota{ font-size:13.5px !important; border-left:3px solid var(--gold); padding-left:12px; }
 .btn-dona{ margin-top:18px !important; }
+
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ---------- Contributo: pulsante, QR, precisazione ---------- */
+.dona-riga{ display:flex; gap:26px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+.dona-azione{ flex:1 1 260px; }
+.dona-azione .importo{ font-size:14px !important; color:var(--sumi-soft); }
+.etichetta{
+  font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--oro-testo);
+}
+.qr{ flex:0 0 auto; margin:0; text-align:center; }
+.qr img{ width:148px; height:148px; border:1px solid var(--paper-line); border-radius:8px; background:var(--paper); }
+.qr figcaption{ margin-top:8px; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.04em; color:var(--oro-testo); max-width:160px; line-height:1.5; }
+.gratis{
+  margin-top:18px !important; padding:12px 14px; border-radius:8px;
+  background:rgba(187,145,56,.12); border:1px solid rgba(187,145,56,.35);
+  color:var(--sumi) !important; font-size:14.5px !important;
+}
+/* focus ben visibile sui pulsanti rossi: contorno inchiostro invece del rosso del sito */
+.blocco{ --menu-focus:#201a14; }
+
+/* ---------- Altri modi di sostenere ---------- */
+.modi{ list-style:none; padding:0 !important; display:grid; gap:12px; margin-top:16px; }
+.modi li{ margin:0 !important; padding:14px 16px; border:1px solid var(--paper-line); border-radius:8px; background:var(--washi); }
+.modi li b{ color:var(--sumi); }
+.modi .azione{
+  display:inline-flex; align-items:center; gap:6px; margin-top:8px; min-height:44px; padding:0 16px;
+  border:1px solid var(--torii-deep); border-radius:22px; background:transparent; cursor:pointer;
+  font:12.5px 'JetBrains Mono', monospace; letter-spacing:.04em; color:var(--torii-deep); text-decoration:none;
+  transition:background .25s, color .25s;
+}
+.modi .azione:hover{ background:var(--torii-deep); color:#fff8ea; }
+.esito{ display:block; margin-top:6px; font-size:13px; color:var(--matcha); }
+.esito:empty{ display:none; }
+@media (max-width:480px){
+  .blocco{ padding:24px 18px; }
+  .dona-riga{ gap:18px; }
+  .qr{ display:none; } /* sul telefono il QR non serve: si tocca il pulsante */
+}
+@media (prefers-reduced-motion:reduce){
+  a.btn-dona, .modi .azione, .btn{ transition:none; }
+  a.btn-dona:hover, .btn:hover{ transform:none; }
+}
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -279,26 +323,44 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   <section class="blocco" aria-labelledby="t-contributo">
     <h2 id="t-contributo">Un contributo volontario</h2>
     <p>Se il progetto ti è utile, puoi offrire un piccolo contributo, anche di pochi euro. È del tutto volontario: non ci sono ricompense, contenuti riservati o contropartite, perché qui tutto è e resterà gratuito per tutti.</p>
-    <a class="btn-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕</a>
+    <div class="dona-riga">
+      <div class="dona-azione">
+        <span class="etichetta">Importo libero</span>
+        <p class="importo">Scegli tu quanto, direttamente sulla pagina di PayPal.</p>
+        <a class="btn-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕<span class="sr-only"> (apre PayPal in una nuova scheda)</span></a>
+      </div>
+      <figure class="qr">
+        <img src="media/qr-paypal-shintoinitalia.svg" width="148" height="148" alt="Codice QR che apre la pagina PayPal di Shinto in Italia, paypal.me/Shintoinitalia" loading="lazy" decoding="async">
+        <figcaption>Dal computer? Inquadra il codice con il telefono.</figcaption>
+      </figure>
+    </div>
+    <p class="gratis"><strong>La donazione è libera e volontaria</strong> e non dà accesso a contenuti riservati: tutto il sito resta gratuito per tutti, che tu doni o no.</p>
     <p class="nota">Il pulsante apre PayPal, un sito esterno: il pagamento avviene lì e i dati sono trattati da PayPal secondo la propria informativa sulla privacy. Questo sito non raccoglie dati di pagamento: riceviamo solo le informazioni che PayPal mostra a chi riceve un pagamento.</p>
   </section>
 
   <section class="blocco" aria-labelledby="t-uso">
     <h2 id="t-uso">A cosa servono</h2>
     <ul>
-      <li>a coprire le spese del progetto: il rinnovo del dominio e gli strumenti di lavoro;</li>
+      <li>a rinnovare ogni anno il <strong>dominio</strong> shintoinitalia.it;</li>
+      <li>agli <strong>strumenti di lavoro</strong>, per esempio per la grafica e l'archivio;</li>
+      <li>al <strong>tempo per la ricerca e la verifica delle fonti</strong>, che è la parte più lunga del lavoro;</li>
       <li>se avanza qualcosa, a far conoscere i contenuti a più persone.</li>
     </ul>
     <p><strong>Trasparenza.</strong> Ogni anno pubblicheremo su questa pagina un breve resoconto: quanto abbiamo ricevuto e come lo abbiamo usato.</p>
   </section>
 
   <section class="blocco" aria-labelledby="t-gratis">
-    <h2 id="t-gratis">Aiutare senza spendere nulla</h2>
-    <ul>
-      <li><strong>Condividi</strong> una pagina che ti è piaciuta con chi ama il Giappone.</li>
-      <li><strong>Segnala un errore</strong>: lo Shinto è un tema complesso e ogni correzione conta. Scrivici a <a href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a>, se puoi indicando la fonte.</li>
-      <li><strong>Suggerisci una fonte</strong>: un libro, un articolo accademico, un museo.</li>
-      <li><strong>Seguici</strong> su <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener">Facebook</a> e <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener">Instagram</a>.</li>
+    <h2 id="t-gratis">Altri modi di sostenere</h2>
+    <p>Sono gratuiti e per il progetto valgono quanto una donazione.</p>
+    <ul class="modi">
+      <li><b>Condividi</b> una pagina che ti è piaciuta con chi ama il Giappone.<br>
+        <button class="azione" type="button" id="condividi">Condividi il sito</button>
+        <span class="esito" id="esito-condividi" role="status" aria-live="polite"></span></li>
+      <li><b>Segnala un errore</b>: lo Shinto è un tema complesso e ogni correzione conta. Scrivi a <a href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a> e, se puoi, indica la pagina e la fonte.<br>
+        <a class="azione" href="mailto:shintoinitalia@gmail.com?subject=Segnalazione%20di%20un%20errore">Segnala via email</a></li>
+      <li><b>Suggerisci una fonte</b>: un libro, un articolo accademico, un museo.<br>
+        <a class="azione" href="mailto:shintoinitalia@gmail.com?subject=Suggerimento%20di%20una%20fonte">Suggerisci una fonte</a></li>
+      <li><b>Seguici</b> su <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener">Facebook</a> e <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener">Instagram</a>.</li>
     </ul>
   </section>
 
@@ -392,6 +454,50 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     });
   }
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script>
+/* ---------- Pagina Sostieni: condivisione e animazioni leggere ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  /* Condividi: menu nativo del telefono se c'è, altrimenti copia il link */
+  var bc = document.getElementById('condividi'), esito = document.getElementById('esito-condividi');
+  if(bc){
+    var url = 'https://shintoinitalia.it/';
+    bc.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({ title:'Shinto in Italia', text:'Lo Shinto raccontato in italiano, gratis e con le fonti.', url:url }).catch(function(){});
+      } else if(navigator.clipboard){
+        navigator.clipboard.writeText(url).then(function(){ esito.textContent = 'Link copiato: ' + url; },
+          function(){ esito.textContent = 'Copia questo link: ' + url; });
+      } else {
+        esito.textContent = 'Copia questo link: ' + url;
+      }
+    });
+  }
+
+  /* Animazioni: solo con GSAP caricato e senza preferenza per il movimento ridotto.
+     Senza GSAP i contenuti restano visibili così come sono. */
+  if(!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var pulisci = function(){ gsap.set(this.targets(), { clearProps:'all' }); };
+  gsap.from('.phero .eyebrow, .phero h1, .phero p', {
+    y:14, opacity:0, duration:.7, ease:'power2.out', stagger:.08, onComplete:pulisci
+  });
+  var blocchi = gsap.utils.toArray('.blocco');
+  var entra = function(el){
+    var qr = el.querySelector('.qr img');
+    gsap.fromTo(el, { y:20, opacity:0 }, { y:0, opacity:1, duration:.65, ease:'power2.out', onComplete:pulisci });
+    if(qr) gsap.fromTo(qr, { scale:.92, opacity:0 }, { scale:1, opacity:1, duration:.6, delay:.2, ease:'back.out(1.6)', onComplete:pulisci });
+  };
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(voci){
+    voci.forEach(function(v){ if(v.isIntersecting){ io.unobserve(v.target); entra(v.target); } });
+  }, { threshold:.15 });
+  blocchi.forEach(function(el){
+    /* nasconde solo i blocchi sotto la piega, per non far "lampeggiare" quelli già visibili */
+    if(el.getBoundingClientRect().top > innerHeight){ gsap.set(el, { opacity:0 }); io.observe(el); }
+    else entra(el);
+  });
+});
 </script>
 </body>
 </html>
