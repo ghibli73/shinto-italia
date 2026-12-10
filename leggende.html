@@ -3513,7 +3513,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var DA={'.o-fiume':1,'.o-bacchette':1,'.o-casa':2,'.o-susanoo':3,'.o-pettine':3,'.o-recinto':4,'.o-tini':4,'.o-drago':5,'.o-spada':6};
 
   arr(document,'.sq').forEach(function(sq){
-    var tipo=sq.getAttribute('data-sq'), lista=sq.querySelector('.sq-passi'), passi=arr(sq,'.sq-passo'), n=passi.length, cur=0, tl=null, giro=null, visti={}, prog=0;
+    var tipo=sq.getAttribute('data-sq'), lista=sq.querySelector('.sq-passi'), passi=arr(sq,'.sq-passo'), n=passi.length, cur=0, tl=null, giro=null, visti={}, voluto=-1;
     var striscia=sq.classList.contains('sq-striscia'), unico=tipo==='orochi' ? sq.querySelector('.sq-svg') : null, box=sq.querySelector('.sq-comandi');
     var nome=striscia?'Riquadro':(unico?'Passo':'Scena'), pill=document.createElement('div'), pulsanti=[], auto=null;
     pill.className='sq-pill';
@@ -3544,16 +3544,28 @@ document.addEventListener('DOMContentLoaded',function(){
         if(unico.classList.contains('seq')) Object.keys(DA).forEach(function(k){ arr(unico,k).forEach(function(e){ e.classList.toggle('via',DA[k]>i+1); }); });
         arr(unico,'.o-n').forEach(function(e){ var k=+e.getAttribute('data-n'); e.classList.toggle('on',k===i+1); e.classList.toggle('via',unico.classList.contains('seq') && k>i+1); });
       }
-      if(striscia && !daScorri){ prog=Date.now(); var x=passi[i].offsetLeft-passi[0].offsetLeft; if(lista.scrollTo) lista.scrollTo({left:x,behavior:MENO?'auto':'smooth'}); else lista.scrollLeft=x; }
+      if(striscia && !daScorri){ voluto=i; vai(i); }
       if(u){ lista.setAttribute('aria-live','polite'); if(!striscia || !visti[i] || !daScorri) muovi(i); visti[i]=1; }
     }
     function ferma(){ if(giro){ giro.kill(); giro=null; auto.textContent=cur===n-1?'↻ Rivedi tutto':'▶ Riprendi'; } }
     function passo(){ if(cur===n-1){ giro=null; auto.textContent='↻ Rivedi tutto'; return; } mostra(cur+1,1); giro=gsap.delayedCall(4,passo); }
     function parti(){ auto.textContent='❚❚ Pausa'; if(cur===n-1) mostra(0,1); else mostra(cur,1); giro=gsap.delayedCall(4,passo); }
     function utente(i){ if(giro) ferma(); mostra(i,1); }
+    /* striscia: la pillola attiva deriva dalla posizione reale. Vale il riquadro più visibile; quello appena chiesto vince se è tutto in vista. */
+    function vai(i,netto){ var x=Math.max(0,Math.min(passi[i].offsetLeft-passi[0].offsetLeft, lista.scrollWidth-lista.clientWidth)); if(lista.scrollTo) lista.scrollTo({left:x,behavior:(MENO||netto)?'auto':'smooth'}); else lista.scrollLeft=x; }
+    function inVista(){
+      var a=lista.getBoundingClientRect(), v=[], best=0;
+      passi.forEach(function(p,k){ var r=p.getBoundingClientRect(); v.push(Math.max(0,Math.min(r.right,a.right)-Math.max(r.left,a.left))/r.width); if(v[k]>v[best]+.02) best=k; });
+      if(voluto>-1 && v[voluto]>=.98) return voluto;
+      if(lista.scrollLeft>=lista.scrollWidth-lista.clientWidth-2 && v[n-1]>=.98) return n-1;
+      return best;
+    }
     if(striscia){
-      var att=null;
-      lista.addEventListener('scroll',function(){ clearTimeout(att); att=setTimeout(function(){ if(Date.now()-prog<900) return; var st=passi[1].offsetLeft-passi[0].offsetLeft, i=Math.max(0,Math.min(n-1,Math.round(lista.scrollLeft/st))); if(lista.scrollLeft>=lista.scrollWidth-lista.clientWidth-4) i=n-1; if(i!==cur) mostra(i,1,1); },140); },{passive:true});
+      var att=null, att2=null, misura=false;
+      ['touchstart','wheel','pointerdown','keydown'].forEach(function(ev){ lista.addEventListener(ev,function(){ voluto=-1; },{passive:true}); });
+      lista.addEventListener('scroll',function(){ clearTimeout(att); att=setTimeout(function(){ if(misura) return; var i=inVista(); if(i!==cur) mostra(i,1,1); },120); },{passive:true});
+      /* ridimensionamento o rotazione: la striscia torna sul riquadro attivo, con la posizione ricalcolata */
+      window.addEventListener('resize',function(){ misura=true; clearTimeout(att2); att2=setTimeout(function(){ voluto=cur; vai(cur,1); misura=false; var i=inVista(); if(i!==cur) mostra(i,0,1); },160); });
     }
     mostra(0,0,1);
   });
