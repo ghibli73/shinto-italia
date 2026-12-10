@@ -46,21 +46,43 @@ def primo_raw(pattern: str, sorgente: str) -> str:
     return m.group(1) if m else ""
 
 
+def senza_inline(frammento: str) -> str:
+    """Toglie i tag in linea (span, i, a) senza lasciare spazi al loro posto."""
+    return re.sub(r"</?(?:span|i|a)\b[^>]*>", "", frammento)
+
+
 def estrai_santuari() -> list:
+    """Le 84 schede di templi.html: una per santuario, con àncora templi.html#santuario-<slug>.
+
+    L'id e lo slug sono scritti nella pagina, qui si leggono soltanto. `giapponese` è vuoto
+    quando il kanji non è stato confermato su una fonte ufficiale e la pagina non lo mostra.
+    """
     pagina = (RADICE / "templi.html").read_text(encoding="utf-8")
-    schede = re.findall(r'<article class="top-card" id="(t\d+)">(.*?)</article>', pagina, re.S)
+    schede = re.findall(
+        r'<article class="db" id="santuario-([^"]+)" data-reg="([^"]*)" data-tipo="([^"]*)"[^>]*>(.*?)</article>',
+        pagina, re.S)
     risultato = []
-    for ident, s in schede:
-        kami = primo_raw(r'<div class="tc-kami">(.*?)</div>', s)
+    for sl, regione, rete, s in schede:
+        jp = primo_raw(r'<div class="db-jp">(.*?)</div>', s)
+        prefettura = testo(jp).split("·")[-1].strip()
+        kami = primo_raw(r'<div class="db-kami">(.*?)</div>', s)
         risultato.append({
-            "id": ident,
-            "nome": primo(r"<h3>(.*?)</h3>", s),
-            "giapponese": primo(r'<div class="tc-jp">(.*?)</div>', s),
-            "luogo": primo(r'<div class="tc-dove">(.*?)</div>', s),
-            "kami": testo(re.sub(r"<b>.*?</b>", "", kami, flags=re.S)),
-            "descrizione": primo(r"<p>(.*?)</p>", s),
-            "mappa": html.unescape(primo_raw(r'class="tc-map" href="([^"]+)"', s)),
-            "wiki": primo_raw(r'data-wiki="([^"]+)"', s),
+            "id": "santuario-" + sl,
+            "slug": sl,
+            "nome": testo(re.sub(r"<span.*", "", primo_raw(r"<h3>(.*?)</h3>", s), flags=re.S)),
+            "giapponese": primo(r'<span lang="ja">(.*?)</span>', jp),
+            "prefettura": prefettura,
+            "regione": regione,
+            "luogo": f"{prefettura} · {regione}",
+            "rete": html.unescape(rete),
+            "principale": 'class="db-top"' in s,
+            # àncora di prima della fase 1 (solo le dodici principali): la pagina la reindirizza
+            "vecchia_ancora": primo_raw(r'class="tf-vecchia" id="(t\d+)"', s),
+            "kami": testo(senza_inline(re.sub(r"<b>.*?</b>", "", kami, flags=re.S))),
+            "kami_schede": re.findall(r'href="kami\.html#kami-([^"]+)"', kami),
+            "descrizione": testo(senza_inline(primo_raw(r"<p>(.*?)</p>", s))),
+            "fonte": testo(re.sub(r"<b>.*?</b>", "", primo_raw(r'<p class="db-fonte">(.*?)</p>', s), flags=re.S)),
+            "mappa": html.unescape(primo_raw(r'class="kcopia maps" href="([^"]+)"', s)),
         })
     return risultato
 
