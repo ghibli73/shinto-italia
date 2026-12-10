@@ -40,6 +40,14 @@
     {"termine": "komainu", "kanji": "狛犬", "uso": "komainu (invariabile)", "significato": "coppia di statue di leoni guardiani all'ingresso degli edifici del santuario, accanto ai torii o lungo il viale"},
     {"termine": "sandō", "kanji": "参道", "uso": "sandō", "significato": "viale d'accesso che porta agli edifici del santuario"},
     {"termine": "seichū", "kanji": "正中", "uso": "seichū", "significato": "il centro del viale d'accesso; in molti santuari è considerato il passaggio del kami (usanza, non regola generale)"},
-    {"termine": "shide", "kanji": "四手", "uso": "shide (invariabile)", "significato": "strisce di carta piegate e tagliate, fissate a un ramo di sakaki, a un bastone o alla shimenawa; grafia 四手 dall'Encyclopedia of Shinto"}
+    {"termine": "shide", "kanji": "四手", "uso": "shide (invariabile)", "significato": "strisce di carta piegate e tagliate, fissate a un ramo di sakaki, a un bastone o alla shimenawa; grafia 四手 dall'Encyclopedia of Shinto"},
+    {"termine": "tsukumogami", "kanji": "付喪神", "uso": "tsukumogami (invariabile; «uno tsukumogami»)", "significato": "oggetto che, secondo il Tsukumogami ki (periodo Muromachi), dopo cento anni acquista un'anima; è uno yōkai, non un kami"},
+    {"termine": "Shikinen sengū", "kanji": "式年遷宮", "uso": "Shikinen sengū", "significato": "ricostruzione periodica del santuario e trasferimento del kami; a Ise dal 690, ogni vent'anni, con una lunga interruzione per le guerre tra il 1462 e il 1585"},
+    {"termine": "Kannamesai", "kanji": "神嘗祭", "uso": "Kannamesai", "significato": "festa del primo riso offerto ad Amaterasu a Ise Jingū"},
+    {"termine": "yamahoko", "kanji": "山鉾", "uso": "yamahoko (invariabile)", "significato": "carri del Gion Matsuri di Kyoto; le sfilate sono due, il 17 e il 24 luglio"},
+    {"termine": "Ama-no-Iwato", "kanji": "", "uso": "Ama-no-Iwato per la dimora di roccia del mito; «Amano Iwato Jinja» per il santuario", "significato": "dimora di roccia in cui, secondo il Kojiki, Amaterasu si chiude; ha una porta, non un masso"},
+    {"termine": "raihōshin", "kanji": "", "uso": "raihōshin (invariabile)", "significato": "«visitatori divini»: termine degli studiosi per le visite rituali di figure mascherate come i Namahage (UNESCO, 2018)"},
+    {"termine": "otabisho", "kanji": "", "uso": "Otabisho", "significato": "dimora provvisoria del kami durante una festa; all'On-matsuri di Nara è di legno di pino"},
+    {"termine": "setsubun", "kanji": "", "uso": "setsubun", "significato": "vigilia dell'inizio della primavera: cade il 2 o il 3 febbraio (3 febbraio nel 2027)"}
   ]
 }

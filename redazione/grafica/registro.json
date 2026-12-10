@@ -731,6 +731,334 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "Infografica «Ise, vent'anni alla volta»; sostituisce la figura caricata in automatico da Wikipedia."
+    },
+    {
+      "file": "shinto-italia-social/media/logo.jpg",
+      "tipo": "documento",
+      "origine": "logo ufficiale del progetto, fornito dal proprietario il 6/12/2026",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-06",
+      "uso": "Logo nelle grafiche e in chiusura dei reel."
+    },
+    {
+      "file": "shinto-italia-social/media/logo_trasparente.png",
+      "tipo": "documento",
+      "origine": "logo ufficiale del progetto, fornito dal proprietario il 6/12/2026",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-06",
+      "uso": "Logo nelle grafiche e in chiusura dei reel."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-01.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-02.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-03.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-04.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-05.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-06.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/parole-07.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello dell'11/12/2026 «5 parole dello Shinto che traduciamo male»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-01.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-02.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-03.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-04.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-05.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-06.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-07.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-08.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/direttiva-09.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Carosello del 15/12/2026 «Finisce lo Shinto di Stato»."
+    },
+    {
+      "file": "shinto-italia-social/media/uzume-post.png",
+      "tipo": "illustrazione",
+      "origine": "illustrazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; scena ripresa dal reel del 21/12",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Post del 23/12/2026, Kami della settimana: Ame-no-Uzume."
+    },
+    {
+      "file": "shinto-italia-social/media/yukionna_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 9/12/2026, Yuki-onna."
+    },
+    {
+      "file": "shinto-italia-social/media/yukionna_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 9/12/2026, Yuki-onna."
+    },
+    {
+      "file": "shinto-italia-social/media/preparativi13_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 13/12/2026, preparativi del Capodanno."
+    },
+    {
+      "file": "shinto-italia-social/media/preparativi13_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 13/12/2026, preparativi del Capodanno."
+    },
+    {
+      "file": "shinto-italia-social/media/tsukumogami_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 19/12/2026, tsukumogami."
+    },
+    {
+      "file": "shinto-italia-social/media/tsukumogami_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 19/12/2026, tsukumogami."
+    },
+    {
+      "file": "shinto-italia-social/media/amaterasu_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 21/12/2026, Amaterasu e Ama-no-Iwato."
+    },
+    {
+      "file": "shinto-italia-social/media/amaterasu_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 21/12/2026, Amaterasu e Ama-no-Iwato."
+    },
+    {
+      "file": "shinto-italia-social/media/usagi_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 22/12/2026, dipinto vivente: la lepre bianca di Inaba."
+    },
+    {
+      "file": "shinto-italia-social/media/usagi_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 22/12/2026, dipinto vivente: la lepre bianca di Inaba."
+    },
+    {
+      "file": "shinto-italia-social/media/oharae_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 26/12/2026, Ōharae."
+    },
+    {
+      "file": "shinto-italia-social/media/oharae_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 26/12/2026, Ōharae."
+    },
+    {
+      "file": "shinto-italia-social/media/namahage_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 27/12/2026, Namahage."
+    },
+    {
+      "file": "shinto-italia-social/media/namahage_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 27/12/2026, Namahage."
+    },
+    {
+      "file": "shinto-italia-social/media/hatsumode_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 28/12/2026, storia dell'hatsumōde."
+    },
+    {
+      "file": "shinto-italia-social/media/hatsumode_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 28/12/2026, storia dell'hatsumōde."
+    },
+    {
+      "file": "shinto-italia-social/media/omikuji_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 3/1/2027, omikuji."
+    },
+    {
+      "file": "shinto-italia-social/media/omikuji_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice (HTML/SVG/JS, render Playwright + ffmpeg) dalla redazione; musica generata con Suno (dichiarata in caption)",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 3/1/2027, omikuji."
+    },
+    {
+      "file": "shinto-italia-social/media/buonefeste_reel.mp4",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice dalla redazione; canzone «Fuyu no michi» generata con Suno: reel pubblicato con etichetta AI",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel di auguri del 25/12/2026."
+    },
+    {
+      "file": "shinto-italia-social/media/buonefeste_copertina.jpg",
+      "tipo": "illustrazione",
+      "origine": "animazione originale creata con codice dalla redazione; canzone «Fuyu no michi» generata con Suno: reel pubblicato con etichetta AI",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel di auguri del 25/12/2026."
+    },
+    {
+      "file": "shinto-italia-social/media/onmatsuri_reel.mp4",
+      "tipo": "ai",
+      "origine": "quattro clip video generate dal proprietario con Gemini, montate dalla redazione con didascalie e logo; scritta «Video generato con AI» a schermo; musica generata con Suno",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 16/12/2026, Kasuga Wakamiya On-matsuri: evocazione, non ricostruzione del rito. Etichetta AI attiva."
+    },
+    {
+      "file": "shinto-italia-social/media/onmatsuri_copertina.jpg",
+      "tipo": "ai",
+      "origine": "quattro clip video generate dal proprietario con Gemini, montate dalla redazione con didascalie e logo; scritta «Video generato con AI» a schermo; musica generata con Suno",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-07",
+      "uso": "Reel del 16/12/2026, Kasuga Wakamiya On-matsuri: evocazione, non ricostruzione del rito. Etichetta AI attiva."
     }
   ]
 }
