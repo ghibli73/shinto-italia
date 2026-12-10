@@ -1091,6 +1091,22 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "Racconto a tavole dentro i dieci miti di leggende.html. Registrate in blocco il 10/12/2026; le gallerie caricate in automatico da Wikimedia Commons sono state tolte."
+    },
+    {
+      "file": "kami.html#kh-tit (SVG \"La notte dei kami\")",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice (SVG con animazione CSS delle luci): cielo notturno stellato, colline, torii rosso in controluce, trenta piccole luci dorate che stanno per i kami; nessuna figura; non riproduce un documento né un luogo reale, e le luci sono un'immagine del sito, non una raffigurazione tradizionale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Hero della pagina Kami (fase 1)."
+    },
+    {
+      "file": "media/og-kami.png",
+      "tipo": "illustrazione",
+      "origine": "fotogramma statico dell'hero con il titolo «I kami dello Shinto» e l'indirizzo, generato con codice e Playwright, quantizzato a 256 colori, 1200×630",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "og:image di kami.html, circa 73 KB."
     }
   ]
 }

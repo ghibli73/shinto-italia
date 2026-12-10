@@ -1,6 +1,7 @@
 [
   {
     "nome": "Amaterasu (Dea del Sole)",
+    "slug": "amaterasu",
     "in_evidenza": true,
     "categoria": "Natura / Astri",
     "glifo": "",
@@ -19,6 +20,7 @@
   },
   {
     "nome": "Tsukuyomi (Luna)",
+    "slug": "tsukuyomi",
     "in_evidenza": true,
     "categoria": "Natura / Astri",
     "glifo": "",
@@ -34,6 +36,7 @@
   },
   {
     "nome": "Izanagi (Padre primordiale)",
+    "slug": "izanagi",
     "in_evidenza": true,
     "categoria": "Creazione / Origini",
     "glifo": "",
@@ -49,6 +52,7 @@
   },
   {
     "nome": "Izanami (Madre primordiale)",
+    "slug": "izanami",
     "in_evidenza": true,
     "categoria": "Creazione / Origini",
     "glifo": "",
@@ -64,6 +68,7 @@
   },
   {
     "nome": "Ame‑no‑Minakanushi (Centro Celeste)",
+    "slug": "ame-no-minakanushi",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -78,6 +83,7 @@
   },
   {
     "nome": "Takamimusubi (Legame Alto)",
+    "slug": "takamimusubi",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -92,6 +98,7 @@
   },
   {
     "nome": "Kamimusubi (Legame Divino)",
+    "slug": "kamimusubi",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -106,6 +113,7 @@
   },
   {
     "nome": "Susanoo (Tempeste e Mare)",
+    "slug": "susanoo",
     "in_evidenza": true,
     "categoria": "Tempeste / Mare",
     "glifo": "",
@@ -123,6 +131,7 @@
   },
   {
     "nome": "Kagutsuchi (Fuoco)",
+    "slug": "kagutsuchi",
     "in_evidenza": false,
     "categoria": "Fuoco / Focolare",
     "glifo": "火",
@@ -137,6 +146,7 @@
   },
   {
     "nome": "Raijin (Tuono)",
+    "slug": "raijin",
     "in_evidenza": true,
     "categoria": "Tempeste / Mare",
     "glifo": "",
@@ -151,6 +161,7 @@
   },
   {
     "nome": "Fūjin (Vento)",
+    "slug": "fujin",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -165,6 +176,7 @@
   },
   {
     "nome": "Shinatsuhiko (Vento pacificante)",
+    "slug": "shinatsuhiko",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -180,6 +192,7 @@
   },
   {
     "nome": "Ōyamatsumi (Montagne e Mare)",
+    "slug": "oyamatsumi",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -195,6 +208,7 @@
   },
   {
     "nome": "Konohanasakuya‑hime (Monte Fuji, fiori di ciliegio)",
+    "slug": "konohanasakuya-hime",
     "in_evidenza": true,
     "categoria": "Natura / Montagne",
     "glifo": "",
@@ -211,6 +225,7 @@
   },
   {
     "nome": "Inari (Fertilità, Riso, Prosperità)",
+    "slug": "inari",
     "in_evidenza": true,
     "categoria": "Fertilità / Prosperità",
     "glifo": "",
@@ -227,6 +242,7 @@
   },
   {
     "nome": "Toyouke Ōmikami (Cibo e Provvisioni)",
+    "slug": "toyouke-omikami",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -241,6 +257,7 @@
   },
   {
     "nome": "Ukanomitama (Spirito del raccolto)",
+    "slug": "ukanomitama",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -255,6 +272,7 @@
   },
   {
     "nome": "Ogetsu‑hime / Uke‑Mochi (Cibo)",
+    "slug": "ogetsu-hime-uke-mochi",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -269,6 +287,7 @@
   },
   {
     "nome": "Kayanohime (Erbe e foreste)",
+    "slug": "kayanohime",
     "in_evidenza": false,
     "categoria": "Natura / Foreste",
     "glifo": "森",
@@ -283,6 +302,7 @@
   },
   {
     "nome": "Kukunochi (Alberi)",
+    "slug": "kukunochi",
     "in_evidenza": false,
     "categoria": "Natura / Foreste",
     "glifo": "森",
@@ -297,6 +317,7 @@
   },
   {
     "nome": "Kanayago‑hime (Metallurgia)",
+    "slug": "kanayago-hime",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -311,6 +332,7 @@
   },
   {
     "nome": "Ame‑no‑Mahitotsu (Forgia)",
+    "slug": "ame-no-mahitotsu",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -325,6 +347,7 @@
   },
   {
     "nome": "Haniyasu‑hime (Argilla e ceramica)",
+    "slug": "haniyasu-hime",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -339,6 +362,7 @@
   },
   {
     "nome": "Haniyasu‑hiko (Suolo e argilla)",
+    "slug": "haniyasu-hiko",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -353,6 +377,7 @@
   },
   {
     "nome": "Ishikori‑dome (Specchi)",
+    "slug": "ishikori-dome",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -367,6 +392,7 @@
   },
   {
     "nome": "Hachiman (Guerra, Protettore dei Samurai)",
+    "slug": "hachiman",
     "in_evidenza": true,
     "categoria": "Guerra / Protezione",
     "glifo": "",
@@ -385,6 +411,7 @@
   },
   {
     "nome": "Takemikazuchi (Fulmine, Spada)",
+    "slug": "takemikazuchi",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -399,6 +426,7 @@
   },
   {
     "nome": "Futsunushi (Spada, Strategia)",
+    "slug": "futsunushi",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -413,6 +441,7 @@
   },
   {
     "nome": "Sumiyoshi Sanjin (Mare / Navigazione)",
+    "slug": "sumiyoshi-sanjin",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -427,6 +456,7 @@
   },
   {
     "nome": "Ōyamatsumi (Armi votive)",
+    "slug": "oyamatsumi-2",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -441,6 +471,7 @@
   },
   {
     "nome": "Takemikazuchi & Futsunushi (Doppio culto)",
+    "slug": "takemikazuchi-futsunushi",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -456,6 +487,7 @@
   },
   {
     "nome": "Ōkuninushi (En‑musubi, Nazione)",
+    "slug": "okuninushi",
     "in_evidenza": true,
     "categoria": "Relazioni / Nazione",
     "glifo": "",
@@ -470,6 +502,7 @@
   },
   {
     "nome": "Ōmononushi (Monte Miwa)",
+    "slug": "omononushi",
     "in_evidenza": false,
     "categoria": "Relazioni / Nazione",
     "glifo": "縁",
@@ -485,6 +518,7 @@
   },
   {
     "nome": "Kotoshironushi (Oracoli e mare calmo)",
+    "slug": "kotoshironushi",
     "in_evidenza": false,
     "categoria": "Relazioni / Nazione",
     "glifo": "縁",
@@ -499,6 +533,7 @@
   },
   {
     "nome": "Sukunabikona (Medicina, produzione)",
+    "slug": "sukunabikona",
     "in_evidenza": false,
     "categoria": "Guarigione / Medicina",
     "glifo": "薬",
@@ -514,6 +549,7 @@
   },
   {
     "nome": "Munakata Sanjojin (Dee del mare)",
+    "slug": "munakata-sanjojin",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -530,6 +566,7 @@
   },
   {
     "nome": "Ichikishima‑hime (Arte, acqua)",
+    "slug": "ichikishima-hime",
     "in_evidenza": false,
     "categoria": "Arte / Gioia",
     "glifo": "楽",
@@ -546,6 +583,7 @@
   },
   {
     "nome": "Tagorihime (Mare interno)",
+    "slug": "tagorihime",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -560,6 +598,7 @@
   },
   {
     "nome": "Tagitsuhime (Onde e correnti)",
+    "slug": "tagitsuhime",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -574,6 +613,7 @@
   },
   {
     "nome": "Tenjin (Sugawara no Michizane) – Sapienza e Studi",
+    "slug": "tenjin",
     "in_evidenza": true,
     "categoria": "Sapienza / Studi",
     "glifo": "",
@@ -590,6 +630,7 @@
   },
   {
     "nome": "Omoikane (Consiglio e intelligenza)",
+    "slug": "omoikane",
     "in_evidenza": false,
     "categoria": "Sapienza / Studi",
     "glifo": "学",
@@ -604,6 +645,7 @@
   },
   {
     "nome": "Ame‑no‑Uzume (Arti performative, Gioia)",
+    "slug": "ame-no-uzume",
     "in_evidenza": false,
     "categoria": "Arte / Gioia",
     "glifo": "楽",
@@ -619,6 +661,7 @@
   },
   {
     "nome": "Sarutahiko Ōkami (Crocevia, Guida)",
+    "slug": "sarutahiko-okami",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -634,6 +677,7 @@
   },
   {
     "nome": "Ninigi‑no‑Mikoto (Discesa celeste)",
+    "slug": "ninigi-no-mikoto",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -649,6 +693,7 @@
   },
   {
     "nome": "Hoori (Yamasachihiko)",
+    "slug": "hoori",
     "in_evidenza": false,
     "categoria": "Natura / Mare",
     "glifo": "波",
@@ -663,6 +708,7 @@
   },
   {
     "nome": "Hoderi (Umisachihiko)",
+    "slug": "hoderi",
     "in_evidenza": false,
     "categoria": "Natura / Mare",
     "glifo": "波",
@@ -677,6 +723,7 @@
   },
   {
     "nome": "Ugayafukiaezu (Principe)",
+    "slug": "ugayafukiaezu",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -691,6 +738,7 @@
   },
   {
     "nome": "Toyotama‑hime (Mare e maternità)",
+    "slug": "toyotama-hime",
     "in_evidenza": false,
     "categoria": "Natura / Mare",
     "glifo": "波",
@@ -706,6 +754,7 @@
   },
   {
     "nome": "Ebisu (Commercio, Fortuna, Pesca)",
+    "slug": "ebisu",
     "in_evidenza": true,
     "categoria": "Fertilità / Prosperità",
     "glifo": "",
@@ -722,6 +771,7 @@
   },
   {
     "nome": "Daikokuten (Fortuna, Cucina, Mercati)",
+    "slug": "daikokuten",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -737,6 +787,7 @@
   },
   {
     "nome": "Benzaiten (Arte, Musica, Acque)",
+    "slug": "benzaiten",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -753,6 +804,7 @@
   },
   {
     "nome": "Bishamonten (Protezione, Guerra)",
+    "slug": "bishamonten",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -767,6 +819,7 @@
   },
   {
     "nome": "Fukurokuju (Lunga vita e prosperità)",
+    "slug": "fukurokuju",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -781,6 +834,7 @@
   },
   {
     "nome": "Jurōjin (Longevità)",
+    "slug": "jurojin",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -795,6 +849,7 @@
   },
   {
     "nome": "Hotei (Contenutezza e allegria)",
+    "slug": "hotei",
     "in_evidenza": false,
     "categoria": "Sincretici / Shichifukujin",
     "glifo": "福",
@@ -809,6 +864,7 @@
   },
   {
     "nome": "Tōshō Daigongen (Tokugawa Ieyasu)",
+    "slug": "tosho-daigongen",
     "in_evidenza": false,
     "categoria": "Sincretici / Gongen",
     "glifo": "権",
@@ -824,6 +880,7 @@
   },
   {
     "nome": "Gozu Tennō (Epidemie, protezione)",
+    "slug": "gozu-tenno",
     "in_evidenza": false,
     "categoria": "Sincretici / Goryō",
     "glifo": "霊",
@@ -838,6 +895,7 @@
   },
   {
     "nome": "Taira no Masakado (Goryō)",
+    "slug": "taira-no-masakado",
     "in_evidenza": false,
     "categoria": "Sincretici / Goryō",
     "glifo": "霊",
@@ -852,6 +910,7 @@
   },
   {
     "nome": "Dōsojin (Strade e viaggi)",
+    "slug": "dosojin",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -867,6 +926,7 @@
   },
   {
     "nome": "Sae‑no‑kami / Sai‑no‑kami (Cippi di confine)",
+    "slug": "sae-no-kami-sai-no-kami",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -881,6 +941,7 @@
   },
   {
     "nome": "Chimata‑no‑kami (Incroci)",
+    "slug": "chimata-no-kami",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -895,6 +956,7 @@
   },
   {
     "nome": "Ōwatatsumi / Ryūjin (Mare profondo)",
+    "slug": "owatatsumi-ryujin",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -911,6 +973,7 @@
   },
   {
     "nome": "Suijin (Acque dolci)",
+    "slug": "suijin",
     "in_evidenza": false,
     "categoria": "Natura / Acque",
     "glifo": "水",
@@ -925,6 +988,7 @@
   },
   {
     "nome": "Kuraokami (Pioggia e nebbie)",
+    "slug": "kuraokami",
     "in_evidenza": false,
     "categoria": "Natura / Acque",
     "glifo": "水",
@@ -939,6 +1003,7 @@
   },
   {
     "nome": "Taki‑tsu‑hime (Cascate)",
+    "slug": "taki-tsu-hime",
     "in_evidenza": false,
     "categoria": "Natura / Acque",
     "glifo": "水",
@@ -953,6 +1018,7 @@
   },
   {
     "nome": "Kasuga (Quartetto)",
+    "slug": "kasuga",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
@@ -967,6 +1033,7 @@
   },
   {
     "nome": "Ame‑no‑Koyane (Riti e preghiere)",
+    "slug": "ame-no-koyane",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
@@ -981,6 +1048,7 @@
   },
   {
     "nome": "Kamo‑wake‑ikazuchi (Fulmine di Kamo)",
+    "slug": "kamo-wake-ikazuchi",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
@@ -995,6 +1063,7 @@
   },
   {
     "nome": "Kamo‑Taketsunomi",
+    "slug": "kamo-taketsunomi",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
@@ -1009,6 +1078,7 @@
   },
   {
     "nome": "Tamayori‑hime (Madre e oracoli)",
+    "slug": "tamayori-hime",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
@@ -1023,6 +1093,7 @@
   },
   {
     "nome": "Koyasu (Parto sicuro)",
+    "slug": "koyasu",
     "in_evidenza": false,
     "categoria": "Famiglia / Nascita",
     "glifo": "産",
@@ -1037,6 +1108,7 @@
   },
   {
     "nome": "Awashima‑hime (Salute delle donne)",
+    "slug": "awashima-hime",
     "in_evidenza": false,
     "categoria": "Guarigione / Medicina",
     "glifo": "薬",
@@ -1051,6 +1123,7 @@
   },
   {
     "nome": "Kuebiko (Spaventapasseri sapiente)",
+    "slug": "kuebiko",
     "in_evidenza": false,
     "categoria": "Sapienza / Studi",
     "glifo": "学",
@@ -1065,6 +1138,7 @@
   },
   {
     "nome": "Yakuyoke no kami (Sventura‑repellenti)",
+    "slug": "yakuyoke-no-kami",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -1079,6 +1153,7 @@
   },
   {
     "nome": "Ōyamakui (Monte Hiei)",
+    "slug": "oyamakui",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1094,6 +1169,7 @@
   },
   {
     "nome": "Yatagarasu (Guida a tre zampe)",
+    "slug": "yatagarasu",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -1108,6 +1184,7 @@
   },
   {
     "nome": "Kumano (Sanzan)",
+    "slug": "kumano",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1122,6 +1199,7 @@
   },
   {
     "nome": "Ame‑no‑Tajikarao (Forza fisica)",
+    "slug": "ame-no-tajikarao",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -1136,6 +1214,7 @@
   },
   {
     "nome": "Kushinada‑hime (Riso e matrimonio)",
+    "slug": "kushinada-hime",
     "in_evidenza": false,
     "categoria": "Relazioni / Nazione",
     "glifo": "縁",
@@ -1150,6 +1229,7 @@
   },
   {
     "nome": "Suseri‑bime (Consorte di Ōkuninushi)",
+    "slug": "suseri-bime",
     "in_evidenza": false,
     "categoria": "Relazioni / Nazione",
     "glifo": "縁",
@@ -1164,6 +1244,7 @@
   },
   {
     "nome": "Funadama (Spirito della nave)",
+    "slug": "funadama",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -1178,6 +1259,7 @@
   },
   {
     "nome": "Yama‑no‑kami (Montagna)",
+    "slug": "yama-no-kami",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1192,6 +1274,7 @@
   },
   {
     "nome": "Ta‑no‑kami (Campi di riso)",
+    "slug": "ta-no-kami",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -1206,6 +1289,7 @@
   },
   {
     "nome": "Umi‑no‑kami (Mare)",
+    "slug": "umi-no-kami",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -1220,6 +1304,7 @@
   },
   {
     "nome": "Homusubi (Fuoco domestico)",
+    "slug": "homusubi",
     "in_evidenza": false,
     "categoria": "Fuoco / Focolare",
     "glifo": "火",
@@ -1234,6 +1319,7 @@
   },
   {
     "nome": "Kōjin (Cucine e focolari)",
+    "slug": "kojin",
     "in_evidenza": false,
     "categoria": "Fuoco / Focolare",
     "glifo": "火",
@@ -1248,6 +1334,7 @@
   },
   {
     "nome": "Kamado‑gami (Forni)",
+    "slug": "kamado-gami",
     "in_evidenza": false,
     "categoria": "Fuoco / Focolare",
     "glifo": "火",
@@ -1262,6 +1349,7 @@
   },
   {
     "nome": "Ujigami (Divinità di clan)",
+    "slug": "ujigami",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1276,6 +1364,7 @@
   },
   {
     "nome": "Ubusunagami (Divinità natìa)",
+    "slug": "ubusunagami",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1290,6 +1379,7 @@
   },
   {
     "nome": "Kitsune (messaggeri di Inari)",
+    "slug": "kitsune",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -1304,6 +1394,7 @@
   },
   {
     "nome": "Toshitokujin (Capodanno)",
+    "slug": "toshitokujin",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1318,6 +1409,7 @@
   },
   {
     "nome": "Ame‑no‑Hohi (Inviato a Izumo)",
+    "slug": "ame-no-hohi",
     "in_evidenza": false,
     "categoria": "Creazione / Origini",
     "glifo": "創",
@@ -1332,6 +1424,7 @@
   },
   {
     "nome": "Ōkunitama (Spirito del territorio)",
+    "slug": "okunitama",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1346,6 +1439,7 @@
   },
   {
     "nome": "Ise Jingū – Naikū (Amaterasu)",
+    "slug": "ise-jingu-naiku",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1360,6 +1454,7 @@
   },
   {
     "nome": "Ise Jingū – Gekū (Toyouke)",
+    "slug": "ise-jingu-geku",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1374,6 +1469,7 @@
   },
   {
     "nome": "Izumo Taisha (Ōkuninushi)",
+    "slug": "izumo-taisha",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1388,6 +1484,7 @@
   },
   {
     "nome": "Fushimi Inari Taisha (Inari)",
+    "slug": "fushimi-inari-taisha",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1402,6 +1499,7 @@
   },
   {
     "nome": "Kashima Jingū (Takemikazuchi)",
+    "slug": "kashima-jingu",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1416,6 +1514,7 @@
   },
   {
     "nome": "Katori Jingū (Futsunushi)",
+    "slug": "katori-jingu",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1430,6 +1529,7 @@
   },
   {
     "nome": "Sumiyoshi Taisha (Sumiyoshi Sanjin)",
+    "slug": "sumiyoshi-taisha",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1444,6 +1544,7 @@
   },
   {
     "nome": "Nishinomiya Shrine (Ebisu)",
+    "slug": "nishinomiya-shrine",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1458,6 +1559,7 @@
   },
   {
     "nome": "Ōyamazumi Jinja (Ōyamatsumi)",
+    "slug": "oyamazumi-jinja",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1472,6 +1574,7 @@
   },
   {
     "nome": "Munakata Taisha (Munakata)",
+    "slug": "munakata-taisha",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1486,6 +1589,7 @@
   },
   {
     "nome": "Itsukushima Jinja (Isola santuario)",
+    "slug": "itsukushima-jinja",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1500,6 +1604,7 @@
   },
   {
     "nome": "Suwa Taisha (Takeminakata)",
+    "slug": "suwa-taisha",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1514,6 +1619,7 @@
   },
   {
     "nome": "Kirishima Jingū (Ninigi)",
+    "slug": "kirishima-jingu",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1528,6 +1634,7 @@
   },
   {
     "nome": "Dazaifu Tenmangū (Tenjin)",
+    "slug": "dazaifu-tenmangu",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1542,6 +1649,7 @@
   },
   {
     "nome": "Ōmiwa Jinja (Monte Miwa)",
+    "slug": "omiwa-jinja",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1556,6 +1664,7 @@
   },
   {
     "nome": "Atsuta Jingū (Tesoro sacro)",
+    "slug": "atsuta-jingu",
     "in_evidenza": false,
     "categoria": "Santuari principali",
     "glifo": "社",
@@ -1570,6 +1679,7 @@
   },
   {
     "nome": "Omono‑nushi‑wake (Titoli locali)",
+    "slug": "omono-nushi-wake",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1582,6 +1692,7 @@
   },
   {
     "nome": "Aramitama (Animo ardente)",
+    "slug": "aramitama",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -1596,6 +1707,7 @@
   },
   {
     "nome": "Nigimitama (Animo pacificante)",
+    "slug": "nigimitama",
     "in_evidenza": false,
     "categoria": "Relazioni / Nazione",
     "glifo": "縁",
@@ -1610,6 +1722,7 @@
   },
   {
     "nome": "Tatarigami (Forze avverse)",
+    "slug": "tatarigami",
     "in_evidenza": false,
     "categoria": "Guarigione / Medicina",
     "glifo": "薬",
@@ -1624,6 +1737,7 @@
   },
   {
     "nome": "Yachimata‑hiko/hime (Crocevia mitici)",
+    "slug": "yachimata-hiko-hime",
     "in_evidenza": false,
     "categoria": "Viaggio / Strade",
     "glifo": "道",
@@ -1636,6 +1750,7 @@
   },
   {
     "nome": "Shirayama‑Hime (Hakusan)",
+    "slug": "shirayama-hime",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1648,6 +1763,7 @@
   },
   {
     "nome": "Ame‑no‑Torifune (Navigazione)",
+    "slug": "ame-no-torifune",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -1660,6 +1776,7 @@
   },
   {
     "nome": "Hayatama‑no‑Ōkami (Kumano)",
+    "slug": "hayatama-no-okami",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1672,6 +1789,7 @@
   },
   {
     "nome": "Ketsumiko‑no‑Ōkami (Kumano Hongū)",
+    "slug": "ketsumiko-no-okami",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1684,6 +1802,7 @@
   },
   {
     "nome": "Musubi‑no‑Kami (Kumano Nachi)",
+    "slug": "musubi-no-kami",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1696,6 +1815,7 @@
   },
   {
     "nome": "Seoritsu‑hime (Purificazione)",
+    "slug": "seoritsu-hime",
     "in_evidenza": false,
     "categoria": "Purificazione / Harae",
     "glifo": "祓",
@@ -1710,6 +1830,7 @@
   },
   {
     "nome": "Haya‑akitsu‑hime (Purificazione)",
+    "slug": "haya-akitsu-hime",
     "in_evidenza": false,
     "categoria": "Purificazione / Harae",
     "glifo": "祓",
@@ -1724,6 +1845,7 @@
   },
   {
     "nome": "Haya‑akitsu‑hiko (Purificazione)",
+    "slug": "haya-akitsu-hiko",
     "in_evidenza": false,
     "categoria": "Purificazione / Harae",
     "glifo": "祓",
@@ -1738,6 +1860,7 @@
   },
   {
     "nome": "Takami‑Musubi (Fortuna agricola)",
+    "slug": "takami-musubi",
     "in_evidenza": false,
     "categoria": "Fertilità / Prosperità",
     "glifo": "稲",
@@ -1750,6 +1873,7 @@
   },
   {
     "nome": "Yashima‑no‑Miko (Patroni locali)",
+    "slug": "yashima-no-miko",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1762,6 +1886,7 @@
   },
   {
     "nome": "Isora (Scogli e coste)",
+    "slug": "isora",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -1774,6 +1899,7 @@
   },
   {
     "nome": "Mizu‑ha‑no‑me (Sorgenti)",
+    "slug": "mizu-ha-no-me",
     "in_evidenza": false,
     "categoria": "Natura / Acque",
     "glifo": "水",
@@ -1786,6 +1912,7 @@
   },
   {
     "nome": "Hashi‑hime (Ponti)",
+    "slug": "hashi-hime",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1798,6 +1925,7 @@
   },
   {
     "nome": "Tatsuta‑hime/hiko (Foglie e venti d’autunno)",
+    "slug": "tatsuta-hime-hiko",
     "in_evidenza": false,
     "categoria": "Natura / Astri",
     "glifo": "日",
@@ -1810,6 +1938,7 @@
   },
   {
     "nome": "Michishio‑no‑kami (Flussi e riflussi)",
+    "slug": "michishio-no-kami",
     "in_evidenza": false,
     "categoria": "Tempeste / Mare",
     "glifo": "嵐",
@@ -1822,6 +1951,7 @@
   },
   {
     "nome": "Tamayori (Maternità locale)",
+    "slug": "tamayori",
     "in_evidenza": false,
     "categoria": "Famiglia / Nascita",
     "glifo": "産",
@@ -1834,6 +1964,7 @@
   },
   {
     "nome": "Uzumasa (Sete artigiane)",
+    "slug": "uzumasa",
     "in_evidenza": false,
     "categoria": "Mestieri / Arti",
     "glifo": "匠",
@@ -1846,6 +1977,7 @@
   },
   {
     "nome": "Moriya (Suwa – ausiliari)",
+    "slug": "moriya",
     "in_evidenza": false,
     "categoria": "Guerra / Protezione",
     "glifo": "弓",
@@ -1858,6 +1990,7 @@
   },
   {
     "nome": "Kadori‑no‑kami (Santuari d’ingresso)",
+    "slug": "kadori-no-kami",
     "in_evidenza": false,
     "categoria": "Città / Comunità",
     "glifo": "町",
@@ -1870,6 +2003,7 @@
   },
   {
     "nome": "Hitokotonushi (Una‑parola oracolare)",
+    "slug": "hitokotonushi",
     "in_evidenza": false,
     "categoria": "Oracoli / Divinazione",
     "glifo": "卜",
@@ -1882,6 +2016,7 @@
   },
   {
     "nome": "Iwa‑totsu‑no‑o (Rocce e confini)",
+    "slug": "iwa-totsu-no-o",
     "in_evidenza": false,
     "categoria": "Natura / Montagne",
     "glifo": "山",
@@ -1894,6 +2029,7 @@
   },
   {
     "nome": "Asuka Niimasu (Antiche capitali)",
+    "slug": "asuka-niimasu",
     "in_evidenza": false,
     "categoria": "Corte / Antichi santuari",
     "glifo": "宮",
