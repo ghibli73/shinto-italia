@@ -1131,6 +1131,22 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "og:image di kami.html, circa 73 KB."
+    },
+    {
+      "file": "templi.html#th-tit (SVG \"La notte del santuario\")",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice (SVG con animazione CSS delle luci): cielo notturno con la luna, colline, torii rosso, viale con sei lanterne di pietra accese e, in fondo, una piccola sala di santuario con la porta illuminata; nessuna figura; non riproduce un documento né un luogo reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Hero della pagina Templi / Santuari (fase 1)."
+    },
+    {
+      "file": "media/og-templi.png",
+      "tipo": "illustrazione",
+      "origine": "fotogramma statico dell'hero con il titolo «I santuari dello Shinto» e l'indirizzo, generato con codice e Playwright, quantizzato a 256 colori, 1200×630",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "og:image di templi.html, circa 64 KB."
     }
   ]
 }
