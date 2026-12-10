@@ -33,6 +33,8 @@ def estrai_kami() -> list:
     for classi, s in schede:
         risultato.append({
             "nome": primo(r"<h3>(.*?)</h3>", s),
+            # àncora della scheda: kami.html#kami-<slug> (l'id è scritto nella pagina, qui si legge soltanto)
+            "slug": primo_raw(r'^\s*id="kami-([^"]+)"', s),
             "in_evidenza": "featured" in classi,
             "categoria": primo(r'<div class="kcat">(.*?)</div>', s),
             "glifo": primo(r'<span class="kt-glifo">(.*?)</span>', s),
