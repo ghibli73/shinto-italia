@@ -1085,12 +1085,36 @@
       "uso": "Infografica «Da Izanagi a Jinmu: l'albero dei kami»."
     },
     {
-      "file": "leggende.html (55 tavole SVG dei dieci miti, «Disegnate per questo sito»)",
+      "file": "leggende.html (38 tavole SVG di sette miti, «Disegnate per questo sito»)",
       "tipo": "illustrazione",
-      "origine": "tavole originali disegnate con codice per il sito, già pubblicate nella pagina prima del rifacimento; nei miti 04 e 07 i wani hanno pinne e coda da pesce per licenza del disegno, dichiarata nella riga Fonte",
+      "origine": "tavole originali disegnate con codice per il sito, già pubblicate nella pagina prima del rifacimento; nel mito 07 il wani ha pinne e coda da pesce per licenza del disegno, dichiarata nella riga Fonte",
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
-      "uso": "Racconto a tavole dentro i dieci miti di leggende.html. Registrate in blocco il 10/12/2026; le gallerie caricate in automatico da Wikimedia Commons sono state tolte."
+      "uso": "Racconto a tavole dentro i miti 01 e 05–10 di leggende.html. Registrate in blocco il 10/12/2026 (allora 55); le 17 tavole dei miti 02, 03 e 04 sono state sostituite dalle scene animate della fase 2. Le gallerie caricate in automatico da Wikimedia Commons sono state tolte."
+    },
+    {
+      "file": "leggende.html#sq-grotta (6 scene SVG animate «La grotta in sei scene»)",
+      "tipo": "illustrazione",
+      "origine": "disegnate con codice e animate con GSAP, riusando i disegni del reel del 21/12 (reel-amaterasu/scene/mito.js): Susanoo come sagoma di tempesta, risaie a terrazze, dimora di roccia con la porta, sakaki con gioielli e specchio, galli sul trespolo, dèi di spalle e senza volto, Ame-no-Uzume di spalle e vestita sul tino, corda di paglia; Amaterasu è solo luce; non riproducono un documento né un luogo reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Mito 02 di leggende.html, al posto delle sei tavole; testi delle tavole invariati. Fonte in pagina: Kojiki, sezioni XV–XVI (Chamberlain)."
+    },
+    {
+      "file": "leggende.html#sq-orochi (SVG animato «Otto teste, otto porte, otto tini» e «Il viaggio della spada»)",
+      "tipo": "illustrazione",
+      "origine": "disegnato con codice e animato con GSAP: vista dall'alto con il fiume Hi e le bacchette, la casa dei due anziani, Susanoo e il pettine, il recinto con otto porte e otto tini, il drago stilizzato con otto teste e otto code, la spada nella coda centrale; ricostruzione moderna dichiarata nella riga Fonte, nessun design ripreso da opere protette",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Mito 03 di leggende.html, al posto delle sei tavole; testi delle tavole invariati. Il viaggio della spada segue il verbale redazione/verifiche/leggende-infografiche.md (C3)."
+    },
+    {
+      "file": "leggende.html#sq-lepre (5 riquadri SVG animati «La lepre di Inaba» e 2 vignette «Quale consiglio?»)",
+      "tipo": "illustrazione",
+      "origine": "disegnati con codice e animati con GSAP, riusando i disegni del reel del 22/12 (dipinto-usagi/scene/usagi.html): wani con pinne e coda da pesce (licenza dichiarata), Ōnamuchi con il sacco qui senza i tratti del volto, tife; la lepre è ridisegnata in SVG dalle stesse forme; nessuna scena cruenta",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Mito 04 di leggende.html, al posto delle cinque tavole; testi delle tavole invariati (la tavola 2 è divisa in due riquadri, la tavola 5 resta come testo). Fonte in pagina: Kojiki, sezione XXI (Chamberlain)."
     },
     {
       "file": "kami.html#kh-tit (SVG \"La notte dei kami\")",
