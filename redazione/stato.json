@@ -157,6 +157,25 @@
           "nota": "dossier consegnato da ricerca: 37 fonti (A 33, B 3, C 1; 28 nuove in fonti.json); errori negli itinerari E1-E6, da qualificare Q1-Q14, Hepburn H1-H15; itinerari letti dalla versione pubblicata su main (riga TOURS non leggibile in locale); 17 punti aperti; prezzi JR Pass e regole d'ingresso da riverificare prima della pubblicazione"
         }
       ]
+    },
+    {
+      "slug": "rituali-arricchimento",
+      "titolo": "Arricchimento della pagina Rituali: contenuti, video ufficiali, foto libere, errori da qualificare",
+      "tipo": "aggiornamento",
+      "stato": "Da verificare",
+      "responsabile": "verifica",
+      "file": [
+        "redazione/dossier/rituali-arricchimento.md"
+      ],
+      "pagina": "rituali.html",
+      "uscita_prevista": null,
+      "storico": [
+        {
+          "data": "2026-12-07",
+          "stato": "Da verificare",
+          "nota": "dossier consegnato da ricerca: 40 fonti distinte (A 16, B 24; 38 nuove voci in fonti.json); 61 fatti; errori E1-E4, da qualificare Q1-Q22; YouTube/oEmbed, Wikimedia Commons e Jinja Honchō non raggiungibili: 3 video ufficiali (incorporati da Ise Jingū) senza titolo/durata verificati, 3 canali ufficiali verificati, 14 foto candidate senza autore/licenza verificati; 16 punti aperti"
+        }
+      ]
     }
   ]
 }

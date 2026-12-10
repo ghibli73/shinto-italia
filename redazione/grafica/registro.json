@@ -621,6 +621,54 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-07",
       "uso": "og:image di rituali.html."
+    },
+    {
+      "file": "rituali.html#anatomia (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: torii, sandō con tōrō, temizuya, komainu stilizzati, haiden con suzu, saisen-bako, shimenawa e shide, honden; figura di profilo senza volto; non rappresenta un santuario reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica Anatomia di un santuario."
+    },
+    {
+      "file": "rituali.html#ig-purificazione (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: figura sotto l'acqua, fontana del temizu, ōnusa, sacerdote di profilo senza volto che agita l'ōnusa; non rappresenta un rito reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica La purificazione, passo per passo."
+    },
+    {
+      "file": "rituali.html#ig-shinsen (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: sanbō con oshiki e cartellini delle categorie di offerte, senza disposizione sul vassoio",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica Le offerte: shinsen."
+    },
+    {
+      "file": "rituali.html#ig-rito (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: linea del tempo con nove tappe e icone",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica Struttura di un rito minore."
+    },
+    {
+      "file": "rituali.html#ig-vita (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: nastro con cinque stazioni, figure senza volto, nessun minore riconoscibile",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica I riti della vita."
+    },
+    {
+      "file": "rituali.html#ig-mikoshi (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice: mikoshi sulle stanghe con quattro figure di spalle, santuario e sede temporanea schematici; il numero delle figure non è un dato",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica Il mikoshi."
     }
   ]
 }
