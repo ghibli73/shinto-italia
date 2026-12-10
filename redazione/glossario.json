@@ -36,6 +36,10 @@
     {"termine": "ehōmairi", "kanji": "恵方詣り", "uso": "ehōmairi (anche ehōmōde)", "significato": "visita di inizio anno al santuario o tempio nella direzione propizia (ehō), diffusa in epoca Edo"},
     {"termine": "joya no kane", "kanji": "除夜の鐘", "uso": "joya no kane", "significato": "rintocchi delle campane dei templi buddhisti nella notte di fine anno"},
     {"termine": "hamayumi", "kanji": "破魔弓", "uso": "hamayumi", "significato": "arco decorativo abbinato alla hamaya, regalato per il primo Capodanno di un neonato maschio (Edo–primo Meiji)"},
-    {"termine": "Jōgū / Gegū", "kanji": "上宮 / 下宮", "uso": "Jōgū (santuario superiore), Gegū (santuario inferiore)", "significato": "le due aree principali di un santuario, per esempio a Usa Jingū"}
+    {"termine": "Jōgū / Gegū", "kanji": "上宮 / 下宮", "uso": "Jōgū (santuario superiore), Gegū (santuario inferiore)", "significato": "le due aree principali di un santuario, per esempio a Usa Jingū"},
+    {"termine": "komainu", "kanji": "狛犬", "uso": "komainu (invariabile)", "significato": "coppia di statue di leoni guardiani all'ingresso degli edifici del santuario, accanto ai torii o lungo il viale"},
+    {"termine": "sandō", "kanji": "参道", "uso": "sandō", "significato": "viale d'accesso che porta agli edifici del santuario"},
+    {"termine": "seichū", "kanji": "正中", "uso": "seichū", "significato": "il centro del viale d'accesso; in molti santuari è considerato il passaggio del kami (usanza, non regola generale)"},
+    {"termine": "shide", "kanji": "四手", "uso": "shide (invariabile)", "significato": "strisce di carta piegate e tagliate, fissate a un ramo di sakaki, a un bastone o alla shimenawa; grafia 四手 dall'Encyclopedia of Shinto"}
   ]
 }
