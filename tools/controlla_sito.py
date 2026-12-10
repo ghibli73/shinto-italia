@@ -142,12 +142,43 @@ def controlla_redazione():
 
 
 def controlla_conteggio_kami():
-    """Il numero di kami scritto nelle pagine deve coincidere con le schede di kami.html."""
-    schede = len(re.findall(r'<article class="kcard[ "]', leggi("kami.html")))
+    """Il numero N dichiarato («Qui ne raccontiamo N») non si scrive a mano: deve coincidere con le schede
+    di kami presenti nella pagina, con la sorgente e con redazione/dati/kami.json."""
+    pagina = leggi("kami.html")
+    tutte = re.findall(r'<article class="kc" id="kami-([^"]+)"[^>]*data-conta="([01])"', pagina)
+    schede = sum(1 for _, c in tutte if c == "1")
+    if not tutte: err("kami.html: nessuna scheda trovata (<article class=\"kc\" ...>)")
+    ident = re.findall(r'(?<![\w-])id="(kami-[^"]+)"', pagina)
+    for i in sorted({i for i in ident if ident.count(i) > 1}): err(f"kami.html: id ripetuto {i}")
+    dichiarati = (re.findall(r"data-n-kami>(\d+)<", pagina) + re.findall(r"ne raccontiamo (\d+)", pagina)
+                  + re.findall(r"Kami: (\d+) schede", pagina))
+    if len(dichiarati) < 5: err(f"kami.html: N dichiarato in {len(dichiarati)} punti, ne aspettavo almeno 5 (title, description, og, hero)")
+    for n in dichiarati:
+        if int(n) != schede: err(f"kami.html: dichiarati {n} kami ma le schede di kami sono {schede}")
+    for n in re.findall(r"data-n-kami>(\d+)<", leggi("index.html")):
+        if int(n) != schede: err(f"index.html: dichiarati {n} kami ma le schede di kami sono {schede}")
     for p in ("kami.html", "index.html"):
-        for n in re.findall(r"(\d+)(?:</b>)? (?:voci sui )?kami", leggi(p)):
+        for n in re.findall(r"(\d+)(?:</b>)? (?:voci sui |schede di )?kami\b", leggi(p)):
             if int(n) > 20 and int(n) != schede:
-                err(f"{p}: scritto {n} kami ma kami.html ha {schede} schede")
+                err(f"{p}: scritto {n} kami ma kami.html ha {schede} schede di kami")
+    # sorgente unica: pagina e JSON devono essere quelli che il generatore scriverebbe oggi
+    try:
+        sys.path.insert(0, str(RADICE / "tools"))
+        sys.dont_write_bytecode = True
+        import genera_kami
+        d = genera_kami.carica()
+        if genera_kami.n_kami(d) != schede: err(f"kami: la sorgente dà N = {genera_kami.n_kami(d)}, la pagina ha {schede} schede di kami")
+        if genera_kami.pagina_attesa(d, pagina) != pagina: err("kami.html non è allineata a redazione/dati/kami-sorgente.json (python3 tools/genera_kami.py)")
+        f = RADICE / "redazione" / "dati" / "kami.json"
+        if json.loads(f.read_text(encoding="utf-8")) != genera_kami.dati_attesi(d): err("redazione/dati/kami.json non è allineato alla sorgente (python3 tools/genera_kami.py)")
+    except SystemExit as e:
+        err(f"kami: {e}")
+    # i collegamenti alle schede (kami.html#kami-...) scritti nelle pagine devono portare a un id che esiste
+    presenti = set(ident)
+    for p in PAGINE:
+        s = leggi(p)
+        for h in re.findall(r'href="(?:kami\.html)?#(kami-[^"]+)"' if p == "kami.html" else r'href="kami\.html#(kami-[^"]+)"', s):
+            if h not in presenti: err(f"{p}: collegamento a kami.html#{h}, che non esiste")
     return schede
 
 

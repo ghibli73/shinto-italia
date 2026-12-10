@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Estrae Kami, santuari e Yōkai dalle pagine del sito in redazione/dati/*.json.
+"""Scrive redazione/dati/*.json: santuari e Yōkai estratti dalle pagine, kami dalla sorgente unica.
 
-Le pagine restano la fonte: questo script le legge e basta, non le modifica.
+Santuari e Yōkai: le pagine restano la fonte, questo script le legge e basta.
+Kami: la fonte è redazione/dati/kami-sorgente.json; pagina e kami.json li scrive tools/genera_kami.py
+(qui si ricava lo stesso elenco e si controlla che kami.html sia allineata).
 Uso: python3 tools/estrai_dati.py   (dalla radice del repository)
 """
 import html
@@ -27,23 +29,16 @@ def primo(pattern: str, sorgente: str) -> str:
 
 
 def estrai_kami() -> list:
-    pagina = (RADICE / "kami.html").read_text(encoding="utf-8")
-    schede = re.findall(r'<article class="kcard( [^"]*)?"(.*?)</article>', pagina, re.S)
-    risultato = []
-    for classi, s in schede:
-        risultato.append({
-            "nome": primo(r"<h3>(.*?)</h3>", s),
-            # àncora della scheda: kami.html#kami-<slug> (l'id è scritto nella pagina, qui si legge soltanto)
-            "slug": primo_raw(r'^\s*id="kami-([^"]+)"', s),
-            "in_evidenza": "featured" in classi,
-            "categoria": primo(r'<div class="kcat">(.*?)</div>', s),
-            "glifo": primo(r'<span class="kt-glifo">(.*?)</span>', s),
-            "descrizione": primo(r"</div>\s*<p>(.*?)</p>", s),
-            "santuari": [testo(x) for x in re.findall(r"<li>(.*?)</li>", primo_raw(r'<div class="ktempli">(.*?)</div>', s))],
-            "etichette": [testo(x) for x in re.findall(r'<span class="chip">(.*?)</span>', s)],
-            "approfondimento": bool(re.search(r"<details", s)),
-        })
-    return risultato
+    """I kami non si estraggono più dalla pagina: pagina e JSON nascono dalla stessa sorgente,
+    redazione/dati/kami-sorgente.json (vedi tools/genera_kami.py). Qui si controlla soltanto che
+    kami.html sia allineata alla sorgente e si restituisce l'elenco che ne deriva."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.dont_write_bytecode = True
+    import genera_kami
+    dati = genera_kami.carica()
+    if genera_kami.pagina_attesa(dati) != (RADICE / "kami.html").read_text(encoding="utf-8"):
+        sys.exit("kami.html non è allineata a redazione/dati/kami-sorgente.json: esegui python3 tools/genera_kami.py")
+    return genera_kami.dati_attesi(dati)
 
 
 def primo_raw(pattern: str, sorgente: str) -> str:
