@@ -1059,6 +1059,38 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-07",
       "uso": "Reel del 16/12/2026, Kasuga Wakamiya On-matsuri: evocazione, non ricostruzione del rito. Etichetta AI attiva."
+    },
+    {
+      "file": "leggende.html#lh-tit (SVG animato \"La notte prima della luce\")",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice e animata con GSAP: cielo notturno, mare senza forma, ponte fluttuante del cielo, Izanagi e Izanami di spalle e senza volto con la lancia, la prima isola, dieci stelle numerate; non riproduce un documento né un luogo reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Hero della pagina Leggende; le dieci stelle sono link ai dieci miti."
+    },
+    {
+      "file": "media/og-leggende.png",
+      "tipo": "illustrazione",
+      "origine": "fotogramma statico dell'hero con titolo e indirizzo, generato con codice e Playwright, quantizzato a 256 colori, 1200×630",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "og:image di leggende.html, circa 80 KB."
+    },
+    {
+      "file": "leggende.html#genealogia (SVG animato \"L'albero dei kami\")",
+      "tipo": "illustrazione",
+      "origine": "disegnato con codice: albero genealogico di 21 nomi su otto generazioni secondo il Kojiki, figure di spalle e senza volto, colori per stirpe; legami verificati nel verbale redazione/verifiche/leggende-infografiche.md (blocco A); non riproduce un documento storico",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica «Da Izanagi a Jinmu: l'albero dei kami»."
+    },
+    {
+      "file": "leggende.html (55 tavole SVG dei dieci miti, «Disegnate per questo sito»)",
+      "tipo": "illustrazione",
+      "origine": "tavole originali disegnate con codice per il sito, già pubblicate nella pagina prima del rifacimento; nei miti 04 e 07 i wani hanno pinne e coda da pesce per licenza del disegno, dichiarata nella riga Fonte",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Racconto a tavole dentro i dieci miti di leggende.html. Registrate in blocco il 10/12/2026; le gallerie caricate in automatico da Wikimedia Commons sono state tolte."
     }
   ]
 }
