@@ -40,6 +40,9 @@
     {"termine": "komainu", "kanji": "狛犬", "uso": "komainu (invariabile)", "significato": "coppia di statue di leoni guardiani all'ingresso degli edifici del santuario, accanto ai torii o lungo il viale"},
     {"termine": "sandō", "kanji": "参道", "uso": "sandō", "significato": "viale d'accesso che porta agli edifici del santuario"},
     {"termine": "seichū", "kanji": "正中", "uso": "seichū", "significato": "il centro del viale d'accesso; in molti santuari è considerato il passaggio del kami (usanza, non regola generale)"},
+    {"termine": "haiden", "kanji": "拝殿", "uso": "haiden (invariabile)", "significato": "sala di culto: l'edificio per le cerimonie e per la preghiera dei visitatori, di norma davanti all'honden"},
+    {"termine": "honden", "kanji": "本殿", "uso": "honden (invariabile)", "significato": "santuario principale: l'edificio che ospita la sede del kami, il luogo più sacro del santuario"},
+    {"termine": "shinshi", "kanji": "神使", "uso": "shinshi (invariabile)", "significato": "animale considerato messaggero del kami venerato in un santuario, come la volpe nei santuari di Inari e il bue nei Tenmangū; non è il kami e non è un komainu"},
     {"termine": "shide", "kanji": "四手", "uso": "shide (invariabile)", "significato": "strisce di carta piegate e tagliate, fissate a un ramo di sakaki, a un bastone o alla shimenawa; grafia 四手 dall'Encyclopedia of Shinto"}
   ]
 }
