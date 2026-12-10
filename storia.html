@@ -4,15 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Storia — Shinto in Italia</title>
-<meta name="description" content="La storia del Giappone e dello Shinto dal Jōmon alla Reiwa: 24 tappe, concetti chiave, shinbutsu-shūgō, Shinto di Stato, foto e video.">
+<meta name="description" content="La storia del Giappone e dello Shinto dal Jōmon alla Reiwa: 32 tappe, concetti chiave, shinbutsu-shūgō, Shinto di Stato, foto e video.">
 <link rel="canonical" href="https://shintoinitalia.it/storia.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shinto in Italia">
 <meta property="og:title" content="Storia — Shinto in Italia">
-<meta property="og:description" content="La storia del Giappone e dello Shinto dal Jōmon alla Reiwa: 24 tappe, concetti chiave, shinbutsu-shūgō, Shinto di Stato, foto e video.">
+<meta property="og:description" content="La storia del Giappone e dello Shinto dal Jōmon alla Reiwa: 32 tappe, concetti chiave, shinbutsu-shūgō, Shinto di Stato, foto e video.">
 <meta property="og:url" content="https://shintoinitalia.it/storia.html">
 <meta property="og:locale" content="it_IT">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://shintoinitalia.it/media/og-storia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Storia: un sentiero notturno sale verso un torii fra cinque lanterne con i kanji delle ere. Illustrazione di Shinto in Italia">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shinto in Italia", "item": "https://shintoinitalia.it/"}, {"@type": "ListItem", "position": 2, "name": "Storia", "item": "https://shintoinitalia.it/storia.html"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,9 +204,7 @@ nav .brand{
 .card{
   background:var(--paper); border:1px solid var(--paper-line); border-radius:8px;
   overflow:hidden; transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s var(--ease);
-  opacity:0; transform:translateY(16px);
 }
-.card.in{ opacity:1; transform:translateY(0); }
 .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(200,64,42,.4); }
 .card .body{ padding:18px 20px 20px; }
 .card h3{ font-size:17.5px; }
@@ -298,10 +300,8 @@ details.acc .acc-body{ padding:0 20px 20px; border-top:1px solid var(--paper-lin
 .tl-item{
   position:relative; padding:16px 20px; margin-bottom:16px;
   background:var(--paper); border:1px solid var(--paper-line); border-radius:8px;
-  opacity:0; transform:translateX(-10px);
-  transition:opacity .6s var(--ease), transform .6s var(--ease), box-shadow .3s var(--ease);
+  transition:box-shadow .3s var(--ease);
 }
-.tl-item.in{ opacity:1; transform:translateX(0); }
 .tl-item:hover{ box-shadow:var(--shadow); }
 .tl-item::before{
   content:""; position:absolute; left:-28px; top:22px;
@@ -353,8 +353,7 @@ footer a:hover{ text-decoration:underline; }
 .pager b{ display:block; font-family:'Shippori Mincho B1', serif; font-size:16px; margin-top:5px; }
 .pager .nx{ text-align:right; }
 
-.reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.in{ opacity:1; transform:translateY(0); }
+/* .reveal: nessuno stato nascosto nel CSS; l'ingresso lo anima lo script, solo se GSAP è disponibile */
 
 /* ---------- Fine articolo: invito sobrio al sostegno (dopo le fonti, mai a metà testo) ---------- */
 .sost-fine{
@@ -510,6 +509,310 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 
 /* testi piccoli in oro: tonalita' scura per la leggibilita' */
 .tl-era-arco{ color:var(--oro-testo); }
+
+/* ================= RIFACIMENTO GRAFICO (dicembre 2026) =================
+   Regola: nessuno stato nascosto nel CSS. Senza JS si vede tutto; le animazioni le aggiunge solo lo script. */
+h2[id], section[id], .ig{ scroll-margin-top:84px; }
+.eyebrow{ font-size:13px; letter-spacing:.14em; }
+.vid .vmeta span{ font-size:13px; }
+.pager small{ font-size:13px; letter-spacing:.06em; }
+.tipo{ display:inline-block; font:13px 'JetBrains Mono',monospace; letter-spacing:.02em; border-radius:4px; padding:2px 8px; margin-right:4px; color:var(--sumi); vertical-align:1px; }
+.t-mito{ background:var(--sakura); } .t-storia{ background:#ecdcb4; } .t-acc{ background:#dfe5d2; color:#33402a; } .t-red{ border:1px dashed var(--sumi-soft); }
+
+/* ----- hero notturno ----- */
+.shero{ position:relative; overflow:hidden; color:var(--paper);
+  background:radial-gradient(120% 80% at 75% 35%, var(--night-2) 0%, var(--night-2) 40%, var(--night) 100%); }
+.sh-in{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:52px 28px 56px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); column-gap:44px; align-items:center; }
+.shero .eyebrow{ color:var(--gold-soft); } .shero .eyebrow::before{ background:var(--gold-soft); }
+.shero h1{ font-size:clamp(34px,4.8vw,58px); margin-top:16px; letter-spacing:-.01em; }
+.shero h1 em{ font-style:normal; color:var(--gold); display:block; }
+.shero .lead{ margin-top:18px; max-width:500px; line-height:1.75; font-size:16px; color:#e4dccb; }
+.sh-stats{ display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+.sh-stats span{ border:1px solid rgba(217,189,126,.35); background:rgba(255,248,234,.05); border-radius:12px; padding:9px 16px; min-width:96px; text-align:center;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:#cfc6b4; }
+.sh-stats b{ display:block; font:700 28px/1.1 'Shippori Mincho B1',serif; color:var(--gold-soft); letter-spacing:0; }
+.sh-palco{ position:relative; min-width:0; }
+.sh-svg{ width:100%; height:auto; display:block; border-radius:22px; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+.sh-svg a{ cursor:pointer; outline:none; }
+.sh-svg a .hit{ fill:transparent; }
+.sh-svg a .kj{ font:700 30px 'Shippori Mincho B1',serif; fill:#9c2e1d; text-anchor:middle; }
+.sh-svg a:hover .corpo, .sh-svg a:focus-visible .corpo{ stroke:#fff8ea; stroke-width:3; }
+.sh-svg a:focus-visible .hit{ stroke:#fff8ea; stroke-width:2; stroke-dasharray:4 4; }
+.sh-svg .firma{ font:500 15px 'JetBrains Mono',monospace; fill:#cfc6b4; letter-spacing:.14em; }
+.sh-ere{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.sh-ere a{ display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 13px; border-radius:10px; text-decoration:none;
+  font:13px 'JetBrains Mono',monospace; color:var(--paper); border:1px solid rgba(255,248,234,.28); background:rgba(255,248,234,.05); }
+.sh-ere a b{ font:700 18px 'Shippori Mincho B1',serif; color:var(--gold-soft); }
+.sh-ere a:hover{ border-color:var(--gold-soft); }
+.sh-ere a:focus-visible{ outline:2px solid var(--gold-soft); outline-offset:2px; }
+.sh-nota{ margin-top:10px; font:13px/1.5 'JetBrains Mono',monospace; color:#a99f8d; }
+
+/* ----- indice della pagina ----- */
+.s-indice{ background:var(--paper); border-bottom:1px solid var(--paper-line); }
+.s-indice-in{ max-width:1180px; margin:0 auto; padding:8px 22px; display:flex; align-items:center; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.s-indice-in::-webkit-scrollbar{ display:none; }
+.s-indice span{ font:13px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--oro-testo); flex:none; margin-right:6px; }
+.s-indice a{ flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 13px; border-radius:22px; font:13px 'JetBrains Mono',monospace; color:var(--sumi); text-decoration:none; border:1px solid transparent; }
+.s-indice a:hover{ border-color:var(--torii); color:var(--torii-deep); }
+.s-indice a:focus-visible, .numeri a:focus-visible{ outline:2px solid var(--torii); outline-offset:2px; }
+
+/* ----- numeri chiave ----- */
+.numeri{ list-style:none; max-width:1080px; margin:0 auto; padding:6px 22px 54px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.numeri a{ display:block; height:100%; text-decoration:none; color:var(--sumi); background:var(--paper); border:1px solid var(--paper-line); border-top:4px solid var(--c,var(--torii)); border-radius:12px; padding:16px 18px 18px; transition:transform .4s var(--ease), box-shadow .4s var(--ease); }
+.numeri a:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+.numeri b{ display:block; font:700 clamp(30px,3.6vw,44px)/1.05 'Shippori Mincho B1',serif; color:var(--torii-deep); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.numeri b small{ font:500 13px 'JetBrains Mono',monospace; color:var(--oro-testo); letter-spacing:.04em; }
+.numeri span{ display:block; margin-top:8px; font-size:14.5px; line-height:1.55; color:var(--sumi-soft); }
+.numeri i{ display:block; margin-top:10px; font:normal 13px 'JetBrains Mono',monospace; color:var(--torii-deep); }
+
+/* ----- componenti delle infografiche (come in rituali) ----- */
+.ig-sez{ max-width:1124px; margin:0 auto; padding:56px 22px 26px; }
+.ig{ min-width:0; }
+.ig-head{ max-width:700px; }
+.ig-head h2{ font-size:clamp(27px,4vw,40px); margin-top:8px; }
+.ig-head h2 em{ font-style:normal; color:var(--torii-deep); }
+.ig-head p{ margin-top:8px; color:var(--sumi-soft); line-height:1.65; font-size:15px; }
+.ig-palco{ margin-top:16px; background:var(--paper); border:1px solid var(--paper-line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; min-width:0; }
+.ig-svg{ display:block; width:100%; height:auto; }
+.ig-bar{ display:flex; align-items:center; gap:10px 14px; padding:9px 14px; border-top:1px solid var(--paper-line); flex-wrap:wrap; }
+.ig-bar button, .ig-nav button, .ig-chips button{ font:13px 'JetBrains Mono',monospace; color:var(--sumi); background:var(--washi); border:1px solid var(--paper-line); border-radius:22px; min-height:44px; padding:0 16px; cursor:pointer; }
+.ig-bar small{ font:13px/1.5 'JetBrains Mono',monospace; color:var(--sumi-soft); display:flex; gap:4px 16px; flex-wrap:wrap; }
+.ig button:focus-visible, .ig a:focus-visible, .lt-scorri:focus-visible{ outline:2px solid var(--torii); outline-offset:2px; }
+.ig-chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+.ig-chips:empty{ display:none; }
+.ig-chips button{ background:var(--paper); flex:none; }
+.ig-chips button[aria-pressed="true"]{ background:var(--torii-deep); color:#fff8ea; border-color:var(--torii-deep); }
+.ig-voci{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin-top:14px; }
+.ig-voci > li{ background:var(--paper); border:1px solid var(--paper-line); border-left:4px solid var(--gold-soft); border-radius:10px; padding:14px 18px 16px; min-width:0; }
+.ig-voci > li.on{ border-left-color:var(--torii); }
+.ig-voci h3{ font-size:20px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+.ig-voci h3 .num{ font:700 13px 'JetBrains Mono',monospace; color:var(--oro-testo); }
+.ig-voci p{ font-size:14.5px; line-height:1.7; color:var(--sumi-soft); margin-top:8px; }
+.ig-voci p b{ color:var(--sumi); }
+.ig-voci .due{ display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin-top:4px; }
+.ig-voci .due p b:first-child{ display:block; font:700 16px 'Shippori Mincho B1',serif; color:var(--torii-deep); }
+.ig.js.una .ig-voci{ display:block; }
+.ig.js.una .ig-voci > li:not(.on){ display:none; }
+.ig.js.una .ig-voci > li{ padding:18px 22px 20px; min-height:150px; }
+.ig.js:not(.una) .ig-voci > li{ cursor:pointer; }
+.ig-nav{ display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.ig-nav button{ border-radius:8px; flex:1; max-width:190px; }
+.ig-nav span{ font:13px 'JetBrains Mono',monospace; color:var(--sumi-soft); margin:0 auto; }
+.ig-nav .lt-tutte{ flex:none; max-width:none; background:transparent; border-style:dashed; }
+.ig-fonte{ margin-top:12px; font:13px/1.65 'JetBrains Mono',monospace; color:var(--sumi-soft); overflow-wrap:anywhere; }
+.ig-fonte a{ color:var(--torii-deep); }
+.ig-svg .et{ font:500 18px 'JetBrains Mono',monospace; fill:#4a3f31; }
+.ig-svg .et.b{ font:700 19px 'Shippori Mincho B1',serif; fill:#201a14; }
+.ig-svg .et.oro{ fill:#7d5c1a; }
+.ig-svg .et.rosso{ fill:#9c2e1d; }
+.ig-svg .parte{ transition:opacity .3s; }
+.ig.scelto .ig-svg .parte{ opacity:.42; } .ig.scelto .ig-svg .parte.on{ opacity:1; }
+.ig .hs2{ cursor:pointer; outline:none; }
+.ig .hs2 circle.b{ fill:#fff8ea; stroke:#9c2e1d; stroke-width:2.5; }
+.ig .hs2 text.n{ font:700 19px 'JetBrains Mono',monospace; fill:#9c2e1d; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.ig .hs2 .hit{ fill:transparent; }
+.ig .hs2.on circle.b{ fill:#c8402a; stroke:#9c2e1d; } .ig .hs2.on text.n{ fill:#fff8ea; }
+.ig .hs2:focus-visible circle.b{ stroke:#201a14; stroke-width:4; }
+/* disegno a sinistra, voci a destra */
+.ig-lato{ display:grid; grid-template-columns:minmax(0,430px) minmax(0,1fr); gap:0 28px; align-items:start; }
+.ig-lato .ig-palco{ grid-row:1 / span 3; }
+.ig-lato .ig-voci{ grid-template-columns:1fr; margin-top:16px; }
+.ig-lato .ig-chips{ margin-top:16px; }
+
+/* ----- filtri e ricerca della cronologia ----- */
+#timeline:not(.js) .controls, #timeline:not(.js) #filters, #timeline:not(.js) .count, #timeline:not(.js) .era-sticky{ display:none; }
+#timeline .sec-head{ margin-bottom:26px; }
+#timeline .controls{ margin-bottom:14px; }
+#timeline .controls input{ min-height:46px; font-size:14px; }
+#timeline .filter-row{ margin-bottom:10px; }
+.fbtn{ min-height:44px; font-size:13px; padding:0 15px; display:inline-flex; align-items:center; gap:7px; color:var(--sumi); border-bottom:3px solid var(--c,var(--paper-line)); border-radius:10px; }
+.fbtn .jp{ font-size:17px; }
+.fbtn small{ font-size:13px; color:var(--oro-testo); }
+.fbtn.on{ border-bottom-color:var(--c,var(--torii)); background:var(--sumi); border-color:var(--sumi); border-bottom-color:var(--c,var(--gold)); color:var(--paper); }
+.fbtn.on .jp, .fbtn.on small{ color:var(--gold-soft); }
+.fbtn:focus-visible{ outline:2px solid var(--torii); outline-offset:2px; }
+#timeline .count{ font-size:13px; margin-bottom:6px; min-height:20px; }
+#timeline:not(.tutte) .era-sticky{ display:none; }
+.era-sticky span{ font-size:13px; }
+.era-sticky{ margin-top:14px; }
+
+/* ----- il rotolo ----- */
+/* ----- scala reale ----- */
+.lt-scala{ padding:14px 18px 12px; border-bottom:1px solid var(--paper-line); }
+.lt-et{ font:13px 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--oro-testo); }
+.lt-barra{ display:flex; height:12px; border-radius:6px; overflow:hidden; margin-top:7px; gap:2px; }
+.lt-barra i{ display:block; min-width:3px; }
+.lt-scala p{ display:flex; justify-content:space-between; gap:12px; margin-top:6px; font:13px/1.5 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.lt-scala p b{ color:var(--sumi); font-weight:500; }
+.lt-scala .lt-fine{ text-align:right; }
+.lt-scala .lt-sotto{ display:block; font:13.5px/1.55 'Zen Maru Gothic',sans-serif; color:var(--sumi-soft); margin-top:4px; }
+
+/* ----- il rotolo ----- */
+.lt-cornice{ position:relative; }
+.lt-cornice::before, .lt-cornice::after{ content:""; position:absolute; top:0; bottom:0; width:34px; pointer-events:none; z-index:2; opacity:1; transition:opacity .3s; }
+.lt-cornice::before{ left:0; background:linear-gradient(90deg,var(--paper),rgba(255,248,234,0)); }
+.lt-cornice::after{ right:0; background:linear-gradient(270deg,var(--paper),rgba(255,248,234,0)); }
+.lt-cornice.inizio::before, .lt-cornice.fine::after{ opacity:0; }
+.lt-scorri{ overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--gold-soft) transparent; cursor:grab; }
+.lt-scorri.presa{ cursor:grabbing; user-select:none; }
+.lt-svg{ display:block; max-width:none; }
+.lt-invito{ position:absolute; right:12px; bottom:10px; z-index:3; font:13px 'JetBrains Mono',monospace; color:var(--paper); background:var(--sumi); border-radius:20px; padding:5px 11px; pointer-events:none; transition:opacity .4s; }
+.lt-cornice.mosso .lt-invito{ opacity:0; }
+/* l'era corrente resta leggibile quando la sua intestazione è uscita a sinistra */
+.lt-era-fissa{ position:absolute; left:10px; top:14px; z-index:3; display:inline-flex; align-items:center; gap:8px; font:13px 'JetBrains Mono',monospace; color:var(--sumi); background:var(--paper); border:1px solid var(--paper-line); border-left:4px solid var(--c,var(--torii)); border-radius:8px; padding:5px 11px 5px 9px; box-shadow:0 4px 12px rgba(32,20,10,.1); pointer-events:none; }
+.lt-era-fissa[hidden]{ display:none; }
+.lt-era.coperta{ opacity:0; }
+.lt-era-fissa b{ font:700 15px 'Shippori Mincho B1',serif; }
+.lt-era-fissa .jp{ font-size:17px; color:var(--torii); }
+.lt-era-fissa small{ font-size:13px; color:var(--oro-testo); }
+.lt-era .k{ font:700 46px 'Shippori Mincho B1',serif; fill:#c8402a; }
+.lt-era .n{ font:700 22px 'Shippori Mincho B1',serif; fill:#201a14; }
+.lt-era .a{ font:500 13px 'JetBrains Mono',monospace; fill:#7d5c1a; letter-spacing:.04em; }
+.lt-nota{ font:500 13px 'JetBrains Mono',monospace; fill:#7d5c1a; paint-order:stroke; stroke:#fff8ea; stroke-width:5px; stroke-linejoin:round; }
+.hs{ cursor:pointer; outline:none; }
+.hs .hit{ fill:transparent; }
+.hs .anello{ fill:none; stroke:#bb9138; stroke-width:3; opacity:0; }
+.hs .tk{ stroke:#201a14; stroke-opacity:.3; stroke-width:1; fill:none; }
+.hs text{ text-anchor:middle; paint-order:stroke; stroke:#fff8ea; stroke-width:5px; stroke-linejoin:round; }
+.hs .an{ font:500 13px 'JetBrains Mono',monospace; fill:#4a3f31; letter-spacing:.02em; }
+.hs .br{ font:500 13px 'Zen Maru Gothic',sans-serif; fill:#4a3f31; }
+.hs.c circle.b{ fill:#fff8ea; stroke:#4a3f31; stroke-width:2; }
+.hs.s circle.b{ fill:#c8402a; stroke:#9c2e1d; stroke-width:2; }
+.hs.s .an{ fill:#9c2e1d; font-weight:700; }
+.hs.s .br{ font:700 15px 'Shippori Mincho B1',serif; fill:#201a14; }
+.hs.sel .anello{ opacity:1; }
+.hs.sel .tk{ stroke:#9c2e1d; stroke-opacity:1; stroke-width:1.5; }
+.hs.sel .br, .hs.sel .an{ fill:#9c2e1d; }
+.hs.sel.c circle.b{ fill:#d9bd7e; stroke:#9c2e1d; }
+.hs:focus-visible .anello{ opacity:1; stroke:#201a14; }
+.lt-svg.scelto .hs:not(.sel) text{ opacity:.62; }
+
+/* ----- minimappa ----- */
+.lt-mini{ position:relative; height:34px; margin:10px 18px 12px; border-radius:8px; background:var(--washi); cursor:pointer; }
+.lt-mini .me{ position:absolute; top:0; bottom:0; border-top:3px solid var(--c); font:500 13px 'Shippori Mincho B1',serif; color:var(--sumi-soft); padding:3px 0 0 5px; border-left:1px solid var(--paper-line); line-height:1; opacity:.8; }
+.lt-mini b{ position:absolute; top:21px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--paper); border:1px solid var(--sumi-soft); }
+.lt-mini b.s{ width:7px; height:7px; margin-left:-3.5px; top:20px; background:var(--torii); border-color:var(--torii-deep); }
+.lt-mini b.sel{ background:var(--gold); border-color:var(--sumi); transform:scale(1.5); }
+.lt-finestra{ position:absolute; top:-3px; bottom:-3px; left:0; width:12%; border:1.5px solid var(--sumi); border-radius:7px; background:rgba(32,26,20,.07); pointer-events:none; }
+.lg{ display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.lg i{ display:inline-block; width:22px; height:0; border-top:3px solid var(--torii-deep); }
+.lg i.l2{ border-top-color:var(--gold); }
+.lg i.l3{ border-top-style:dotted; }
+
+.hs.fuori{ opacity:.22; } .lt-mini b.fuori{ opacity:.25; }
+.hs:focus-visible .anello{ opacity:1; stroke:#201a14; stroke-width:4; }
+.hs:focus-visible .br, .hs:focus-visible .an{ fill:#9c2e1d; text-decoration:underline; }
+
+
+/* ----- le 32 tappe: senza JS elenco completo; con JS una scheda alla volta, oppure «Elenco completo» ----- */
+.tl-item{ scroll-margin-top:120px; }
+.tl-date{ font-size:13px; }
+.tl-era{ font-size:13px; }
+.tl-item p{ font-size:14.5px; }
+.tl-shinto{ font-size:14.5px; }
+.tl-shinto b:first-child{ font-size:13px; letter-spacing:.1em; color:var(--oro-testo); }
+.tl-era-arco{ font-size:13px; }
+.tl-era-sep p{ font-size:14px; }
+.tl-film figcaption p{ font-size:14px; }
+.conc p{ font-size:14px; }
+.tl-item.shinto{ border-left:4px solid var(--torii); }
+.tl-item.shinto::before{ width:22px; height:22px; left:-54px; top:19px; border:0; background:var(--torii) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22' fill='none' stroke='%23fff8ea' stroke-linecap='round'%3E%3Cpath d='M-4 -3V6M4 -3V6' stroke-width='1.7'/%3E%3Cpath d='M-7 -4.4Q0 -6.6 7 -4.4' stroke-width='2.2'/%3E%3Cpath d='M-5.4 -.6H5.4' stroke-width='1.3'/%3E%3C/svg%3E") center/20px no-repeat; }
+.tl-segno{ display:inline-block; margin-top:8px; font:13px 'JetBrains Mono',monospace; color:var(--torii-deep); border:1px solid rgba(156,46,29,.35); border-radius:4px; padding:1px 8px; }
+.tl-tipo{ margin-top:10px; font-size:13.5px; line-height:1.6; color:var(--sumi-soft); }
+#timeline.js:not(.tutte) .tl{ margin-top:14px; }
+#timeline.js:not(.tutte) .tl::before, #timeline.js:not(.tutte) .tl-fill, #timeline.js:not(.tutte) .tl-era-sep, #timeline.js:not(.tutte) .tl-item:not(.on){ display:none; }
+#timeline.js:not(.tutte) .tl-item.on{ display:flow-root; margin:0; padding:22px 22px 24px; border-left:4px solid var(--torii); border-radius:10px; min-height:330px; }
+#timeline.js:not(.tutte) .tl-item.on::before{ display:none; }
+#timeline.js:not(.tutte) .tl-item.on .tl-date{ font:700 clamp(26px,5vw,36px)/1.1 'Shippori Mincho B1',serif; letter-spacing:0; }
+#timeline.js:not(.tutte) .tl-item.on h3{ font-size:22px; margin-top:8px; }
+#timeline.js:not(.tutte) .tl-item.on p{ font-size:15.5px; line-height:1.7; margin-top:14px; }
+#timeline.js.tutte .tl-item.on{ border-color:var(--torii); box-shadow:var(--shadow); }
+@media (min-width:760px){
+  #timeline.js:not(.tutte) .tl-item.on{ padding:26px 30px 28px; min-height:236px; }
+  #timeline.js:not(.tutte) .tl-item.on > .tl-date, #timeline.js:not(.tutte) .tl-item.on > h3, #timeline.js:not(.tutte) .tl-item.on > .tl-era, #timeline.js:not(.tutte) .tl-item.on > .tl-segno{ float:left; clear:left; width:300px; }
+  #timeline.js:not(.tutte) .tl-item.on > .tl-segno{ width:auto; }
+  #timeline.js:not(.tutte) .tl-item.on > p, #timeline.js:not(.tutte) .tl-item.on > .tl-shinto{ margin-left:336px; }
+  #timeline.js:not(.tutte) .tl-item.on > p:not(.tl-tipo){ margin-top:4px; font-size:16px; }
+}
+.tl-film{ scroll-margin-top:90px; }
+.film-solo{ max-width:900px; margin:10px auto 0; }
+.film-solo::before{ display:none; }
+.film-sez{ padding:20px 22px 10px; }
+.tl-film-scena{ position:relative; }
+.ai-nota{ position:absolute; left:10px; bottom:10px; z-index:2; font:13px 'JetBrains Mono',monospace; color:#fff8ea; background:rgba(14,12,20,.78); border:1px solid rgba(255,248,234,.4); border-radius:5px; padding:4px 9px; }
+details.acc .acc-body p{ font-size:15px; line-height:1.8; color:var(--sumi-soft); margin-top:14px; }
+.snodi{ max-width:820px; margin:0 auto; }
+
+/* ----- infografica: due libri ----- */
+.lb-coppia{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:0; padding:16px 14px; }
+.lb-otto{ width:92px; text-align:center; font:13px/1.35 'JetBrains Mono',monospace; color:var(--oro-testo); position:relative; }
+.lb-otto b{ display:block; font:700 40px/1 'Shippori Mincho B1',serif; color:var(--torii-deep); }
+.lb-otto::before, .lb-otto::after{ content:""; display:block; height:2px; margin:9px 10px; background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 11px); }
+.lb-svg .anno{ font:700 56px 'Shippori Mincho B1',serif; fill:#9c2e1d; }
+.lb-svg .nome{ font:700 25px 'Shippori Mincho B1',serif; fill:#201a14; }
+.lb-svg .kj{ font:700 30px 'Shippori Mincho B1',serif; fill:#c8402a; text-anchor:middle; }
+
+/* ----- infografica: Stato e santuari ----- */
+.st-coppia{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; }
+.st-lato{ padding:12px 10px 4px; min-width:0; }
+.st-lato h3{ font:500 13px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--oro-testo); text-align:center; }
+.st-lato h3 b{ display:block; font:700 20px 'Shippori Mincho B1',serif; letter-spacing:0; text-transform:none; color:var(--sumi); margin-top:2px; }
+.st-soglia{ width:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:var(--sumi); color:var(--paper); font:13px 'JetBrains Mono',monospace; }
+.st-soglia b{ font:700 20px 'Shippori Mincho B1',serif; color:var(--gold-soft); writing-mode:vertical-rl; letter-spacing:.08em; }
+.st-soglia span{ writing-mode:vertical-rl; letter-spacing:.14em; text-transform:uppercase; }
+.st-numero{ margin-top:16px; display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap; background:var(--sumi); color:var(--paper); border-radius:14px; padding:18px 24px; }
+.st-numero b{ font:700 clamp(38px,6vw,60px)/1 'Shippori Mincho B1',serif; color:var(--gold-soft); white-space:nowrap; }
+.st-numero b small{ font:500 14px 'JetBrains Mono',monospace; color:#cfc6b4; }
+.st-numero p{ flex:1; min-width:220px; font-size:15px; line-height:1.6; color:#e4dccb; }
+
+/* ----- infografica: Ise ----- */
+.is-fig figcaption{ padding:10px 18px 14px; font-size:14.5px; line-height:1.6; color:var(--sumi-soft); border-top:1px solid var(--paper-line); }
+.is-linea{ padding:16px 18px 14px; border-top:1px solid var(--paper-line); }
+.is-linea .lt-et{ display:block; }
+.is-banda{ display:flex; height:30px; margin-top:8px; border-radius:6px; overflow:hidden; border:1px solid var(--paper-line); }
+.is-banda i{ display:block; transform-origin:0 50%; background:repeating-linear-gradient(90deg,var(--torii) 0 3px,rgba(200,64,42,.16) 3px 11px); }
+.is-banda i.vuoto{ background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(32,26,20,.13) 6px 7px); }
+.is-date{ position:relative; height:44px; margin-top:4px; font:13px/1.3 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.is-date span{ position:absolute; top:0; white-space:nowrap; }
+.is-date span b{ color:var(--torii-deep); font-weight:700; }
+.is-date .c{ transform:translateX(-50%); text-align:center; }
+.is-date .d{ right:0; text-align:right; }
+.is-linea p{ font-size:14px; line-height:1.6; color:var(--sumi-soft); margin-top:2px; }
+
+@media (max-width:900px){
+  .sh-in{ grid-template-columns:1fr; padding:34px 18px 40px; row-gap:24px; }
+  .shero .lead{ font-size:15px; }
+  .sh-stats span{ min-width:0; flex:1; padding:8px 6px; } .sh-stats b{ font-size:23px; }
+  .numeri{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding-bottom:40px; }
+  .numeri a{ padding:14px 14px 16px; }
+  .ig-lato{ display:block; }
+  .ig-lato .ig-palco{ max-width:460px; margin-left:auto; margin-right:auto; }
+}
+@media (max-width:700px){
+  .ig-sez{ padding:44px 14px 20px; }
+  .ig-chips{ flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:6px; -webkit-overflow-scrolling:touch; }
+  .ig-chips button{ scroll-snap-align:start; }
+  .ig-voci > li, .ig.js.una .ig-voci > li{ padding:14px 16px 16px; }
+  .ig-voci .due{ grid-template-columns:1fr; }
+  #timeline{ padding-left:14px; padding-right:14px; }
+  #timeline .filter-row{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch; }
+  .fbtn{ flex:none; }
+  .lt-scala{ padding:12px 14px 10px; }
+  .lt-mini{ margin:10px 14px 12px; }
+  .lb-coppia{ grid-template-columns:1fr; padding:10px 8px; }
+  .lb-otto{ width:auto; display:flex; align-items:center; justify-content:center; gap:10px; padding:2px 0; }
+  .lb-otto b{ font-size:30px; display:inline; }
+  .lb-otto::before, .lb-otto::after{ flex:1; margin:0 6px; }
+  .st-coppia{ grid-template-columns:1fr; }
+  .st-soglia{ width:auto; flex-direction:row; padding:8px 12px; }
+  .st-soglia b, .st-soglia span{ writing-mode:horizontal-tb; }
+  .is-date{ height:62px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .lt-invito{ display:none; }
+  .numeri a:hover{ transform:none; }
+}
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -671,14 +974,25 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </nav>
 <main id="contenuto">
 
-<section class="phero" data-mon="史">
-  <div class="phero-inner">
-    <span class="eyebrow">Sentiero 01 · Storia</span>
-    <h1>Dal Jōmon alla Reiwa</h1>
-    <p>Quattordicimila anni in una linea sola: la storia del Giappone e, accanto a ogni tappa, che cosa stava succedendo alla via dei kami. Perché lo Shinto non ha un fondatore né una data di nascita — ha una lunghissima sedimentazione.</p>
-      <div class="hero-stats"><span><b>32</b> tappe</span><span><b>5</b> grandi ere</span><span><b>14.000+</b> anni coperti</span></div>
+<section class="shero" aria-labelledby="sh-tit">
+  <div class="sh-in">
+    <div class="sh-testo">
+      <span class="eyebrow">Sentiero 01 · Storia</span>
+      <h1 id="sh-tit">Dal Jōmon <em>alla Reiwa</em></h1>
+      <p class="lead">Quattordicimila anni in una linea sola: la storia del Giappone e, accanto a ogni tappa, che cosa stava succedendo alla via dei kami. Perché lo Shinto non ha un fondatore né una data di nascita — ha una lunghissima sedimentazione.</p>
+      <div class="sh-stats"><span><b>32</b> tappe</span><span><b>5</b> grandi ere</span><span><b>14.000+</b> anni coperti</span></div>
+    </div>
+    <div class="sh-palco">
+      <svg class="sh-svg" viewBox="0 0 640 560" role="group" aria-labelledby="sh-t sh-d"><title id="sh-t">La via nel tempo</title><desc id="sh-d">Illustrazione disegnata con codice, non rappresenta un luogo reale. Di notte un sentiero sale verso un torii; lungo il sentiero cinque lanterne portano i kanji delle cinque ere, dalla Preistoria in basso all'Età contemporanea in alto. Ogni lanterna è un collegamento all'era nel rotolo del tempo.</desc><defs><radialGradient id="shGlow"><stop offset="0" stop-color="#ffd98c" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient><linearGradient id="shCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171225"/><stop offset=".7" stop-color="#2e2a55"/><stop offset="1" stop-color="#5a4a78"/></linearGradient><linearGradient id="shVia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bd7e" stop-opacity=".55"/><stop offset="1" stop-color="#5a4a78" stop-opacity=".75"/></linearGradient></defs><rect width="640" height="560" fill="url(#shCielo)"/><circle cx="339" cy="250" r="1.0" fill="#fff8ea" opacity="0.47"/><circle cx="57" cy="26" r="0.8" fill="#fff8ea" opacity="0.45"/><circle cx="67" cy="240" r="1.0" fill="#fff8ea" opacity="0.27"/><circle cx="452" cy="115" r="0.8" fill="#fff8ea" opacity="0.38"/><circle cx="572" cy="116" r="0.8" fill="#fff8ea" opacity="0.70"/><circle cx="134" cy="250" r="1.0" fill="#fff8ea" opacity="0.60"/><circle cx="604" cy="250" r="0.8" fill="#fff8ea" opacity="0.57"/><circle cx="414" cy="20" r="1.0" fill="#fff8ea" opacity="0.28"/><circle cx="144" cy="82" r="1.7" fill="#fff8ea" opacity="0.33"/><circle cx="128" cy="154" r="1.3" fill="#fff8ea" opacity="0.56"/><circle cx="193" cy="34" r="1.0" fill="#fff8ea" opacity="0.45"/><circle cx="568" cy="190" r="0.8" fill="#fff8ea" opacity="0.56"/><circle cx="218" cy="135" r="1.7" fill="#fff8ea" opacity="0.68"/><circle cx="484" cy="157" r="1.7" fill="#fff8ea" opacity="0.45"/><circle cx="262" cy="211" r="1.0" fill="#fff8ea" opacity="0.63"/><circle cx="257" cy="28" r="1.3" fill="#fff8ea" opacity="0.54"/><circle cx="359" cy="194" r="1.7" fill="#fff8ea" opacity="0.41"/><circle cx="82" cy="38" r="1.7" fill="#fff8ea" opacity="0.34"/><circle cx="358" cy="46" r="1.7" fill="#fff8ea" opacity="0.48"/><circle cx="87" cy="203" r="1.3" fill="#fff8ea" opacity="0.44"/><circle cx="366" cy="160" r="1.7" fill="#fff8ea" opacity="0.57"/><circle cx="475" cy="25" r="0.8" fill="#fff8ea" opacity="0.77"/><circle cx="493" cy="186" r="0.8" fill="#fff8ea" opacity="0.28"/><circle cx="325" cy="173" r="1.7" fill="#fff8ea" opacity="0.41"/><circle cx="403" cy="235" r="1.3" fill="#fff8ea" opacity="0.26"/><circle cx="480" cy="98" r="1.0" fill="#fff8ea" opacity="0.59"/><circle cx="513" cy="23" r="1.0" fill="#fff8ea" opacity="0.67"/><circle cx="140" cy="197" r="1.0" fill="#fff8ea" opacity="0.47"/><circle cx="516" cy="28" r="1.0" fill="#fff8ea" opacity="0.50"/><circle cx="570" cy="79" r="1.0" fill="#fff8ea" opacity="0.70"/><circle cx="571" cy="79" r="1.7" fill="#fff8ea" opacity="0.79"/><circle cx="397" cy="67" r="1.0" fill="#fff8ea" opacity="0.30"/><circle cx="162" cy="67" r="1.0" fill="#fff8ea" opacity="0.26"/><circle cx="611" cy="54" r="1.3" fill="#fff8ea" opacity="0.41"/><circle cx="157" cy="115" r="1.3" fill="#fff8ea" opacity="0.59"/><circle cx="334" cy="40" r="0.8" fill="#fff8ea" opacity="0.50"/><circle cx="580" cy="108" r="1.7" fill="#fff8ea" opacity="0.47"/><circle cx="114" cy="131" r="1.7" fill="#fff8ea" opacity="0.28"/><circle cx="76" cy="61" r="1.7" fill="#fff8ea" opacity="0.34"/><circle cx="356" cy="161" r="0.8" fill="#fff8ea" opacity="0.31"/><circle cx="588" cy="46" r="0.8" fill="#fff8ea" opacity="0.77"/><circle cx="34" cy="26" r="1.0" fill="#fff8ea" opacity="0.59"/><circle cx="160" cy="170" r="1.3" fill="#fff8ea" opacity="0.78"/><circle cx="624" cy="101" r="1.7" fill="#fff8ea" opacity="0.32"/><circle cx="507" cy="127" r="1.7" fill="#fff8ea" opacity="0.52"/><circle cx="95" cy="44" r="0.8" fill="#fff8ea" opacity="0.66"/><circle cx="279" cy="130" r="1.0" fill="#fff8ea" opacity="0.53"/><circle cx="218" cy="143" r="1.3" fill="#fff8ea" opacity="0.33"/><circle cx="564" cy="242" r="0.8" fill="#fff8ea" opacity="0.67"/><circle cx="313" cy="172" r="0.8" fill="#fff8ea" opacity="0.63"/><circle cx="275" cy="140" r="1.3" fill="#fff8ea" opacity="0.75"/><circle cx="372" cy="205" r="1.0" fill="#fff8ea" opacity="0.54"/><circle cx="522" cy="92" r="1.0" fill="#fff8ea" opacity="0.59"/><circle cx="207" cy="214" r="1.0" fill="#fff8ea" opacity="0.70"/><circle cx="512" cy="96" r="78" fill="url(#shGlow)" opacity=".32"/><circle cx="512" cy="96" r="29" fill="#f3e9d2" opacity=".94"/><path d="M0 306Q60 240 120 282Q180 196 250 270Q320 220 380 264Q450 214 520 268Q580 234 640 264V560H0Z" fill="#241b34"/><path d="M0 340Q160 300 320 314Q480 300 640 334V560H0Z" fill="#171225"/><path d="M0 420Q150 372 320 392Q500 372 640 414V560H0Z" fill="#0e0c14" opacity=".55"/><circle class="alone-torii" cx="330" cy="208" r="92" fill="url(#shGlow)" opacity=".4"/><path d="M238 560C232 486 372 446 296 384C252 344 326 304 316 250H344C366 304 304 338 356 384C446 446 344 486 412 560Z" fill="url(#shVia)"/><path d="M325 556C312 484 410 444 326 382C278 340 346 302 330 254" fill="none" stroke="#fff8ea" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 13" stroke-linecap="round"/><g fill="#0e0c14" opacity="1"><path d="M52 240 L21 350 L83 350Z"/><path d="M52 286 L2 410 L102 410Z"/><path d="M52 332 L-18 470 L122 470Z"/><rect x="49" y="447" width="6" height="25"/></g><g fill="#0e0c14" opacity="0.9"><path d="M118 250 L95 332 L141 332Z"/><path d="M118 284 L81 376 L155 376Z"/><path d="M118 318 L66 420 L170 420Z"/><rect x="115" y="403" width="6" height="19"/></g><g fill="#0e0c14" opacity="1"><path d="M4 320 L-23 416 L31 416Z"/><path d="M4 360 L-40 468 L48 468Z"/><path d="M4 400 L-57 520 L65 520Z"/><rect x="1" y="500" width="6" height="22"/></g><g fill="#0e0c14" opacity="1"><path d="M572 232 L542 338 L602 338Z"/><path d="M572 276 L524 395 L620 395Z"/><path d="M572 320 L505 452 L639 452Z"/><rect x="569" y="430" width="6" height="24"/></g><g fill="#0e0c14" opacity="1"><path d="M626 290 L598 391 L654 391Z"/><path d="M626 332 L580 445 L672 445Z"/><path d="M626 374 L562 500 L690 500Z"/><rect x="623" y="479" width="6" height="23"/></g><g fill="#0e0c14" opacity="0.9"><path d="M528 256 L509 323 L547 323Z"/><path d="M528 284 L497 360 L559 360Z"/><path d="M528 312 L486 396 L570 396Z"/><rect x="525" y="382" width="6" height="16"/></g><g fill="#0e0c14" opacity="0.8"><path d="M160 262 L145 315 L175 315Z"/><path d="M160 284 L136 343 L184 343Z"/><path d="M160 306 L127 372 L193 372Z"/><rect x="157" y="361" width="6" height="13"/></g><g fill="#0e0c14" opacity="0.8"><path d="M492 260 L479 306 L505 306Z"/><path d="M492 279 L471 331 L513 331Z"/><path d="M492 298 L463 356 L521 356Z"/><rect x="489" y="346" width="6" height="12"/></g><g class="sh-torii"><path d="M303 250L306 186M357 250L354 186" stroke="#c8402a" stroke-width="9" stroke-linecap="round"/><path d="M300 200H360" stroke="#c8402a" stroke-width="6"/><path d="M284 180Q330 166 376 180" fill="none" stroke="#9c2e1d" stroke-width="11" stroke-linecap="round"/><path d="M286 176Q330 163 374 176" fill="none" stroke="#c8402a" stroke-width="4" stroke-linecap="round"/></g><a href="#lt-e0" class="lanterna" aria-label="Preistoria: vai all'era nel rotolo del tempo"><g transform="translate(234 452)"><rect class="hit" x="-42" y="-48" width="84" height="100"/><path d="M-3 24V56h6V24Z" fill="#0e0c14"/><path d="M-11 54h22v5h-22z" fill="#0e0c14"/><rect class="spento" x="-22" y="-20" width="44" height="46" rx="3" fill="#241b34" stroke="#0e0c14" stroke-width="2"/><g class="luce"><circle class="alone" r="64" fill="url(#shGlow)" opacity=".6"/><rect class="corpo" x="-21" y="-19" width="42" height="44" rx="3" fill="#ffd98c" stroke="#0e0c14" stroke-width="2"/><text class="kj" y="14" aria-hidden="true">原</text></g><path d="M-31 -24Q0 -46 31 -24L25 -18H-25Z" fill="#0e0c14"/><path d="M-5 -38h10v-7h-10z" fill="#0e0c14"/></g></a><a href="#lt-e1" class="lanterna" aria-label="Antichità: vai all'era nel rotolo del tempo"><g transform="translate(470 404)"><rect class="hit" x="-42" y="-48" width="84" height="100"/><path d="M-3 24V56h6V24Z" fill="#0e0c14"/><path d="M-11 54h22v5h-22z" fill="#0e0c14"/><rect class="spento" x="-22" y="-20" width="44" height="46" rx="3" fill="#241b34" stroke="#0e0c14" stroke-width="2"/><g class="luce"><circle class="alone" r="64" fill="url(#shGlow)" opacity=".6"/><rect class="corpo" x="-21" y="-19" width="42" height="44" rx="3" fill="#ffd98c" stroke="#0e0c14" stroke-width="2"/><text class="kj" y="14" aria-hidden="true">古</text></g><path d="M-31 -24Q0 -46 31 -24L25 -18H-25Z" fill="#0e0c14"/><path d="M-5 -38h10v-7h-10z" fill="#0e0c14"/></g></a><a href="#lt-e2" class="lanterna" aria-label="Medioevo: vai all'era nel rotolo del tempo"><g transform="translate(194 350)"><rect class="hit" x="-42" y="-48" width="84" height="100"/><path d="M-3 24V56h6V24Z" fill="#0e0c14"/><path d="M-11 54h22v5h-22z" fill="#0e0c14"/><rect class="spento" x="-22" y="-20" width="44" height="46" rx="3" fill="#241b34" stroke="#0e0c14" stroke-width="2"/><g class="luce"><circle class="alone" r="64" fill="url(#shGlow)" opacity=".6"/><rect class="corpo" x="-21" y="-19" width="42" height="44" rx="3" fill="#ffd98c" stroke="#0e0c14" stroke-width="2"/><text class="kj" y="14" aria-hidden="true">中</text></g><path d="M-31 -24Q0 -46 31 -24L25 -18H-25Z" fill="#0e0c14"/><path d="M-5 -38h10v-7h-10z" fill="#0e0c14"/></g></a><a href="#lt-e3" class="lanterna" aria-label="Età moderna: vai all'era nel rotolo del tempo"><g transform="translate(424 304)"><rect class="hit" x="-42" y="-48" width="84" height="100"/><path d="M-3 24V56h6V24Z" fill="#0e0c14"/><path d="M-11 54h22v5h-22z" fill="#0e0c14"/><rect class="spento" x="-22" y="-20" width="44" height="46" rx="3" fill="#241b34" stroke="#0e0c14" stroke-width="2"/><g class="luce"><circle class="alone" r="64" fill="url(#shGlow)" opacity=".6"/><rect class="corpo" x="-21" y="-19" width="42" height="44" rx="3" fill="#ffd98c" stroke="#0e0c14" stroke-width="2"/><text class="kj" y="14" aria-hidden="true">近</text></g><path d="M-31 -24Q0 -46 31 -24L25 -18H-25Z" fill="#0e0c14"/><path d="M-5 -38h10v-7h-10z" fill="#0e0c14"/></g></a><a href="#lt-e4" class="lanterna" aria-label="Età contemporanea: vai all'era nel rotolo del tempo"><g transform="translate(258 262)"><rect class="hit" x="-42" y="-48" width="84" height="100"/><path d="M-3 24V56h6V24Z" fill="#0e0c14"/><path d="M-11 54h22v5h-22z" fill="#0e0c14"/><rect class="spento" x="-22" y="-20" width="44" height="46" rx="3" fill="#241b34" stroke="#0e0c14" stroke-width="2"/><g class="luce"><circle class="alone" r="64" fill="url(#shGlow)" opacity=".6"/><rect class="corpo" x="-21" y="-19" width="42" height="44" rx="3" fill="#ffd98c" stroke="#0e0c14" stroke-width="2"/><text class="kj" y="14" aria-hidden="true">現</text></g><path d="M-31 -24Q0 -46 31 -24L25 -18H-25Z" fill="#0e0c14"/><path d="M-5 -38h10v-7h-10z" fill="#0e0c14"/></g></a></svg>
+      <div class="sh-ere" role="navigation" aria-label="Vai a un'era nel rotolo del tempo"><a href="#lt-e0"><b aria-hidden="true">原</b> Preistoria</a><a href="#lt-e1"><b aria-hidden="true">古</b> Antichità</a><a href="#lt-e2"><b aria-hidden="true">中</b> Medioevo</a><a href="#lt-e3"><b aria-hidden="true">近</b> Età moderna</a><a href="#lt-e4"><b aria-hidden="true">現</b> Età contemporanea</a></div>
+      <p class="sh-nota">La via nel tempo · tocca una lanterna per andare a un'era</p>
+    </div>
   </div>
 </section>
+
+<div class="s-indice" role="navigation" aria-label="In questa pagina">
+  <div class="s-indice-in"><span>In questa pagina</span><a href="#parole">Sei parole</a><a href="#cronologia">Cronologia</a><a href="#due-libri">Due libri</a><a href="#due-fiumi">Due fiumi</a><a href="#stato-santuari">Stato e santuari</a><a href="#ise">Ise</a><a href="#snodi">Tre snodi</a><a href="#video">Video</a></div>
+</div>
 
 <section class="wrap-narrow" style="padding-bottom:10px;">
   <div class="prose">
@@ -687,11 +1001,18 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
 </section>
 
+<ul class="numeri" aria-label="Quattro numeri della pagina">
+  <li><a href="#cronologia" style="--c:#5c6e4a"><b data-n="14000" data-coda="+">14.000+</b><span>anni in una linea sola, dalla cultura Jōmon alla Reiwa</span><i>la cronologia →</i></a></li>
+  <li><a href="#due-libri" style="--c:#bb9138"><b>712 · 720</b><span>il Kojiki e il Nihon Shoki: i miti passano dall'oralità alla scrittura</span><i>due libri →</i></a></li>
+  <li><a href="#due-fiumi" style="--c:#c8402a"><b data-n="1300"><small>quasi</small> 1.300</b><span>anni in cui kami e buddha sono stati una cosa sola</span><i>due fiumi →</i></a></li>
+  <li><a href="#stato-santuari" style="--c:#201a14"><b data-n="79000"><small>circa</small> 79.000</b><span>santuari affiliati alla Jinja Honchō (dato del 1992)</span><i>Stato e santuari →</i></a></li>
+</ul>
+
 <section class="conc-sec">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Concetti chiave</span>
-      <h2>Sei parole per orientarsi</h2>
+      <h2 id="parole">Sei parole per orientarsi</h2>
       <p>Nessuna di queste si traduce bene in italiano. Vale la pena tenerle in giapponese.</p>
     </div>
     <div class="conc-grid">
@@ -717,25 +1038,44 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
 </section>
 
-<section class="wrap" id="timeline">
+<section class="wrap ig" id="timeline" aria-labelledby="cronologia">
   <div class="sec-head">
     <span class="eyebrow">Cronologia</span>
-    <h2>Trentadue tappe, cinque ere</h2>
-    <p>Filtra per era o cerca un periodo, un luogo, un evento. Le tappe evidenziate riguardano direttamente la storia dello Shinto.</p>
+    <h2 id="cronologia">Trentadue tappe, cinque ere</h2>
+    <p>Scorri il rotolo e tocca una tappa; filtra per era o cerca un periodo, un luogo, un evento. Le tappe evidenziate, con il torii, riguardano direttamente la storia dello Shinto: sono 15. Le altre 17 sono il contesto.</p>
   </div>
 
   <div class="controls">
     <input type="search" id="q" placeholder="Cerca periodo, luogo o evento…" aria-label="Cerca nella timeline">
   </div>
-  <div class="filter-row" id="filters">
-    <button class="fbtn on" data-era="all">Tutte le ere</button>
-  <button class="fbtn" data-era="Preistoria">Preistoria</button>
-  <button class="fbtn" data-era="Antichità">Antichità</button>
-  <button class="fbtn" data-era="Medioevo">Medioevo</button>
-  <button class="fbtn" data-era="Età moderna">Età moderna</button>
-  <button class="fbtn" data-era="Età contemporanea">Età contemporanea</button>
+  <div class="filter-row" id="filters" role="group" aria-label="Filtra per era">
+    <button type="button" class="fbtn on" data-era="all" aria-pressed="true">Tutte le ere <small>32</small></button>
+  <button type="button" class="fbtn" data-era="Preistoria" aria-pressed="false" style="--c:#5c6e4a"><span class="jp" aria-hidden="true">原</span> Preistoria <small>1</small></button>
+  <button type="button" class="fbtn" data-era="Antichità" aria-pressed="false" style="--c:#bb9138"><span class="jp" aria-hidden="true">古</span> Antichità <small>6</small></button>
+  <button type="button" class="fbtn" data-era="Medioevo" aria-pressed="false" style="--c:#c8402a"><span class="jp" aria-hidden="true">中</span> Medioevo <small>4</small></button>
+  <button type="button" class="fbtn" data-era="Età moderna" aria-pressed="false" style="--c:#9c2e1d"><span class="jp" aria-hidden="true">近</span> Età moderna <small>4</small></button>
+  <button type="button" class="fbtn" data-era="Età contemporanea" aria-pressed="false" style="--c:#201a14"><span class="jp" aria-hidden="true">現</span> Età contemporanea <small>17</small></button>
   </div>
-  <div class="count" id="count"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+
+  <div class="ig-palco" id="rotolo">
+    <div class="lt-scala">
+      <span class="lt-et">In scala reale</span>
+      <div class="lt-barra" role="img" aria-label="In scala reale la Preistoria occupa circa l'85% della linea, l'Antichità il 7%, il Medioevo il 5%, l'Età moderna il 2%, l'Età contemporanea l'1%."><i style="flex:13700 0 0;background:#5c6e4a" title="Preistoria"></i><i style="flex:1094 0 0;background:#bb9138" title="Antichità"></i><i style="flex:779 0 0;background:#c8402a" title="Medioevo"></i><i style="flex:295 0 0;background:#9c2e1d" title="Età moderna"></i><i style="flex:158 0 0;background:#201a14" title="Età contemporanea"></i></div>
+      <p><span><b>Preistoria ≈ 85%</b> della linea</span><span class="lt-fine">dal 1868 a oggi ≈ <b>1%</b> ↗</span></p>
+      <p class="lt-sotto">Nel rotolo qui sotto ogni tappa ha lo stesso spazio: più della metà delle tappe sta in quell'ultimo 1%.</p>
+    </div>
+    <div class="lt-cornice">
+      <div class="lt-scorri" tabindex="0" role="group" aria-label="Rotolo del tempo: scorri in orizzontale; frecce sinistra e destra per cambiare tappa"><svg class="lt-svg" viewBox="0 0 3780 350" width="3780" height="350" role="group" aria-labelledby="lt-t lt-d"><title id="lt-t">Il rotolo del tempo: trentadue tappe in cinque ere</title><desc id="lt-d">Disegno fatto con codice. Una linea rossa, la via dei kami, attraversa cinque ere dalla cultura Jōmon alla Reiwa. È tratteggiata finché non esiste il nome Shinto; dal 538 al 1868 si intreccia con una linea dorata, il buddhismo; dopo il 1868 prosegue da sola. Le tappe non sono in scala: ognuna ha lo stesso spazio. Tutti i testi sono nell'elenco sotto il disegno.</desc><rect width="3780" height="350" fill="#fff8ea"/><rect x="0" width="300" height="5" fill="#5c6e4a"/><g class="lt-era" id="lt-e0" data-x0="0"><text class="k" x="18" y="62" aria-hidden="true">原</text><text class="n" x="74" y="42">Preistoria</text><text class="a" x="75" y="62">~14.000 – 300 a.C.</text></g><rect x="300" width="688" height="350" fill="#bb9138" opacity=".06"/><rect x="300" width="688" height="5" fill="#bb9138"/><path d="M300 14V338" stroke="#201a14" stroke-opacity=".2" stroke-dasharray="2 6"/><g class="lt-era" id="lt-e1" data-x0="300"><text class="k" x="318" y="62" aria-hidden="true">古</text><text class="n" x="374" y="42">Antichità</text><text class="a" x="375" y="62">300 a.C. – 794</text></g><rect x="988" width="480" height="5" fill="#c8402a"/><path d="M988 14V338" stroke="#201a14" stroke-opacity=".2" stroke-dasharray="2 6"/><g class="lt-era" id="lt-e2" data-x0="988"><text class="k" x="1006" y="62" aria-hidden="true">中</text><text class="n" x="1062" y="42">Medioevo</text><text class="a" x="1063" y="62">794 – 1573</text></g><rect x="1468" width="480" height="350" fill="#bb9138" opacity=".06"/><rect x="1468" width="480" height="5" fill="#9c2e1d"/><path d="M1468 14V338" stroke="#201a14" stroke-opacity=".2" stroke-dasharray="2 6"/><g class="lt-era" id="lt-e3" data-x0="1468"><text class="k" x="1486" y="62" aria-hidden="true">近</text><text class="n" x="1542" y="42">Età moderna</text><text class="a" x="1543" y="62">1573 – 1868</text></g><rect x="1948" width="1832" height="5" fill="#201a14"/><path d="M1948 14V338" stroke="#201a14" stroke-opacity=".2" stroke-dasharray="2 6"/><g class="lt-era" id="lt-e4" data-x0="1948"><text class="k" x="1966" y="62" aria-hidden="true">現</text><text class="n" x="2022" y="42">Età contemporanea</text><text class="a" x="2023" y="62">1868 – oggi</text></g><g aria-hidden="true" opacity=".16" fill="#5c6e4a"><path d="M0 350V322Q34 282 66 304Q108 246 150 298Q190 268 226 302L260 316V350Z"/><path d="M196 318l10-30 10 30zM214 322l8-22 8 22z"/></g><g class="lt-linee" fill="none" stroke-linecap="round"><path class="pre" d="M26 196H592" stroke="#9c2e1d" stroke-width="3" stroke-dasharray="1 9"/><path class="bud" d="M494 338C510 272 518 214 592 196" stroke="#bb9138" stroke-width="2.5"/><path class="bud" d="M592 196.0 L597 197.6 L602 199.0 L607 200.2 L612 201.2 L617 201.8 L622 202.0 L627 201.8 L632 201.2 L637 200.2 L642 199.0 L647 197.6 L652 196.0 L657 194.4 L662 193.0 L667 191.8 L672 190.8 L677 190.2 L682 190.0 L687 190.2 L692 190.8 L697 191.8 L702 193.0 L707 194.4 L712 196.0 L717 197.6 L722 199.0 L727 200.2 L732 201.2 L737 201.8 L742 202.0 L747 201.8 L752 201.2 L757 200.2 L762 199.0 L767 197.6 L772 196.0 L777 194.4 L782 193.0 L787 191.8 L792 190.8 L797 190.2 L802 190.0 L807 190.2 L812 190.8 L817 191.8 L822 193.0 L827 194.4 L832 196.0 L837 197.6 L842 199.0 L847 200.2 L852 201.2 L857 201.8 L862 202.0 L867 201.8 L872 201.2 L877 200.2 L882 199.0 L887 197.6 L892 196.0 L897 194.4 L902 193.0 L907 191.8 L912 190.8 L917 190.2 L922 190.0 L927 190.2 L932 190.8 L937 191.8 L942 193.0 L947 194.4 L952 196.0 L957 197.6 L962 199.0 L967 200.2 L972 201.2 L977 201.8 L982 202.0 L987 201.8 L992 201.2 L997 200.2 L1002 199.0 L1007 197.6 L1012 196.0 L1017 194.4 L1022 193.0 L1027 191.8 L1032 190.8 L1037 190.2 L1042 190.0 L1047 190.2 L1052 190.8 L1057 191.8 L1062 193.0 L1067 194.4 L1072 196.0 L1077 197.6 L1082 199.0 L1087 200.2 L1092 201.2 L1097 201.8 L1102 202.0 L1107 201.8 L1112 201.2 L1117 200.2 L1122 199.0 L1127 197.6 L1132 196.0 L1137 194.4 L1142 193.0 L1147 191.8 L1152 190.8 L1157 190.2 L1162 190.0 L1167 190.2 L1172 190.8 L1177 191.8 L1182 193.0 L1187 194.4 L1192 196.0 L1197 197.6 L1202 199.0 L1207 200.2 L1212 201.2 L1217 201.8 L1222 202.0 L1227 201.8 L1232 201.2 L1237 200.2 L1242 199.0 L1247 197.6 L1252 196.0 L1257 194.4 L1262 193.0 L1267 191.8 L1272 190.8 L1277 190.2 L1282 190.0 L1287 190.2 L1292 190.8 L1297 191.8 L1302 193.0 L1307 194.4 L1312 196.0 L1317 197.6 L1322 199.0 L1327 200.2 L1332 201.2 L1337 201.8 L1342 202.0 L1347 201.8 L1352 201.2 L1357 200.2 L1362 199.0 L1367 197.6 L1372 196.0 L1377 194.4 L1382 193.0 L1387 191.8 L1392 190.8 L1397 190.2 L1402 190.0 L1407 190.2 L1412 190.8 L1417 191.8 L1422 193.0 L1427 194.4 L1432 196.0 L1437 197.6 L1442 199.0 L1447 200.2 L1452 201.2 L1457 201.8 L1462 202.0 L1467 201.8 L1472 201.2 L1477 200.2 L1482 199.0 L1487 197.6 L1492 196.0 L1497 194.4 L1502 193.0 L1507 191.8 L1512 190.8 L1517 190.2 L1522 190.0 L1527 190.2 L1532 190.8 L1537 191.8 L1542 193.0 L1547 194.4 L1552 196.0 L1557 197.6 L1562 199.0 L1567 200.2 L1572 201.2 L1577 201.8 L1582 202.0 L1587 201.8 L1592 201.2 L1597 200.2 L1602 199.0 L1607 197.6 L1612 196.0 L1617 194.4 L1622 193.0 L1627 191.8 L1632 190.8 L1637 190.2 L1642 190.0 L1647 190.2 L1652 190.8 L1657 191.8 L1662 193.0 L1667 194.4 L1672 196.0 L1677 197.6 L1682 199.0 L1687 200.2 L1692 201.2 L1697 201.8 L1702 202.0 L1707 201.8 L1712 201.2 L1717 200.2 L1722 199.0 L1727 197.6 L1732 196.0 L1737 194.4 L1742 193.0 L1747 191.8 L1752 190.8 L1757 190.2 L1762 190.0 L1767 190.2 L1772 190.8 L1777 191.8 L1782 193.0 L1787 194.4 L1792 196.0 L1797 197.6 L1802 199.0 L1807 200.2 L1812 201.2 L1817 201.8 L1822 202.0 L1827 201.8 L1832 201.2 L1837 200.2 L1842 199.0 L1847 197.6 L1852 196.0 L1857 194.4 L1862 193.0 L1867 191.8 L1872 190.8 L1877 190.2 L1882 190.0 L1887 190.2 L1892 190.8 L1897 191.8 L1902 193.0 L1907 194.4 L1912 196.0 L1917 197.6 L1922 199.0 L1927 200.2 L1932 201.2 L1937 201.8 L1942 202.0 L1947 201.8 L1952 201.2 L1957 200.2 L1962 199.0 L1967 197.6 L1972 196.0 L1977 194.4 L1982 193.0 L1987 191.8 L1992 190.8 L1997 190.2 L2002 190.0 L2007 190.2 L2012 190.8 L2017 191.8 L2022 193.0 L2027 194.4 L2032 196.0" stroke="#bb9138" stroke-width="2.5"/><path class="kami" d="M592 196.0 L597 194.4 L602 193.0 L607 191.8 L612 190.8 L617 190.2 L622 190.0 L627 190.2 L632 190.8 L637 191.8 L642 193.0 L647 194.4 L652 196.0 L657 197.6 L662 199.0 L667 200.2 L672 201.2 L677 201.8 L682 202.0 L687 201.8 L692 201.2 L697 200.2 L702 199.0 L707 197.6 L712 196.0 L717 194.4 L722 193.0 L727 191.8 L732 190.8 L737 190.2 L742 190.0 L747 190.2 L752 190.8 L757 191.8 L762 193.0 L767 194.4 L772 196.0 L777 197.6 L782 199.0 L787 200.2 L792 201.2 L797 201.8 L802 202.0 L807 201.8 L812 201.2 L817 200.2 L822 199.0 L827 197.6 L832 196.0 L837 194.4 L842 193.0 L847 191.8 L852 190.8 L857 190.2 L862 190.0 L867 190.2 L872 190.8 L877 191.8 L882 193.0 L887 194.4 L892 196.0 L897 197.6 L902 199.0 L907 200.2 L912 201.2 L917 201.8 L922 202.0 L927 201.8 L932 201.2 L937 200.2 L942 199.0 L947 197.6 L952 196.0 L957 194.4 L962 193.0 L967 191.8 L972 190.8 L977 190.2 L982 190.0 L987 190.2 L992 190.8 L997 191.8 L1002 193.0 L1007 194.4 L1012 196.0 L1017 197.6 L1022 199.0 L1027 200.2 L1032 201.2 L1037 201.8 L1042 202.0 L1047 201.8 L1052 201.2 L1057 200.2 L1062 199.0 L1067 197.6 L1072 196.0 L1077 194.4 L1082 193.0 L1087 191.8 L1092 190.8 L1097 190.2 L1102 190.0 L1107 190.2 L1112 190.8 L1117 191.8 L1122 193.0 L1127 194.4 L1132 196.0 L1137 197.6 L1142 199.0 L1147 200.2 L1152 201.2 L1157 201.8 L1162 202.0 L1167 201.8 L1172 201.2 L1177 200.2 L1182 199.0 L1187 197.6 L1192 196.0 L1197 194.4 L1202 193.0 L1207 191.8 L1212 190.8 L1217 190.2 L1222 190.0 L1227 190.2 L1232 190.8 L1237 191.8 L1242 193.0 L1247 194.4 L1252 196.0 L1257 197.6 L1262 199.0 L1267 200.2 L1272 201.2 L1277 201.8 L1282 202.0 L1287 201.8 L1292 201.2 L1297 200.2 L1302 199.0 L1307 197.6 L1312 196.0 L1317 194.4 L1322 193.0 L1327 191.8 L1332 190.8 L1337 190.2 L1342 190.0 L1347 190.2 L1352 190.8 L1357 191.8 L1362 193.0 L1367 194.4 L1372 196.0 L1377 197.6 L1382 199.0 L1387 200.2 L1392 201.2 L1397 201.8 L1402 202.0 L1407 201.8 L1412 201.2 L1417 200.2 L1422 199.0 L1427 197.6 L1432 196.0 L1437 194.4 L1442 193.0 L1447 191.8 L1452 190.8 L1457 190.2 L1462 190.0 L1467 190.2 L1472 190.8 L1477 191.8 L1482 193.0 L1487 194.4 L1492 196.0 L1497 197.6 L1502 199.0 L1507 200.2 L1512 201.2 L1517 201.8 L1522 202.0 L1527 201.8 L1532 201.2 L1537 200.2 L1542 199.0 L1547 197.6 L1552 196.0 L1557 194.4 L1562 193.0 L1567 191.8 L1572 190.8 L1577 190.2 L1582 190.0 L1587 190.2 L1592 190.8 L1597 191.8 L1602 193.0 L1607 194.4 L1612 196.0 L1617 197.6 L1622 199.0 L1627 200.2 L1632 201.2 L1637 201.8 L1642 202.0 L1647 201.8 L1652 201.2 L1657 200.2 L1662 199.0 L1667 197.6 L1672 196.0 L1677 194.4 L1682 193.0 L1687 191.8 L1692 190.8 L1697 190.2 L1702 190.0 L1707 190.2 L1712 190.8 L1717 191.8 L1722 193.0 L1727 194.4 L1732 196.0 L1737 197.6 L1742 199.0 L1747 200.2 L1752 201.2 L1757 201.8 L1762 202.0 L1767 201.8 L1772 201.2 L1777 200.2 L1782 199.0 L1787 197.6 L1792 196.0 L1797 194.4 L1802 193.0 L1807 191.8 L1812 190.8 L1817 190.2 L1822 190.0 L1827 190.2 L1832 190.8 L1837 191.8 L1842 193.0 L1847 194.4 L1852 196.0 L1857 197.6 L1862 199.0 L1867 200.2 L1872 201.2 L1877 201.8 L1882 202.0 L1887 201.8 L1892 201.2 L1897 200.2 L1902 199.0 L1907 197.6 L1912 196.0 L1917 194.4 L1922 193.0 L1927 191.8 L1932 190.8 L1937 190.2 L1942 190.0 L1947 190.2 L1952 190.8 L1957 191.8 L1962 193.0 L1967 194.4 L1972 196.0 L1977 197.6 L1982 199.0 L1987 200.2 L1992 201.2 L1997 201.8 L2002 202.0 L2007 201.8 L2012 201.2 L2017 200.2 L2022 199.0 L2027 197.6 L2032 196.0" stroke="#9c2e1d" stroke-width="3"/><path class="bud" d="M2032 196C2098 200 2120 252 2126 338" stroke="#bb9138" stroke-width="2.5" stroke-dasharray="6 5"/><path class="kami dopo" d="M2032 196H3716" stroke="#9c2e1d" stroke-width="3"/><path d="M3716 196h22m-9-7l9 7-9 7" stroke="#9c2e1d" stroke-width="3" stroke-linejoin="round"/></g><text class="lt-nota" x="486" y="334" text-anchor="end">538 · arriva il buddhismo</text><text class="lt-nota" x="2138" y="334">1868 · la separazione</text><text class="lt-nota" x="1342" y="334" text-anchor="middle">kami e buddha: una cosa sola per quasi milletrecento anni</text><text class="lt-nota" x="3762" y="201" text-anchor="end">oggi</text><circle class="lt-pulse" cx="-50" cy="196" r="14" fill="none" stroke="#bb9138" stroke-width="3" opacity="0"/><g class="hs c" data-i="0" data-x="150" data-e="0" role="button" tabindex="-1" aria-label="~14.000–300 a.C.: Cultura Jōmon"><path class="tk" d="M150 185V150"/><text class="an" x="150" y="141">~14.000–300 a.C.</text><text class="br" x="150" y="121">Cultura Jōmon</text><g transform="translate(150 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="1" data-x="384" data-e="1" role="button" tabindex="-1" aria-label="300 a.C.–300 d.C.: Transizione Yayoi"><path class="tk" d="M384 207V236"/><text class="an" x="384" y="254">300 a.C.–300 d.C.</text><text class="br" x="384" y="274">Yayoi</text><g transform="translate(384 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="2" data-x="488" data-e="1" role="button" tabindex="-1" aria-label="250–538: Tombe Kofun e primi Yamato"><path class="tk" d="M488 185V150"/><text class="an" x="488" y="141">250–538</text><text class="br" x="488" y="121">Kofun e Yamato</text><g transform="translate(488 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="3" data-x="592" data-e="1" role="button" tabindex="-1" aria-label="538–710: Riforme Taika e buddhismo"><path class="tk" d="M592 207V236"/><text class="an" x="592" y="254">538–710</text><text class="br" x="592" y="274">Buddhismo e Taika</text><g transform="translate(592 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="4" data-x="696" data-e="1" role="button" tabindex="-1" aria-label="690: Primo shikinen sengū a Ise (tappa dello Shinto)"><path class="tk" d="M696 178V150"/><text class="an" x="696" y="141">690</text><text class="br" x="696" y="121">Shikinen sengū</text><g transform="translate(696 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="5" data-x="800" data-e="1" role="button" tabindex="-1" aria-label="710–794: Capitale a Heijō-kyō"><path class="tk" d="M800 207V236"/><text class="an" x="800" y="254">710–794</text><text class="br" x="800" y="274">Heijō-kyō (Nara)</text><g transform="translate(800 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="6" data-x="904" data-e="1" role="button" tabindex="-1" aria-label="712: Il Kojiki (tappa dello Shinto)"><path class="tk" d="M904 178V150"/><text class="an" x="904" y="141">712</text><text class="br" x="904" y="121">Kojiki</text><g transform="translate(904 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="7" data-x="1072" data-e="2" role="button" tabindex="-1" aria-label="794–1185: Heian-kyō e cultura di corte"><path class="tk" d="M1072 207V236"/><text class="an" x="1072" y="254">794–1185</text><text class="br" x="1072" y="274">Heian-kyō</text><g transform="translate(1072 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="8" data-x="1176" data-e="2" role="button" tabindex="-1" aria-label="927: L&#x27;Engishiki (tappa dello Shinto)"><path class="tk" d="M1176 178V150"/><text class="an" x="1176" y="141">927</text><text class="br" x="1176" y="121">Engishiki</text><g transform="translate(1176 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="9" data-x="1280" data-e="2" role="button" tabindex="-1" aria-label="1185–1333: Bakufu di Kamakura"><path class="tk" d="M1280 207V236"/><text class="an" x="1280" y="254">1185–1333</text><text class="br" x="1280" y="274">Kamakura</text><g transform="translate(1280 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="10" data-x="1384" data-e="2" role="button" tabindex="-1" aria-label="1336–1573: Ashikaga e guerre Ōnin"><path class="tk" d="M1384 185V150"/><text class="an" x="1384" y="141">1336–1573</text><text class="br" x="1384" y="121">Ashikaga e Ōnin</text><g transform="translate(1384 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="11" data-x="1552" data-e="3" role="button" tabindex="-1" aria-label="1573–1603: Unificazione (Oda–Toyotomi)"><path class="tk" d="M1552 207V236"/><text class="an" x="1552" y="254">1573–1603</text><text class="br" x="1552" y="274">Unificazione</text><g transform="translate(1552 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="12" data-x="1656" data-e="3" role="button" tabindex="-1" aria-label="1603–1868: Pax Tokugawa e sakoku"><path class="tk" d="M1656 185V150"/><text class="an" x="1656" y="141">1603–1868</text><text class="br" x="1656" y="121">Pax Tokugawa</text><g transform="translate(1656 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="13" data-x="1760" data-e="3" role="button" tabindex="-1" aria-label="1798: Kojiki-den di Motoori Norinaga (tappa dello Shinto)"><path class="tk" d="M1760 214V236"/><text class="an" x="1760" y="254">1798</text><text class="br" x="1760" y="274">Kojiki-den</text><g transform="translate(1760 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="14" data-x="1864" data-e="3" role="button" tabindex="-1" aria-label="1853–1854: Perry e apertura dei porti"><path class="tk" d="M1864 185V150"/><text class="an" x="1864" y="141">1853–1854</text><text class="br" x="1864" y="121">Perry</text><g transform="translate(1864 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="15" data-x="2032" data-e="4" role="button" tabindex="-1" aria-label="1868–1912: Restaurazione Meiji (tappa dello Shinto)"><path class="tk" d="M2032 214V236"/><text class="an" x="2032" y="254">1868–1912</text><text class="br" x="2032" y="274">Restaurazione Meiji</text><g transform="translate(2032 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="16" data-x="2136" data-e="4" role="button" tabindex="-1" aria-label="1871: I santuari diventano enti di Stato (tappa dello Shinto)"><path class="tk" d="M2136 178V150"/><text class="an" x="2136" y="141">1871</text><text class="br" x="2136" y="121">Santuari di Stato</text><g transform="translate(2136 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="17" data-x="2240" data-e="4" role="button" tabindex="-1" aria-label="1882: La separazione delle tredici scuole (tappa dello Shinto)"><path class="tk" d="M2240 214V236"/><text class="an" x="2240" y="254">1882</text><text class="br" x="2240" y="274">Tredici scuole</text><g transform="translate(2240 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="18" data-x="2344" data-e="4" role="button" tabindex="-1" aria-label="11 febbraio 1889: La Costituzione Meiji (tappa dello Shinto)"><path class="tk" d="M2344 178V150"/><text class="an" x="2344" y="141">11 feb. 1889</text><text class="br" x="2344" y="121">Costituzione Meiji</text><g transform="translate(2344 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="19" data-x="2448" data-e="4" role="button" tabindex="-1" aria-label="1894–1895: Guerra sino-giapponese"><path class="tk" d="M2448 207V236"/><text class="an" x="2448" y="254">1894–1895</text><text class="br" x="2448" y="274">Guerra sino-giapp.</text><g transform="translate(2448 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs c" data-i="20" data-x="2552" data-e="4" role="button" tabindex="-1" aria-label="1904–1905: Guerra russo-giapponese"><path class="tk" d="M2552 185V150"/><text class="an" x="2552" y="141">1904–1905</text><text class="br" x="2552" y="121">Guerra russo-giapp.</text><g transform="translate(2552 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="21" data-x="2656" data-e="4" role="button" tabindex="-1" aria-label="1920: Inaugurazione del Meiji Jingū (tappa dello Shinto)"><path class="tk" d="M2656 214V236"/><text class="an" x="2656" y="254">1920</text><text class="br" x="2656" y="274">Meiji Jingū</text><g transform="translate(2656 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="22" data-x="2760" data-e="4" role="button" tabindex="-1" aria-label="1931–1945: Espansione e WWII"><path class="tk" d="M2760 185V150"/><text class="an" x="2760" y="141">1931–1945</text><text class="br" x="2760" y="121">Espansione e guerra</text><g transform="translate(2760 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="23" data-x="2864" data-e="4" role="button" tabindex="-1" aria-label="15 dicembre 1945: La Direttiva Shinto (tappa dello Shinto)"><path class="tk" d="M2864 214V236"/><text class="an" x="2864" y="254">15 dic. 1945</text><text class="br" x="2864" y="274">Direttiva Shinto</text><g transform="translate(2864 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="24" data-x="2968" data-e="4" role="button" tabindex="-1" aria-label="3 febbraio 1946: Nasce la Jinja Honchō (tappa dello Shinto)"><path class="tk" d="M2968 178V150"/><text class="an" x="2968" y="141">3 feb. 1946</text><text class="br" x="2968" y="121">Jinja Honchō</text><g transform="translate(2968 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="25" data-x="3072" data-e="4" role="button" tabindex="-1" aria-label="3 maggio 1947: Costituzione del Giappone (tappa dello Shinto)"><path class="tk" d="M3072 214V236"/><text class="an" x="3072" y="254">3 mag. 1947</text><text class="br" x="3072" y="274">Costituzione</text><g transform="translate(3072 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="26" data-x="3176" data-e="4" role="button" tabindex="-1" aria-label="1964: Olimpiadi di Tokyo"><path class="tk" d="M3176 185V150"/><text class="an" x="3176" y="141">1964</text><text class="br" x="3176" y="121">Olimpiadi di Tokyo</text><g transform="translate(3176 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="27" data-x="3280" data-e="4" role="button" tabindex="-1" aria-label="1966: Torna la festa della fondazione (tappa dello Shinto)"><path class="tk" d="M3280 214V236"/><text class="an" x="3280" y="254">1966</text><text class="br" x="3280" y="274">Festa della fondazione</text><g transform="translate(3280 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs s" data-i="28" data-x="3384" data-e="4" role="button" tabindex="-1" aria-label="1978: Yasukuni e i criminali di guerra (tappa dello Shinto)"><path class="tk" d="M3384 178V150"/><text class="an" x="3384" y="141">1978</text><text class="br" x="3384" y="121">Yasukuni</text><g transform="translate(3384 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="29" data-x="3488" data-e="4" role="button" tabindex="-1" aria-label="11 marzo 2011: Terremoto del Tōhoku"><path class="tk" d="M3488 207V236"/><text class="an" x="3488" y="254">11 mar. 2011</text><text class="br" x="3488" y="274">Terremoto del Tōhoku</text><g transform="translate(3488 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g><g class="hs s" data-i="30" data-x="3592" data-e="4" role="button" tabindex="-1" aria-label="2013: Il 62º rifacimento di Ise (tappa dello Shinto)"><path class="tk" d="M3592 178V150"/><text class="an" x="3592" y="141">2013</text><text class="br" x="3592" y="121">62º rifacimento di Ise</text><g transform="translate(3592 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="13"/><g class="tg" fill="none" stroke="#fff8ea" stroke-linecap="round"><path d="M-5 -3.5V7M5 -3.5V7" stroke-width="2"/><path d="M-9 -5Q0 -7.6 9 -5" stroke-width="2.6"/><path d="M-6.5 -.6H6.5" stroke-width="1.5"/></g></g></g></g><g class="hs c" data-i="31" data-x="3696" data-e="4" role="button" tabindex="-1" aria-label="dal 1º maggio 2019: Inizio era Reiwa"><path class="tk" d="M3696 207V236"/><text class="an" x="3696" y="254">dal 2019</text><text class="br" x="3696" y="274">Era Reiwa</text><g transform="translate(3696 196)"><circle class="hit" r="26"/><circle class="anello" r="19"/><g class="nd"><circle class="b" r="6"/></g></g></g></svg></div>
+      <span class="lt-invito" aria-hidden="true">scorri →</span>
+      <span class="lt-era-fissa" aria-hidden="true" hidden></span>
+    </div>
+    <div class="lt-mini" aria-hidden="true"><span class="me" style="left:0.00%;width:7.94%;--c:#5c6e4a">原</span><span class="me" style="left:7.94%;width:18.20%;--c:#bb9138">古</span><span class="me" style="left:26.14%;width:12.70%;--c:#c8402a">中</span><span class="me" style="left:38.84%;width:12.70%;--c:#9c2e1d">近</span><span class="me" style="left:51.53%;width:48.47%;--c:#201a14">現</span><b class="c" data-i="0" style="left:3.97%"></b><b class="c" data-i="1" style="left:10.16%"></b><b class="c" data-i="2" style="left:12.91%"></b><b class="c" data-i="3" style="left:15.66%"></b><b class="s" data-i="4" style="left:18.41%"></b><b class="c" data-i="5" style="left:21.16%"></b><b class="s" data-i="6" style="left:23.92%"></b><b class="c" data-i="7" style="left:28.36%"></b><b class="s" data-i="8" style="left:31.11%"></b><b class="c" data-i="9" style="left:33.86%"></b><b class="c" data-i="10" style="left:36.61%"></b><b class="c" data-i="11" style="left:41.06%"></b><b class="c" data-i="12" style="left:43.81%"></b><b class="s" data-i="13" style="left:46.56%"></b><b class="c" data-i="14" style="left:49.31%"></b><b class="s" data-i="15" style="left:53.76%"></b><b class="s" data-i="16" style="left:56.51%"></b><b class="s" data-i="17" style="left:59.26%"></b><b class="s" data-i="18" style="left:62.01%"></b><b class="c" data-i="19" style="left:64.76%"></b><b class="c" data-i="20" style="left:67.51%"></b><b class="s" data-i="21" style="left:70.26%"></b><b class="c" data-i="22" style="left:73.02%"></b><b class="s" data-i="23" style="left:75.77%"></b><b class="s" data-i="24" style="left:78.52%"></b><b class="s" data-i="25" style="left:81.27%"></b><b class="c" data-i="26" style="left:84.02%"></b><b class="s" data-i="27" style="left:86.77%"></b><b class="s" data-i="28" style="left:89.52%"></b><b class="c" data-i="29" style="left:92.28%"></b><b class="s" data-i="30" style="left:95.03%"></b><b class="c" data-i="31" style="left:97.78%"></b><span class="lt-finestra"></span></div>
+    <div class="ig-bar">
+      <button type="button" class="ig-play" hidden>▶ Avvia il giro</button>
+      <small><span class="lg"><i class="l1"></i>via dei kami</span><span class="lg"><i class="l2"></i>buddhismo</span><span class="lg"><i class="l3"></i>prima del nome «Shinto»</span></small>
+    </div>
+  </div>
 
   <div class="era-sticky">
     <div class="era-sticky-in">
@@ -753,7 +1093,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Non esiste ancora lo Shinto, ma esistono già i suoi presupposti.</p>
       </div>
     </div>
-    <article class="tl-item" data-era="Preistoria" data-search="cultura jōmon jōmon tōhoku ceramiche cordate e villaggi semi-stabili. culto delle forze naturali, figurine dogū, sepolture rituali: non esiste ancora lo &#x27;shinto&#x27;, ma esistono già i suoi presupposti — la venerazione di montagne, alberi e rocce.">
+    <article class="tl-item" id="tappa-1" data-era="Preistoria" data-search="cultura jōmon jōmon tōhoku ceramiche cordate e villaggi semi-stabili. culto delle forze naturali, figurine dogū, sepolture rituali: non esiste ancora lo &#x27;shinto&#x27;, ma esistono già i suoi presupposti — la venerazione di montagne, alberi e rocce.">
       <div class="tl-date">~14.000–300 a.C.</div>
       <h3>Cultura Jōmon</h3>
       <div class="tl-era">Jōmon · Tōhoku</div>
@@ -768,56 +1108,47 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Nasce il nome, si fissano i miti, si codifica il rito.</p>
       </div>
     </div>
-    <article class="tl-item" data-era="Antichità" data-search="transizione yayoi yayoi kyūshū → honshū riso in sommersione, metallurgia, stratificazione sociale. l&#x27;arrivo della risicoltura cambia tutto: nascono i riti agrari stagionali che ancora oggi scandiscono il calendario dei matsuri. gli specchi di bronzo importati diventano oggetti sacri.">
+    <article class="tl-item" id="tappa-2" data-era="Antichità" data-search="transizione yayoi yayoi kyūshū → honshū riso in sommersione, metallurgia, stratificazione sociale. l&#x27;arrivo della risicoltura cambia tutto: nascono i riti agrari stagionali che ancora oggi scandiscono il calendario dei matsuri. gli specchi di bronzo importati diventano oggetti sacri.">
       <div class="tl-date">300 a.C.–300 d.C.</div>
       <h3>Transizione Yayoi</h3>
       <div class="tl-era">Yayoi · Kyūshū → Honshū</div>
       <p>Riso in sommersione, metallurgia, stratificazione sociale.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>L'arrivo della risicoltura cambia tutto: nascono i riti agrari stagionali che ancora oggi scandiscono il calendario dei matsuri. Gli specchi di bronzo importati diventano oggetti sacri.</div>
     </article>
-    <article class="tl-item" data-era="Antichità" data-search="tombe kofun e primi yamato kofun kansai tumuli monumentali, centralità yamato. i tumuli monumentali dei capi yamato e la loro genealogia divina: il potere politico comincia a giustificarsi con la discendenza dai kami.">
+    <article class="tl-item" id="tappa-3" data-era="Antichità" data-search="tombe kofun e primi yamato kofun kansai tumuli monumentali, centralità yamato. i tumuli monumentali dei capi yamato e la loro genealogia divina: il potere politico comincia a giustificarsi con la discendenza dai kami.">
       <div class="tl-date">250–538</div>
       <h3>Tombe Kofun e primi Yamato</h3>
       <div class="tl-era">Kofun · Kansai</div>
       <p>Tumuli monumentali, centralità Yamato.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>I tumuli monumentali dei capi Yamato e la loro genealogia divina: il potere politico comincia a giustificarsi con la discendenza dai kami.</div>
     </article>
-    <article class="tl-item" data-era="Antichità" data-search="riforme taika e buddhismo asuka nara introduzione del buddhismo, riforme taika (646). il buddhismo arriva dalla corea nel 538 e scatena un conflitto di corte. la reazione porta, per contrasto, alla prima definizione di ciò che è &#x27;autoctono&#x27;: nasce il termine &lt;b&gt;shintō&lt;/b&gt;, &#x27;la via dei kami&#x27;.">
+    <article class="tl-item" id="tappa-4" data-era="Antichità" data-search="riforme taika e buddhismo asuka nara introduzione del buddhismo, riforme taika (646). il buddhismo arriva dalla corea nel 538 e scatena un conflitto di corte. la reazione porta, per contrasto, alla prima definizione di ciò che è &#x27;autoctono&#x27;: nasce il termine &lt;b&gt;shintō&lt;/b&gt;, &#x27;la via dei kami&#x27;.">
       <div class="tl-date">538–710</div>
       <h3>Riforme Taika e buddhismo</h3>
       <div class="tl-era">Asuka · Nara</div>
       <p>Introduzione del buddhismo, riforme Taika (646).</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Il buddhismo arriva dalla Corea nel 538 e scatena un conflitto di corte. La reazione porta, per contrasto, alla prima definizione di ciò che è 'autoctono': nasce il termine <b>Shintō</b>, 'la via dei kami'.</div>
     </article>
-    <article class="tl-item" data-era="Antichità" data-search="primo shikinen sengū a ise asuka ise, mie inizia la ricostruzione ciclica del santuario ogni vent&#x27;anni, tramandata senza interruzioni sostanziali fino a oggi. un edificio sempre nuovo e sempre identico: la continuità non sta nella materia ma nel gesto di rifarla.">
+    <article class="tl-item shinto" id="tappa-5" data-era="Antichità" data-search="primo shikinen sengū a ise asuka ise, mie inizia la ricostruzione ciclica del santuario: dal 690, ogni vent&#x27;anni, con una lunga interruzione per le guerre tra il 1462 e il 1585. un edificio sempre nuovo, rifatto sullo stesso modello: la continuità non sta nella materia ma nel gesto di rifarla.">
       <div class="tl-date">690</div>
       <h3>Primo shikinen sengū a Ise</h3>
       <div class="tl-era">Asuka · Ise, Mie</div>
-      <p>Inizia la ricostruzione ciclica del santuario ogni vent&#x27;anni, tramandata senza interruzioni sostanziali fino a oggi.</p>
-      <div class="tl-shinto"><b>Rilievo shintoista</b>Un edificio sempre nuovo e sempre identico: la continuità non sta nella materia ma nel gesto di rifarla.</div>
+      <span class="tl-segno">tappa dello Shinto</span>
+      <p>Inizia la ricostruzione ciclica del santuario: dal 690, ogni vent&#x27;anni, con una lunga interruzione per le guerre tra il 1462 e il 1585.</p>
+      <div class="tl-shinto"><b>Rilievo shintoista</b>Un edificio sempre nuovo, rifatto sullo stesso modello: la continuità non sta nella materia ma nel gesto di rifarla.</div>
     </article>
-    <article class="tl-item" data-era="Antichità" data-search="capitale a heijō-kyō nara nara codificazione ritsuryō; grande buddha. vengono compilati il &lt;b&gt;kojiki&lt;/b&gt; (712) e il &lt;b&gt;nihon shoki&lt;/b&gt; (720): i miti passano dall&#x27;oralità alla scrittura, fissati per legittimare la dinastia imperiale.">
+    <article class="tl-item" id="tappa-6" data-era="Antichità" data-search="capitale a heijō-kyō nara nara codificazione ritsuryō; grande buddha. vengono compilati il &lt;b&gt;kojiki&lt;/b&gt; (712) e il &lt;b&gt;nihon shoki&lt;/b&gt; (720): i miti passano dall&#x27;oralità alla scrittura, fissati per legittimare la dinastia imperiale.">
       <div class="tl-date">710–794</div>
       <h3>Capitale a Heijō-kyō</h3>
       <div class="tl-era">Nara · Nara</div>
       <p>Codificazione ritsuryō; Grande Buddha.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Vengono compilati il <b>Kojiki</b> (712) e il <b>Nihon Shoki</b> (720): i miti passano dall'oralità alla scrittura, fissati per legittimare la dinastia imperiale.</div>
     </article>
-    <figure class="tl-film reveal">
-      <div class="tl-film-scena">
-        <video class="tl-video" poster="media/rito.jpg" muted loop playsinline
-               preload="none" data-webm="media/rito.webm" data-mp4="media/rito.mp4"
-               tabindex="-1" aria-hidden="true"></video>
-      </div>
-      <figcaption>
-        <b>Il gesto prima della dottrina</b>
-        <p>Un sacerdote agita l'harae-gushi davanti al torii. Il rito di purificazione è documentato prima di qualsiasi testo: lo Shinto nasce come pratica, e solo dopo trova le parole.</p>
-      </figcaption>
-    </figure>
-    <article class="tl-item" data-era="Antichità" data-search="il kojiki nara nara ōno yasumaro mette per iscritto le cronache recitate a memoria da hieda no are: è il più antico libro giapponese conservato. da questo momento i miti hanno una forma fissa. tutto ciò che sappiamo di izanagi, amaterasu e susanoo passa di qui.">
+    <article class="tl-item shinto" id="tappa-7" data-era="Antichità" data-search="il kojiki nara nara ōno yasumaro mette per iscritto le cronache recitate a memoria da hieda no are: è il più antico libro giapponese conservato. da questo momento i miti hanno una forma fissa. tutto ciò che sappiamo di izanagi, amaterasu e susanoo passa di qui.">
       <div class="tl-date">712</div>
       <h3>Il Kojiki</h3>
       <div class="tl-era">Nara · Nara</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Ōno Yasumaro mette per iscritto le cronache recitate a memoria da Hieda no Are: è il più antico libro giapponese conservato.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Da questo momento i miti hanno una forma fissa. Tutto ciò che sappiamo di Izanagi, Amaterasu e Susanoo passa di qui.</div>
     </article>
@@ -829,39 +1160,29 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Milletrecento anni di fusione con il buddhismo.</p>
       </div>
     </div>
-    <article class="tl-item" data-era="Medioevo" data-search="heian-kyō e cultura di corte heian kyōto letteratura classica, potere fujiwara. fioritura dello &lt;b&gt;shinbutsu-shūgō&lt;/b&gt;, la fusione con il buddhismo: i kami vengono reinterpretati come manifestazioni locali di buddha. l&#x27;&lt;b&gt;engishiki&lt;/b&gt; (927) codifica riti e norito.">
+    <article class="tl-item" id="tappa-8" data-era="Medioevo" data-search="heian-kyō e cultura di corte heian kyōto letteratura classica, potere fujiwara. fioritura dello &lt;b&gt;shinbutsu-shūgō&lt;/b&gt;, la fusione con il buddhismo: i kami vengono reinterpretati come manifestazioni locali di buddha. l&#x27;&lt;b&gt;engishiki&lt;/b&gt; (927) codifica riti e norito.">
       <div class="tl-date">794–1185</div>
       <h3>Heian-kyō e cultura di corte</h3>
       <div class="tl-era">Heian · Kyōto</div>
       <p>Letteratura classica, potere Fujiwara.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Fioritura dello <b>shinbutsu-shūgō</b>, la fusione con il buddhismo: i kami vengono reinterpretati come manifestazioni locali di buddha. L'<b>Engishiki</b> (927) codifica riti e norito.</div>
     </article>
-    <article class="tl-item" data-era="Medioevo" data-search="l&#x27;engishiki heian kyōto codice in cinquanta volumi che fissa procedure rituali, elenco dei santuari ufficiali e ventisette norito. è la fonte principale su come si celebravano davvero i riti mille anni fa, e la base dei testi liturgici tuttora recitati.">
+    <article class="tl-item shinto" id="tappa-9" data-era="Medioevo" data-search="l&#x27;engishiki heian kyōto codice in cinquanta volumi che fissa procedure rituali, elenco dei santuari ufficiali e ventisette norito. è la fonte principale su come si celebravano davvero i riti mille anni fa, e la base dei testi liturgici tuttora recitati.">
       <div class="tl-date">927</div>
       <h3>L&#x27;Engishiki</h3>
       <div class="tl-era">Heian · Kyōto</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Codice in cinquanta volumi che fissa procedure rituali, elenco dei santuari ufficiali e ventisette norito.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>È la fonte principale su come si celebravano davvero i riti mille anni fa, e la base dei testi liturgici tuttora recitati.</div>
     </article>
-    <article class="tl-item" data-era="Medioevo" data-search="bakufu di kamakura kamakura kanagawa minamoto; invasioni mongole respinte. hachiman diventa il kami dei guerrieri. le invasioni mongole respinte dai tifoni generano il concetto di &lt;b&gt;kamikaze&lt;/b&gt;, il vento divino che protegge il paese.">
+    <article class="tl-item" id="tappa-10" data-era="Medioevo" data-search="bakufu di kamakura kamakura kanagawa minamoto; invasioni mongole respinte. hachiman diventa il kami dei guerrieri. le invasioni mongole respinte dai tifoni generano il concetto di &lt;b&gt;kamikaze&lt;/b&gt;, il vento divino che protegge il paese.">
       <div class="tl-date">1185–1333</div>
       <h3>Bakufu di Kamakura</h3>
       <div class="tl-era">Kamakura · Kanagawa</div>
       <p>Minamoto; invasioni mongole respinte.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Hachiman diventa il kami dei guerrieri. Le invasioni mongole respinte dai tifoni generano il concetto di <b>kamikaze</b>, il vento divino che protegge il paese.</div>
     </article>
-    <figure class="tl-film reveal">
-      <div class="tl-film-scena">
-        <video class="tl-video" poster="media/samurai.jpg" muted loop playsinline
-               preload="none" data-webm="media/samurai.webm" data-mp4="media/samurai.mp4"
-               tabindex="-1" aria-hidden="true"></video>
-      </div>
-      <figcaption>
-        <b>Quando i kami vestono l'armatura</b>
-        <p>Con il bakufu di Kamakura, Hachiman diventa il kami dei guerrieri. Il santuario entra nella vita militare: ci si vota prima della battaglia e vi si depositano le armi vittoriose.</p>
-      </figcaption>
-    </figure>
-    <article class="tl-item" data-era="Medioevo" data-search="ashikaga e guerre ōnin muromachi kyōto cultura higashiyama; avvio sengoku. yoshida kanetomo elabora una teologia che rovescia il rapporto: non più i kami come emanazioni dei buddha, ma i buddha come emanazioni dei kami.">
+    <article class="tl-item" id="tappa-11" data-era="Medioevo" data-search="ashikaga e guerre ōnin muromachi kyōto cultura higashiyama; avvio sengoku. yoshida kanetomo elabora una teologia che rovescia il rapporto: non più i kami come emanazioni dei buddha, ma i buddha come emanazioni dei kami.">
       <div class="tl-date">1336–1573</div>
       <h3>Ashikaga e guerre Ōnin</h3>
       <div class="tl-era">Muromachi · Kyōto</div>
@@ -876,28 +1197,29 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Il santuario come strumento politico, e la riscoperta dei testi.</p>
       </div>
     </div>
-    <article class="tl-item" data-era="Età moderna" data-search="unificazione (oda–toyotomi) azuchi–momoyama honshū centrale castelli monumentali, armi da fuoco. nobunaga e hideyoshi si fanno divinizzare da vivi o subito dopo la morte: il santuario diventa strumento politico esplicito.">
+    <article class="tl-item" id="tappa-12" data-era="Età moderna" data-search="unificazione (oda–toyotomi) azuchi–momoyama honshū centrale castelli monumentali, armi da fuoco. nobunaga e hideyoshi si fanno divinizzare da vivi o subito dopo la morte: il santuario diventa strumento politico esplicito.">
       <div class="tl-date">1573–1603</div>
       <h3>Unificazione (Oda–Toyotomi)</h3>
       <div class="tl-era">Azuchi–Momoyama · Honshū centrale</div>
       <p>Castelli monumentali, armi da fuoco.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Nobunaga e Hideyoshi si fanno divinizzare da vivi o subito dopo la morte: il santuario diventa strumento politico esplicito.</div>
     </article>
-    <article class="tl-item" data-era="Età moderna" data-search="pax tokugawa e sakoku edo edo/tokyo controllo daimyō, isolamento regolato. nasce il &lt;b&gt;kokugaku&lt;/b&gt;, lo &#x27;studio nazionale&#x27;: motoori norinaga dedica trentaquattro anni a decifrare il kojiki e formula la definizione di kami ancora oggi in uso.">
+    <article class="tl-item" id="tappa-13" data-era="Età moderna" data-search="pax tokugawa e sakoku edo edo/tokyo controllo daimyō, isolamento regolato. nasce il &lt;b&gt;kokugaku&lt;/b&gt;, lo &#x27;studio nazionale&#x27;: motoori norinaga dedica trentaquattro anni a decifrare il kojiki e formula la definizione di kami ancora oggi in uso.">
       <div class="tl-date">1603–1868</div>
       <h3>Pax Tokugawa e sakoku</h3>
       <div class="tl-era">Edo · Edo/Tokyo</div>
       <p>Controllo daimyō, isolamento regolato.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Nasce il <b>kokugaku</b>, lo 'studio nazionale': Motoori Norinaga dedica trentaquattro anni a decifrare il Kojiki e formula la definizione di kami ancora oggi in uso.</div>
     </article>
-    <article class="tl-item" data-era="Età moderna" data-search="kojiki-den di motoori norinaga edo matsusaka, mie trentaquattro anni di lavoro per rendere di nuovo leggibile il kojiki, ormai incomprensibile anche ai giapponesi colti. formula la definizione di kami tuttora citata: tutto ciò che ispira meraviglia e timore, nel bene come nel male.">
+    <article class="tl-item shinto" id="tappa-14" data-era="Età moderna" data-search="kojiki-den di motoori norinaga edo matsusaka, mie trentaquattro anni di lavoro per rendere di nuovo leggibile il kojiki, ormai incomprensibile anche ai giapponesi colti. formula la definizione di kami tuttora citata: tutto ciò che ispira meraviglia e timore, nel bene come nel male.">
       <div class="tl-date">1798</div>
       <h3>Kojiki-den di Motoori Norinaga</h3>
       <div class="tl-era">Edo · Matsusaka, Mie</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Trentaquattro anni di lavoro per rendere di nuovo leggibile il Kojiki, ormai incomprensibile anche ai giapponesi colti.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Formula la definizione di kami tuttora citata: tutto ciò che ispira meraviglia e timore, nel bene come nel male.</div>
     </article>
-    <article class="tl-item" data-era="Età moderna" data-search="perry e apertura dei porti fine edo baia di edo trattati ineguali; fine isolamento. l&#x27;apertura forzata dei porti mette in crisi l&#x27;ordine tokugawa e rafforza il movimento che vuole restaurare l&#x27;imperatore — e con lui il culto dei kami.">
+    <article class="tl-item" id="tappa-15" data-era="Età moderna" data-search="perry e apertura dei porti fine edo baia di edo trattati ineguali; fine isolamento. l&#x27;apertura forzata dei porti mette in crisi l&#x27;ordine tokugawa e rafforza il movimento che vuole restaurare l&#x27;imperatore — e con lui il culto dei kami.">
       <div class="tl-date">1853–1854</div>
       <h3>Perry e apertura dei porti</h3>
       <div class="tl-era">Fine Edo · Baia di Edo</div>
@@ -912,119 +1234,132 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <p>Separazione forzata, Shinto di Stato, e la ricostruzione dopo il 1945.</p>
       </div>
     </div>
-    <article class="tl-item" data-era="Età contemporanea" data-search="restaurazione meiji meiji tokyo modernizzazione, abolizione han, costituzione 1889. &lt;b&gt;shinbutsu bunri&lt;/b&gt; (1868): la separazione forzata fra shinto e buddhismo. migliaia di statue e testi buddhisti vengono distrutti. nasce lo &lt;b&gt;shinto di stato&lt;/b&gt;; dal 1882 il culto dei santuari sarà presentato come &#x27;non religione&#x27;.">
+    <article class="tl-item shinto" id="tappa-16" data-era="Età contemporanea" data-search="restaurazione meiji meiji tokyo modernizzazione, abolizione han, costituzione 1889. &lt;b&gt;shinbutsu bunri&lt;/b&gt; (1868): la separazione forzata fra shinto e buddhismo. migliaia di statue e testi buddhisti vengono distrutti. nasce lo &lt;b&gt;shinto di stato&lt;/b&gt;; dal 1882 il culto dei santuari sarà presentato come &#x27;non religione&#x27;.">
       <div class="tl-date">1868–1912</div>
       <h3>Restaurazione Meiji</h3>
       <div class="tl-era">Meiji · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Modernizzazione, abolizione han, Costituzione 1889.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b><b>Shinbutsu bunri</b> (1868): la separazione forzata fra Shinto e buddhismo. Migliaia di statue e testi buddhisti vengono distrutti. Nasce lo <b>Shinto di Stato</b>; dal 1882 il culto dei santuari sarà presentato come 'non religione'.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="i santuari diventano enti di stato meiji nazionale un decreto classifica tutti i santuari in una gerarchia ufficiale, dai jingū imperiali ai piccoli santuari di villaggio, e ne fa istituzioni pubbliche. i sacerdoti diventano funzionari nominati dal governo e la carica smette di essere ereditaria: famiglie che officiavano da secoli perdono il santuario.">
+    <article class="tl-item shinto" id="tappa-17" data-era="Età contemporanea" data-search="i santuari diventano enti di stato meiji nazionale un decreto classifica tutti i santuari in una gerarchia ufficiale, dai jingū imperiali ai piccoli santuari di villaggio, e ne fa istituzioni pubbliche. i sacerdoti diventano funzionari nominati dal governo e la carica smette di essere ereditaria: famiglie che officiavano da secoli perdono il santuario.">
       <div class="tl-date">1871</div>
       <h3>I santuari diventano enti di Stato</h3>
       <div class="tl-era">Meiji · Nazionale</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Un decreto classifica tutti i santuari in una gerarchia ufficiale, dai jingū imperiali ai piccoli santuari di villaggio, e ne fa istituzioni pubbliche.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>I sacerdoti diventano funzionari nominati dal governo e la carica smette di essere ereditaria: famiglie che officiavano da secoli perdono il santuario.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="la separazione delle tredici scuole meiji nazionale con una circolare del ministero dell&#x27;interno (24 gennaio) lo stato distingue i santuari, dichiarati non religiosi, dalle scuole con dottrina e predicazione, raccolte sotto il nome di kyōha shintō. secondo molti storici è l&#x27;espediente che regge tutto il sistema: se il culto dei santuari non è religione, si può chiedere a tutti di partecipare ai riti senza violare la libertà di fede.">
+    <article class="tl-item shinto" id="tappa-18" data-era="Età contemporanea" data-search="la separazione delle tredici scuole meiji nazionale con una circolare del ministero dell&#x27;interno (24 gennaio) lo stato distingue i santuari, dichiarati non religiosi, dalle scuole con dottrina e predicazione, raccolte sotto il nome di kyōha shintō. secondo molti storici è l&#x27;espediente che regge tutto il sistema: se il culto dei santuari non è religione, si può chiedere a tutti di partecipare ai riti senza violare la libertà di fede.">
       <div class="tl-date">1882</div>
       <h3>La separazione delle tredici scuole</h3>
       <div class="tl-era">Meiji · Nazionale</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Con una circolare del Ministero dell'Interno (24 gennaio) lo Stato distingue i santuari, dichiarati non religiosi, dalle scuole con dottrina e predicazione, raccolte sotto il nome di Kyōha Shintō.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Secondo molti storici è l'espediente che regge tutto il sistema: se il culto dei santuari non è religione, si può chiedere a tutti di partecipare ai riti senza violare la libertà di fede.</div>
+      <p class="tl-tipo"><span class="tipo t-acc">interpretazione accademica</span> «Secondo molti storici…»: è una lettura degli studiosi, non un fatto documentato come tale.</p>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="la costituzione meiji meiji tokyo l&#x27;articolo 28 garantisce la libertà religiosa, ma solo entro i limiti dell&#x27;ordine pubblico e dei doveri verso lo stato. l&#x27;imperatore vi è definito sacro e inviolabile: la discendenza da amaterasu passa dal mito al diritto costituzionale.">
+    <article class="tl-item shinto" id="tappa-19" data-era="Età contemporanea" data-search="la costituzione meiji meiji tokyo l&#x27;articolo 28 garantisce la libertà religiosa, ma solo entro i limiti dell&#x27;ordine pubblico e dei doveri verso lo stato. l&#x27;imperatore vi è definito sacro e inviolabile: la discendenza da amaterasu passa dal mito al diritto costituzionale.">
       <div class="tl-date">11 febbraio 1889</div>
       <h3>La Costituzione Meiji</h3>
       <div class="tl-era">Meiji · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>L&#x27;articolo 28 garantisce la libertà religiosa, ma solo entro i limiti dell&#x27;ordine pubblico e dei doveri verso lo Stato.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>L'imperatore vi è definito sacro e inviolabile: la discendenza da Amaterasu passa dal mito al diritto costituzionale.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="guerra sino-giapponese meiji shimonoseki vittoria; influenza in corea. i caduti in guerra vengono divinizzati e consacrati allo yasukuni jinja: una pratica destinata a restare controversa fino a oggi.">
+    <article class="tl-item" id="tappa-20" data-era="Età contemporanea" data-search="guerra sino-giapponese meiji shimonoseki vittoria; influenza in corea. i caduti in guerra vengono divinizzati e consacrati allo yasukuni jinja: una pratica destinata a restare controversa fino a oggi.">
       <div class="tl-date">1894–1895</div>
       <h3>Guerra sino-giapponese</h3>
       <div class="tl-era">Meiji · Shimonoseki</div>
       <p>Vittoria; influenza in Corea.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>I caduti in guerra vengono divinizzati e consacrati allo Yasukuni Jinja: una pratica destinata a restare controversa fino a oggi.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="guerra russo-giapponese meiji nord-est affermazione come potenza. la vittoria contro una potenza europea rafforza la retorica del paese protetto dai kami e la sacralità della figura imperiale.">
+    <article class="tl-item" id="tappa-21" data-era="Età contemporanea" data-search="guerra russo-giapponese meiji nord-est affermazione come potenza. la vittoria contro una potenza europea rafforza la retorica del paese protetto dai kami e la sacralità della figura imperiale.">
       <div class="tl-date">1904–1905</div>
       <h3>Guerra russo-giapponese</h3>
       <div class="tl-era">Meiji · Nord-Est</div>
       <p>Affermazione come potenza.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>La vittoria contro una potenza europea rafforza la retorica del paese protetto dai kami e la sacralità della figura imperiale.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="inaugurazione del meiji jingū taishō tokyo un bosco di centomila alberi donati da tutto il paese viene piantato attorno al nuovo santuario dedicato all&#x27;imperatore meiji. progettato per sembrare antico e diventarlo davvero: la foresta è stata disegnata per evolvere da sola per secoli, senza manutenzione.">
+    <article class="tl-item shinto" id="tappa-22" data-era="Età contemporanea" data-search="inaugurazione del meiji jingū taishō tokyo un bosco di centomila alberi donati da tutto il paese viene piantato attorno al nuovo santuario dedicato all&#x27;imperatore meiji. progettato per sembrare antico e diventarlo davvero: la foresta è stata disegnata per evolvere da sola per secoli, senza manutenzione.">
       <div class="tl-date">1920</div>
       <h3>Inaugurazione del Meiji Jingū</h3>
       <div class="tl-era">Taishō · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Un bosco di centomila alberi donati da tutto il paese viene piantato attorno al nuovo santuario dedicato all&#x27;imperatore Meiji.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Progettato per sembrare antico e diventarlo davvero: la foresta è stata disegnata per evolvere da sola per secoli, senza manutenzione.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="espansione e wwii shōwa asia orientale dalla manciuria al pacifico; resa 15/08/1945. lo shinto di stato viene piegato interamente alla mobilitazione bellica. è la pagina più pesante della sua storia moderna.">
+    <article class="tl-item" id="tappa-23" data-era="Età contemporanea" data-search="espansione e wwii shōwa asia orientale dalla manciuria al pacifico; resa 15/08/1945. negli anni della guerra lo shinto di stato è usato per sostenere il nazionalismo. è la pagina più pesante della sua storia moderna.">
       <div class="tl-date">1931–1945</div>
       <h3>Espansione e WWII</h3>
       <div class="tl-era">Shōwa · Asia orientale</div>
       <p>Dalla Manciuria al Pacifico; resa 15/08/1945.</p>
-      <div class="tl-shinto"><b>Rilievo shintoista</b>Lo Shinto di Stato viene piegato interamente alla mobilitazione bellica. È la pagina più pesante della sua storia moderna.</div>
+      <div class="tl-shinto"><b>Rilievo shintoista</b>Negli anni della guerra lo Shinto di Stato è usato per sostenere il nazionalismo. È la pagina più pesante della sua storia moderna.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="la direttiva shinto shōwa tokyo l&#x27;occupazione alleata abolisce il sostegno statale allo shinto e ogni sua imposizione nell&#x27;istruzione pubblica. fine dello shinto di stato. i santuari si riorganizzano l&#x27;anno dopo come associazione privata, la jinja honchō.">
+    <article class="tl-item shinto" id="tappa-24" data-era="Età contemporanea" data-search="la direttiva shinto shōwa tokyo l&#x27;occupazione alleata abolisce il sostegno statale allo shinto e ogni sua imposizione nell&#x27;istruzione pubblica. fine dello shinto di stato. i santuari si riorganizzano l&#x27;anno dopo come associazione privata, la jinja honchō.">
       <div class="tl-date">15 dicembre 1945</div>
       <h3>La Direttiva Shinto</h3>
       <div class="tl-era">Shōwa · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>L&#x27;occupazione alleata abolisce il sostegno statale allo Shinto e ogni sua imposizione nell&#x27;istruzione pubblica.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Fine dello Shinto di Stato. I santuari si riorganizzano l'anno dopo come associazione privata, la Jinja Honchō.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="nasce la jinja honchō shōwa tokyo poche settimane dopo la direttiva, quasi tutti i santuari si riuniscono in un&#x27;associazione privata per sopravvivere senza fondi pubblici. raccoglie circa 79.000 santuari affiliati (dato del 1992).">
+    <article class="tl-item shinto" id="tappa-25" data-era="Età contemporanea" data-search="nasce la jinja honchō shōwa tokyo poche settimane dopo la direttiva, quasi tutti i santuari si riuniscono in un&#x27;associazione privata per sopravvivere senza fondi pubblici. raccoglie circa 79.000 santuari affiliati (dato del 1992).">
       <div class="tl-date">3 febbraio 1946</div>
       <h3>Nasce la Jinja Honchō</h3>
       <div class="tl-era">Shōwa · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Poche settimane dopo la Direttiva, quasi tutti i santuari si riuniscono in un&#x27;associazione privata per sopravvivere senza fondi pubblici.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Raccoglie circa 79.000 santuari affiliati (dato del 1992).</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="costituzione del giappone shōwa tokyo art. 9 pacifista; monarchia simbolica. la &lt;b&gt;direttiva shinto&lt;/b&gt; (dicembre 1945) abolisce lo shinto di stato; il 1° gennaio 1946 l&#x27;imperatore rinuncia pubblicamente alla natura divina. la costituzione del 1947 sancisce la separazione fra stato e religione.">
+    <article class="tl-item shinto" id="tappa-26" data-era="Età contemporanea" data-search="costituzione del giappone shōwa tokyo art. 9 pacifista; monarchia simbolica. la &lt;b&gt;direttiva shinto&lt;/b&gt; (dicembre 1945) abolisce lo shinto di stato; il 1° gennaio 1946, in un rescritto, l&#x27;imperatore dichiara falsa l&#x27;idea della propria natura divina. la costituzione del 1947 sancisce la separazione fra stato e religione.">
       <div class="tl-date">3 maggio 1947</div>
       <h3>Costituzione del Giappone</h3>
       <div class="tl-era">Shōwa · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Art. 9 pacifista; monarchia simbolica.</p>
-      <div class="tl-shinto"><b>Rilievo shintoista</b>La <b>Direttiva Shinto</b> (dicembre 1945) abolisce lo Shinto di Stato; il 1° gennaio 1946 l'imperatore rinuncia pubblicamente alla natura divina. La Costituzione del 1947 sancisce la separazione fra Stato e religione.</div>
+      <div class="tl-shinto"><b>Rilievo shintoista</b>La <b>Direttiva Shinto</b> (dicembre 1945) abolisce lo Shinto di Stato; il 1° gennaio 1946, in un rescritto, l'imperatore dichiara falsa l'idea della propria natura divina. La Costituzione del 1947 sancisce la separazione fra Stato e religione.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="olimpiadi di tokyo shōwa tokyo shinkansen inaugurato. il giappone si ripresenta al mondo. i santuari sopravvivono come istituzioni private, sostenuti dalle comunità locali e dalla jinja honchō.">
+    <article class="tl-item" id="tappa-27" data-era="Età contemporanea" data-search="olimpiadi di tokyo shōwa tokyo shinkansen inaugurato. il giappone si ripresenta al mondo. i santuari sopravvivono come istituzioni private, sostenuti dalle comunità locali e dalla jinja honchō.">
       <div class="tl-date">1964</div>
       <h3>Olimpiadi di Tokyo</h3>
       <div class="tl-era">Shōwa · Tokyo</div>
       <p>Shinkansen inaugurato.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Il Giappone si ripresenta al mondo. I santuari sopravvivono come istituzioni private, sostenuti dalle comunità locali e dalla Jinja Honchō.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="torna la festa della fondazione shōwa nazionale l&#x27;11 febbraio, abolito nel dopoguerra, viene reintrodotto come giorno della fondazione nazionale. la data viene dal nihon shoki: l&#x27;intronizzazione del leggendario imperatore jinmu nel 660 a.c. il dibattito sul suo ripristino è durato quindici anni.">
+    <article class="tl-item shinto" id="tappa-28" data-era="Età contemporanea" data-search="torna la festa della fondazione shōwa nazionale l&#x27;11 febbraio, abolito nel dopoguerra, viene reintrodotto come giorno della fondazione nazionale. la data viene dal nihon shoki: l&#x27;intronizzazione del leggendario imperatore jinmu nel 660 a.c. il dibattito sul suo ripristino è durato quindici anni.">
       <div class="tl-date">1966</div>
       <h3>Torna la festa della fondazione</h3>
       <div class="tl-era">Shōwa · Nazionale</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>L&#x27;11 febbraio, abolito nel dopoguerra, torna festa con la revisione della legge sulle festività. La legge è del 1966, ma la prima celebrazione è dell&#x27;11 febbraio 1967.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>La data viene dal Nihon Shoki: l'intronizzazione del leggendario imperatore Jinmu nel 660 a.C. Il dibattito sul suo ripristino è durato quindici anni.</div>
+      <p class="tl-tipo"><span class="tipo t-mito">tradizione mitologica</span> Il 660 a.C. e Jinmu vengono dal Nihon Shoki: racconto mitologico, non data storica.</p>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="yasukuni e i criminali di guerra shōwa tokyo quattordici condannati come criminali di guerra di classe a vengono consacrati in segreto insieme agli altri caduti. da quel momento l&#x27;imperatore hirohito smette di visitare il santuario, come si è saputo solo nel 2006 da appunti privati. ogni visita ufficiale resta un caso diplomatico.">
+    <article class="tl-item shinto" id="tappa-29" data-era="Età contemporanea" data-search="yasukuni e i criminali di guerra shōwa tokyo quattordici condannati come criminali di guerra di classe a vengono consacrati in segreto insieme agli altri caduti. da quel momento l&#x27;imperatore hirohito smette di visitare il santuario, come si è saputo solo nel 2006 da appunti privati. ogni visita ufficiale resta un caso diplomatico.">
       <div class="tl-date">1978</div>
       <h3>Yasukuni e i criminali di guerra</h3>
       <div class="tl-era">Shōwa · Tokyo</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Il 17 ottobre, in una cerimonia segreta, vengono consacrati quattordici uomini processati come criminali di guerra di classe A: undici condannati come tali, uno per crimini di classe B, due morti prima della sentenza.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Da quel momento l'imperatore Hirohito smette di visitare il santuario, come si è saputo solo nel 2006 da appunti privati. Ogni visita ufficiale resta un caso diplomatico.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="terremoto del tōhoku heisei tōhoku m9.0, tsunami, crisi di fukushima. alcuni santuari antichi risultano costruiti esattamente al limite raggiunto dagli tsunami storici: memoria del rischio tramandata per secoli attraverso il sacro.">
+    <article class="tl-item" id="tappa-30" data-era="Età contemporanea" data-search="terremoto del tōhoku heisei tōhoku m9.0, tsunami, crisi di fukushima. alcuni santuari antichi risultano costruiti esattamente al limite raggiunto dagli tsunami storici: memoria del rischio tramandata per secoli attraverso il sacro.">
       <div class="tl-date">11 marzo 2011</div>
       <h3>Terremoto del Tōhoku</h3>
       <div class="tl-era">Heisei · Tōhoku</div>
       <p>M9.0, tsunami, crisi di Fukushima.</p>
       <div class="tl-shinto"><b>Rilievo shintoista</b>Alcuni santuari antichi risultano costruiti esattamente al limite raggiunto dagli tsunami storici: memoria del rischio tramandata per secoli attraverso il sacro.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="il 62º rifacimento di ise heisei ise, mie il santuario viene ricostruito accanto al precedente e la divinità trasferita di notte, alla luce delle torce. tredici secoli di ciclo ininterrotto. servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.">
+    <article class="tl-item shinto" id="tappa-31" data-era="Età contemporanea" data-search="il 62º rifacimento di ise heisei ise, mie il santuario viene ricostruito accanto al precedente e la divinità trasferita di notte, alla luce delle torce. un ciclo che dura dal 690, ogni vent'anni, con una lunga interruzione per le guerre tra il 1462 e il 1585. servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.">
       <div class="tl-date">2013</div>
       <h3>Il 62º rifacimento di Ise</h3>
       <div class="tl-era">Heisei · Ise, Mie</div>
+      <span class="tl-segno">tappa dello Shinto</span>
       <p>Il santuario viene ricostruito accanto al precedente e la divinità trasferita di notte, alla luce delle torce.</p>
-      <div class="tl-shinto"><b>Rilievo shintoista</b>Tredici secoli di ciclo ininterrotto. Servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.</div>
+      <div class="tl-shinto"><b>Rilievo shintoista</b>Un ciclo che dura dal 690, ogni vent'anni, con una lunga interruzione per le guerre tra il 1462 e il 1585. Servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.</div>
     </article>
-    <article class="tl-item" data-era="Età contemporanea" data-search="inizio era reiwa reiwa nazionale ascesa di naruhito; continuità costituzionale. l&#x27;intronizzazione di naruhito include il &lt;b&gt;daijōsai&lt;/b&gt;, il grande rito di ringraziamento del riso: la cerimonia shintoista più antica ancora celebrata.">
+    <article class="tl-item" id="tappa-32" data-era="Età contemporanea" data-search="inizio era reiwa reiwa nazionale ascesa di naruhito; continuità costituzionale. l&#x27;intronizzazione di naruhito include il &lt;b&gt;daijōsai&lt;/b&gt;, il grande rito di ringraziamento del riso: la cerimonia shintoista più antica ancora celebrata.">
       <div class="tl-date">dal 1º maggio 2019</div>
       <h3>Inizio era Reiwa</h3>
       <div class="tl-era">Reiwa · Nazionale</div>
@@ -1033,20 +1368,150 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </article>
   </div>
   <p class="empty" id="empty" hidden>Nessuna tappa corrisponde alla ricerca.</p>
+  <p class="ig-fonte">Fonte: testi e date della cronologia di questa pagina; percentuali «in scala reale» calcolate dalla redazione sugli archi delle cinque ere, fino al 2026. La scelta delle 15 tappe dello Shinto è della redazione. Disegno fatto con codice, non in scala.</p>
 </section>
+
+<div class="film-sez">
+    <figure class="tl-film film-solo reveal" id="film-rito">
+      <div class="tl-film-scena">
+        <video class="tl-video" poster="media/rito.jpg" muted loop playsinline
+               preload="none" data-webm="media/rito.webm" data-mp4="media/rito.mp4"
+               tabindex="-1" aria-hidden="true"></video>
+        <span class="ai-nota">Video generato con AI</span>
+      </div>
+      <figcaption>
+        <b>Il gesto prima della dottrina</b>
+        <p>Il filmato è generato con AI e non riprende un rito reale: mostra una figura in veste da sacerdote che agita l'harae-gushi davanti a un torii. Il rito di purificazione è documentato prima di qualsiasi testo: lo Shinto nasce come pratica, e solo dopo trova le parole.</p>
+      </figcaption>
+    </figure>
+</div>
+
+<section class="ig-sez"><div class="ig" id="ig-libri" aria-labelledby="due-libri">
+  <div class="ig-head">
+    <span class="eyebrow">Infografica · i testi</span>
+    <h2 id="due-libri">Due libri, <em>otto anni</em></h2>
+    <p>Il Kojiki (712) e il Nihon Shoki (720) nascono a otto anni di distanza e mettono per iscritto gli stessi miti. Non sono però lo stesso libro: cambiano la mole, la lingua, il modo di raccontare.</p>
+  </div>
+  <div class="ig-palco">
+    <div class="lb-coppia">
+      <svg class="ig-svg lb-svg" viewBox="0 0 460 366" role="img" aria-labelledby="lk-t lk-d"><title id="lk-t">Il Kojiki, 712</title><desc id="lk-d">Disegno fatto con codice: un rotolo aperto. Kojiki, anno 712, tre volumi, scrittura mista di cinese e giapponese, arriva fino all’imperatrice Suiko. Una sola linea: un solo racconto.</desc><g class="carta"><rect x="34" y="26" width="392" height="330" fill="#fff8ea" stroke="#d9bd7e" stroke-width="2"/><rect x="34" y="26" width="392" height="9" fill="#d9bd7e"/><rect x="34" y="347" width="392" height="9" fill="#d9bd7e"/></g><g class="perno sx"><rect x="14" y="12" width="22" height="352" rx="10" fill="#9c2e1d"/><rect x="18" y="4" width="14" height="12" rx="3" fill="#201a14"/><rect x="18" y="356" width="14" height="10" rx="3" fill="#201a14"/><path d="M21 22V352" stroke="#fff8ea" stroke-opacity=".3" stroke-width="2"/></g><g class="perno dx"><rect x="424" y="12" width="22" height="352" rx="10" fill="#9c2e1d"/><rect x="428" y="4" width="14" height="12" rx="3" fill="#201a14"/><rect x="428" y="356" width="14" height="10" rx="3" fill="#201a14"/><path d="M431 22V352" stroke="#fff8ea" stroke-opacity=".3" stroke-width="2"/></g><g class="dentro"><g class="parte" data-k="4 5"><text class="kj" x="394" y="84" aria-hidden="true">古</text><text class="kj" x="394" y="121" aria-hidden="true">事</text><text class="kj" x="394" y="158" aria-hidden="true">記</text><text class="anno" x="60" y="100">712</text><text class="nome" x="172" y="98">Kojiki</text><path d="M62 116H360" stroke="#201a14" stroke-opacity=".18"/></g><g class="parte" data-k="0"><text class="et b" x="62" y="142">3 volumi</text><g class="vol"><g transform="translate(62 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(76 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(90 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g></g></g><g class="parte" data-k="1"><path d="M62 226l10 -12 4 4 -10 12 -6 2z" fill="#4a3f31"/><text class="et" x="84" y="230">scrittura mista</text></g><g class="parte" data-k="3"><path d="M62 256h12m-5 -5l5 5 -5 5" fill="none" stroke="#4a3f31" stroke-width="2"/><text class="et" x="84" y="262">fino all'imperatrice Suiko</text></g><g class="parte" data-k="2"><path d="M62 302H372" stroke="#9c2e1d" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="302" r="7" fill="#9c2e1d"/><text class="et" x="62" y="338">un solo racconto</text></g></g></svg>
+      <div class="lb-otto" aria-label="Otto anni di distanza"><b>8</b> anni</div>
+      <svg class="ig-svg lb-svg" viewBox="0 0 460 366" role="img" aria-labelledby="ln-t ln-d"><title id="ln-t">Il Nihon Shoki, 720</title><desc id="ln-d">Disegno fatto con codice: un rotolo aperto. Nihon Shoki, anno 720, trenta volumi, in cinese classico, arriva fino all’abdicazione dell’imperatrice Jitō nel 697. Una linea principale con accanto altre linee tratteggiate: le versioni alternative. Il numero delle linee tratteggiate non è un dato.</desc><g class="carta"><rect x="34" y="26" width="392" height="330" fill="#fff8ea" stroke="#d9bd7e" stroke-width="2"/><rect x="34" y="26" width="392" height="9" fill="#d9bd7e"/><rect x="34" y="347" width="392" height="9" fill="#d9bd7e"/></g><g class="perno sx"><rect x="14" y="12" width="22" height="352" rx="10" fill="#9c2e1d"/><rect x="18" y="4" width="14" height="12" rx="3" fill="#201a14"/><rect x="18" y="356" width="14" height="10" rx="3" fill="#201a14"/><path d="M21 22V352" stroke="#fff8ea" stroke-opacity=".3" stroke-width="2"/></g><g class="perno dx"><rect x="424" y="12" width="22" height="352" rx="10" fill="#9c2e1d"/><rect x="428" y="4" width="14" height="12" rx="3" fill="#201a14"/><rect x="428" y="356" width="14" height="10" rx="3" fill="#201a14"/><path d="M431 22V352" stroke="#fff8ea" stroke-opacity=".3" stroke-width="2"/></g><g class="dentro"><g class="parte" data-k="4 5"><text class="kj" x="394" y="84" aria-hidden="true">日</text><text class="kj" x="394" y="121" aria-hidden="true">本</text><text class="kj" x="394" y="158" aria-hidden="true">書</text><text class="kj" x="394" y="195" aria-hidden="true">紀</text><text class="anno" x="60" y="100">720</text><text class="nome" x="172" y="98">Nihon Shoki</text><path d="M62 116H360" stroke="#201a14" stroke-opacity=".18"/></g><g class="parte" data-k="0"><text class="et b" x="62" y="142">30 volumi</text><g class="vol"><g transform="translate(62 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(76 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(90 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(104 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(118 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(132 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(146 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(160 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(174 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(188 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(202 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(216 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(230 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(244 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(258 152)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(62 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(76 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(90 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(104 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(118 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(132 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(146 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(160 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(174 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(188 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(202 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(216 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(230 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(244 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g><g transform="translate(258 180)"><rect width="9" height="22" rx="3" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect y="8" width="9" height="5" fill="#c8402a"/></g></g></g><g class="parte" data-k="1"><path d="M62 226l10 -12 4 4 -10 12 -6 2z" fill="#4a3f31"/><text class="et" x="84" y="230">cinese classico</text></g><g class="parte" data-k="3"><path d="M62 256h12m-5 -5l5 5 -5 5" fill="none" stroke="#4a3f31" stroke-width="2"/><text class="et" x="84" y="262">fino a Jitō, 697</text></g><g class="parte" data-k="2"><path class="alt" d="M96 302C140 282 200 278 372 278" fill="none" stroke="#bb9138" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><path class="alt" d="M120 302C160 290 220 290 372 290" fill="none" stroke="#bb9138" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><path class="alt" d="M108 302C150 316 210 316 372 316" fill="none" stroke="#bb9138" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M62 302H372" stroke="#9c2e1d" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="302" r="7" fill="#9c2e1d"/><text class="et" x="62" y="344">principale + versioni alternative</text></g></g></svg>
+    </div>
+  </div>
+  <div class="ig-chips" role="group" aria-label="Voci del confronto"></div>
+  <ol class="ig-voci">
+    <li data-chip="La mole"><h3><span class="num">01</span> La mole</h3><p><span class="tipo t-storia">fonte storica</span> Kojiki (712): 3 volumi. Nihon Shoki (720): 30 volumi.</p></li>
+    <li data-chip="La lingua"><h3><span class="num">02</span> La lingua</h3><p><span class="tipo t-storia">fonte storica</span> Nihon Shoki: in cinese classico. Kojiki: in una scrittura mista di cinese e giapponese, con i caratteri cinesi usati ora per il significato, ora per il suono.</p></li>
+    <li data-chip="Il racconto dei miti"><h3><span class="num">03</span> Il racconto dei miti</h3><p><span class="tipo t-storia">fonte storica</span> Per l'età dei Kami il Nihon Shoki affianca a un racconto principale diverse versioni alternative; il Kojiki segue un solo racconto.</p><p><span class="tipo t-mito">tradizione mitologica</span> Ciò che i due testi raccontano resta mito: qui si descrive solo come sono fatti.</p></li>
+    <li data-chip="Fin dove arrivano"><h3><span class="num">04</span> Fin dove arrivano</h3><p><span class="tipo t-storia">fonte storica</span> Il Kojiki arriva fino all'imperatrice Suiko; il Nihon Shoki fino all'abdicazione dell'imperatrice Jitō, nel 697.</p></li>
+    <li data-chip="Chi e perché"><h3><span class="num">05</span> Chi e perché</h3><p><span class="tipo t-storia">fonte storica</span> Ōno Yasumaro mette per iscritto le cronache recitate a memoria da Hieda no Are: è il più antico libro giapponese conservato.</p><p><span class="tipo t-acc">interpretazione accademica</span> I miti passano dall'oralità alla scrittura, fissati per legittimare la dinastia imperiale.</p></li>
+    <li data-chip="Che cosa ne è venuto"><h3><span class="num">06</span> Che cosa ne è venuto</h3><div class="due"><p><b>Dal Kojiki</b><span class="tipo t-storia">fonte storica</span> 1798, Kojiki-den di Motoori Norinaga: trentaquattro anni di lavoro per rendere di nuovo leggibile il Kojiki.</p><p><b>Dal Nihon Shoki</b><span class="tipo t-mito">tradizione mitologica</span> La data dell'11 febbraio: l'intronizzazione del leggendario imperatore Jinmu nel 660 a.C.</p></div></li>
+  </ol>
+  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto (voce su Kojiki e Nihon shoki; voce <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9875" rel="noopener">id 9875</a> sull'età dei Kami) e Basic Terms of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3867" rel="noopener">«Nihon shoki, Nihongi»</a>; per le voci 05 e 06, la cronologia di questa pagina. Disegno fatto con codice: i rotolini contano i volumi, le linee tratteggiate non contano le versioni.</p>
+</div></section>
+
+<section class="ig-sez"><div class="ig" id="ig-fiumi" aria-labelledby="due-fiumi">
+  <div class="ig-head">
+    <span class="eyebrow">Infografica · kami e buddha</span>
+    <h2 id="due-fiumi">Due fiumi, <em>un solo letto</em></h2>
+    <p>Lo <i>shinbutsu-shūgō</i>, la fusione fra culto dei kami e buddhismo, e la separazione del 1868, in cinque punti. Tocca un numero.</p>
+  </div>
+  <div class="ig-lato">
+    <div class="ig-palco">
+      <svg class="ig-svg fm-svg" viewBox="0 0 460 700" role="group" aria-labelledby="fm-t fm-d"><title id="fm-t">Due fiumi: kami e buddha</title><desc id="fm-d">Disegno fatto con codice, non è una mappa. Un corso d'acqua rosso, i kami, scende dall'alto; è tratteggiato finché non esiste il nome Shintō. Nel 538 da destra arriva un corso dorato, il buddhismo. I due si uniscono e scorrono intrecciati in un solo letto; nel 1868 una chiusa li divide: il rosso prosegue, il dorato continua a tratti.</desc><g aria-hidden="true" opacity=".18" fill="#5c6e4a"><path d="M0 120Q40 60 78 96Q104 40 150 110L160 150H0Z"/><path d="M30 180l12-34 12 34zM58 186l9-24 9 24z"/></g><g aria-hidden="true" fill="none" stroke="#bb9138" stroke-opacity=".4" stroke-width="2"><path d="M360 40q12 -10 24 0t24 0 24 0 24 0"/><path d="M372 58q12 -10 24 0t24 0 24 0 24 0"/></g><path d="M230 262V520" stroke="#f3e9d2" stroke-width="66" stroke-linecap="round"/><path d="M230 262V520" stroke="#d9bd7e" stroke-opacity=".28" stroke-width="66" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M230 262V520" stroke="#fff8ea" stroke-width="58" stroke-linecap="round"/><g class="fm-acqua" fill="none" stroke-linecap="round"><path class="fm-g" d="M454 100C380 100 310 130 268 196C252 222 234 240 230 262" stroke="#bb9138" stroke-width="6"/><path class="fm-r" d="M120 26C118 80 148 118 180 170" stroke="#9c2e1d" stroke-width="6" stroke-dasharray="1 11"/><path class="fm-r" d="M180 170C192 190 224 236 230 262" stroke="#9c2e1d" stroke-width="7"/><path class="fm-g" d="M230.0 262 L233.7 265 L237.2 268 L240.0 271 L242.0 274 L242.9 277 L242.8 280 L241.6 283 L239.4 286 L236.4 289 L232.8 292 L229.1 295 L225.4 298 L222.1 301 L219.4 304 L217.7 307 L217.0 310 L217.4 313 L218.9 316 L221.3 319 L224.5 322 L228.1 325 L231.9 328 L235.5 331 L238.7 334 L241.1 337 L242.6 340 L243.0 343 L242.3 346 L240.6 349 L237.9 352 L234.6 355 L230.9 358 L227.2 361 L223.6 364 L220.6 367 L218.4 370 L217.2 373 L217.1 376 L218.0 379 L220.0 382 L222.8 385 L226.3 388 L230.0 391 L233.7 394 L237.2 397 L240.0 400 L242.0 403 L242.9 406 L242.8 409 L241.6 412 L239.4 415 L236.4 418 L232.8 421 L229.1 424 L225.4 427 L222.1 430 L219.4 433 L217.7 436 L217.0 439 L217.4 442 L218.9 445 L221.3 448 L224.5 451 L228.1 454 L231.9 457 L235.5 460 L238.7 463 L241.1 466 L242.6 469 L243.0 472 L242.3 475 L240.6 478 L237.9 481 L234.6 484 L230.9 487 L227.2 490 L223.6 493 L220.6 496 L218.4 499 L217.2 502 L217.1 505 L218.0 508 L220.0 511 L222.8 514 L226.3 517 L230.0 520" stroke="#bb9138" stroke-width="5.5"/><path class="fm-r" d="M230.0 262 L226.3 265 L222.8 268 L220.0 271 L218.0 274 L217.1 277 L217.2 280 L218.4 283 L220.6 286 L223.6 289 L227.2 292 L230.9 295 L234.6 298 L237.9 301 L240.6 304 L242.3 307 L243.0 310 L242.6 313 L241.1 316 L238.7 319 L235.5 322 L231.9 325 L228.1 328 L224.5 331 L221.3 334 L218.9 337 L217.4 340 L217.0 343 L217.7 346 L219.4 349 L222.1 352 L225.4 355 L229.1 358 L232.8 361 L236.4 364 L239.4 367 L241.6 370 L242.8 373 L242.9 376 L242.0 379 L240.0 382 L237.2 385 L233.7 388 L230.0 391 L226.3 394 L222.8 397 L220.0 400 L218.0 403 L217.1 406 L217.2 409 L218.4 412 L220.6 415 L223.6 418 L227.2 421 L230.9 424 L234.6 427 L237.9 430 L240.6 433 L242.3 436 L243.0 439 L242.6 442 L241.1 445 L238.7 448 L235.5 451 L231.9 454 L228.1 457 L224.5 460 L221.3 463 L218.9 466 L217.4 469 L217.0 472 L217.7 475 L219.4 478 L222.1 481 L225.4 484 L229.1 487 L232.8 490 L236.4 493 L239.4 496 L241.6 499 L242.8 502 L242.9 505 L242.0 508 L240.0 511 L237.2 514 L233.7 517 L230.0 520" stroke="#9c2e1d" stroke-width="5.5"/><path class="fm-g rotto" d="M236 534C244 590 300 622 324 692" stroke="#bb9138" stroke-width="5.5" stroke-dasharray="16 13"/><path class="fm-r" d="M224 534C218 590 172 622 150 692" stroke="#9c2e1d" stroke-width="7.5"/></g><g class="fm-flusso" fill="none" stroke="#fff8ea" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 23" aria-hidden="true"><path d="M454 100C380 100 310 130 268 196C252 222 234 240 230 262"/><path d="M180 170C192 190 224 236 230 262"/><path d="M230.0 262 L233.7 265 L237.2 268 L240.0 271 L242.0 274 L242.9 277 L242.8 280 L241.6 283 L239.4 286 L236.4 289 L232.8 292 L229.1 295 L225.4 298 L222.1 301 L219.4 304 L217.7 307 L217.0 310 L217.4 313 L218.9 316 L221.3 319 L224.5 322 L228.1 325 L231.9 328 L235.5 331 L238.7 334 L241.1 337 L242.6 340 L243.0 343 L242.3 346 L240.6 349 L237.9 352 L234.6 355 L230.9 358 L227.2 361 L223.6 364 L220.6 367 L218.4 370 L217.2 373 L217.1 376 L218.0 379 L220.0 382 L222.8 385 L226.3 388 L230.0 391 L233.7 394 L237.2 397 L240.0 400 L242.0 403 L242.9 406 L242.8 409 L241.6 412 L239.4 415 L236.4 418 L232.8 421 L229.1 424 L225.4 427 L222.1 430 L219.4 433 L217.7 436 L217.0 439 L217.4 442 L218.9 445 L221.3 448 L224.5 451 L228.1 454 L231.9 457 L235.5 460 L238.7 463 L241.1 466 L242.6 469 L243.0 472 L242.3 475 L240.6 478 L237.9 481 L234.6 484 L230.9 487 L227.2 490 L223.6 493 L220.6 496 L218.4 499 L217.2 502 L217.1 505 L218.0 508 L220.0 511 L222.8 514 L226.3 517 L230.0 520"/><path d="M230.0 262 L226.3 265 L222.8 268 L220.0 271 L218.0 274 L217.1 277 L217.2 280 L218.4 283 L220.6 286 L223.6 289 L227.2 292 L230.9 295 L234.6 298 L237.9 301 L240.6 304 L242.3 307 L243.0 310 L242.6 313 L241.1 316 L238.7 319 L235.5 322 L231.9 325 L228.1 328 L224.5 331 L221.3 334 L218.9 337 L217.4 340 L217.0 343 L217.7 346 L219.4 349 L222.1 352 L225.4 355 L229.1 358 L232.8 361 L236.4 364 L239.4 367 L241.6 370 L242.8 373 L242.9 376 L242.0 379 L240.0 382 L237.2 385 L233.7 388 L230.0 391 L226.3 394 L222.8 397 L220.0 400 L218.0 403 L217.1 406 L217.2 409 L218.4 412 L220.6 415 L223.6 418 L227.2 421 L230.9 424 L234.6 427 L237.9 430 L240.6 433 L242.3 436 L243.0 439 L242.6 442 L241.1 445 L238.7 448 L235.5 451 L231.9 454 L228.1 457 L224.5 460 L221.3 463 L218.9 466 L217.4 469 L217.0 472 L217.7 475 L219.4 478 L222.1 481 L225.4 484 L229.1 487 L232.8 490 L236.4 493 L239.4 496 L241.6 499 L242.8 502 L242.9 505 L242.0 508 L240.0 511 L237.2 514 L233.7 517 L230.0 520"/><path d="M224 534C218 590 172 622 150 692"/></g><g class="fm-chiusa"><path d="M224 540L210 592Q230 604 250 592L236 540Z" fill="#4a3f31"/><rect x="176" y="520" width="108" height="16" rx="4" fill="#201a14"/><rect x="170" y="510" width="12" height="36" rx="3" fill="#201a14"/><rect x="278" y="510" width="12" height="36" rx="3" fill="#201a14"/></g><text class="et rosso" x="136" y="40">kami</text><text class="et oro" x="448" y="84" text-anchor="end">buddha</text><text class="et oro" x="448" y="130" text-anchor="end">dal continente</text><text class="et rosso" x="134" y="676" text-anchor="end">kami</text><text class="et oro" x="340" y="676">buddha</text><g class="hs2" data-i="0" role="button" tabindex="0" aria-label="Punto 1: 538, arriva il buddhismo"><circle class="hit" cx="232" cy="206" r="30"/><circle class="b" cx="232" cy="206" r="18"/><text class="n" x="232" y="206">1</text><text class="et b" x="300" y="213">538</text></g><g class="hs2" data-i="1" role="button" tabindex="0" aria-label="Punto 2: dal VII secolo"><circle class="hit" cx="230" cy="296" r="30"/><circle class="b" cx="230" cy="296" r="18"/><text class="n" x="230" y="296">2</text><text class="et b" x="298" y="303">VII secolo</text></g><g class="hs2" data-i="2" role="button" tabindex="0" aria-label="Punto 3: honji suijaku"><circle class="hit" cx="230" cy="372" r="30"/><circle class="b" cx="230" cy="372" r="18"/><text class="n" x="230" y="372">3</text><text class="et b" x="298" y="379">honji suijaku</text></g><g class="hs2" data-i="3" role="button" tabindex="0" aria-label="Punto 4: età Muromachi, Yoshida Kanetomo"><circle class="hit" cx="230" cy="448" r="30"/><circle class="b" cx="230" cy="448" r="18"/><text class="n" x="230" y="448">4</text><text class="et b" x="298" y="455">età Muromachi</text></g><g class="hs2" data-i="4" role="button" tabindex="0" aria-label="Punto 5: 1868, la separazione"><circle class="hit" cx="230" cy="529" r="30"/><circle class="b" cx="230" cy="529" r="18"/><text class="n" x="230" y="529">5</text><text class="et b" x="298" y="536">1868</text></g></svg>
+      <div class="ig-bar"><button type="button" class="ig-play" hidden>❚❚ Pausa</button><small><span class="lg"><i class="l1"></i>kami</span><span class="lg"><i class="l2"></i>buddha</span><span class="lg"><i class="l3"></i>prima del nome «Shintō»</span></small></div>
+    </div>
+    <div class="ig-chips" role="group" aria-label="I cinque punti"></div>
+    <ol class="ig-voci">
+      <li data-chip="1 · 538"><h3><span class="num">01</span> 538: arriva il buddhismo</h3><p><span class="tipo t-storia">fonte storica</span> Il buddhismo arriva dalla Corea nel 538 e scatena un conflitto di corte. La reazione porta, per contrasto, alla prima definizione di ciò che è 'autoctono': nasce il termine <b>Shintō</b>, 'la via dei kami'.</p></li>
+      <li data-chip="2 · VII secolo"><h3><span class="num">02</span> Dal VII secolo: i kami da salvare</h3><p><span class="tipo t-storia">fonte storica</span> I kami vengono progressivamente reinterpretati in chiave buddhista: prima come esseri che <b>hanno bisogno</b> di essere salvati, e per questo si costruiscono templi dentro i santuari.</p></li>
+      <li data-chip="3 · honji suijaku"><h3><span class="num">03</span> <i>Honji suijaku</i></h3><p><span class="tipo t-storia">fonte storica</span> Poi come <b>manifestazioni locali</b> di buddha e bodhisattva. Hachiman riceve il titolo di <i>bosatsu</i>. Amaterasu viene identificata con il buddha Dainichi.</p></li>
+      <li data-chip="4 · Muromachi"><h3><span class="num">04</span> Età Muromachi: il rapporto si rovescia</h3><p><span class="tipo t-storia">fonte storica</span> Yoshida Kanetomo elabora una teologia che rovescia il rapporto: non più i kami come emanazioni dei buddha, ma i buddha come emanazioni dei kami.</p></li>
+      <li data-chip="5 · 1868"><h3><span class="num">05</span> 1868: la separazione</h3><p><span class="tipo t-storia">fonte storica</span> Il nuovo governo Meiji ordina di separare i due culti per costruire un'identità nazionale attorno all'imperatore. Ne segue il <i>haibutsu kishaku</i>: un'ondata di distruzione di statue, campane, sutra e templi.</p></li>
+    </ol>
+    <p class="ig-fonte">Fonte: testi già pubblicati in questa pagina (cronologia e «Tre snodi da capire bene»). Disegno fatto con codice: non è una mappa e le lunghezze non sono in scala.</p>
+  </div>
+</div></section>
+
+<div class="film-sez">
+    <figure class="tl-film film-solo reveal" id="film-guerrieri">
+      <div class="tl-film-scena">
+        <video class="tl-video" poster="media/samurai.jpg" muted loop playsinline
+               preload="none" data-webm="media/samurai.webm" data-mp4="media/samurai.mp4"
+               tabindex="-1" aria-hidden="true"></video>
+        <span class="ai-nota">Video generato con AI</span>
+      </div>
+      <figcaption>
+        <b>Quando i kami vestono l'armatura</b>
+        <p>Con il bakufu di Kamakura, Hachiman diventa il kami dei guerrieri. Il santuario entra nella vita militare: ci si vota prima della battaglia e vi si depositano le armi vittoriose. Il filmato è generato con AI: è un'illustrazione, non una ripresa né una ricostruzione storica.</p>
+      </figcaption>
+    </figure>
+</div>
+
+<section class="ig-sez"><div class="ig" id="ig-stato" aria-labelledby="stato-santuari">
+  <div class="ig-head">
+    <span class="eyebrow">Infografica · 1868–1947</span>
+    <h2 id="stato-santuari">Stato e santuari: <em>dentro, poi fuori</em></h2>
+    <p>Otto date. Per quasi ottant'anni i santuari sono istituzioni dello Stato; dal 1945 tornano a essere enti privati.</p>
+  </div>
+  <div class="ig-palco">
+    <div class="st-coppia">
+      <div class="st-lato"><h3>1868–1945<b>Il santuario dentro lo Stato</b></h3><svg class="ig-svg st-svg" viewBox="0 0 460 296" role="img" aria-labelledby="sta-t sta-d"><title id="sta-t">1868–1945: il santuario dentro lo Stato</title><desc id="sta-d">Disegno fatto con codice, non rappresenta edifici reali. Un palazzo con colonne, lo Stato, e un santuario con il torii sono legati da una corda. Sopra, tre documenti con le date 1871, 1882 e 1889.</desc><path d="M10 250H450" stroke="#201a14" stroke-opacity=".25" stroke-width="2"/><g transform="translate(24 0)" opacity="1"><path d="M0 250h150v-10H0z" fill="#4a3f31"/><rect x="8" y="152" width="134" height="88" fill="#ece0c3" stroke="#4a3f31" stroke-width="2"/><rect x="20" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="45" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="70" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="95" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="120" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><path d="M0 152L75 108L150 152Z" fill="#4a3f31"/><text class="et" x="75" y="282" text-anchor="middle">lo Stato</text></g><g transform="translate(300 0)"><path d="M26 196L65 168L104 196Z" fill="#201a14"/><rect x="36" y="196" width="58" height="54" fill="#ece0c3" stroke="#4a3f31" stroke-width="2"/><path d="M18 250V170M112 250V170" stroke="#c8402a" stroke-width="8" stroke-linecap="round"/><path d="M12 188H118" stroke="#c8402a" stroke-width="6"/><path d="M2 166Q65 152 128 166" fill="none" stroke="#9c2e1d" stroke-width="9" stroke-linecap="round"/><text class="et" x="65" y="282" text-anchor="middle">il santuario</text></g><g class="parte" data-k="0"><path d="M174 200C214 232 272 232 316 200" fill="none" stroke="#bb9138" stroke-width="5" stroke-linecap="round"/><g transform="translate(245 224)"><g class="mv"><circle r="8" fill="#bb9138" stroke="#7d5c1a" stroke-width="2"/></g></g><text class="et b" x="245" y="270" text-anchor="middle">1868</text></g><g class="parte" data-k="1"><g transform="translate(365 60)"><g class="mv"><rect x="-17" y="-22" width="34" height="44" rx="2" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><path d="M-10 -12H10M-10 -4H10M-10 4H4" stroke="#4a3f31" stroke-opacity=".55" stroke-width="2"/><circle cx="8" cy="13" r="5.5" fill="#c8402a"/></g></g><text class="et b" x="365" y="110" text-anchor="middle">1871</text><path d="M365 118V146" stroke="#4a3f31" stroke-opacity=".5" stroke-dasharray="2 5"/></g><g class="parte" data-k="2"><g transform="translate(245 128)"><g class="mv"><rect x="-17" y="-22" width="34" height="44" rx="2" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><path d="M-10 -12H10M-10 -4H10M-10 4H4" stroke="#4a3f31" stroke-opacity=".55" stroke-width="2"/></g></g><text class="et b" x="245" y="94" text-anchor="middle">1882</text></g><g class="parte" data-k="3"><g transform="translate(99 42)"><g class="mv"><rect x="-17" y="-22" width="34" height="44" rx="2" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><path d="M-10 -12H10M-10 -4H10M-10 4H4" stroke="#4a3f31" stroke-opacity=".55" stroke-width="2"/><circle cx="8" cy="13" r="5.5" fill="#c8402a"/></g></g><text class="et b" x="99" y="92" text-anchor="middle">11 feb. 1889</text></g></svg></div>
+      <div class="st-soglia" aria-hidden="true"><b>1945</b><span>la soglia</span></div>
+      <div class="st-lato"><h3>dal 1945<b>Il santuario fuori dallo Stato</b></h3><svg class="ig-svg st-svg" viewBox="0 0 460 296" role="img" aria-labelledby="stb-t stb-d"><title id="stb-t">Dal 1945: il santuario fuori dallo Stato</title><desc id="stb-d">Disegno fatto con codice, non rappresenta edifici reali. La corda fra il palazzo e il santuario è sciolta e una linea tratteggiata li separa. Sopra, un documento con la data 1° gennaio 1946 e un cerchio di piccoli torii con la data 3 febbraio 1946.</desc><path d="M10 250H450" stroke="#201a14" stroke-opacity=".25" stroke-width="2"/><g transform="translate(24 0)" opacity="1"><path d="M0 250h150v-10H0z" fill="#4a3f31"/><rect x="8" y="152" width="134" height="88" fill="#ece0c3" stroke="#4a3f31" stroke-width="2"/><rect x="20" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="45" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="70" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="95" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><rect x="120" y="158" width="10" height="82" fill="#fff8ea" stroke="#4a3f31" stroke-width="1.5"/><path d="M0 152L75 108L150 152Z" fill="#4a3f31"/><text class="et" x="75" y="282" text-anchor="middle">lo Stato</text></g><g transform="translate(300 0)"><path d="M26 196L65 168L104 196Z" fill="#201a14"/><rect x="36" y="196" width="58" height="54" fill="#ece0c3" stroke="#4a3f31" stroke-width="2"/><path d="M18 250V170M112 250V170" stroke="#c8402a" stroke-width="8" stroke-linecap="round"/><path d="M12 188H118" stroke="#c8402a" stroke-width="6"/><path d="M2 166Q65 152 128 166" fill="none" stroke="#9c2e1d" stroke-width="9" stroke-linecap="round"/><text class="et" x="65" y="282" text-anchor="middle">il santuario</text></g><g class="parte" data-k="4"><g class="capo sx"><path d="M174 200Q192 206 190 238" fill="none" stroke="#bb9138" stroke-width="5" stroke-linecap="round"/></g><g class="capo dx"><path d="M316 200Q298 206 300 238" fill="none" stroke="#bb9138" stroke-width="5" stroke-linecap="round"/></g><text class="et b" x="245" y="228" text-anchor="middle">15 dic.</text><text class="et b" x="245" y="248" text-anchor="middle">1945</text></g><g class="parte" data-k="5"><g transform="translate(99 42)"><g class="mv"><rect x="-17" y="-22" width="34" height="44" rx="2" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><path d="M-10 -12H10M-10 -4H10M-10 4H4" stroke="#4a3f31" stroke-opacity=".55" stroke-width="2"/><circle cx="8" cy="13" r="5.5" fill="#c8402a"/></g></g><text class="et b" x="99" y="92" text-anchor="middle">1° gen. 1946</text></g><g class="parte" data-k="6"><g transform="translate(365 52)"><g class="mv"><circle r="24" fill="none" stroke="#bb9138" stroke-width="2" stroke-dasharray="3 5"/></g></g><g transform="translate(365 28)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(386 40)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(386 64)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(365 76)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(344 64)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(344 40)"><path d="M-5 6V-4M5 6V-4M-8 -5Q0 -8 8 -5" fill="none" stroke="#c8402a" stroke-width="2.4" stroke-linecap="round"/></g><text class="et b" x="365" y="114" text-anchor="middle">3 feb. 1946</text></g><g class="parte" data-k="7"><path class="sep" d="M245 34V196" stroke="#201a14" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/><text class="et b" x="245" y="22" text-anchor="middle">3 mag. 1947</text></g></svg></div>
+    </div>
+    <div class="ig-bar"><button type="button" class="ig-play" hidden>▶ Percorri le otto date</button><small>Una data ogni tre secondi; si ferma al primo tocco.</small></div>
+  </div>
+  <div class="ig-chips" role="group" aria-label="Le otto date"></div>
+  <ol class="ig-voci">
+    <li data-chip="1868"><h3><span class="num">01</span> 1868 · Shinbutsu bunri</h3><p><span class="tipo t-storia">fonte storica</span> La separazione forzata fra Shinto e buddhismo. Nasce lo <b>Shinto di Stato</b>.</p></li>
+    <li data-chip="1871"><h3><span class="num">02</span> 1871 · I santuari diventano enti di Stato</h3><p><span class="tipo t-storia">fonte storica</span> Un decreto classifica tutti i santuari in una gerarchia ufficiale, dai jingū imperiali ai piccoli santuari di villaggio, e ne fa istituzioni pubbliche. I sacerdoti diventano funzionari nominati dal governo e la carica smette di essere ereditaria.</p></li>
+    <li data-chip="1882"><h3><span class="num">03</span> 24 gennaio 1882 · «Non religione»</h3><p><span class="tipo t-storia">fonte storica</span> Con una circolare del Ministero dell'Interno lo Stato sostiene che il culto dei santuari non è una religione.</p><p><span class="tipo t-acc">interpretazione accademica</span> Secondo molti storici era un espediente: così si poteva chiedere a tutti di partecipare ai riti, per esempio nelle scuole, senza violare la libertà di culto.</p></li>
+    <li data-chip="1889"><h3><span class="num">04</span> 11 febbraio 1889 · La Costituzione Meiji</h3><p><span class="tipo t-storia">fonte storica</span> L'articolo 28 garantisce la libertà religiosa, ma solo entro i limiti dell'ordine pubblico e dei doveri verso lo Stato. L'imperatore vi è definito sacro e inviolabile.</p></li>
+    <li data-chip="15 dic. 1945"><h3><span class="num">05</span> 15 dicembre 1945 · La Direttiva Shinto</h3><p><span class="tipo t-storia">fonte storica</span> L'occupazione alleata abolisce il sostegno statale allo Shinto e ogni sua imposizione nell'istruzione pubblica. Fine dello Shinto di Stato.</p></li>
+    <li data-chip="1° gen. 1946"><h3><span class="num">06</span> 1° gennaio 1946 · Il rescritto</h3><p><span class="tipo t-storia">fonte storica</span> In un rescritto, l'imperatore dichiara falsa l'idea della propria natura divina.</p></li>
+    <li data-chip="3 feb. 1946"><h3><span class="num">07</span> 3 febbraio 1946 · Nasce la Jinja Honchō</h3><p><span class="tipo t-storia">fonte storica</span> Quasi tutti i santuari si riuniscono in un'associazione privata per sopravvivere senza fondi pubblici.</p></li>
+    <li data-chip="3 mag. 1947"><h3><span class="num">08</span> 3 maggio 1947 · La Costituzione del Giappone</h3><p><span class="tipo t-storia">fonte storica</span> La Costituzione del 1947 sancisce la separazione fra Stato e religione.</p></li>
+  </ol>
+  <div class="st-numero"><b><small>circa</small> 79.000</b><p>santuari affiliati alla Jinja Honchō, l'associazione privata nata il 3 febbraio 1946. Il dato è del 1992.</p></div>
+  <p class="ig-fonte">Fonte: cronologia e «Tre snodi» di questa pagina; per il rescritto del 1° gennaio 1946, National Diet Library, <a href="https://ndl.go.jp/constitution/e/shiryo/03/056shoshi.html" rel="noopener">«Birth of the Constitution of Japan», documento 3-1</a>; per la Jinja Honchō, Kokugakuin University, Encyclopedia of Shinto. Disegno fatto con codice: gli edifici sono simboli, non luoghi reali.</p>
+</div></section>
+
+<section class="ig-sez"><div class="ig" id="ig-ise" aria-labelledby="ise">
+  <div class="ig-head">
+    <span class="eyebrow">Infografica · Shikinen sengū</span>
+    <h2 id="ise">Ise, <em>vent'anni alla volta</em></h2>
+    <p>A Ise il santuario non si restaura: si rifà da capo sul lotto accanto, e il Kami trasloca. L'ultimo rifacimento, il 62º, è del 2013.</p>
+  </div>
+  <figure class="ig-palco is-fig">
+    <div class="ig-lato" style="gap:0;align-items:center;">
+      <svg class="ig-svg is-svg" viewBox="0 0 460 300" role="img" aria-labelledby="is-t is-d"><title id="is-t">Due lotti affiancati visti dall'alto</title><desc id="is-d">Disegno fatto con codice, schematico: non riproduce la pianta reale di Ise. Due recinti uguali uno accanto all'altro. In quello di destra c'è l'edificio nuovo; in quello di sinistra resta il contorno tratteggiato del vecchio. Una fila di torce va dal primo al secondo.</desc><defs><radialGradient id="isGlow"><stop offset="0" stop-color="#ffd98c" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient></defs><rect x="26" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="40" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="99" cy="118" r="1.4"/><circle cx="158" cy="205" r="1.4"/><circle cx="62" cy="98" r="1.4"/><circle cx="170" cy="76" r="1.4"/><circle cx="176" cy="109" r="1.4"/><circle cx="157" cy="128" r="1.4"/><circle cx="152" cy="117" r="1.4"/><circle cx="55" cy="122" r="1.4"/><circle cx="84" cy="99" r="1.4"/><circle cx="103" cy="189" r="1.4"/><circle cx="147" cy="159" r="1.4"/><circle cx="110" cy="73" r="1.4"/><circle cx="55" cy="141" r="1.4"/><circle cx="187" cy="203" r="1.4"/><circle cx="79" cy="196" r="1.4"/><circle cx="59" cy="67" r="1.4"/><circle cx="166" cy="209" r="1.4"/><circle cx="128" cy="147" r="1.4"/><circle cx="156" cy="176" r="1.4"/><circle cx="99" cy="80" r="1.4"/><circle cx="112" cy="116" r="1.4"/><circle cx="146" cy="175" r="1.4"/><circle cx="180" cy="105" r="1.4"/><circle cx="63" cy="91" r="1.4"/><circle cx="67" cy="98" r="1.4"/><circle cx="187" cy="206" r="1.4"/><circle cx="59" cy="78" r="1.4"/><circle cx="152" cy="121" r="1.4"/><circle cx="142" cy="89" r="1.4"/><circle cx="187" cy="149" r="1.4"/><circle cx="74" cy="170" r="1.4"/><circle cx="59" cy="173" r="1.4"/><circle cx="165" cy="214" r="1.4"/><circle cx="67" cy="76" r="1.4"/><circle cx="138" cy="90" r="1.4"/><circle cx="109" cy="86" r="1.4"/><circle cx="82" cy="136" r="1.4"/><circle cx="137" cy="177" r="1.4"/><circle cx="136" cy="199" r="1.4"/><circle cx="168" cy="165" r="1.4"/><circle cx="56" cy="77" r="1.4"/><circle cx="86" cy="211" r="1.4"/><circle cx="50" cy="199" r="1.4"/><circle cx="76" cy="187" r="1.4"/><circle cx="56" cy="214" r="1.4"/><circle cx="94" cy="74" r="1.4"/></g><rect x="106" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><rect x="246" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="260" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="283" cy="198" r="1.4"/><circle cx="367" cy="157" r="1.4"/><circle cx="284" cy="178" r="1.4"/><circle cx="313" cy="213" r="1.4"/><circle cx="313" cy="151" r="1.4"/><circle cx="411" cy="90" r="1.4"/><circle cx="356" cy="121" r="1.4"/><circle cx="397" cy="138" r="1.4"/><circle cx="382" cy="101" r="1.4"/><circle cx="291" cy="77" r="1.4"/><circle cx="275" cy="80" r="1.4"/><circle cx="321" cy="91" r="1.4"/><circle cx="282" cy="178" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="397" cy="186" r="1.4"/><circle cx="381" cy="69" r="1.4"/><circle cx="394" cy="201" r="1.4"/><circle cx="301" cy="105" r="1.4"/><circle cx="299" cy="103" r="1.4"/><circle cx="361" cy="120" r="1.4"/><circle cx="276" cy="105" r="1.4"/><circle cx="375" cy="75" r="1.4"/><circle cx="286" cy="178" r="1.4"/><circle cx="319" cy="187" r="1.4"/><circle cx="405" cy="177" r="1.4"/><circle cx="405" cy="185" r="1.4"/><circle cx="289" cy="184" r="1.4"/><circle cx="360" cy="173" r="1.4"/><circle cx="366" cy="198" r="1.4"/><circle cx="281" cy="88" r="1.4"/><circle cx="318" cy="138" r="1.4"/><circle cx="359" cy="120" r="1.4"/><circle cx="336" cy="109" r="1.4"/><circle cx="282" cy="158" r="1.4"/><circle cx="362" cy="96" r="1.4"/><circle cx="352" cy="125" r="1.4"/><circle cx="341" cy="97" r="1.4"/><circle cx="384" cy="206" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="322" cy="167" r="1.4"/><circle cx="396" cy="176" r="1.4"/><circle cx="290" cy="81" r="1.4"/><circle cx="366" cy="165" r="1.4"/><circle cx="341" cy="78" r="1.4"/><circle cx="361" cy="164" r="1.4"/><circle cx="315" cy="90" r="1.4"/></g><rect x="326" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><g class="is-vecchio"><rect x="88" y="90" width="64" height="100" fill="none" stroke="#4a3f31" stroke-width="2" stroke-dasharray="6 6"/><path d="M120 90V190" stroke="#4a3f31" stroke-opacity=".5" stroke-dasharray="3 6"/></g><g class="is-nuovo"><rect x="308" y="90" width="64" height="100" fill="#4a3f31" stroke="#201a14" stroke-width="2"/><path d="M340 90V190" stroke="#d9bd7e" stroke-width="4"/><rect x="326" y="102" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="117" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="132" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="147" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="162" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="177" width="28" height="5" rx="2" fill="#d9bd7e"/><path d="M328 78L344 96M352 78L336 96" stroke="#201a14" stroke-width="3" stroke-linecap="round"/><path d="M328 202L344 184M352 202L336 184" stroke="#201a14" stroke-width="3" stroke-linecap="round"/></g><path d="M120 244C120 300 340 300 340 244" fill="none" stroke="#201a14" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 7"/><g class="is-torce"><g transform="translate(129 262)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(154 276)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(190 283)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(230 286)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(270 283)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(306 276)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(331 262)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g></g><text class="et" x="120" y="30" text-anchor="middle">il vecchio</text><text class="et b" x="340" y="30" text-anchor="middle">il nuovo</text></svg>
+      <div class="is-linea">
+        <span class="lt-et">Dal 690 al 2013, in scala</span>
+        <div class="is-date" style="height:24px"><span class="c" style="left:63.0%"><b>1462–1585</b> · interruzione</span></div>
+        <div class="is-banda" role="img" aria-label="Linea del tempo dal 690 al 2013: rifacimenti ogni vent'anni dal 690 al 1462, nessun rifacimento del santuario interno tra il 1462 e il 1585, di nuovo rifacimenti dal 1585 al 2013."><i style="flex:58.35 0 0"></i><i class="vuoto" style="flex:9.30 0 0"></i><i style="flex:32.35 0 0"></i></div>
+        <div class="is-date"><span><b>690</b><br>primo rifacimento</span><span class="d"><b>2013</b><br>62º rifacimento</span></div>
+        <p>Le tacche sono indicative: non corrispondono alle date dei singoli rifacimenti. Il 690 e le date dell'interruzione valgono per il Naikū, il santuario interno.</p>
+      </div>
+    </div>
+    <figcaption>Ise Jingū: ricostruito dal 690, ogni vent'anni, con una lunga interruzione per le guerre tra il 1462 e il 1585.</figcaption>
+    <div class="ig-bar"><button type="button" class="ig-play" hidden>↻ Rifai</button><small>Il nuovo edificio sorge accanto al vecchio; di notte, alla luce delle torce, la divinità viene trasferita.</small></div>
+  </figure>
+  <ol class="ig-voci">
+    <li><h3><span class="num">01</span> Il ciclo</h3><p><span class="tipo t-storia">fonte storica</span> Inizia la ricostruzione ciclica del santuario: dal 690, ogni vent&#x27;anni, con una lunga interruzione per le guerre tra il 1462 e il 1585.</p></li>
+    <li><h3><span class="num">02</span> Il trasferimento notturno</h3><p><span class="tipo t-storia">fonte storica</span> Il santuario viene ricostruito accanto al precedente e la divinità trasferita di notte, alla luce delle torce. 62º rifacimento nel 2013.</p></li>
+    <li><h3><span class="num">03</span> Il cantiere come scuola</h3><p><span class="tipo t-storia">fonte storica</span> Servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.</p><p><span class="tipo t-red">lettura della redazione</span> La continuità non sta nella materia ma nel gesto di rifarla.</p></li>
+  </ol>
+  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9063" rel="noopener">voce sullo Shikinen sengū</a> (690, ciclo, interruzione 1462–1585); Ministero giapponese del Territorio, <a href="https://www.mlit.go.jp/tagengo-db/en/H30-00745.html" rel="noopener">«Ise Jingu»</a> (62º rifacimento nel 2013); cronologia di questa pagina. Disegno fatto con codice, schematico.</p>
+</div></section>
 
 <section class="wrap">
   <div class="sec-head">
     <span class="eyebrow">Approfondimento</span>
-    <h2>Tre snodi da capire bene</h2>
+    <h2 id="snodi">Tre snodi da capire bene</h2>
   </div>
-  <div class="grid-2" style="align-items:start;">
-    <div>
-      <figure class="figure reveal">
-  <div class="ph" data-wiki="Ise jingū" data-lang="it" data-fallback="伊"></div>
-  <figcaption>Ise Jingū: ricostruito identico ogni vent'anni dal 690</figcaption>
-</figure>
-    </div>
+  <div class="snodi">
     <div>
       <details class="acc" open>
         <summary>Shinbutsu-shūgō: milletrecento anni di fusione</summary>
@@ -1066,7 +1531,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <summary>Lo Shinto di Stato e la sua fine</summary>
         <div class="acc-body">
           <p>Dal 1882, con una circolare del Ministero dell'Interno del 24 gennaio, e fino al 1945 il governo classifica il culto dei santuari come <b>non religione</b>: un dovere civico, non una fede. Secondo molti storici era un espediente: così si poteva chiedere a tutti di partecipare ai riti, per esempio nelle scuole, senza violare la libertà di culto.</p>
-          <p>La Direttiva Shinto del dicembre 1945 smantella il sistema. Il 1° gennaio 1946 l'imperatore dichiara pubblicamente di non essere una divinità. Da allora i santuari sono enti privati, e la partecipazione è tornata volontaria.</p>
+          <p>La Direttiva Shinto del dicembre 1945 smantella il sistema. Il 1° gennaio 1946 in un rescritto, l'imperatore dichiara falsa l'idea della propria natura divina. Da allora i santuari sono enti privati, e la partecipazione è tornata volontaria.</p>
         </div>
       </details>
     </div>
@@ -1076,7 +1541,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <section class="dark">
   <div class="dark-inner" style="text-align:center;">
     <span class="eyebrow">Video</span>
-    <h2>Guardare la storia</h2>
+    <h2 id="video">Guardare la storia</h2>
     <p style="max-width:520px;margin-left:auto;margin-right:auto;">Tre introduzioni video per inquadrare quanto letto finora.</p>
     <div class="vid-grid" style="margin-top:38px;text-align:left;">
 <div class="vid reveal">
@@ -1156,6 +1621,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </footer>
 <button class="torna-su" id="torna-su" type="button" aria-label="Torna in alto">↑</button>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script>
 /* ---------- Progress rail ---------- */
 (function(){
@@ -1170,14 +1636,21 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 })();
 
 /* ---------- Reveal on scroll ---------- */
+/* Tutto è visibile in partenza, anche senza JS. Solo ciò che entra dopo, scorrendo, riceve un ingresso animato;
+   a fine corsa gli stili lasciati da GSAP si tolgono. Con "meno movimento" non si anima nulla. */
 function observeReveal(sel){
-  var els=document.querySelectorAll(sel||'.card, .tl-item, .reveal');
-  if(!('IntersectionObserver' in window)){
-    els.forEach(function(e){e.classList.add('in');}); return;
-  }
+  var els=document.querySelectorAll(sel||'.card, .reveal');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var primo=true;
   var io=new IntersectionObserver(function(en){
-    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.12});
+    en.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if(primo || !window.gsap) return;
+      gsap.from(e.target,{opacity:0,y:16,duration:.7,ease:'power2.out',clearProps:'opacity,transform'});
+    });
+    primo=false;
+  },{threshold:.05});
   els.forEach(function(e){io.observe(e);});
 }
 observeReveal();
@@ -1266,7 +1739,10 @@ hydrateVideos();
 
     /* l'era corrente e' l'ultimo separatore superato */
     var att = null;
-    sep.forEach(function(s){ if(s.getBoundingClientRect().top < meta) att = s; });
+    var visibili = sep.filter(function(s){ return s.offsetParent !== null; });
+    visibili.forEach(function(s){ if(s.getBoundingClientRect().top < meta) att = s; });
+    /* tornando in cima, prima del primo separatore, vale la prima era visibile */
+    if(!att) att = visibili[0] || null;
     if(att && nomeEra){
       var h3 = att.querySelector('h3'), ar = att.querySelector('.tl-era-arco');
       if(nomeEra.textContent !== h3.textContent){
@@ -1295,7 +1771,7 @@ hydrateVideos();
 
   /* i filmati partono solo quando si vedono e si fermano appena escono:
      cosi' non si scarica nulla finche' non serve */
-  var film = [].slice.call(tl.querySelectorAll('.tl-video'));
+  var film = [].slice.call(document.querySelectorAll('.tl-video'));
   if(film.length && !MENO && 'IntersectionObserver' in window){
     var prova = document.createElement('video');
     var vp9 = prova.canPlayType && /probably|maybe/.test(prova.canPlayType('video/webm; codecs="vp9"'));
@@ -1315,40 +1791,307 @@ hydrateVideos();
   }
 })();
 
-/* ---------- Filtri timeline ---------- */
+/* ---------- Rotolo del tempo, filtri e ricerca ----------
+   Senza JS: rotolo scorrevole ed elenco completo delle 32 tappe.
+   Con "meno movimento": nessuna animazione, nessun giro, salti immediati; selezione, filtri e ricerca funzionano lo stesso. */
 (function(){
-  var q=document.getElementById('q'), tl=document.getElementById('tl');
-  if(!tl) return;
-  var items=[].slice.call(tl.querySelectorAll('.tl-item'));
-  var count=document.getElementById('count'), empty=document.getElementById('empty');
-  var era='all';
-  function apply(){
-    var term=(q.value||'').toLowerCase().trim(), n=0;
-    items.forEach(function(c){
-      var okE = era==='all' || c.getAttribute('data-era')===era;
-      var okQ = !term || c.getAttribute('data-search').indexOf(term)>-1;
-      var show=okE&&okQ; c.style.display=show?'':'none';
-      if(show){ n++; c.classList.add('in'); }
-    });
-    /* un separatore d'era senza tappe visibili non ha senso */
-    tl.querySelectorAll('.tl-era-sep').forEach(function(s){
-      var vis = era==='all' || s.getAttribute('data-era')===era;
-      s.style.display = (vis && !term) ? '' : 'none';
-    });
-    tl.querySelectorAll('.tl-film').forEach(function(f){
-      f.style.display = (era==='all' && !term) ? '' : 'none';
-    });
-    count.textContent = n + (n===1?' tappa':' tappe');
-    empty.hidden = n>0;
-  }
-  q.addEventListener('input',apply);
-  document.getElementById('filters').addEventListener('click',function(e){
-    var b=e.target.closest('.fbtn'); if(!b) return;
-    document.querySelectorAll('#filters .fbtn').forEach(function(x){x.classList.remove('on');});
-    b.classList.add('on'); era=b.getAttribute('data-era'); apply();
+  var ig=document.getElementById('timeline'), tl=document.getElementById('tl'); if(!ig||!tl||!ig.querySelector('.lt-svg')) return;
+  var MENO=matchMedia('(prefers-reduced-motion: reduce)').matches, W=3780, COL=["#5c6e4a", "#bb9138", "#c8402a", "#9c2e1d", "#201a14"];
+  function anim(){ return !!window.gsap && !MENO; }
+  function arr(r,q){ return [].slice.call(r.querySelectorAll(q)); }
+  var sc=ig.querySelector('.lt-scorri'), svg=ig.querySelector('.lt-svg'), cornice=ig.querySelector('.lt-cornice'),
+      voci=arr(tl,'.tl-item'), hs=arr(svg,'.hs'), fb=arr(ig,'#filters .fbtn'), q=document.getElementById('q'),
+      count=document.getElementById('count'), empty=document.getElementById('empty'), sepEra=arr(tl,'.tl-era-sep'),
+      mini=ig.querySelector('.lt-mini'), punti=arr(mini,'b'), fin=ig.querySelector('.lt-finestra'), bt=ig.querySelector('.ig-play'),
+      pulse=svg.querySelector('.lt-pulse'), fissa=ig.querySelector('.lt-era-fissa'), teste=arr(svg,'.lt-era'),
+      cur=0, giro=null, passoGiro=0, era='all', ok=voci.map(function(){ return true; }), manuale=false,
+      SH=hs.filter(function(h){ return h.classList.contains('s'); }).map(function(h){ return +h.getAttribute('data-i'); });
+
+  /* navigazione sotto la scheda */
+  var nav=document.createElement('div'), conta=document.createElement('span'); nav.className='ig-nav';
+  [['← Precedente',-1],['Successiva →',1]].forEach(function(d,k){
+    var b=document.createElement('button'); b.type='button'; b.textContent=d[0];
+    b.addEventListener('click',function(){ utente(vicina(cur,d[1],true)); });
+    nav.appendChild(b); if(!k) nav.appendChild(conta);
   });
-  apply();
+  var tutte=document.createElement('button'); tutte.type='button'; tutte.className='lt-tutte'; tutte.setAttribute('aria-pressed','false'); tutte.textContent='Elenco completo (32)';
+  tutte.addEventListener('click',function(){ manuale=!manuale; modo(); if(!manuale) ig.querySelector('.ig-palco').scrollIntoView({block:'nearest'}); });
+  nav.appendChild(tutte);
+  ig.classList.add('js'); tl.parentNode.insertBefore(nav,tl.nextSibling);
+  function modo(){
+    var on=manuale || !!(q.value||'').trim();
+    ig.classList.toggle('tutte',on); tutte.setAttribute('aria-pressed',manuale?'true':'false');
+    tutte.textContent=manuale?'Una tappa alla volta':'Elenco completo (32)';
+    window.dispatchEvent(new Event('scroll'));
+  }
+  /* la tappa valida più vicina in una direzione (rispetta filtro e ricerca) */
+  function vicina(i,d,giroTondo){
+    var n=voci.length, k=i;
+    for(var s=0;s<n;s++){ k+=d; if(k<0||k>=n){ if(!giroTondo) return i; k=(k+n)%n; } if(ok[k]) return k; }
+    return i;
+  }
+  function vai(left,dolce){
+    left=Math.max(0,Math.min(sc.scrollWidth-sc.clientWidth,left));
+    if(dolce && anim()) gsap.to(sc,{scrollLeft:left,duration:.75,ease:'power2.inOut',overwrite:'auto'}); else sc.scrollLeft=left;
+  }
+  function centra(i,dolce){
+    var x=+hs[i].getAttribute('data-x'), rel=x-sc.scrollLeft, w=sc.clientWidth;
+    if(rel<w*.16 || rel>w*.84) vai(x-w/2,dolce);
+  }
+  function scegli(i,u){
+    cur=i;
+    voci.forEach(function(l,k){ l.classList.toggle('on',k===i); });
+    hs.forEach(function(h,k){ h.classList.toggle('sel',k===i); h.setAttribute('tabindex',k===i?'0':'-1'); h.setAttribute('aria-pressed',k===i?'true':'false'); });
+    punti.forEach(function(p,k){ p.classList.toggle('sel',k===i); });
+    conta.textContent=(i+1)+' / '+voci.length;
+    if(!u) return;
+    svg.classList.add('scelto'); centra(i,true);
+    if(ig.classList.contains('tutte')){ if(u===1) voci[i].scrollIntoView({block:'center',behavior:MENO?'auto':'smooth'}); }
+    else tl.setAttribute('aria-live','polite');
+    if(anim()){
+      if(!ig.classList.contains('tutte')) gsap.fromTo(voci[i],{opacity:0,y:8},{opacity:1,y:0,duration:.32,ease:'power2.out',clearProps:'opacity,transform'});
+      pulse.setAttribute('cx',hs[i].getAttribute('data-x'));
+      gsap.fromTo(pulse,{attr:{r:14},opacity:.8},{attr:{r:34},opacity:0,duration:.7,ease:'power2.out'});
+    }
+  }
+  function fermaGiro(){ if(giro){ giro.kill(); giro=null; if(bt) bt.textContent=passoGiro<SH.length?'▶ Riprendi il giro':'↻ Rivedi il giro'; } }
+  function utente(i){ fermaGiro(); scegli(i,1); }
+
+  /* filtri per era e ricerca: agiscono sull'elenco e sui nodi del rotolo */
+  function apply(salta){
+    var term=(q.value||'').toLowerCase().trim(), n=0;
+    voci.forEach(function(c,k){
+      var show=(era==='all' || c.getAttribute('data-era')===era) && (!term || c.getAttribute('data-search').indexOf(term)>-1);
+      ok[k]=show; c.style.display=show?'':'none'; if(show) n++;
+      hs[k].classList.toggle('fuori',!show); punti[k].classList.toggle('fuori',!show);
+    });
+    sepEra.forEach(function(s){ s.style.display=((era==='all' || s.getAttribute('data-era')===era) && !term)?'':'none'; });
+    count.textContent = n===voci.length ? '32 tappe: 15 dello Shinto, 17 di contesto' : n + (n===1?' tappa':' tappe') + (term?' per «'+q.value.trim()+'»':'') + (era!=='all'?' · '+era:'');
+    empty.hidden = n>0;
+    modo();
+    if(n && !ok[cur]){ var p=ok.indexOf(true); scegli(p,0); if(salta) centra(p,true); }
+    nav.style.display=n?'':'none';
+  }
+  q.addEventListener('input',function(){ fermaGiro(); apply(true); });
+  function filtroEra(nome,muovi){
+    era=nome; fb.forEach(function(x){ var on=x.getAttribute('data-era')===nome; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); });
+    apply(false);
+    if(nome!=='all' && muovi){ var k=fb.map(function(x){ return x.getAttribute('data-era'); }).indexOf(nome)-1; vaiEra(k); }
+  }
+  function vaiEra(k){
+    fermaGiro(); var primo=hs.filter(function(h){ return h.getAttribute('data-e')===String(k) && ok[+h.getAttribute('data-i')]; })[0];
+    vai(+teste[k].getAttribute('data-x0')-4,true); if(primo){ scegli(+primo.getAttribute('data-i'),0); svg.classList.add('scelto'); }
+  }
+  document.getElementById('filters').addEventListener('click',function(e){ var b=e.target.closest('.fbtn'); if(b){ fermaGiro(); filtroEra(b.getAttribute('data-era'),true); } });
+  /* le lanterne dell'hero e ogni link #lt-eN portano all'era nel rotolo */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#lt-e"]'); if(!a) return;
+    e.preventDefault(); if(era!=='all' || q.value){ q.value=''; filtroEra('all',false); }
+    ig.querySelector('.ig-palco').scrollIntoView({block:'center',behavior:MENO?'auto':'smooth'}); vaiEra(+a.getAttribute('href').slice(5));
+  });
+
+  /* tocco e tastiera: un solo nodo alla volta è nell'ordine di tabulazione; frecce per spostarsi, Invio o Spazio per aprire */
+  var trascinato=false;
+  sc.removeAttribute('tabindex');
+  svg.addEventListener('click',function(e){ if(trascinato) return; var h=e.target.closest && e.target.closest('.hs'); if(h) utente(+h.getAttribute('data-i')); });
+  svg.addEventListener('keydown',function(e){
+    var h=e.target.closest && e.target.closest('.hs'); if(!h) return; var i=+h.getAttribute('data-i'), j=null;
+    if(e.key==='ArrowRight') j=vicina(i,1,false); else if(e.key==='ArrowLeft') j=vicina(i,-1,false);
+    else if(e.key==='Home') j=ok.indexOf(true); else if(e.key==='End') j=ok.lastIndexOf(true);
+    else if(e.key==='Enter' || e.key===' ') j=i;
+    if(j===null || j<0) return;
+    e.preventDefault(); utente(j); if(j!==i) hs[j].focus({preventScroll:true});
+  });
+  mini.addEventListener('click',function(e){ fermaGiro(); var r=mini.getBoundingClientRect(); vai((e.clientX-r.left)/r.width*W-sc.clientWidth/2,true); });
+  var px=null, sl=0;
+  sc.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'){ fermaGiro(); return; } px=e.clientX; sl=sc.scrollLeft; trascinato=false; });
+  addEventListener('pointermove',function(e){ if(px===null) return; var d=e.clientX-px; if(Math.abs(d)>5){ if(!trascinato){ trascinato=true; fermaGiro(); sc.classList.add('presa'); } sc.scrollLeft=sl-d; } });
+  addEventListener('pointerup',function(){ px=null; sc.classList.remove('presa'); setTimeout(function(){ trascinato=false; },0); });
+  sc.addEventListener('wheel',fermaGiro,{passive:true});
+
+  /* stato legato allo scorrimento: finestra della minimappa, era corrente, sfumature ai bordi */
+  var attesa=false;
+  function stato(){
+    attesa=false; var l=sc.scrollLeft, w=sc.clientWidth, c=l+w/2, e=0;
+    fin.style.left=(l/W*100)+'%'; fin.style.width=Math.min(100,w/W*100)+'%';
+    hs.forEach(function(h){ if(+h.getAttribute('data-x')<=c+40) e=+h.getAttribute('data-e'); });
+    var tx=arr(teste[e],'text'), x0=+teste[e].getAttribute('data-x0');
+    if(l>x0+12){
+      if(fissa.getAttribute('data-e')!==String(e)){
+        fissa.textContent=''; [['span','jp',tx[0]],['b','',tx[1]],['small','',tx[2]]].forEach(function(d){ var el=document.createElement(d[0]); if(d[1]) el.className=d[1]; el.textContent=d[2].textContent; fissa.appendChild(el); });
+        fissa.style.setProperty('--c',COL[e]); fissa.setAttribute('data-e',e);
+      }
+      fissa.hidden=false;
+    } else fissa.hidden=true;
+    teste.forEach(function(t,k){ t.classList.toggle('coperta',k===e && !fissa.hidden); });
+    cornice.classList.toggle('inizio',l<4); cornice.classList.toggle('fine',l>sc.scrollWidth-w-4);
+    if(l>30) cornice.classList.add('mosso');
+  }
+  sc.addEventListener('scroll',function(){ if(!attesa){ attesa=true; requestAnimationFrame(stato); } },{passive:true});
+  addEventListener('resize',stato);
+  scegli(0,0); apply(false); stato();
+  /* collegamento diretto a una tappa: storia.html#tappa-7 */
+  function daHash(){ var m=/^#tappa-(\d+)$/.exec(location.hash); if(m && voci[m[1]-1]){ scegli(m[1]-1,0); svg.classList.add('scelto'); centra(m[1]-1,false); } }
+  addEventListener('hashchange',daHash); daHash();
+
+  /* animazioni: solo quando GSAP è arrivato e se l'utente non ha chiesto meno movimento */
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!anim()) return;
+    function ingresso(){
+      var vis=hs.filter(function(h){ return +h.getAttribute('data-x')<sc.scrollLeft+sc.clientWidth+60; });
+      var nd=vis.map(function(h){ return h.querySelector('.nd'); }), tx=[]; vis.forEach(function(h){ tx=tx.concat(arr(h,'text, .tk')); });
+      var linee=arr(svg,'.lt-linee path');
+      gsap.timeline({onComplete:function(){ var tutti=nd.concat(tx,linee); gsap.set(tutti,{clearProps:'all'}); tutti.forEach(function(e){ e.removeAttribute('style'); e.removeAttribute('data-svg-origin'); }); nd.forEach(function(e){ e.removeAttribute('transform'); }); }})
+        .from(linee,{opacity:0,duration:.5,stagger:.08},0)
+        .from(nd,{scale:0,transformOrigin:'50% 50%',duration:.45,stagger:.07,ease:'back.out(2)'},.25)
+        .from(tx,{opacity:0,duration:.4,stagger:.025},.4);
+    }
+    /* giro: solo le tappe dello Shinto, una ogni 2,6 s. Parte solo a richiesta e si ferma al primo gesto */
+    function passo(){
+      if(passoGiro>=SH.length){ giro=null; bt.textContent='↻ Rivedi il giro'; return; }
+      scegli(SH[passoGiro++],2); giro=gsap.delayedCall(2.6,passo);
+    }
+    bt.hidden=false;
+    bt.addEventListener('click',function(){
+      if(giro){ fermaGiro(); return; }
+      if(era!=='all' || q.value){ q.value=''; filtroEra('all',false); }
+      if(passoGiro>=SH.length) passoGiro=0;
+      bt.textContent='❚❚ Pausa'; passo();
+    });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); ingresso(); } },{threshold:.35});
+      io.observe(sc);
+    }
+  });
 })();
+
+/* ---------- Hero, numeri chiave e infografiche ----------
+   Stato naturale = tutto visibile. Qui si aggiungono solo interazione e movimento; a fine corsa gli stili lasciati da GSAP si tolgono. */
+document.addEventListener('DOMContentLoaded',function(){
+  var MENO=matchMedia('(prefers-reduced-motion: reduce)').matches, anim=!!window.gsap && !MENO;
+  function arr(r,q){ return [].slice.call(r.querySelectorAll(q)); }
+  function pulisci(els){ if(window.gsap) gsap.set(els,{clearProps:'all'}); els.forEach(function(e){ e.removeAttribute('style'); e.removeAttribute('data-svg-origin'); if(e.classList.contains('mv')||e.classList.contains('capo')||e.classList.contains('carta')||e.classList.contains('perno')||e.classList.contains('is-nuovo')||e.classList.contains('luce')) e.removeAttribute('transform'); }); }
+  function inVista(el,fn,soglia){
+    if(!('IntersectionObserver' in window)){ fn(); return; }
+    var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); fn(); } },{threshold:soglia||.3}); io.observe(el);
+  }
+
+  /* hero: le lanterne si abbassano e si riaccendono una dopo l'altra dal basso; poi tre respiri di luce e tutto si ferma */
+  var hero=document.querySelector('.sh-svg');
+  if(hero && anim){
+    var luci=arr(hero,'.luce'), aloni=arr(hero,'.alone');
+    gsap.timeline({onComplete:function(){ pulisci(luci.concat(aloni)); }})
+      .to(luci,{opacity:.12,duration:.45,ease:'power1.in'})
+      .to(luci,{opacity:1,duration:.7,stagger:.5,ease:'power2.out'})
+      .to(aloni,{opacity:.3,duration:1.6,yoyo:true,repeat:5,ease:'sine.inOut',stagger:.2},'>-.2');
+  }
+
+  /* numeri chiave: contano fino al valore scritto nella pagina, poi torna il testo originale */
+  if(anim) arr(document,'.numeri b[data-n]').forEach(function(b){
+    var fine=+b.getAttribute('data-n'), nodo=b.lastChild, testo=nodo.nodeValue, coda=b.getAttribute('data-coda')||'', o={v:0};
+    inVista(b,function(){
+      gsap.to(o,{v:fine,duration:1.5,ease:'power2.out',onUpdate:function(){ nodo.nodeValue=(testo.charAt(0)===' '?' ':'')+Math.round(o.v).toLocaleString('it-IT')+coda; },onComplete:function(){ nodo.nodeValue=testo; }});
+    },.6);
+  });
+
+  /* componente comune: voci, chip, parti del disegno, punti numerati */
+  function IG(id,o){
+    var ig=document.getElementById(id); if(!ig) return null; o=o||{};
+    var voci=arr(ig,'.ig-voci > li'), parti=arr(ig,'.parte'), hs=arr(ig,'.hs2'), box=ig.querySelector('.ig-chips'), chips=[], cur=0, api={ig:ig,voci:voci};
+    voci.forEach(function(li,i){
+      var b=document.createElement('button'); b.type='button'; b.textContent=li.getAttribute('data-chip'); b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){ api.utente(i); }); box.appendChild(b); chips.push(b);
+      li.addEventListener('click',function(){ if(!ig.classList.contains('una') && cur!==i) api.utente(i); });
+    });
+    var nav=document.createElement('div'), conta=document.createElement('span'); nav.className='ig-nav';
+    [['← Precedente',-1],['Successiva →',1]].forEach(function(d,k){
+      var b=document.createElement('button'); b.type='button'; b.textContent=d[0];
+      b.addEventListener('click',function(){ api.utente((cur+d[1]+voci.length)%voci.length); }); nav.appendChild(b); if(!k) nav.appendChild(conta);
+    });
+    var lista=ig.querySelector('.ig-voci'); lista.parentNode.insertBefore(nav,lista.nextSibling);
+    ig.classList.add('js');
+    var mq=o.una==='stretto'?matchMedia('(max-width:900px)'):null;
+    function modo(){ var una=mq?mq.matches:!!o.una; ig.classList.toggle('una',una); nav.style.display=una?'':'none'; }
+    if(mq){ if(mq.addEventListener) mq.addEventListener('change',modo); else mq.addListener(modo); } modo();
+    api.scegli=function(i,u){
+      cur=i;
+      voci.forEach(function(l,k){ l.classList.toggle('on',k===i); });
+      chips.forEach(function(c,k){ c.setAttribute('aria-pressed',k===i?'true':'false'); });
+      parti.forEach(function(p){ p.classList.toggle('on',(' '+p.getAttribute('data-k')+' ').indexOf(' '+i+' ')>-1); });
+      hs.forEach(function(h){ var on=+h.getAttribute('data-i')===i; h.classList.toggle('on',on); h.setAttribute('aria-pressed',on?'true':'false'); });
+      conta.textContent=(i+1)+' / '+voci.length;
+      if(!u) return;
+      ig.classList.add('scelto'); lista.setAttribute('aria-live','polite');
+      if(chips[i].scrollIntoView && box.scrollWidth>box.clientWidth) box.scrollLeft=chips[i].offsetLeft-box.offsetLeft-20;
+      if(anim && ig.classList.contains('una')) gsap.fromTo(voci[i],{opacity:0,y:8},{opacity:1,y:0,duration:.32,ease:'power2.out',clearProps:'opacity,transform'});
+      if(o.suScelta) o.suScelta(i);
+    };
+    api.utente=function(i){ if(api.ferma) api.ferma(); api.scegli(i,1); };
+    hs.forEach(function(h){
+      h.addEventListener('click',function(){ api.utente(+h.getAttribute('data-i')); });
+      h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); api.utente(+h.getAttribute('data-i')); } });
+    });
+    api.scegli(0,0);
+    return api;
+  }
+  function scatto(els){ if(!anim||!els.length) return; gsap.fromTo(els,{scale:.6,transformOrigin:'50% 50%'},{scale:1,duration:.55,ease:'back.out(3)',onComplete:function(){ pulisci(els); }}); }
+
+  /* 2 · due libri */
+  var libri=IG('ig-libri',{una:'stretto',suScelta:function(i){
+    if(i===2 && anim){ var alt=arr(libri.ig,'.alt'); gsap.fromTo(alt,{opacity:0},{opacity:1,duration:.5,stagger:.3,onComplete:function(){ pulisci(alt); }}); }
+    if(i===0 && anim){ var v=arr(libri.ig,'.vol > g'); gsap.fromTo(v,{opacity:0},{opacity:1,duration:.25,stagger:.035,onComplete:function(){ pulisci(v); }}); }
+  }});
+  if(libri && anim) inVista(libri.ig.querySelector('.lb-coppia'),function(){
+    var carte=arr(libri.ig,'.carta'), sx=arr(libri.ig,'.perno.sx'), dx=arr(libri.ig,'.perno.dx'), dentro=arr(libri.ig,'.dentro > g');
+    gsap.timeline({onComplete:function(){ pulisci(carte.concat(sx,dx,dentro)); }})
+      .from(carte,{scaleX:.04,svgOrigin:'230 190',duration:1.1,ease:'power2.inOut'},0)
+      .from(sx,{x:190,duration:1.1,ease:'power2.inOut'},0).from(dx,{x:-190,duration:1.1,ease:'power2.inOut'},0)
+      .from(dentro,{opacity:0,duration:.45,stagger:.07},.75);
+  },.35);
+
+  /* 3 · due fiumi: l'acqua scorre finché l'infografica è in vista; il pulsante la ferma */
+  var fiumi=IG('ig-fiumi',{una:'stretto'});
+  if(fiumi && anim){
+    var flusso=arr(fiumi.ig,'.fm-flusso path'), btF=fiumi.ig.querySelector('.ig-play'), corre=null, fermoUtente=false, vistaF=false;
+    function acqua(){ var va=vistaF && !fermoUtente; if(va && !corre) corre=gsap.to(flusso,{strokeDashoffset:-26,duration:1.3,ease:'none',repeat:-1}); else if(corre) corre.paused(!va); btF.textContent=fermoUtente?'▶ Fai scorrere l\'acqua':'❚❚ Pausa'; }
+    btF.hidden=false; btF.addEventListener('click',function(){ fermoUtente=!fermoUtente; acqua(); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ vistaF=en[0].isIntersecting; acqua(); },{threshold:.15}).observe(fiumi.ig.querySelector('.fm-svg'));
+    inVista(fiumi.ig.querySelector('.fm-svg'),function(){
+      var a=arr(fiumi.ig,'.fm-acqua path'), p=arr(fiumi.ig,'.hs2');
+      gsap.timeline({onComplete:function(){ pulisci(a.concat(p)); }}).from(a,{opacity:0,duration:.5,stagger:.16},0).from(p,{opacity:0,duration:.35,stagger:.14},.5);
+    },.25);
+  }
+
+  /* 4 · Stato e santuari: giro a richiesta con Pausa */
+  var stato=IG('ig-stato',{una:true,suScelta:function(i){
+    var p=arr(stato.ig,'.parte').filter(function(x){ return +x.getAttribute('data-k')===i; })[0]; if(!p||!anim) return;
+    scatto(arr(p,'.mv'));
+    if(i===4){ var capi=arr(p,'.capo'); gsap.fromTo(capi,{rotation:function(k){ return k?48:-48; },svgOrigin:function(k){ return k?'316 200':'174 200'; }},{rotation:0,duration:1.1,ease:'bounce.out',onComplete:function(){ pulisci(capi); }}); }
+    if(i===7){ var s=arr(p,'.sep'); gsap.fromTo(s,{opacity:0},{opacity:1,duration:.6,onComplete:function(){ pulisci(s); }}); }
+  }});
+  if(stato && anim){
+    var btS=stato.ig.querySelector('.ig-play'), giroS=null, passoS=0;
+    stato.ferma=function(){ if(giroS){ giroS.kill(); giroS=null; btS.textContent=passoS<stato.voci.length?'▶ Riprendi':'↻ Rivedi le otto date'; } };
+    function avanti(){ if(passoS>=stato.voci.length){ giroS=null; btS.textContent='↻ Rivedi le otto date'; return; } stato.scegli(passoS++,1); giroS=gsap.delayedCall(3.2,avanti); }
+    btS.hidden=false; btS.addEventListener('click',function(){ if(giroS){ stato.ferma(); return; } if(passoS>=stato.voci.length) passoS=0; btS.textContent='❚❚ Pausa'; avanti(); });
+  }
+
+  /* 5 · Ise: il rifacimento, alla prima vista e con «Rifai» */
+  var ise=document.getElementById('ig-ise');
+  if(ise && anim){
+    var btI=ise.querySelector('.ig-play'), svgI=ise.querySelector('.is-svg'), nuovo=svgI.querySelector('.is-nuovo'), torce=arr(svgI,'.torcia'), bande=arr(ise,'.is-banda i:not(.vuoto)'), inCorso=false;
+    function rifai(){
+      if(inCorso) return; inCorso=true;
+      var copia=nuovo.cloneNode(true); copia.setAttribute('class','is-copia'); copia.setAttribute('transform','translate(-220 0)'); nuovo.parentNode.insertBefore(copia,nuovo);
+      gsap.timeline({onComplete:function(){ copia.parentNode.removeChild(copia); pulisci([nuovo].concat(torce,bande)); inCorso=false; }})
+        .set(torce,{opacity:0},0).from(nuovo,{opacity:0,duration:1.3,ease:'power1.inOut'},.2)
+        .fromTo(torce,{x:-150,opacity:0},{x:0,opacity:1,duration:1.2,stagger:.12,ease:'power1.out'},1.3)
+        .to(copia,{opacity:0,duration:1.2,ease:'power1.in'},3.2)
+        .from(bande,{scaleX:0,duration:1.2,stagger:.9,ease:'power1.inOut'},.2);
+    }
+    btI.hidden=false; btI.addEventListener('click',rifai); inVista(svgI,rifai,.4);
+  }
+});
 
 </script>
 

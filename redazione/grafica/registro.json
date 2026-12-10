@@ -59,45 +59,51 @@
     },
     {
       "file": "media/rito.jpg",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina» (fotogramma di copertina). Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/rito.mp4",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/rito.webm",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/samurai.jpg",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman (fotogramma di copertina). Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/samurai.mp4",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/samurai.webm",
-      "tipo": "da classificare",
-      "origine": null,
-      "licenza": null,
-      "uso": null
+      "tipo": "ai",
+      "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
+      "licenza": "proprietà del progetto",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "data": "2026-12-10"
     },
     {
       "file": "media/torii.png",
@@ -669,6 +675,62 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "Infografica Il mikoshi."
+    },
+    {
+      "file": "storia.html#hero (SVG animato \"La via nel tempo\")",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice e animata con GSAP: cielo notturno, luna, monti, cedri, sentiero, torii e cinque lanterne con i kanji delle ere; non rappresenta un luogo reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Hero della pagina Storia; le lanterne sono link alle ere del rotolo."
+    },
+    {
+      "file": "media/og-storia.png",
+      "tipo": "illustrazione",
+      "origine": "fotogramma statico dell'hero con titolo e indirizzo, generato con codice e Playwright, quantizzato a 256 colori, 1200×630",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "og:image di storia.html, circa 80 KB."
+    },
+    {
+      "file": "storia.html#rotolo (SVG animato \"Il rotolo del tempo\")",
+      "tipo": "illustrazione",
+      "origine": "disegnato con codice dai dati della cronologia già pubblicata: 32 nodi (15 con torii), linea dei kami tratteggiata, intrecciata con la linea del buddhismo dal 538 al 1868, poi sola; barra «in scala reale» e minimappa",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Cronologia di storia.html; sostituisce la vista a 32 schede, che resta in «Elenco completo» e senza JS."
+    },
+    {
+      "file": "storia.html#ig-libri (due SVG animati)",
+      "tipo": "illustrazione",
+      "origine": "disegnati con codice: due rotoli aperti con anno, titolo in kanji (dal glossario), rotolini che contano i volumi (3 e 30), linee del racconto; le linee tratteggiate non contano le versioni",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica «Due libri, otto anni»."
+    },
+    {
+      "file": "storia.html#ig-fiumi (SVG animato)",
+      "tipo": "illustrazione",
+      "origine": "disegnato con codice: due corsi d'acqua, rosso e dorato, che si intrecciano e si separano a una chiusa; cinque punti numerati; non è una mappa, nessuna statua o tempio riconoscibile",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica «Due fiumi, un solo letto»."
+    },
+    {
+      "file": "storia.html#ig-stato (due SVG animati)",
+      "tipo": "illustrazione",
+      "origine": "disegnati con codice: palazzo con colonne e santuario con torii come simboli, corda che li lega e poi si scioglie, documenti con sigillo, cerchio di piccoli torii; non rappresentano edifici reali",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica «Stato e santuari: dentro, poi fuori»."
+    },
+    {
+      "file": "storia.html#ig-ise (SVG animato e fascia CSS)",
+      "tipo": "illustrazione",
+      "origine": "disegnati con codice: due lotti visti dall'alto, edificio schematico, fila di torce; fascia del tempo 690–2013 con il vuoto 1462–1585 e tacche indicative non datate; non riproduce la pianta reale di Ise",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-10",
+      "uso": "Infografica «Ise, vent'anni alla volta»; sostituisce la figura caricata in automatico da Wikipedia."
     }
   ]
 }
