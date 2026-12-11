@@ -181,7 +181,7 @@
       "slug": "kami-fase3",
       "titolo": "Kami, fase 3: testi chiari e verificati delle 12 schede in evidenza, schede nuove Takeminakata e Ukemochi",
       "tipo": "scheda",
-      "stato": "Da verificare",
+      "stato": "Pubblicato",
       "responsabile": "verifica",
       "file": [
         "redazione/dati/kami-sorgente.json",
@@ -203,6 +203,11 @@
           "data": "2026-12-11",
           "stato": "Da verificare",
           "nota": "tutte le correzioni del verbale applicate alla sorgente (decisioni dell'orchestratore su Takachiho, Susanoo, Tomioka, Kanda, Nishinomiya, ambiti e kanji); N = 96; pull request sul ramo design/kami-f3. Per passare a «Da approvare» serve l'esito «approvato» del Fact Checker sul testo corretto"
+        },
+        {
+          "data": "2026-12-11",
+          "stato": "Pubblicato",
+          "nota": "pull request n. 25 unita dal proprietario l'11/12/2026; rilettura del Fact Checker (redazione/verifiche/kami-fase3.md, sezione «Rilettura finale») senza errori di contenuto; unico scarto la grafia di Tokyo, Kyoto, Osaka, chiuso dalla decisione del proprietario (forma italiana, eccezione in redazione/glossario.json)"
         }
       ]
     }
