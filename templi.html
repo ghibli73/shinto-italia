@@ -541,6 +541,31 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 .note-pagina h2{ margin:0 0 10px; padding-top:18px; border-top:1px solid var(--paper-line); font:700 13px/1.5 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--sumi-soft); }
 .note-pagina ul{ margin:0; padding-left:18px; max-width:78ch; list-style:disc; }
 .note-pagina li{ margin:0 0 7px; font-size:14px; line-height:1.65; color:var(--sumi-soft); }
+
+/* ---------- galleria foto dei santuari + visore ---------- */
+.db-gal{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; }
+.gal-mini{ position:relative; padding:0; border:1px solid var(--paper-line); border-radius:7px; overflow:hidden;
+  aspect-ratio:4/3; background:#e8dcc0; cursor:zoom-in; transition:transform .3s var(--ease), border-color .3s var(--ease); }
+.gal-mini img{ display:block; width:100%; height:100%; object-fit:cover; }
+.gal-mini:hover, .gal-mini:focus-visible{ transform:translateY(-2px); border-color:var(--torii); }
+.gal-mini:focus-visible{ outline:3px solid var(--torii); outline-offset:2px; }
+.visore{ border:0; padding:0; margin:auto; max-width:min(1040px,94vw); width:100%; background:transparent; color:#fff8ea; overflow:visible; }
+.visore::backdrop{ background:rgba(14,12,20,.96); }
+.visore figure{ margin:0; }
+.visore img{ display:block; width:100%; height:auto; max-height:76vh; object-fit:contain; border-radius:10px; background:#14101f; }
+.visore figcaption{ margin-top:12px; font-size:15px; line-height:1.55; text-align:center; }
+.visore .v-cred{ display:block; margin-top:6px; font:12px/1.5 'JetBrains Mono',monospace; color:#cfc4ac; }
+.visore .v-cred a{ color:#f4e6c4; }
+.visore .v-bar{ display:flex; justify-content:center; align-items:center; gap:10px; margin-top:12px; }
+.visore button{ min-width:44px; min-height:44px; border-radius:22px; border:1px solid rgba(255,248,234,.35);
+  background:rgba(255,248,234,.08); color:#fff8ea; font-size:18px; cursor:pointer; }
+.visore button:hover, .visore button:focus-visible{ background:rgba(255,248,234,.2); }
+.visore .v-n{ font:12px 'JetBrains Mono',monospace; color:#cfc4ac; min-width:48px; text-align:center; }
+.visore .v-chiudi{ position:absolute; top:-52px; right:0; }
+@media (max-width:640px){ .db-gal{ clear:both; padding-top:4px; } .visore .v-chiudi{ top:-50px; } }
+@media print{ .db-gal, .visore{ display:none !important; } }
+.note-pagina details{ margin-top:4px; } .note-pagina summary{ cursor:pointer; font-size:14px; color:var(--sumi-soft); }
+.note-pagina .crediti li{ font-size:13px; }
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -1087,6 +1112,7 @@ html:not(.js) .controls, html:not(.js) .filter-row, html:not(.js) .count{ displa
           <div class="db-kami"><b>Kami</b><a href="kami.html#kami-amaterasu">Amaterasu-Ōmikami</a> (Naikū) · <a href="kami.html#kami-toyouke-omikami">Toyouke-Ōmikami</a> (Gekū)</div>
           <p>Ise Jingū presenta il Naikū, il suo santuario interno, come il più venerabile del Giappone. In tutto comprende 125 santuari. Il Naikū viene ricostruito ogni vent'anni dal 690, con una lunga interruzione per le guerre tra il 1462 e il 1585. L'ultima ricostruzione è del 2013.</p>
           <p class="db-fonte"><b>Fonte</b> Ise Jingū (isejingu.or.jp); Encyclopedia of Shinto (Università Kokugakuin) per le date della ricostruzione.</p>
+          <div class="db-gal" role="group" aria-label="Foto di Ise Jingū"><button type="button" class="gal-mini" data-grande="media/santuari/ise-jingu-1-g.webp" data-w="960" data-h="640" data-did="Il torii di legno all&#x27;ingresso dell&#x27;Uji-bashi, il ponte che porta al Naikū" data-cred="Foto di MaedaAkihiko · CC0 · Wikimedia Commons" data-fonte="https://commons.wikimedia.org/wiki/File:Ise-Shrine_Naiku-Ujibashi-Torii.jpg" aria-label="Ingrandisci la foto 1 di 4: Il torii di legno all&#x27;ingresso dell&#x27;Uji-bashi, il ponte che porta al Naikū"><img src="media/santuari/ise-jingu-1.webp" alt="Il torii di legno all&#x27;ingresso dell&#x27;Uji-bashi, il ponte che porta al Naikū" width="240" height="180" loading="lazy" decoding="async"></button><button type="button" class="gal-mini" data-grande="media/santuari/ise-jingu-2-g.webp" data-w="960" data-h="588" data-did="Il viale di ghiaia che attraversa il bosco del Naikū" data-cred="Foto di Daderot · CC0 · Wikimedia Commons" data-fonte="https://commons.wikimedia.org/wiki/File:Walkway_-_Naiku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07662.jpg" aria-label="Ingrandisci la foto 2 di 4: Il viale di ghiaia che attraversa il bosco del Naikū"><img src="media/santuari/ise-jingu-2.webp" alt="Il viale di ghiaia che attraversa il bosco del Naikū" width="240" height="180" loading="lazy" decoding="async"></button><button type="button" class="gal-mini" data-grande="media/santuari/ise-jingu-3-g.webp" data-w="960" data-h="650" data-did="La riva del fiume Isuzu, dove ci si purifica le mani prima della preghiera" data-cred="Foto di Daderot · CC0 · Wikimedia Commons" data-fonte="https://commons.wikimedia.org/wiki/File:Isuzu_River_-_Naiku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07646.jpg" aria-label="Ingrandisci la foto 3 di 4: La riva del fiume Isuzu, dove ci si purifica le mani prima della preghiera"><img src="media/santuari/ise-jingu-3.webp" alt="La riva del fiume Isuzu, dove ci si purifica le mani prima della preghiera" width="240" height="180" loading="lazy" decoding="async"></button><button type="button" class="gal-mini" data-grande="media/santuari/ise-jingu-4-g.webp" data-w="960" data-h="640" data-did="Gekū: il recinto della sala principale e, accanto, il terreno libero che ospiterà la prossima ricostruzione" data-cred="Foto di Daderot · CC0 · Wikimedia Commons" data-fonte="https://commons.wikimedia.org/wiki/File:Goshoden_and_Kodenchi_-_Geku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07795.jpg" aria-label="Ingrandisci la foto 4 di 4: Gekū: il recinto della sala principale e, accanto, il terreno libero che ospiterà la prossima ricostruzione"><img src="media/santuari/ise-jingu-4.webp" alt="Gekū: il recinto della sala principale e, accanto, il terreno libero che ospiterà la prossima ricostruzione" width="240" height="180" loading="lazy" decoding="async"></button></div><!--/gal-->
           <div class="db-tag"><span class="chip">Ise / Shinmei</span><span class="chip">Kansai</span></div>
           <div class="db-azioni"><a class="kcopia" href="#santuario-ise-jingu">Copia il link</a>
             <a class="kcopia maps" href="https://www.google.com/maps/search/?api=1&amp;query=Ise%20Jing%C5%AB%20Mie%20Japan" target="_blank" rel="noopener" aria-label="Apri Ise Jingū su Google Maps (nuova scheda)">Maps ↗</a></div>
@@ -2142,9 +2168,15 @@ html:not(.js) .controls, html:not(.js) .filter-row, html:not(.js) .count{ displa
   <h2 id="note-t">Note su immagini e video</h2>
   <ul>
     <li>Il disegno di apertura, «La notte del santuario», è un'illustrazione originale della redazione, disegnata con codice: non riproduce un documento né un luogo reale.</li>
+    <li id="note-foto">Le foto dei santuari sono fotografie reali prese da Wikimedia Commons, con licenza libera. Autore e licenza compaiono quando apri una foto e qui sotto.<details><summary>Crediti delle foto (4)</summary><ul class="crediti"><li>Il torii di legno all&#x27;ingresso dell&#x27;Uji-bashi, il ponte che porta al Naikū: Foto di MaedaAkihiko · CC0 · Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Ise-Shrine_Naiku-Ujibashi-Torii.jpg" target="_blank" rel="noopener">pagina della foto</a>.</li><li>Il viale di ghiaia che attraversa il bosco del Naikū: Foto di Daderot · CC0 · Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Walkway_-_Naiku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07662.jpg" target="_blank" rel="noopener">pagina della foto</a>.</li><li>La riva del fiume Isuzu, dove ci si purifica le mani prima della preghiera: Foto di Daderot · CC0 · Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Isuzu_River_-_Naiku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07646.jpg" target="_blank" rel="noopener">pagina della foto</a>.</li><li>Gekū: il recinto della sala principale e, accanto, il terreno libero che ospiterà la prossima ricostruzione: Foto di Daderot · CC0 · Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Goshoden_and_Kodenchi_-_Geku,_Ise_Shrine_-_Ise,_Mie,_Japan_-_DSC07795.jpg" target="_blank" rel="noopener">pagina della foto</a>.</li></ul></details></li><!--/note-foto-->
   </ul>
 </section>
 
+<dialog class="visore" id="visore" aria-label="Foto ingrandita">
+  <button type="button" class="v-chiudi" data-v="chiudi" aria-label="Chiudi">✕</button>
+  <figure><img id="v-img" src="" alt="" width="960" height="640"><figcaption><span id="v-did"></span><span class="v-cred" id="v-cred"></span></figcaption></figure>
+  <div class="v-bar"><button type="button" data-v="-1" aria-label="Foto precedente">←</button><span class="v-n" id="v-n" aria-live="polite"></span><button type="button" data-v="1" aria-label="Foto successiva">→</button></div>
+</dialog>
 </main>
 
 <footer class="pie">
@@ -2368,6 +2400,43 @@ observeReveal();
 </script>
 
 <!-- Statistiche anonime, senza cookie -->
+<script>
+/* ---------- Galleria foto dei santuari: visore ---------- */
+(function(){
+  var d=document.getElementById('visore'); if(!d||!d.showModal) return;
+  var img=document.getElementById('v-img'), did=document.getElementById('v-did'),
+      cred=document.getElementById('v-cred'), num=document.getElementById('v-n'), gruppo=[], i=0, da=null;
+  function mostra(){
+    var b=gruppo[i]; img.src=b.dataset.grande; img.alt=b.dataset.did;
+    img.width=+b.dataset.w; img.height=+b.dataset.h; did.textContent=b.dataset.did;
+    cred.textContent=b.dataset.cred+' · ';
+    var a=document.createElement('a'); a.href=b.dataset.fonte; a.target='_blank'; a.rel='noopener';
+    a.textContent='pagina della foto ↗'; cred.appendChild(a);
+    num.textContent=(i+1)+' / '+gruppo.length;
+  }
+  function vai(p){ i=(i+p+gruppo.length)%gruppo.length; mostra(); }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.gal-mini'); if(!b) return;
+    gruppo=[].slice.call(b.parentNode.querySelectorAll('.gal-mini')); i=gruppo.indexOf(b); da=b;
+    mostra(); d.showModal();
+  });
+  d.addEventListener('click',function(ev){
+    var c=ev.target.closest('[data-v]');
+    if(c){ c.dataset.v==='chiudi'?d.close():vai(+c.dataset.v); return; }
+    if(ev.target===d) d.close();
+  });
+  d.addEventListener('keydown',function(ev){
+    if(ev.key==='ArrowRight') vai(1); else if(ev.key==='ArrowLeft') vai(-1);
+  });
+  var x0=null;
+  d.addEventListener('touchstart',function(ev){ x0=ev.touches[0].clientX; },{passive:true});
+  d.addEventListener('touchend',function(ev){
+    if(x0===null) return; var dx=ev.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) vai(dx<0?1:-1);
+  });
+  d.addEventListener('close',function(){ img.removeAttribute('src'); if(da) da.focus(); });
+})();
+</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22016cb5c00c41e98bd7780d317aa837"}'></script>
 <script>
 /* ---------- Blocco comune: menu a scomparsa, altezza del menu, torna su ---------- */
