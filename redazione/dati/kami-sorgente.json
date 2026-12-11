@@ -1,6 +1,6 @@
 {
  "nota": "Sorgente unica del compendio dei kami. Da qui tools/genera_kami.py scrive le parti segnate di kami.html e redazione/dati/kami.json: non modificare quei due file a mano. Classificazione, nomi, kanji e fonti vengono da redazione/dati/kami-classificazione.json (verbale: redazione/verifiche/kami-base.md); i testi sono quelli già pubblicati. 'n' è il numero della voce nell'elenco originale di 136.",
- "aggiornato": "2026-12-10",
+ "aggiornato": "2026-12-11",
  "conteggio": "N = schede il cui tipo non è 'divinità di origine buddhista, cinese o sincretica'. Lo calcola tools/genera_kami.py; tools/controlla_sito.py verifica che coincida con le schede presenti.",
  "ambiti": [
   {
@@ -112,8 +112,8 @@
    "kanji": "天照大御神",
    "kanji_fonte": "Kojiki",
    "nome_nelle_fonti": "Amaterasu (Encyclopedia of Shinto)",
-   "descrizione": "Divinità solare centrale; simbolo di luce, ordine e continuità dell’istituzione imperiale.",
-   "approfondimento": "<p>Nata dall'occhio sinistro di Izanagi durante il misogi. Quando si chiude nella caverna Ama-no-Iwato per l'offesa subita dal fratello Susanoo, il mondo piomba nel buio: gli altri kami la fanno uscire con una danza oscena e uno specchio, la prima <i>kagura</i> della storia. Lo specchio Yata-no-Kagami, custodito a Ise, è il suo shintai.</p>",
+   "descrizione": "Kami del sole, regna sul cielo. Nel mito manda sulla terra il nipote Ninigi; il suo specchio è venerato a Ise.",
+   "approfondimento": "<p>Secondo il Kojiki (la cronaca più antica, del 712) nasce quando Izanagi si lava l'occhio sinistro. Dopo le violenze del fratello Susanoo si chiude dietro la porta di una dimora di roccia, e il mondo resta al buio. Gli altri kami la attirano fuori. Ame-no-Uzume esegue una danza sfrenata e comica, e tutti ridono. Amaterasu si affaccia: le mostrano uno specchio. In quella danza la tradizione vede l'origine del <i>kagura</i>, la danza offerta ai kami nei santuari. Lo specchio passa poi a Ninigi e, secondo il racconto, arriva infine a Ise: lì sorge il suo santuario, Ise Jingū.</p>",
    "santuari": [
     {
      "nome": "Ise Jingū (Naikū)",
@@ -121,12 +121,12 @@
      "templi": "t0"
     },
     {
-     "nome": "Santuario di Takachiho",
+     "nome": "Amano Iwato Jinja",
      "luogo": "Takachiho, Pref. Miyazaki"
     },
     {
      "nome": "Atsuta Jingū",
-     "luogo": "Nagoya, Pref. Aichi",
+     "luogo": "Nagoya, Pref. Aichi: Amaterasu è fra i kami venerati accanto al kami principale",
      "templi": "t6"
     },
     {
@@ -169,15 +169,15 @@
    "kanji": "月読命",
    "kanji_fonte": "Kojiki",
    "nome_nelle_fonti": "Tsukuyomi (Encyclopedia of Shinto)",
-   "descrizione": "Divinità lunare legata ai cicli e alle maree; culto sobrio e meno diffuso rispetto al Sole.",
-   "approfondimento": "<p>Nato dall'occhio destro di Izanagi. Uccide la dea del cibo Uke-Mochi disgustato dal modo in cui produceva le vivande: Amaterasu, indignata, rifiuta di rivederlo. Da allora Sole e Luna si inseguono senza incontrarsi mai: è l'eziologia del giorno e della notte.</p>",
+   "descrizione": "Kami della luna, governa la notte. È uno dei tre «figli nobili» di Izanagi, con Amaterasu e Susanoo.",
+   "approfondimento": "<p>Secondo il Kojiki nasce quando Izanagi si lava l'occhio destro, e riceve il governo della notte. Dopo la nascita, il Kojiki non lo nomina più. Una variante del Nihon Shoki (la seconda cronaca, del 720) racconta che uccise Ukemochi, la kami del cibo, e che per questo dovette vivere lontano dal sole. Così il racconto spiega perché il giorno e la notte sono separati. Il nome viene forse da «leggere la luna», cioè contare i giorni sulle sue fasi. A Ise è venerato in Tsukiyomi no Miya, un santuario distaccato di Ise Jingū: lì il nome si legge Tsukiyomi.</p>",
    "santuari": [
     {
-     "nome": "Tsukiyomi-gū (Ise)",
+     "nome": "Tsukiyomi no Miya",
      "luogo": "Ise, Pref. Mie"
     },
     {
-     "nome": "Tsukiyomi Jinja (Matsunoo Taisha)",
+     "nome": "Tsukiyomi Jinja, santuario secondario di Matsunoo Taisha",
      "luogo": "Kyoto"
     }
    ],
@@ -209,8 +209,8 @@
    "categoria": "Creazione / Origini",
    "ambito": "cielo",
    "nome_nelle_fonti": "Izanagi (Encyclopedia of Shinto); Izanaki (Index of Kami)",
-   "descrizione": "Con Izanami genera le isole e molti kami; al ritorno da Yomi compie il misogi da cui nascono Amaterasu, Tsukuyomi e Susanoo.",
-   "approfondimento": "<p>Con Izanami mescola l'oceano primordiale con la lancia Ame-no-Nuboko: le gocce che ricadono formano le isole del Giappone. Il suo viaggio a Yomi per riportare indietro la moglie morta è il più antico racconto giapponese di discesa agli inferi, e finisce come quello di Orfeo: guardando ciò che non doveva.</p>",
+   "descrizione": "Insieme alla compagna Izanami dà forma al mondo: i due generano le isole del Giappone e molti kami.",
+   "approfondimento": "<p>Dal ponte fluttuante del cielo, Izanagi e Izanami rimescolano il mare con una lancia: nasce la prima isola, Onogoro. Poi generano Awaji, le altre isole e molti kami. Quando Izanami muore, Izanagi la segue a Yomi, il paese dei morti, ma la guarda benché fosse vietato. Al ritorno si lava per purificarsi: è il modello del <i>misogi</i>, la purificazione con l'acqua. Secondo il Kojiki, da quel bagno nascono Amaterasu, Tsukuyomi e Susanoo. Per una versione del Nihon Shoki Izanagi finisce i suoi giorni ad Awaji, dove oggi sorge Izanagi Jingū.</p>",
    "santuari": [
     {
      "nome": "Izanagi Jingū",
@@ -248,8 +248,8 @@
    "kanji": "伊耶那美神",
    "kanji_fonte": "Kojiki",
    "nome_nelle_fonti": "Izanami (Encyclopedia of Shinto)",
-   "descrizione": "Compagna di Izanagi; muore dando alla luce Kagutsuchi; associata al regno di Yomi.",
-   "approfondimento": "<p>Muore partorendo Kagutsuchi, il fuoco. Nel regno di Yomi il marito la vede putrefatta e fugge: lei lo insegue e, sbarrata la strada da un masso, giura di uccidere mille persone al giorno. Lui risponde che ne farà nascere millecinquecento. È la spiegazione mitica della mortalità e della crescita demografica.</p>",
+   "descrizione": "Compagna di Izanagi: insieme generano le isole e molti kami. Muore di parto e diventa la grande kami di Yomi, il paese dei morti.",
+   "approfondimento": "<p>Izanami muore per le ustioni dopo aver dato alla luce Kagutsuchi, il kami del fuoco. Prima di morire genera ancora altri kami, fra cui quelli della terra e dell'acqua. Izanagi la raggiunge a Yomi, il paese dei morti, ma la guarda benché fosse vietato. Il Kojiki la chiama da allora «grande kami di Yomi». Sempre per il Kojiki è sepolta sul monte Hiba, al confine fra le antiche province di Izumo e Hōki; una variante del Nihon Shoki indica invece Kumano. Nel Kojiki non è lei la madre di Amaterasu, Tsukuyomi e Susanoo: nascono dal solo Izanagi.</p>",
    "legami": {
     "albero": "izanami",
     "miti": [
@@ -338,11 +338,11 @@
    "kanji": "須佐之男命",
    "kanji_fonte": "Kojiki",
    "nome_nelle_fonti": "Susanoo (Encyclopedia of Shinto)",
-   "descrizione": "Kami impetuoso e protettivo; eroe del mito di Yamata‑no‑Orochi; spesso invocato contro epidemie.",
-   "approfondimento": "<p>Esiliato dal cielo per le sue devastazioni, si riscatta uccidendo Yamata no Orochi in Izumo. Impetuoso e generoso insieme, è il kami che i giapponesi invocano contro epidemie e calamità: il Gion Matsuri di Kyoto nasce proprio come rito di protezione dalla pestilenza.</p>",
+   "descrizione": "Fratello di Amaterasu, legato al vento e alla pioggia. In cielo porta disordine; sulla terra, a Izumo, uccide il serpente Yamata no Orochi e diventa un eroe.",
+   "approfondimento": "<p>Secondo il Kojiki nasce quando Izanagi si lava il naso. Riceve il governo del mare, ma vuole andare nel paese sotterraneo e viene bandito. Sale in cielo da Amaterasu e vi porta tanto scompiglio che lei si nasconde: lo bandiscono di nuovo. Sceso a Izumo, uccide il serpente Yamata no Orochi, trova nella sua coda la spada Kusanagi e sposa Kushinada-hime. Nel Medioevo fu spesso identificato con Gozu Tennō, divinità protettrice di origine indiana e cinese. A Kyoto Gozu Tennō era venerato nel complesso di Gion. Quando il governo Meiji separò kami e buddha, Gion divenne Yasaka Jinja.</p>",
    "santuari": [
     {
-     "nome": "Susa Jinja (Susa Ōmiya)",
+     "nome": "Susa Jinja",
      "luogo": "Izumo, Pref. Shimane"
     },
     {
@@ -420,8 +420,8 @@
    "categoria": "Tempeste / Mare",
    "ambito": "mare",
    "nome_nelle_fonti": "Raijin (Encyclopedia of Shinto)",
-   "descrizione": "Divinità del tuono e dei fulmini; spesso in coppia con Fūjin.",
-   "approfondimento": "<p>Il dio del tuono, raffigurato con una corona di tamburi che percuote per far tuonare. Spesso in coppia con Fūjin, il vento: insieme presidiano la porta Kaminarimon del Sensō-ji, la più fotografata di Tokyo.</p>",
+   "descrizione": "Raijin è il kami del tuono della religione popolare. I contadini lo pregavano per la pioggia, ma ne temevano i fulmini.",
+   "approfondimento": "<p>Per i contadini il tuono annunciava la pioggia: Raijin era un protettore dei campi. Lo dice anche la lingua: <i>inazuma</i>, «fulmine», contiene <i>ina</i>, la pianta del riso. Nei suoi santuari si celebravano riti per chiedere la pioggia. In epoca Heian (794–1185) il fulmine fu letto come la vendetta di spiriti di morti: così Raijin si legò al culto di Tenjin. Dal periodo Kamakura (1185–1333) lo si dipinge come un demone circondato da un cerchio di tamburi.</p>",
    "etichette": [
     "Tempeste"
    ],
@@ -509,8 +509,8 @@
    "kanji": "木花之佐久夜毗売",
    "kanji_fonte": "Kojiki",
    "nome_nelle_fonti": "Konohanasakuyahime (Encyclopedia of Shinto; Index of Kami, lettura del Nihon shoki); Konohananosakuyabime (Index of Kami, lettura del Kojiki)",
-   "descrizione": "Dea associata al Fuji, alla bellezza effimera e al parto.",
-   "approfondimento": "<p>Dea dei ciliegi in fiore, identificata in seguito con il kami del Fuji: la sua bellezza è splendida e brevissima, come la fioritura. Per provare la propria fedeltà partorisce dentro una capanna in fiamme, uscendone illesa con tre figli.</p>",
+   "descrizione": "Figlia del kami delle montagne e sposa di Ninigi, il nipote di Amaterasu. Il suo nome richiama i fiori di ciliegio; è venerata nei santuari del monte Fuji.",
+   "approfondimento": "<p>Il nome contiene <i>konohana</i>, «fiore dell'albero»: allude alla bellezza breve dei ciliegi in fiore. Nel mito le fa da contrasto la sorella maggiore Iwanaga-hime, meno bella ma destinata a durare a lungo. Rimasta incinta in una sola notte, vede Ninigi dubitare che il figlio sia suo. Allora si chiude in una capanna senza porte, le dà fuoco e lì partorisce tre figli. Una variante del Nihon Shoki precisa che il fuoco non le fa alcun male. Nei santuari Asama del monte Fuji è uno dei kami venerati.</p>",
    "santuari": [
     {
      "nome": "Fujisan Hongū Sengen Taisha",
@@ -535,8 +535,7 @@
     ]
    },
    "etichette": [
-    "Fiori",
-    "Parto"
+    "Fiori"
    ],
    "fonte": {
     "titolo": "Encyclopedia of Shinto, voce «Konohanasakuyahime»",
@@ -553,9 +552,12 @@
    "tipo": "kami",
    "categoria": "Fertilità / Prosperità",
    "ambito": "riso",
+   "kanji": "稲荷",
+   "kanji_fonte": "santuario Fushimi Inari Taisha",
    "nome_nelle_fonti": "Inari (Encyclopedia of Shinto, Inari Shinkō)",
-   "descrizione": "Culto popolarissimo; kitsune come messaggeri; patrono di agricoltori, mercanti e artigiani.",
-   "approfondimento": "<p>Uno dei culti più diffusi del Giappone: oltre 30.000 santuari (Encyclopedia of Shinto). Nato come divinità del riso, si è trasformato in patrono di commercianti, artigiani e oggi anche di startup. Le volpi (<i>kitsune</i>) non sono Inari ma i suoi messaggeri: tengono in bocca una chiave del granaio o una gemma.</p>",
+   "descrizione": "È il kami del riso e dei raccolti, poi anche del commercio. I santuari dedicati a Inari sono più di 30.000.",
+   "nota": "A Fushimi c'è anche un piccolo santuario, chiamato Myōbusha o Byakkosha, dove si venerano spiriti volpe (Encyclopedia of Shinto). Le volpi restano messaggere: Inari non è una volpe.",
+   "approfondimento": "<p>Il culto nasce sul monte Inari, a Kyoto, dove sorge Fushimi Inari Taisha. Una leggenda antica narra di un uomo del clan Hata che tirò una freccia a un dolce di riso. Il dolce diventò un uccello bianco e volò su una cima del monte. Lì si mutò in piante di riso. Con il tempo Inari ha protetto anche le case, gli affari e, nei villaggi di mare, la pesca. Le volpi non sono Inari: il santuario di Fushimi le definisce sue messaggere, invisibili come il kami. A Fushimi si venerano più kami; fra loro Ukanomitama, kami dei cereali.</p>",
    "santuari": [
     {
      "nome": "Fushimi Inari Taisha (santuario capo)",
@@ -654,9 +656,7 @@
     "ogetsu-hime-uke-mochi"
    ],
    "alias": [
-    "Ogetsu-hime",
-    "Uke-Mochi",
-    "Ukemochi"
+    "Ogetsu-hime"
    ]
   },
   {
@@ -800,13 +800,13 @@
    "n": 26,
    "slug": "hachiman",
    "nome": "Hachiman",
-   "epiteto": "Guerra, Protettore dei Samurai",
+   "epiteto": "Protettore dei guerrieri",
    "tipo": "kami",
    "categoria": "Guerra / Protezione",
    "ambito": "riti",
    "nome_nelle_fonti": "Hachiman (Encyclopedia of Shinto, Hachiman Shinkō)",
-   "descrizione": "Divinità diffusissima; guardiano di comunità e guerrieri.",
-   "approfondimento": "<p>Identificato dalla tradizione con l'imperatore Ōjin, adottato come protettore dai Minamoto e poi da tutta la classe guerriera. Oltre 40.000 santuari, secondo per diffusione solo a Inari. Fu anche il primo kami a ricevere il titolo buddhista di <i>bosatsu</i>, snodo cruciale dello shinbutsu-shūgō.</p>",
+   "descrizione": "Kami che nel Medioevo diventa il protettore dei guerrieri. Il suo culto nasce a Usa, sull'isola di Kyūshū.",
+   "approfondimento": "<p>Il culto parte dal santuario di Usa, nel Kyūshū. La tradizione del santuario identifica Hachiman con l'imperatore Ōjin, venerato lì con la madre, l'imperatrice Jingū. Nel 781 la corte gli dà il titolo buddhista di Daibosatsu, «grande bodhisattva»: da allora è raffigurato anche come un monaco. Nell'860 il culto arriva a Iwashimizu, vicino alla capitale. In seguito i Minamoto lo considerano il kami del proprio clan. Nel Medioevo diventa il protettore di tutta la classe guerriera.</p>",
    "santuari": [
     {
      "nome": "Usa Jingū",
@@ -814,16 +814,12 @@
      "templi": "t7"
     },
     {
-     "nome": "Iwashimizu Hachiman-gū",
+     "nome": "Iwashimizu Hachimangū",
      "luogo": "Yawata, Pref. Kyoto"
     },
     {
      "nome": "Tsurugaoka Hachimangū",
      "luogo": "Kamakura, Pref. Kanagawa"
-    },
-    {
-     "nome": "Tomioka Hachiman-gū",
-     "luogo": "Tokyo"
     }
    ],
    "etichette": [
@@ -944,8 +940,8 @@
    "kanji": "大国主神",
    "kanji_fonte": "Kojiki e Nihon shoki",
    "nome_nelle_fonti": "Ōkuninushi (Encyclopedia of Shinto); altro nome: Ōnamuchi (Encyclopedia of Shinto), Ōnamuji (Kojiki, secondo Encyclopedia of Shinto)",
-   "descrizione": "Kami dei legami (en‑musubi) e della costruzione del paese.",
-   "approfondimento": "<p>Signore di Izumo, guaritore e costruttore della terra. Cede il paese ad Amaterasu in cambio di un grande santuario: da qui la sua fama di kami dell'<i>en-musubi</i>, i legami. A Izumo Taisha si battono le mani quattro volte invece di due.</p>",
+   "descrizione": "Il «signore della grande terra»: nel mito costruisce il paese e poi lo cede ai kami del cielo. È venerato a Izumo, dove si prega per i buoni legami.",
+   "approfondimento": "<p>Il Kojiki racconta che da giovane soccorre una lepre a cui era stata strappata la pelle. I fratelli lo uccidono due volte; ogni volta la madre lo riporta in vita. Supera poi le prove di Susanoo con l'aiuto di Suseri-bime, la figlia di lui, che diventa sua sposa. Con il kami Sukunabikona rende solida la terra. Alla fine consegna il paese all'inviato dei kami del cielo e si ritira nel mondo invisibile. A Izumo Taisha si battono le mani quattro volte, non due.</p>",
    "santuari": [
     {
      "nome": "Izumo Taisha (Izumo Ōyashiro)",
@@ -1174,11 +1170,11 @@
    "categoria": "Sapienza / Studi",
    "ambito": "mestieri",
    "nome_nelle_fonti": "Tenjin (Encyclopedia of Shinto, Tenjin Shinkō)",
-   "descrizione": "Kami della conoscenza e della calligrafia; meta di studenti ed esami.",
-   "approfondimento": "<p>Sugawara no Michizane, letterato e ministro esiliato per calunnia, morto in disgrazia nel 903. Dopo fulmini sul palazzo imperiale e morti sospette, la corte lo divinizzò per placarlo. Oggi è il kami degli studenti: le sue tavolette votive si riempiono di richieste per gli esami.</p>",
+   "descrizione": "Tenjin è Sugawara no Michizane (845–903): un uomo realmente vissuto, poi venerato come kami. Oggi è il kami dello studio e degli esami.",
+   "approfondimento": "<p>Michizane era ministro a corte. Nel 901 un complotto lo fece allontanare a Dazaifu, nel Kyūshū: lì morì due anni dopo. Poi la corte fu colpita da lutti e, nel 930, un fulmine cadde sul palazzo imperiale: molti li attribuirono al suo spirito offeso. Per placarlo nacque il santuario di Kitano, a Kyoto, nella sede attuale dal 947. In seguito anche la corte lo riconobbe ufficialmente come kami. Oggi gli sono dedicati più di 10.000 santuari. Nei santuari Tenmangū il bue è considerato il suo messaggero.</p>",
    "santuari": [
     {
-     "nome": "Dazaifu Tenmangū (santuario principale)",
+     "nome": "Dazaifu Tenmangū",
      "luogo": "Dazaifu, Pref. Fukuoka",
      "templi": "t10"
     },
@@ -1189,7 +1185,7 @@
    ],
    "etichette": [
     "Esami",
-    "Prugne"
+    "Studio"
    ],
    "fonte": {
     "titolo": "Encyclopedia of Shinto, voce «Tenjin Shinkō»",
@@ -1453,16 +1449,20 @@
    "categoria": "Fertilità / Prosperità",
    "ambito": "riso",
    "nome_nelle_fonti": "Ebisu (Encyclopedia of Shinto)",
-   "descrizione": "Kami della buona sorte negli affari e della pesca.",
-   "approfondimento": "<p>L'unico dei Sette Dèi della Fortuna di origine autoctona. Identificato con Hiruko, il figlio deforme abbandonato in mare da Izanagi e Izanami, tornato come kami dei pescatori e dei mercanti. È sordo: al suo santuario si bussa sul retro per farsi sentire.</p>",
+   "descrizione": "Kami della pesca abbondante e degli affari, uno dei Sette Dèi della Fortuna. Lo si riconosce dalla canna da pesca e dall'orata.",
+   "approfondimento": "<p>L'origine di Ebisu è incerta: il nome è stato accostato a una parola che voleva dire «straniero». Nei villaggi di mare lo si venera in piccoli santuari sui promontori, perché porti buona pesca. In città protegge i mercanti: il 10 gennaio si celebra il Tōka Ebisu a Nishinomiya e a Imamiya Ebisu, a Osaka. Sulla sua identità ci sono più tradizioni: una lo identifica con Hiruko, figlio di Izanagi e Izanami; un'altra con Kotoshironushi, figlio di Ōkuninushi. Una credenza diffusa lo vuole un po' duro d'orecchio.</p>",
    "santuari": [
     {
-     "nome": "Santuario di Nishinomiya (santuario capo)",
-     "luogo": "Nishinomiya, Pref. Hyōgo"
+     "nome": "Nishinomiya Jinja",
+     "luogo": "Nishinomiya, Pref. Hyōgo: si presenta come il santuario principale dei santuari di Ebisu"
     },
     {
      "nome": "Kanda Myōjin",
-     "luogo": "Tokyo"
+     "luogo": "Tokyo: qui «Ebisu-sama» è il nome popolare del kami Sukunabikona"
+    },
+    {
+     "nome": "Imamiya Ebisu Jinja",
+     "luogo": "Osaka"
     }
    ],
    "etichette": [
@@ -2642,6 +2642,102 @@
    "categoria": "Natura / Montagne",
    "ambito": "monti",
    "descrizione": "Spirito delle rocce, guardiano di confini sacri."
+  },
+  {
+   "n": 137,
+   "slug": "takeminakata",
+   "nome": "Takeminakata",
+   "epiteto": "Kami di Suwa",
+   "tipo": "kami",
+   "categoria": "Guerra / Protezione",
+   "ambito": "riti",
+   "kanji": "建御名方神",
+   "kanji_fonte": "santuario Suwa Taisha",
+   "nome_nelle_fonti": "Takeminakata no kami (Encyclopedia of Shinto, Suwa Shinkō)",
+   "descrizione": "Figlio di Ōkuninushi e kami del grande santuario di Suwa. Nel Kojiki è lui a opporsi ai kami venuti dal cielo.",
+   "approfondimento": "<p>Delle due cronache antiche, solo il Kojiki parla di Takeminakata. Quando i kami del cielo chiedono a Ōkuninushi di cedere il paese, lui si oppone. Si misura in una prova di forza con l'inviato celeste Takemikazuchi, perde e viene cacciato fino a Suwa, nell'antica provincia di Shinano. Lì, a Suwa Taisha, è venerato insieme a Yasakatome. Tre delle sue quattro sedi non hanno l'edificio che di solito ospita il kami: lì si venerano la montagna o un albero sacro. Quando il ghiaccio del lago Suwa si spacca e si solleva, la tradizione vi vede il passaggio del kami: è l'<i>omiwatari</i>.</p>",
+   "santuari": [
+    {
+     "nome": "Suwa Taisha, Kamisha Honmiya",
+     "luogo": "Suwa, Pref. Nagano",
+     "templi": "t11"
+    },
+    {
+     "nome": "Suwa Taisha, Shimosha (Harumiya e Akimiya), con Yasakatome",
+     "luogo": "Shimosuwa, Pref. Nagano"
+    }
+   ],
+   "legami": {
+    "miti": [
+     {
+      "id": "kuniyuzuri",
+      "titolo": "La cessione del paese"
+     }
+    ],
+    "altri": [
+     {
+      "testo": "Figlio di Ōkuninushi (Kojiki)",
+      "kami": "okuninushi"
+     },
+     {
+      "testo": "Sconfitto da Takemikazuchi nella prova di forza (Kojiki)",
+      "kami": "takemikazuchi"
+     },
+     {
+      "testo": "Venerato a Suwa insieme a Yasakatome"
+     }
+    ]
+   },
+   "etichette": [
+    "Suwa",
+    "Kojiki"
+   ],
+   "fonte": {
+    "titolo": "Encyclopedia of Shinto, voce «Suwa Shinkō»",
+    "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=8881",
+    "autore": "Nogami Takahiro"
+   }
+  },
+  {
+   "n": 138,
+   "slug": "ukemochi",
+   "nome": "Ukemochi",
+   "epiteto": "Kami del cibo",
+   "tipo": "kami",
+   "categoria": "Fertilità / Prosperità",
+   "ambito": "riso",
+   "nome_nelle_fonti": "Ukemochi no kami (Encyclopedia of Shinto)",
+   "descrizione": "Kami del cibo in un racconto del Nihon Shoki. Dal suo corpo, dopo la morte, nascono buoi e cavalli, il riso e altri raccolti.",
+   "approfondimento": "<p>La sua storia si legge in una variante riportata dal Nihon Shoki. Amaterasu manda da lei Tsukuyomi, il kami della luna. Ukemochi gli offre un banchetto di cibi usciti dalla sua bocca; lui li giudica impuri e la uccide con la spada. Dal suo corpo nascono buoi e cavalli, riso, grano e legumi. Amaterasu se ne rallegra: nutriranno gli esseri umani, e li fa seminare nei campi. Nel Kojiki un racconto simile riguarda Ōgetsu-hime e Susanoo: secondo alcune teorie le due kami sono la stessa, ma è un'ipotesi.</p>",
+   "legami": {
+    "altri": [
+     {
+      "testo": "Uccisa da Tsukuyomi (variante del Nihon Shoki)",
+      "kami": "tsukuyomi"
+     },
+     {
+      "testo": "I suoi doni sono accolti e seminati da Amaterasu",
+      "kami": "amaterasu"
+     },
+     {
+      "testo": "Figura distinta da Ōgetsu-hime del Kojiki; identificazione proposta da alcune teorie (Encyclopedia of Shinto)",
+      "kami": "ogetsu-hime"
+     }
+    ]
+   },
+   "etichette": [
+    "Cibo",
+    "Nihon Shoki"
+   ],
+   "fonte": {
+    "titolo": "Encyclopedia of Shinto, voce «Ukemochi»",
+    "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9741",
+    "autore": "Nakayama Kaoru"
+   },
+   "alias": [
+    "Uke-Mochi",
+    "Ukemochi"
+   ]
   }
  ],
  "santuari": [
@@ -2785,9 +2881,10 @@
    "nome": "Suwa Taisha",
    "luogo": "Nagano",
    "descrizione": "Grande complesso (Kamisha/Shimosha) e festival Onbashira.",
-   "kami": [],
-   "templi": "t11",
-   "nota": "Il kami di Suwa, Takeminakata, non ha ancora una scheda: arriverà con un testo verificato."
+   "kami": [
+    "takeminakata"
+   ],
+   "templi": "t11"
   },
   {
    "n": 106,

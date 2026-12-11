@@ -51,6 +51,10 @@
     {"termine": "setsubun", "kanji": "", "uso": "setsubun", "significato": "vigilia dell'inizio della primavera: cade il 2 o il 3 febbraio (3 febbraio nel 2027)"},
     {"termine": "haiden", "kanji": "拝殿", "uso": "haiden (invariabile)", "significato": "sala di culto: l'edificio per le cerimonie e per la preghiera dei visitatori, di norma davanti all'honden"},
     {"termine": "honden", "kanji": "本殿", "uso": "honden (invariabile)", "significato": "santuario principale: l'edificio che ospita la sede del kami, il luogo più sacro del santuario"},
-    {"termine": "shinshi", "kanji": "神使", "uso": "shinshi (invariabile)", "significato": "animale considerato messaggero del kami venerato in un santuario, come la volpe nei santuari di Inari e il bue nei Tenmangū; non è il kami e non è un komainu"}
+    {"termine": "shinshi", "kanji": "神使", "uso": "shinshi (invariabile)", "significato": "animale considerato messaggero del kami venerato in un santuario, come la volpe nei santuari di Inari e il bue nei Tenmangū; non è il kami e non è un komainu"},
+    {"termine": "omiwatari", "kanji": "御神渡", "uso": "omiwatari (invariabile)", "significato": "il ghiaccio del lago Suwa che si spacca e si solleva: per la tradizione, il passaggio del kami"},
+    {"termine": "Takeminakata", "kanji": "建御名方神", "uso": "Takeminakata", "significato": "kami di Suwa Taisha"},
+    {"termine": "sessha", "kanji": "摂社", "uso": "santuario secondario", "significato": "santuario secondario di un santuario maggiore"},
+    {"termine": "sōhonsha", "kanji": "総本社", "uso": "santuario principale", "significato": "santuario principale di una rete di santuari"}
   ]
 }

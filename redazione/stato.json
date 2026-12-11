@@ -176,6 +176,35 @@
           "nota": "dossier consegnato da ricerca: 40 fonti distinte (A 16, B 24; 38 nuove voci in fonti.json); 61 fatti; errori E1-E4, da qualificare Q1-Q22; YouTube/oEmbed, Wikimedia Commons e Jinja Honchō non raggiungibili: 3 video ufficiali (incorporati da Ise Jingū) senza titolo/durata verificati, 3 canali ufficiali verificati, 14 foto candidate senza autore/licenza verificati; 16 punti aperti"
         }
       ]
+    },
+    {
+      "slug": "kami-fase3",
+      "titolo": "Kami, fase 3: testi chiari e verificati delle 12 schede in evidenza, schede nuove Takeminakata e Ukemochi",
+      "tipo": "scheda",
+      "stato": "Da verificare",
+      "responsabile": "verifica",
+      "file": [
+        "redazione/dati/kami-sorgente.json",
+        "redazione/dossier/kami-fase3.md",
+        "redazione/verifiche/kami-fase3.md",
+        "kami.html",
+        "templi.html",
+        "redazione/glossario.json"
+      ],
+      "pagina": "kami.html",
+      "uscita_prevista": null,
+      "storico": [
+        {
+          "data": "2026-12-11",
+          "stato": "Da correggere",
+          "nota": "verbale redazione/verifiche/kami-fase3.md: esito «da correggere», nessuna scheda bloccata, testo corretto pronto per ogni riga"
+        },
+        {
+          "data": "2026-12-11",
+          "stato": "Da verificare",
+          "nota": "tutte le correzioni del verbale applicate alla sorgente (decisioni dell'orchestratore su Takachiho, Susanoo, Tomioka, Kanda, Nishinomiya, ambiti e kanji); N = 96; pull request sul ramo design/kami-f3. Per passare a «Da approvare» serve l'esito «approvato» del Fact Checker sul testo corretto"
+        }
+      ]
     }
   ]
 }
