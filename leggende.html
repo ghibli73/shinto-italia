@@ -855,6 +855,11 @@ html:not(.js) .solo-js{ display:none; }
 .scelta.js .scelta-esiti{ grid-template-columns:minmax(0,340px); }
 .scelta.js .esito:not(.on){ display:none; }
 @media (max-width:600px){ .sq{ padding:16px; } }
+/* Note su immagini e video: una sola sezione in fondo alla pagina, senza animazioni */
+.note-pagina{ max-width:1060px; margin:0 auto; padding:0 22px 48px; scroll-margin-top:84px; }
+.note-pagina h2{ margin:0 0 10px; padding-top:18px; border-top:1px solid var(--paper-line); font:700 13px/1.5 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--sumi-soft); }
+.note-pagina ul{ margin:0; padding-left:18px; max-width:78ch; list-style:disc; }
+.note-pagina li{ margin:0 0 7px; font-size:14px; line-height:1.65; color:var(--sumi-soft); }
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -1089,7 +1094,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </div>
   </div>
   <p class="ig-sotto">Genealogia secondo il Kojiki (712). Il Nihon Shoki (720) cambia alcuni legami: i tre figli di Izanagi, i nomi dei figli di Ninigi, il grado di parentela fra Susanoo e Ōkuninushi. Tradizione mitologica.</p>
-  <p class="ig-fonte">Fonte: Kojiki (712), sezioni XIII, XVI, XVIII–XX, XXIII, XXXIII, XXXVII, XXXVIII, XLII e XLIII nella traduzione inglese di B. H. Chamberlain; <i>Encyclopedia of Shinto</i> (Kokugakuin University), voci «Izanagi», «Ōnamuchi», «Umisachi», «Ugayafukiaezu» e «Kamuyamatoiwarebiko». Disegno fatto con codice: le figure, di spalle e senza volto, non ritraggono nessuno; i colori indicano la stirpe, non un rango.</p>
+  <p class="ig-fonte">Fonte: Kojiki (712), sezioni XIII, XVI, XVIII–XX, XXIII, XXXIII, XXXVII, XXXVIII, XLII e XLIII nella traduzione inglese di B. H. Chamberlain; <i>Encyclopedia of Shinto</i> (Kokugakuin University), voci «Izanagi», «Ōnamuchi», «Umisachi», «Ugayafukiaezu» e «Kamuyamatoiwarebiko». Nel disegno le figure, di spalle e senza volto, non ritraggono nessuno; i colori indicano la stirpe, non un rango.</p>
 </div></section>
 
 <div class="mito-barra">
@@ -3102,6 +3107,13 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   <a href="storia.html"><small>← SENTIERO PRECEDENTE</small><b>史 Storia</b></a>
   <a class="nx" href="templi.html"><small>SENTIERO SUCCESSIVO →</small><b>Templi 社</b></a>
 </div>
+
+<section class="note-pagina" id="note" aria-labelledby="note-t">
+  <h2 id="note-t">Note su immagini e video</h2>
+  <ul>
+    <li>Il disegno di apertura «La notte prima della luce», l'albero genealogico «Da Izanagi a Jinmu» e le scene animate dei miti sono illustrazioni originali della redazione, disegnate con codice: non riproducono documenti storici. Dove il disegno si prende una libertà rispetto al testo, è scritto sotto la scena.</li>
+  </ul>
+</section>
 
 </main>
 

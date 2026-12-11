@@ -606,6 +606,7 @@ h2[id], section[id], .ig{ scroll-margin-top:84px; }
 .ig-svg .et.b{ font:700 19px 'Shippori Mincho B1',serif; fill:#201a14; }
 .ig-svg .et.oro{ fill:#7d5c1a; }
 .ig-svg .et.rosso{ fill:#9c2e1d; }
+.ig-svg .et.chiaro{ fill:#f3ecdc; }
 .ig-svg .parte{ transition:opacity .3s; }
 .ig.scelto .ig-svg .parte{ opacity:.42; } .ig.scelto .ig-svg .parte.on{ opacity:1; }
 .ig .hs2{ cursor:pointer; outline:none; }
@@ -740,7 +741,8 @@ h2[id], section[id], .ig{ scroll-margin-top:84px; }
 .film-solo::before{ display:none; }
 .film-sez{ padding:20px 22px 10px; }
 .tl-film-scena{ position:relative; }
-.ai-nota{ position:absolute; left:10px; bottom:10px; z-index:2; font:13px 'JetBrains Mono',monospace; color:#fff8ea; background:rgba(14,12,20,.78); border:1px solid rgba(255,248,234,.4); border-radius:5px; padding:4px 9px; }
+.rif-nota{ display:inline-block; padding:0 8px; font-weight:700; color:var(--torii-deep); text-decoration:none; }
+.rif-nota:hover, .rif-nota:focus-visible{ text-decoration:underline; }
 details.acc .acc-body p{ font-size:15px; line-height:1.8; color:var(--sumi-soft); margin-top:14px; }
 .snodi{ max-width:820px; margin:0 auto; }
 
@@ -813,6 +815,11 @@ details.acc .acc-body p{ font-size:15px; line-height:1.8; color:var(--sumi-soft)
   .lt-invito{ display:none; }
   .numeri a:hover{ transform:none; }
 }
+/* Note su immagini e video: una sola sezione in fondo alla pagina, senza animazioni */
+.note-pagina{ max-width:1060px; margin:0 auto; padding:0 22px 48px; scroll-margin-top:84px; }
+.note-pagina h2{ margin:0 0 10px; padding-top:18px; border-top:1px solid var(--paper-line); font:700 13px/1.5 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--sumi-soft); }
+.note-pagina ul{ margin:0; padding-left:18px; max-width:78ch; list-style:disc; }
+.note-pagina li{ margin:0 0 7px; font-size:14px; line-height:1.65; color:var(--sumi-soft); }
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -1368,20 +1375,19 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     </article>
   </div>
   <p class="empty" id="empty" hidden>Nessuna tappa corrisponde alla ricerca.</p>
-  <p class="ig-fonte">Fonte: testi e date della cronologia di questa pagina; percentuali «in scala reale» calcolate dalla redazione sugli archi delle cinque ere, fino al 2026. La scelta delle 15 tappe dello Shinto è della redazione. Disegno fatto con codice, non in scala.</p>
+  <p class="ig-fonte">Fonte: testi e date della cronologia di questa pagina; percentuali «in scala reale» calcolate dalla redazione sugli archi delle cinque ere, fino al 2026. La scelta delle 15 tappe dello Shinto è della redazione. Il disegno non è in scala.</p>
 </section>
 
 <div class="film-sez">
-    <figure class="tl-film film-solo reveal" id="film-rito">
+    <figure class="tl-film film-solo reveal" id="film-rito" aria-label="Il gesto prima della dottrina: filmato generato con AI, non è una ripresa reale">
       <div class="tl-film-scena">
         <video class="tl-video" poster="media/rito.jpg" muted loop playsinline
                preload="none" data-webm="media/rito.webm" data-mp4="media/rito.mp4"
-               tabindex="-1" aria-hidden="true"></video>
-        <span class="ai-nota">Video generato con AI</span>
+               tabindex="-1" aria-hidden="true" title="Video generato con AI"></video>
       </div>
       <figcaption>
-        <b>Il gesto prima della dottrina</b>
-        <p>Il filmato è generato con AI e non riprende un rito reale: mostra una figura in veste da sacerdote che agita l'harae-gushi davanti a un torii. Il rito di purificazione è documentato prima di qualsiasi testo: lo Shinto nasce come pratica, e solo dopo trova le parole.</p>
+        <b>Il gesto prima della dottrina<a class="rif-nota" href="#note" aria-label="Filmato generato con AI: vai alla nota in fondo alla pagina">*</a></b>
+        <p>Nel filmato una figura in veste da sacerdote agita l'harae-gushi davanti a un torii. Il rito di purificazione è documentato prima di qualsiasi testo: lo Shinto nasce come pratica, e solo dopo trova le parole.</p>
       </figcaption>
     </figure>
 </div>
@@ -1408,7 +1414,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <li data-chip="Chi e perché"><h3><span class="num">05</span> Chi e perché</h3><p><span class="tipo t-storia">fonte storica</span> Ōno Yasumaro mette per iscritto le cronache recitate a memoria da Hieda no Are: è il più antico libro giapponese conservato.</p><p><span class="tipo t-acc">interpretazione accademica</span> I miti passano dall'oralità alla scrittura, fissati per legittimare la dinastia imperiale.</p></li>
     <li data-chip="Che cosa ne è venuto"><h3><span class="num">06</span> Che cosa ne è venuto</h3><div class="due"><p><b>Dal Kojiki</b><span class="tipo t-storia">fonte storica</span> 1798, Kojiki-den di Motoori Norinaga: trentaquattro anni di lavoro per rendere di nuovo leggibile il Kojiki.</p><p><b>Dal Nihon Shoki</b><span class="tipo t-mito">tradizione mitologica</span> La data dell'11 febbraio: l'intronizzazione del leggendario imperatore Jinmu nel 660 a.C.</p></div></li>
   </ol>
-  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto (voce su Kojiki e Nihon shoki; voce <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9875" rel="noopener">id 9875</a> sull'età dei Kami) e Basic Terms of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3867" rel="noopener">«Nihon shoki, Nihongi»</a>; per le voci 05 e 06, la cronologia di questa pagina. Disegno fatto con codice: i rotolini contano i volumi, le linee tratteggiate non contano le versioni.</p>
+  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto (voce su Kojiki e Nihon shoki; voce <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9875" rel="noopener">id 9875</a> sull'età dei Kami) e Basic Terms of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3867" rel="noopener">«Nihon shoki, Nihongi»</a>; per le voci 05 e 06, la cronologia di questa pagina. Nel disegno i rotolini contano i volumi; le linee tratteggiate non contano le versioni.</p>
 </div></section>
 
 <section class="ig-sez"><div class="ig" id="ig-fiumi" aria-labelledby="due-fiumi">
@@ -1430,21 +1436,20 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <li data-chip="4 · Muromachi"><h3><span class="num">04</span> Età Muromachi: il rapporto si rovescia</h3><p><span class="tipo t-storia">fonte storica</span> Yoshida Kanetomo elabora una teologia che rovescia il rapporto: non più i kami come emanazioni dei buddha, ma i buddha come emanazioni dei kami.</p></li>
       <li data-chip="5 · 1868"><h3><span class="num">05</span> 1868: la separazione</h3><p><span class="tipo t-storia">fonte storica</span> Il nuovo governo Meiji ordina di separare i due culti per costruire un'identità nazionale attorno all'imperatore. Ne segue il <i>haibutsu kishaku</i>: un'ondata di distruzione di statue, campane, sutra e templi.</p></li>
     </ol>
-    <p class="ig-fonte">Fonte: testi già pubblicati in questa pagina (cronologia e «Tre snodi da capire bene»). Disegno fatto con codice: non è una mappa e le lunghezze non sono in scala.</p>
+    <p class="ig-fonte">Fonte: testi già pubblicati in questa pagina (cronologia e «Tre snodi da capire bene»). Il disegno non è una mappa e le lunghezze non sono in scala.</p>
   </div>
 </div></section>
 
 <div class="film-sez">
-    <figure class="tl-film film-solo reveal" id="film-guerrieri">
+    <figure class="tl-film film-solo reveal" id="film-guerrieri" aria-label="Quando i kami vestono l'armatura: filmato generato con AI, non è una ripresa reale">
       <div class="tl-film-scena">
         <video class="tl-video" poster="media/samurai.jpg" muted loop playsinline
                preload="none" data-webm="media/samurai.webm" data-mp4="media/samurai.mp4"
-               tabindex="-1" aria-hidden="true"></video>
-        <span class="ai-nota">Video generato con AI</span>
+               tabindex="-1" aria-hidden="true" title="Video generato con AI"></video>
       </div>
       <figcaption>
-        <b>Quando i kami vestono l'armatura</b>
-        <p>Con il bakufu di Kamakura, Hachiman diventa il kami dei guerrieri. Il santuario entra nella vita militare: ci si vota prima della battaglia e vi si depositano le armi vittoriose. Il filmato è generato con AI: è un'illustrazione, non una ripresa né una ricostruzione storica.</p>
+        <b>Quando i kami vestono l'armatura<a class="rif-nota" href="#note" aria-label="Filmato generato con AI: vai alla nota in fondo alla pagina">*</a></b>
+        <p>Con il bakufu di Kamakura, Hachiman diventa il kami dei guerrieri. Il santuario entra nella vita militare: ci si vota prima della battaglia e vi si depositano le armi vittoriose.</p>
       </figcaption>
     </figure>
 </div>
@@ -1475,7 +1480,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <li data-chip="3 mag. 1947"><h3><span class="num">08</span> 3 maggio 1947 · La Costituzione del Giappone</h3><p><span class="tipo t-storia">fonte storica</span> La Costituzione del 1947 sancisce la separazione fra Stato e religione.</p></li>
   </ol>
   <div class="st-numero"><b><small>circa</small> 79.000</b><p>santuari affiliati alla Jinja Honchō, l'associazione privata nata il 3 febbraio 1946. Il dato è del 1992.</p></div>
-  <p class="ig-fonte">Fonte: cronologia e «Tre snodi» di questa pagina; per il rescritto del 1° gennaio 1946, National Diet Library, <a href="https://ndl.go.jp/constitution/e/shiryo/03/056shoshi.html" rel="noopener">«Birth of the Constitution of Japan», documento 3-1</a>; per la Jinja Honchō, Kokugakuin University, Encyclopedia of Shinto. Disegno fatto con codice: gli edifici sono simboli, non luoghi reali.</p>
+  <p class="ig-fonte">Fonte: cronologia e «Tre snodi» di questa pagina; per il rescritto del 1° gennaio 1946, National Diet Library, <a href="https://ndl.go.jp/constitution/e/shiryo/03/056shoshi.html" rel="noopener">«Birth of the Constitution of Japan», documento 3-1</a>; per la Jinja Honchō, Kokugakuin University, Encyclopedia of Shinto. Nel disegno gli edifici sono simboli, non luoghi reali.</p>
 </div></section>
 
 <section class="ig-sez"><div class="ig" id="ig-ise" aria-labelledby="ise">
@@ -1486,7 +1491,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
   <figure class="ig-palco is-fig">
     <div class="ig-lato" style="gap:0;align-items:center;">
-      <svg class="ig-svg is-svg" viewBox="0 0 460 300" role="img" aria-labelledby="is-t is-d"><title id="is-t">Due lotti affiancati visti dall'alto</title><desc id="is-d">Disegno fatto con codice, schematico: non riproduce la pianta reale di Ise. Due recinti uguali uno accanto all'altro. In quello di destra c'è l'edificio nuovo; in quello di sinistra resta il contorno tratteggiato del vecchio. Una fila di torce va dal primo al secondo.</desc><defs><radialGradient id="isGlow"><stop offset="0" stop-color="#ffd98c" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient></defs><rect x="26" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="40" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="99" cy="118" r="1.4"/><circle cx="158" cy="205" r="1.4"/><circle cx="62" cy="98" r="1.4"/><circle cx="170" cy="76" r="1.4"/><circle cx="176" cy="109" r="1.4"/><circle cx="157" cy="128" r="1.4"/><circle cx="152" cy="117" r="1.4"/><circle cx="55" cy="122" r="1.4"/><circle cx="84" cy="99" r="1.4"/><circle cx="103" cy="189" r="1.4"/><circle cx="147" cy="159" r="1.4"/><circle cx="110" cy="73" r="1.4"/><circle cx="55" cy="141" r="1.4"/><circle cx="187" cy="203" r="1.4"/><circle cx="79" cy="196" r="1.4"/><circle cx="59" cy="67" r="1.4"/><circle cx="166" cy="209" r="1.4"/><circle cx="128" cy="147" r="1.4"/><circle cx="156" cy="176" r="1.4"/><circle cx="99" cy="80" r="1.4"/><circle cx="112" cy="116" r="1.4"/><circle cx="146" cy="175" r="1.4"/><circle cx="180" cy="105" r="1.4"/><circle cx="63" cy="91" r="1.4"/><circle cx="67" cy="98" r="1.4"/><circle cx="187" cy="206" r="1.4"/><circle cx="59" cy="78" r="1.4"/><circle cx="152" cy="121" r="1.4"/><circle cx="142" cy="89" r="1.4"/><circle cx="187" cy="149" r="1.4"/><circle cx="74" cy="170" r="1.4"/><circle cx="59" cy="173" r="1.4"/><circle cx="165" cy="214" r="1.4"/><circle cx="67" cy="76" r="1.4"/><circle cx="138" cy="90" r="1.4"/><circle cx="109" cy="86" r="1.4"/><circle cx="82" cy="136" r="1.4"/><circle cx="137" cy="177" r="1.4"/><circle cx="136" cy="199" r="1.4"/><circle cx="168" cy="165" r="1.4"/><circle cx="56" cy="77" r="1.4"/><circle cx="86" cy="211" r="1.4"/><circle cx="50" cy="199" r="1.4"/><circle cx="76" cy="187" r="1.4"/><circle cx="56" cy="214" r="1.4"/><circle cx="94" cy="74" r="1.4"/></g><rect x="106" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><rect x="246" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="260" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="283" cy="198" r="1.4"/><circle cx="367" cy="157" r="1.4"/><circle cx="284" cy="178" r="1.4"/><circle cx="313" cy="213" r="1.4"/><circle cx="313" cy="151" r="1.4"/><circle cx="411" cy="90" r="1.4"/><circle cx="356" cy="121" r="1.4"/><circle cx="397" cy="138" r="1.4"/><circle cx="382" cy="101" r="1.4"/><circle cx="291" cy="77" r="1.4"/><circle cx="275" cy="80" r="1.4"/><circle cx="321" cy="91" r="1.4"/><circle cx="282" cy="178" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="397" cy="186" r="1.4"/><circle cx="381" cy="69" r="1.4"/><circle cx="394" cy="201" r="1.4"/><circle cx="301" cy="105" r="1.4"/><circle cx="299" cy="103" r="1.4"/><circle cx="361" cy="120" r="1.4"/><circle cx="276" cy="105" r="1.4"/><circle cx="375" cy="75" r="1.4"/><circle cx="286" cy="178" r="1.4"/><circle cx="319" cy="187" r="1.4"/><circle cx="405" cy="177" r="1.4"/><circle cx="405" cy="185" r="1.4"/><circle cx="289" cy="184" r="1.4"/><circle cx="360" cy="173" r="1.4"/><circle cx="366" cy="198" r="1.4"/><circle cx="281" cy="88" r="1.4"/><circle cx="318" cy="138" r="1.4"/><circle cx="359" cy="120" r="1.4"/><circle cx="336" cy="109" r="1.4"/><circle cx="282" cy="158" r="1.4"/><circle cx="362" cy="96" r="1.4"/><circle cx="352" cy="125" r="1.4"/><circle cx="341" cy="97" r="1.4"/><circle cx="384" cy="206" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="322" cy="167" r="1.4"/><circle cx="396" cy="176" r="1.4"/><circle cx="290" cy="81" r="1.4"/><circle cx="366" cy="165" r="1.4"/><circle cx="341" cy="78" r="1.4"/><circle cx="361" cy="164" r="1.4"/><circle cx="315" cy="90" r="1.4"/></g><rect x="326" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><g class="is-vecchio"><rect x="88" y="90" width="64" height="100" fill="none" stroke="#4a3f31" stroke-width="2" stroke-dasharray="6 6"/><path d="M120 90V190" stroke="#4a3f31" stroke-opacity=".5" stroke-dasharray="3 6"/></g><g class="is-nuovo"><rect x="308" y="90" width="64" height="100" fill="#4a3f31" stroke="#201a14" stroke-width="2"/><path d="M340 90V190" stroke="#d9bd7e" stroke-width="4"/><rect x="326" y="102" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="117" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="132" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="147" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="162" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="177" width="28" height="5" rx="2" fill="#d9bd7e"/><path d="M328 78L344 96M352 78L336 96" stroke="#201a14" stroke-width="3" stroke-linecap="round"/><path d="M328 202L344 184M352 202L336 184" stroke="#201a14" stroke-width="3" stroke-linecap="round"/></g><path d="M120 244C120 300 340 300 340 244" fill="none" stroke="#201a14" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 7"/><g class="is-torce"><g transform="translate(129 262)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(154 276)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(190 283)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(230 286)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(270 283)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(306 276)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g><g transform="translate(331 262)"><g class="torcia"><circle r="11" fill="url(#isGlow)"/><circle r="4" fill="#ffd98c" stroke="#c8402a" stroke-width="1.5"/></g></g></g><text class="et" x="120" y="30" text-anchor="middle">il vecchio</text><text class="et b" x="340" y="30" text-anchor="middle">il nuovo</text></svg>
+      <svg class="ig-svg is-svg" viewBox="0 0 460 320" role="img" aria-labelledby="is-t is-d"><title id="is-t">Due lotti affiancati visti dall'alto</title><desc id="is-d">Disegno fatto con codice, schematico: non riproduce la pianta reale di Ise. Due recinti uguali uno accanto all'altro. In quello di destra c'è l'edificio nuovo; in quello di sinistra resta il contorno tratteggiato del vecchio. Di notte, al buio, il kami passa dal vecchio recinto al nuovo: lo indica una linea tratteggiata, senza luci.</desc><defs><clipPath id="isBuio"><rect class="is-buio" x="108" y="240" width="244" height="56"/></clipPath></defs><rect x="26" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="40" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="99" cy="118" r="1.4"/><circle cx="158" cy="205" r="1.4"/><circle cx="62" cy="98" r="1.4"/><circle cx="170" cy="76" r="1.4"/><circle cx="176" cy="109" r="1.4"/><circle cx="157" cy="128" r="1.4"/><circle cx="152" cy="117" r="1.4"/><circle cx="55" cy="122" r="1.4"/><circle cx="84" cy="99" r="1.4"/><circle cx="103" cy="189" r="1.4"/><circle cx="147" cy="159" r="1.4"/><circle cx="110" cy="73" r="1.4"/><circle cx="55" cy="141" r="1.4"/><circle cx="187" cy="203" r="1.4"/><circle cx="79" cy="196" r="1.4"/><circle cx="59" cy="67" r="1.4"/><circle cx="166" cy="209" r="1.4"/><circle cx="128" cy="147" r="1.4"/><circle cx="156" cy="176" r="1.4"/><circle cx="99" cy="80" r="1.4"/><circle cx="112" cy="116" r="1.4"/><circle cx="146" cy="175" r="1.4"/><circle cx="180" cy="105" r="1.4"/><circle cx="63" cy="91" r="1.4"/><circle cx="67" cy="98" r="1.4"/><circle cx="187" cy="206" r="1.4"/><circle cx="59" cy="78" r="1.4"/><circle cx="152" cy="121" r="1.4"/><circle cx="142" cy="89" r="1.4"/><circle cx="187" cy="149" r="1.4"/><circle cx="74" cy="170" r="1.4"/><circle cx="59" cy="173" r="1.4"/><circle cx="165" cy="214" r="1.4"/><circle cx="67" cy="76" r="1.4"/><circle cx="138" cy="90" r="1.4"/><circle cx="109" cy="86" r="1.4"/><circle cx="82" cy="136" r="1.4"/><circle cx="137" cy="177" r="1.4"/><circle cx="136" cy="199" r="1.4"/><circle cx="168" cy="165" r="1.4"/><circle cx="56" cy="77" r="1.4"/><circle cx="86" cy="211" r="1.4"/><circle cx="50" cy="199" r="1.4"/><circle cx="76" cy="187" r="1.4"/><circle cx="56" cy="214" r="1.4"/><circle cx="94" cy="74" r="1.4"/></g><rect x="106" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><rect x="246" y="44" width="188" height="192" fill="#f3e9d2" stroke="#4a3f31" stroke-width="2"/><rect x="260" y="58" width="160" height="164" fill="#fff8ea" stroke="#bb9138" stroke-width="2"/><g fill="#4a3f31" opacity=".22"><circle cx="283" cy="198" r="1.4"/><circle cx="367" cy="157" r="1.4"/><circle cx="284" cy="178" r="1.4"/><circle cx="313" cy="213" r="1.4"/><circle cx="313" cy="151" r="1.4"/><circle cx="411" cy="90" r="1.4"/><circle cx="356" cy="121" r="1.4"/><circle cx="397" cy="138" r="1.4"/><circle cx="382" cy="101" r="1.4"/><circle cx="291" cy="77" r="1.4"/><circle cx="275" cy="80" r="1.4"/><circle cx="321" cy="91" r="1.4"/><circle cx="282" cy="178" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="397" cy="186" r="1.4"/><circle cx="381" cy="69" r="1.4"/><circle cx="394" cy="201" r="1.4"/><circle cx="301" cy="105" r="1.4"/><circle cx="299" cy="103" r="1.4"/><circle cx="361" cy="120" r="1.4"/><circle cx="276" cy="105" r="1.4"/><circle cx="375" cy="75" r="1.4"/><circle cx="286" cy="178" r="1.4"/><circle cx="319" cy="187" r="1.4"/><circle cx="405" cy="177" r="1.4"/><circle cx="405" cy="185" r="1.4"/><circle cx="289" cy="184" r="1.4"/><circle cx="360" cy="173" r="1.4"/><circle cx="366" cy="198" r="1.4"/><circle cx="281" cy="88" r="1.4"/><circle cx="318" cy="138" r="1.4"/><circle cx="359" cy="120" r="1.4"/><circle cx="336" cy="109" r="1.4"/><circle cx="282" cy="158" r="1.4"/><circle cx="362" cy="96" r="1.4"/><circle cx="352" cy="125" r="1.4"/><circle cx="341" cy="97" r="1.4"/><circle cx="384" cy="206" r="1.4"/><circle cx="404" cy="107" r="1.4"/><circle cx="322" cy="167" r="1.4"/><circle cx="396" cy="176" r="1.4"/><circle cx="290" cy="81" r="1.4"/><circle cx="366" cy="165" r="1.4"/><circle cx="341" cy="78" r="1.4"/><circle cx="361" cy="164" r="1.4"/><circle cx="315" cy="90" r="1.4"/></g><rect x="326" y="232" width="28" height="8" fill="#fff8ea" stroke="#4a3f31" stroke-width="2"/><g class="is-vecchio"><rect x="88" y="90" width="64" height="100" fill="none" stroke="#4a3f31" stroke-width="2" stroke-dasharray="6 6"/><path d="M120 90V190" stroke="#4a3f31" stroke-opacity=".5" stroke-dasharray="3 6"/></g><g class="is-nuovo"><rect x="308" y="90" width="64" height="100" fill="#4a3f31" stroke="#201a14" stroke-width="2"/><path d="M340 90V190" stroke="#d9bd7e" stroke-width="4"/><rect x="326" y="102" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="117" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="132" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="147" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="162" width="28" height="5" rx="2" fill="#d9bd7e"/><rect x="326" y="177" width="28" height="5" rx="2" fill="#d9bd7e"/><path d="M328 78L344 96M352 78L336 96" stroke="#201a14" stroke-width="3" stroke-linecap="round"/><path d="M328 202L344 184M352 202L336 184" stroke="#201a14" stroke-width="3" stroke-linecap="round"/></g><g class="is-passo"><path d="M120 246C120 300 340 300 340 246" fill="none" stroke="#201a14" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/><path d="M334 255L340 246L346 255" fill="none" stroke="#201a14" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text class="et" x="230" y="312" text-anchor="middle">di notte, al buio</text></g><g class="is-notte" opacity="0" aria-hidden="true"><rect width="460" height="320" fill="#14121c" fill-opacity=".8"/><g clip-path="url(#isBuio)" fill="none" stroke="#e9e1cf" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M120 246C120 300 340 300 340 246" stroke-dasharray="3 7"/><path d="M334 255L340 246L346 255"/></g><text class="et chiaro" x="230" y="312" text-anchor="middle">di notte, al buio</text></g><text class="et" x="120" y="30" text-anchor="middle">il vecchio</text><text class="et b" x="340" y="30" text-anchor="middle">il nuovo</text></svg>
       <div class="is-linea">
         <span class="lt-et">Dal 690 al 2013, in scala</span>
         <div class="is-date" style="height:24px"><span class="c" style="left:63.0%"><b>1462–1585</b> · interruzione</span></div>
@@ -1503,7 +1508,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <li><h3><span class="num">02</span> Il trasferimento notturno</h3><p><span class="tipo t-storia">fonte storica</span> Il santuario viene ricostruito accanto al precedente e la divinità trasferita di notte, al buio. 62º rifacimento nel 2013.</p></li>
     <li><h3><span class="num">03</span> Il cantiere come scuola</h3><p><span class="tipo t-storia">fonte storica</span> Servono circa diecimila cipressi e le tecniche si tramandano solo lavorando: il rito è anche una scuola di carpenteria.</p><p><span class="tipo t-red">lettura della redazione</span> La continuità non sta nella materia ma nel gesto di rifarla.</p></li>
   </ol>
-  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9063" rel="noopener">voce sullo Shikinen sengū</a> (690, ciclo, interruzione 1462–1585); Ministero giapponese del Territorio, <a href="https://www.mlit.go.jp/tagengo-db/en/H30-00745.html" rel="noopener">«Ise Jingu»</a> (62º rifacimento nel 2013); cronologia di questa pagina. Disegno fatto con codice, schematico.</p>
+  <p class="ig-fonte">Fonte: Kokugakuin University, Encyclopedia of Shinto, <a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9063" rel="noopener">voce sullo Shikinen sengū</a> (690, ciclo, interruzione 1462–1585); Ministero giapponese del Territorio, <a href="https://www.mlit.go.jp/tagengo-db/en/H30-00745.html" rel="noopener">«Ise Jingu»</a> (62º rifacimento nel 2013); cronologia di questa pagina. Il disegno è schematico.</p>
 </div></section>
 
 <section class="wrap">
@@ -1574,6 +1579,14 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   <a href="index.html"><small>← TORNA ALLA HOME</small><b>⛩ Homepage</b></a>
   <a class="nx" href="leggende.html"><small>SENTIERO SUCCESSIVO →</small><b>Leggende 話</b></a>
 </div>
+
+<section class="note-pagina" id="note" aria-labelledby="note-t">
+  <h2 id="note-t">Note su immagini e video</h2>
+  <ul>
+    <li>I due filmati della pagina, «Il gesto prima della dottrina» e «Quando i kami vestono l'armatura», sono generati con AI. Sono illustrazioni: non riprendono un rito o un fatto reale e non sono ricostruzioni storiche.</li>
+    <li>Il disegno di apertura «La via nel tempo», il rotolo del tempo e le quattro infografiche («Due libri, otto anni», «Due fiumi, un solo letto», «Stato e santuari: dentro, poi fuori», «Ise, vent'anni alla volta») sono illustrazioni originali della redazione, disegnate con codice. Sono schemi: non riproducono documenti, mappe, edifici o luoghi reali.</li>
+  </ul>
+</section>
 
 </main>
 
@@ -2079,14 +2092,17 @@ document.addEventListener('DOMContentLoaded',function(){
   /* 5 · Ise: il rifacimento, alla prima vista e con «Rifai» */
   var ise=document.getElementById('ig-ise');
   if(ise && anim){
-    var btI=ise.querySelector('.ig-play'), svgI=ise.querySelector('.is-svg'), nuovo=svgI.querySelector('.is-nuovo'), torce=arr(svgI,'.torcia'), bande=arr(ise,'.is-banda i:not(.vuoto)'), inCorso=false;
+    var btI=ise.querySelector('.ig-play'), svgI=ise.querySelector('.is-svg'), nuovo=svgI.querySelector('.is-nuovo'), notte=svgI.querySelector('.is-notte'), buio=svgI.querySelector('.is-buio'), bande=arr(ise,'.is-banda i:not(.vuoto)'), inCorso=false;
     function rifai(){
       if(inCorso) return; inCorso=true;
       var copia=nuovo.cloneNode(true); copia.setAttribute('class','is-copia'); copia.setAttribute('transform','translate(-220 0)'); nuovo.parentNode.insertBefore(copia,nuovo);
-      gsap.timeline({onComplete:function(){ copia.parentNode.removeChild(copia); pulisci([nuovo].concat(torce,bande)); inCorso=false; }})
-        .set(torce,{opacity:0},0).from(nuovo,{opacity:0,duration:1.3,ease:'power1.inOut'},.2)
-        .fromTo(torce,{x:-150,opacity:0},{x:0,opacity:1,duration:1.2,stagger:.12,ease:'power1.out'},1.3)
-        .to(copia,{opacity:0,duration:1.2,ease:'power1.in'},3.2)
+      /* il trasferimento avviene al buio: la scena si oscura e compare solo il tratteggio del passaggio, senza luci */
+      gsap.timeline({onComplete:function(){ copia.parentNode.removeChild(copia); buio.setAttribute('width','244'); pulisci([nuovo,notte].concat(bande)); inCorso=false; }})
+        .from(nuovo,{opacity:0,duration:1.3,ease:'power1.inOut'},.2)
+        .to(notte,{opacity:1,duration:.7,ease:'power1.inOut'},1.4)
+        .fromTo(buio,{attr:{width:0}},{attr:{width:244},duration:1.5,ease:'power1.inOut'},1.9)
+        .to(copia,{opacity:0,duration:1.2,ease:'power1.in'},3.4)
+        .to(notte,{opacity:0,duration:.9,ease:'power1.inOut'},4.6)
         .from(bande,{scaleX:0,duration:1.2,stagger:.9,ease:'power1.inOut'},.2);
     }
     btI.hidden=false; btI.addEventListener('click',rifai); inVista(svgI,rifai,.4);
