@@ -656,8 +656,6 @@ section[id]{ scroll-margin-top:calc(var(--nav,64px) + 60px); }
 .sc-mon{ position:absolute; right:14px; top:4px; font-family:'Shippori Mincho B1',serif; font-size:64px; color:var(--paper); opacity:.22; line-height:1; }
 .sc-dur{ position:absolute; left:0; bottom:16px; background:var(--c); color:var(--paper); font-family:'JetBrains Mono',monospace;
   font-size:12.5px; font-weight:500; padding:7px 14px 7px 16px; border-radius:0 16px 16px 0; }
-.sc-lab{ position:absolute; right:10px; bottom:6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.08em;
-  text-transform:uppercase; color:rgba(255,248,234,.8); }
 .sc-minimappa{ position:absolute; right:10px; bottom:24px; width:62px; height:74px; background:rgba(255,248,234,.92);
   border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,.25); }
 .sc-minimappa svg{ width:100%; height:100%; display:block; }
@@ -813,6 +811,11 @@ html:not(.js) .cal-m{ cursor:default; }
 .g-foto figcaption{ margin-top:5px; font:10.5px/1.5 'JetBrains Mono',monospace; color:var(--sumi-soft); }
 .g-foto figcaption a{ color:var(--oro-testo); }
 @media (max-width:600px){ .mo-hero .sc-minimappa{ display:none; } .mo-hero{ grid-template-columns:1fr; } .g-foto{ max-width:none; } }
+/* Note su immagini e video: una sola sezione in fondo alla pagina, senza animazioni */
+.note-pagina{ max-width:1060px; margin:0 auto; padding:0 22px 48px; scroll-margin-top:84px; }
+.note-pagina h2{ margin:0 0 10px; padding-top:18px; border-top:1px solid var(--paper-line); font:700 13px/1.5 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--sumi-soft); }
+.note-pagina ul{ margin:0; padding-left:18px; max-width:78ch; list-style:disc; }
+.note-pagina li{ margin:0 0 7px; font-size:14px; line-height:1.65; color:var(--sumi-soft); }
 </style>
 <style id="blocco-comune">
 /* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
@@ -1217,7 +1220,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">京</span>
         <span class="sc-num">Itinerario 01</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Il cuore del Kansai</h3>
@@ -1240,7 +1242,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">熊</span>
         <span class="sc-num">Itinerario 02</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Il Kumano Kodō a piedi</h3>
@@ -1264,7 +1265,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">出</span>
         <span class="sc-num">Itinerario 03</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Izumo e il Mar del Giappone</h3>
@@ -1287,7 +1287,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">東</span>
         <span class="sc-num">Itinerario 04</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Kantō: Tokyo, Nikkō, Kamakura</h3>
@@ -1310,7 +1309,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">九</span>
         <span class="sc-num">Itinerario 05</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Kyūshū: dove scesero i kami</h3>
@@ -1333,7 +1331,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">桜</span>
         <span class="sc-num">Itinerario 06</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>La grande traversata classica</h3>
@@ -1357,7 +1354,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">祭</span>
         <span class="sc-num">Itinerario 07</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>L&#x27;estate dei matsuri</h3>
@@ -1380,7 +1376,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">山</span>
         <span class="sc-num">Itinerario 08</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Le vie della montagna sacra</h3>
@@ -1404,7 +1399,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">北</span>
         <span class="sc-num">Itinerario 09</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Il nord: Tōhoku e Hokkaidō</h3>
@@ -1427,7 +1421,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">海</span>
         <span class="sc-num">Itinerario 10</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Mare interno: Shikoku e Setouchi</h3>
@@ -1452,7 +1445,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">都</span>
         <span class="sc-num">Itinerario 11</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Tokyo dei kami</h3>
@@ -1475,7 +1467,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">伊</span>
         <span class="sc-num">Itinerario 12</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Ise e la penisola di Shima</h3>
@@ -1498,7 +1489,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">雪</span>
         <span class="sc-num">Itinerario 13</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Inverno: neve e sorgenti</h3>
@@ -1521,7 +1511,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">琉</span>
         <span class="sc-num">Itinerario 14</span>
         <span class="sc-dur">7 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Okinawa e gli utaki</h3>
@@ -1544,7 +1533,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">遍</span>
         <span class="sc-num">Itinerario 15</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Shikoku, un pezzo degli 88</h3>
@@ -1568,7 +1556,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">陰</span>
         <span class="sc-num">Itinerario 16</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Il San&#x27;in, costa dimenticata</h3>
@@ -1591,7 +1578,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">高</span>
         <span class="sc-num">Itinerario 17</span>
         <span class="sc-dur">14 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Kōya-san e la penisola di Kii</h3>
@@ -1615,7 +1601,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">南</span>
         <span class="sc-num">Itinerario 18</span>
         <span class="sc-dur">21 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Tre settimane nel sud</h3>
@@ -1638,7 +1623,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">北</span>
         <span class="sc-num">Itinerario 19</span>
         <span class="sc-dur">21 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Tre settimane a nord</h3>
@@ -1661,7 +1645,6 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <span class="sc-mon">参</span>
         <span class="sc-num">Itinerario 20</span>
         <span class="sc-dur">21 giorni</span>
-        <span class="sc-lab">Illustrazione</span>
       </div>
       <div class="sc-body">
         <div><h3>Il gran tour dei kami</h3>
@@ -2136,7 +2119,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <li class="passo" data-p="5"><span class="n">5</span><h3>Due inchini, due battiti, un inchino<small>ni-rei ni-hakushu ichi-rei</small></h3><p>Due inchini profondi, due battiti di mani, la preghiera in silenzio, un ultimo inchino. È la forma base diffusa nel dopoguerra dal Jinja Honchō; a Izumo Ōyashiro e a Usa Jingū si battono le mani quattro volte (<a href="rituali.html#hatsumode">vedi Hatsumōde</a>).</p></li>
     <li class="passo" data-p="6"><span class="n">6</span><h3>Uscita</h3><p>Un ultimo inchino voltandosi verso il santuario, dopo aver riattraversato il torii.</p></li>
   </ol>
-  <p class="nota-fonte">Testi della pagina <a href="rituali.html">Rituali</a>, dove trovi fonti e varianti. Illustrazione disegnata con codice: non rappresenta un santuario reale.</p>
+  <p class="nota-fonte">Testi della pagina <a href="rituali.html">Rituali</a>, dove trovi fonti e varianti.</p>
 </section>
 
 <section class="prima" id="pratica">
@@ -2197,6 +2180,13 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   <a href="oltremare.html"><small>← SENTIERO PRECEDENTE</small><b>海 Oltremare</b></a>
   <a class="nx" href="index.html"><small>TORNA ALLA HOME →</small><b>Homepage ⛩</b></a>
 </div>
+
+<section class="note-pagina" id="note" aria-labelledby="note-t">
+  <h2 id="note-t">Note su immagini e video</h2>
+  <ul>
+    <li>La mappa del Giappone (non in scala), le venti scene delle schede degli itinerari e l'infografica animata «Come si visita un santuario» sono illustrazioni originali della redazione, disegnate con codice. Le scene sono generiche: non sono fotografie e non rappresentano luoghi o santuari reali.</li>
+  </ul>
+</section>
 
 </main>
 

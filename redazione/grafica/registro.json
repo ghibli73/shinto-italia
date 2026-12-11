@@ -62,7 +62,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato «Il gesto prima della dottrina» (fotogramma di copertina). Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina» (fotogramma di copertina). Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -70,7 +70,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -78,7 +78,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato «Il gesto prima della dottrina». Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -86,7 +86,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman (fotogramma di copertina). Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman (fotogramma di copertina). Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -94,7 +94,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -102,7 +102,7 @@
       "tipo": "ai",
       "origine": "generati con AI, forniti dal proprietario; origine confermata dal proprietario il 10/12/2026",
       "licenza": "proprietà del progetto",
-      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato in pagina con l'etichetta «Video generato con AI» e in didascalia; non presentato come ripresa reale.",
+      "uso": "storia.html, filmato sul bakufu di Kamakura e Hachiman. Dichiarato nella sezione «Note su immagini e video» in fondo alla pagina (id note), con rimando dalla didascalia, e in title/aria-label del filmato; non presentato come ripresa reale.",
       "data": "2026-12-10"
     },
     {
@@ -727,7 +727,7 @@
     {
       "file": "storia.html#ig-ise (SVG animato e fascia CSS)",
       "tipo": "illustrazione",
-      "origine": "disegnati con codice: due lotti visti dall'alto, edificio schematico, fila di torce; fascia del tempo 690–2013 con il vuoto 1462–1585 e tacche indicative non datate; non riproduce la pianta reale di Ise",
+      "origine": "disegnati con codice: due lotti visti dall'alto, edificio schematico, passaggio notturno indicato da una linea tratteggiata, senza torce né luci (il trasferimento avviene al buio); fascia del tempo 690–2013 con il vuoto 1462–1585 e tacche indicative non datate; non riproduce la pianta reale di Ise",
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "Infografica «Ise, vent'anni alla volta»; sostituisce la figura caricata in automatico da Wikipedia."
