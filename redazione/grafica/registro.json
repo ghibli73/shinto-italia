@@ -1155,6 +1155,105 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-10",
       "uso": "og:image di templi.html, circa 64 KB."
+    },
+    {
+      "file": "shinto-italia-social/media/tenjin-01.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py tenjin): copertina: nuvola scura, rotolo aperto con un solo tratto di pennello (nessun carattere), pennello da scrittura. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 21/1/2027, \"Il Kami della settimana\": Tenjin (contenuto 15), slide 1 di 5."
+    },
+    {
+      "file": "shinto-italia-social/media/tenjin-02.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py tenjin): figura di spalle senza volto con un rotolo chiuso, palazzo schematico, strada che si allontana. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 21/1/2027, \"Il Kami della settimana\": Tenjin (contenuto 15), slide 2 di 5."
+    },
+    {
+      "file": "shinto-italia-social/media/tenjin-03.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py tenjin): palazzo schematico sotto una nuvola scura, con l'unico fulmine del carosello. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 21/1/2027, \"Il Kami della settimana\": Tenjin (contenuto 15), slide 3 di 5."
+    },
+    {
+      "file": "shinto-italia-social/media/tenjin-04.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py tenjin): sala di santuario (dalla libreria del reel hatsumode) fra due rami di pruno in fiore. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 21/1/2027, \"Il Kami della settimana\": Tenjin (contenuto 15), slide 4 di 5."
+    },
+    {
+      "file": "shinto-italia-social/media/tenjin-05.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py tenjin): bue accovacciato su un basamento di pietra, due tavolette di legno appese senza scritte; logo e dicitura. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 21/1/2027, \"Il Kami della settimana\": Tenjin (contenuto 15), slide 5 di 5."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-01.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): copertina: foglio di calendario con punto interrogativo, maschera di oni sorridente con i lacci (oggetto, non una figura), masu di legno colmo di fagioli di soia tostati. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 1 di 6."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-02.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): due fogli di calendario: fagioli e germoglio. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 2 di 6."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-03.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): sole su un arco tratteggiato, due caselle con le cifre 2 e 3. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 3 di 6."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-04.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): calendario di febbraio 2027 (solo cifre, settimana da lunedì) con il 3 cerchiato. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 4 di 6."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-05.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): quattro medaglioni delle stagioni (fiore di pruno acceso; sole, foglia e fiocco di neve sbiaditi). Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 5 di 6."
+    },
+    {
+      "file": "shinto-italia-social/media/setsubun-06.png",
+      "tipo": "illustrazione",
+      "autore": "Redazione, disegno in codice",
+      "origine": "disegnata con codice (SVG + HTML, resa in PNG 1080×1350 con grafica-dicembre/src/render.py setsubun): porta di casa scorrevole aperta con fagioli che volano fuori, nessuna figura di demone; logo e dicitura. Nessuna foto, nessuna immagine AI, nessun personaggio protetto, nessun kanji.",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-11",
+      "uso": "Carosello Instagram e Facebook del 29/1/2027, \"Parole dello Shinto\": setsubun (contenuto 21), slide 6 di 6."
     }
   ]
 }

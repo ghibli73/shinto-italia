@@ -411,3 +411,80 @@ Le grafie dei santuari sono quelle usate da ciascun santuario: non sostituiscono
 1. Applicare le correzioni di questo verbale al `.md` e al `.json`, e ricontare i caratteri con lo script.
 2. Decidere su Takachiho (sostituire o togliere) e sulla frase «dalla madre» di Susanoo.
 3. Nessuna rilettura obbligatoria: con le formule prudenti proposte, i punti 1–3 dell'elenco «non verificato» escono dal testo. Le altre voci dell'elenco sono miglioramenti, non blocchi.
+
+## Rilettura finale
+
+Kami, fase 3 (pull request n. 25). Intestazione del verbale di rilettura:
+
+```
+slug: kami-fase3-testi
+materiale: /tmp/kami-f3-pr/redazione/dati/kami-sorgente.json (ramo design/kami-f3, pull request n. 25)
+confronto: /home/claude/kami-redesign/verifica-fase3.md; /home/claude/kami-redesign/fase3-testi.md
+data: 2026-12-11
+esito: da correggere
+```
+
+Solo confronto fra file. Nessuna ricerca web, nessuna fonte riaperta. Lette le 14 schede; il resto del file non è stato letto.
+
+### Correzioni del verbale: applicate?
+
+| Scheda | Correzioni del verbale | Applicate |
+| --- | --- | --- |
+| Amaterasu | frase 3 spezzata; Takachiho → Amano Iwato Jinja; Atsuta con precisazione | sì |
+| Tsukuyomi | frase 6 (Tsukiyomi no Miya); santuario di Matsunoo | sì, salvo il macron (vedi sotto) |
+| Izanagi | frasi 4 e 6; «ponte fluttuante» (facoltativa) | sì |
+| Izanami | nota facoltativa «antiche province» | sì |
+| Susanoo | frasi 5 e 6; frase 2 senza «dalla madre»; Susa e Yaegaki | sì, salvo il macron |
+| Raijin | secoli fra parentesi | sì |
+| Konohanasakuya-hime | frase 6 prudente; etichetta «Parto» tolta | sì |
+| Inari | descrizione; frase 2 in tre frasi; nota su Byakkosha | sì, salvo il macron |
+| Hachiman | descrizione; frase 5; Tomioka tolto | sì |
+| Ōkuninushi | frase 5 prudente; frase 2 senza «gelosi» | sì |
+| Tenjin | frasi 1, 2, 4; «Prugne» tolta; parentesi «principale» tolta | sì, salvo il macron |
+| Ebisu | frase 4; Nishinomiya, Kanda Myōjin, Imamiya | sì, salvo il macron |
+| Takeminakata | frasi 1, 4, 5; fonte del kanji; legami senza «consorte» | sì |
+| Ukemochi | descrizione; frase 6; legami; «Ukemochi no kami» | sì |
+
+Nessuna frase dell'approfondimento o della descrizione è stata scritta dallo sviluppatore: tutte vengono dalla bozza o dal verbale.
+
+### Aggiunte segnalate: giudizio
+
+| Aggiunta | Giudizio |
+| --- | --- |
+| «Imamiya Ebisu Jinja» (Ebisu) | ammessa: è nel verbale, tabella dei santuari di Ebisu (fonte EOS 8898) |
+| epiteto «Protettore dei guerrieri» (Hachiman) | ammesso: è la proposta della bozza; il verbale conferma alla lettera «guardian kami of the warrior class» |
+| etichetta «Studio» (Tenjin) | ammessa: proposta della bozza; EOS 8880 «kami of learning and examinations» |
+| `kanji_fonte` «santuario Suwa Taisha» | ammesso: forma abbreviata della fonte indicata dal verbale (livello A) |
+| `kanji_fonte` «santuario Fushimi Inari Taisha» | ammesso: tabella dei kanji del verbale (FAQ del santuario, livello A) |
+| Nishinomiya «si presenta come il santuario principale dei santuari di Ebisu» | ammesso: è il testo pronto del verbale, parola per parola |
+| Heian (794–1185), Kamakura (1185–1333) | ammessi: coincidono con `storia.html` (riga 1069) e `leggende.html`, come chiesto dal verbale. Non riverificati oggi su una fonte esterna |
+
+### Unico scarto: i macron tolti (regola 6)
+
+La bozza e il verbale scrivevano Kyōto, Ōsaka, Tōkyō. Nel file della pull request sono senza macron. Il verbale chiedeva in modo esplicito `Tōkyō (non «Tokyo»)`.
+
+| Scheda | Campo | Testo attuale | Testo corretto |
+| --- | --- | --- | --- |
+| tsukuyomi | santuari[1].luogo | `Kyoto` | `Kyōto` |
+| susanoo | approfondimento | `A Kyoto Gozu Tennō era venerato` | `A Kyōto Gozu Tennō era venerato` |
+| inari | approfondimento | `sul monte Inari, a Kyoto, dove sorge` | `sul monte Inari, a Kyōto, dove sorge` |
+| tenjin | approfondimento | `il santuario di Kitano, a Kyoto, nella sede` | `il santuario di Kitano, a Kyōto, nella sede` |
+| ebisu | approfondimento | `a Imamiya Ebisu, a Osaka.` | `a Imamiya Ebisu, a Ōsaka.` |
+| ebisu | santuari[1].luogo (Kanda Myōjin) | `Tokyo: qui «Ebisu-sama»…` | `Tōkyō: qui «Ebisu-sama»…` |
+| ebisu | santuari[2].luogo (Imamiya) | `Osaka` | `Ōsaka` |
+
+Per coerenza dentro le stesse schede (dati già presenti prima della bozza, non richiesti dal verbale): susanoo, Yasaka Jinja `Kyoto`; inari, Fushimi Inari Taisha `Kyoto`; tenjin, Kitano Tenmangū `Kyoto`; hachiman, Iwashimizu `Yawata, Pref. Kyoto`.
+
+Da sapere: nel resto del sito la forma senza macron è la più usata (nei file controllati circa 155 occorrenze contro 20; anche il glossario scrive «Kyoto» in una definizione). Se il proprietario decide che Kyoto, Tokyo e Osaka sono un'eccezione voluta, va scritta nel glossario e questo scarto cade. Finché la regola 6 resta com'è, vale la tabella.
+
+### Note minori, non bloccanti
+
+- Tsukuyomi: il verbale chiedeva di segnare che la lettura «Tsukiyomi Jinja» a Matsunoo non è dichiarata dal santuario. Nel file non c'è un campo per dirlo.
+- Susanoo: i due santuari scrivono Inada-hime, la scheda Kushinada-hime. Annotazione non presente.
+- Fuori dalle 14 schede resta un «Santuario di Takachiho» (riga 1290): non controllato.
+
+### Esito finale
+
+**da correggere**: solo i sette macron della tabella. Nessun errore di contenuto. Applicati quelli (oppure registrata l'eccezione nel glossario, per decisione del proprietario), l'esito è **approvato** senza altra rilettura.
+
+Decisione del proprietario (11/12/2026): Tokyo, Kyoto, Osaka in forma italiana corrente nel testo; il macron resta nei nomi propri di santuari. Eccezione registrata in `redazione/glossario.json`: lo scarto è chiuso.

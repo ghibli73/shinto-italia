@@ -55,6 +55,9 @@
     {"termine": "omiwatari", "kanji": "御神渡", "uso": "omiwatari (invariabile)", "significato": "il ghiaccio del lago Suwa che si spacca e si solleva: per la tradizione, il passaggio del kami"},
     {"termine": "Takeminakata", "kanji": "建御名方神", "uso": "Takeminakata", "significato": "kami di Suwa Taisha"},
     {"termine": "sessha", "kanji": "摂社", "uso": "santuario secondario", "significato": "santuario secondario di un santuario maggiore"},
-    {"termine": "sōhonsha", "kanji": "総本社", "uso": "santuario principale", "significato": "santuario principale di una rete di santuari"}
+    {"termine": "sōhonsha", "kanji": "総本社", "uso": "santuario principale", "significato": "santuario principale di una rete di santuari"},
+    {"termine": "Tokyo", "kanji": "", "uso": "Tokyo (senza macron)", "significato": "Tokyo, Kyoto, Osaka: forma italiana corrente nel testo; il macron resta nei nomi propri di santuari (es. Tōkyō Daijingū)"},
+    {"termine": "Kyoto", "kanji": "", "uso": "Kyoto (senza macron)", "significato": "Tokyo, Kyoto, Osaka: forma italiana corrente nel testo; il macron resta nei nomi propri di santuari (es. Tōkyō Daijingū)"},
+    {"termine": "Osaka", "kanji": "", "uso": "Osaka (senza macron)", "significato": "Tokyo, Kyoto, Osaka: forma italiana corrente nel testo; il macron resta nei nomi propri di santuari (es. Tōkyō Daijingū)"}
   ]
 }
