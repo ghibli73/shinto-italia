@@ -2118,6 +2118,30 @@
       "autore": "artista di epoca Muromachi",
       "data": "2026-12-12",
       "uso": "templi.html, galleria della scheda santuario-usa-jingu: Disegno di epoca Muromachi: il santuario e il tempio buddhista Mirokuji, un tempo uniti"
+    },
+    {
+      "file": "media/torii-stampa.svg",
+      "tipo": "illustrazione",
+      "origine": "disegnata con codice (SVG) dalla redazione: torii di tipo myōjin in stile stampa, vermiglio piatto con contorno a inchiostro, shimenawa con quattro shide; non riproduce un torii reale né un'opera esistente",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-12",
+      "uso": "Hero di index.html nel prototipo «Hokusai su washi» (ramo design/hokusai-washi, in attesa di approvazione del proprietario). Prende il posto di media/torii.webp e media/torii.png, che restano nel repository."
+    },
+    {
+      "file": "media/washi.png",
+      "tipo": "illustrazione",
+      "origine": "trama di carta washi generata con codice (script /home/claude/scripts/genera_washi.py, fuori dal repository: Python con Pillow e NumPy, seme fisso; rumore sfocato per grana e disomogeneità, fibre disegnate); tessera ripetibile 300×300 px con trasparenza; nessuna fotografia o scansione",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-12",
+      "uso": "Fondo di index.html nel prototipo «Hokusai su washi» (variabile CSS --trama), 44 KB."
+    },
+    {
+      "file": "index.html#hero (SVG inline, scena a stampa)",
+      "tipo": "illustrazione",
+      "origine": "veduta originale disegnata con codice nello spirito delle stampe ukiyo-e (monte Fuji innevato, nubi a nastro, foschia, colline, pini; campiture piatte e sfumatura bokashi); non riproduce nessuna stampa esistente e non rappresenta un luogo reale",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-12",
+      "uso": "Fondo dell'hero della home nel prototipo «Hokusai su washi»; il video dell'alba (media/hero*.mp4/.webm) resta come opzione con data-fondo=\"video\" o ?video=forza."
     }
   ]
 }
