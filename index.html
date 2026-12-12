@@ -1484,6 +1484,264 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 }
 @media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
 </style>
+<style id="tema-chiaro">
+/* ================= TEMA CHIARO «STAMPA SU WASHI» =================
+   Tutta la home sotto l'hero passa in chiaro: carta di riso, inchiostro sumi,
+   blu di Prussia, vermiglio. Questo blocco SOVRASCRIVE le regole dei due blocchi
+   precedenti e non tocca nulla dentro #hero e #portale: nessun selettore qui
+   sotto raggiunge l'introduzione (video, torii, testo, attraversamento), e i
+   nomi storici delle variabili (--washi, --gold-soft, --sakura...) che l'hero
+   usa restano com'erano. Per togliere il tema basta eliminare questo blocco e
+   l'elemento .soglia dopo l'hero. */
+:root{
+  --carta:#f4ecd9;                    /* washi: il fondo della pagina */
+  --carta-chiara:#fbf7ea;             /* bianco riservato della carta: schede e riquadri */
+  --carta-ombra:#ebe0c6;              /* carta piu' calda */
+  --indaco:#1f3b63;                   /* blu di Prussia: titoli d'accento, contorni */
+  --indaco-fondo:#172b4a;             /* indaco carico */
+  --blu:#3f6d97;                      /* blu medio: campiture e filetti, non testo piccolo */
+  --blu-chiaro:#a9c3cf;               /* blu sfumato: bokashi, decorazioni */
+  --vermiglio:#c8402a;                /* rosso torii: pulsanti, sigilli, titoli grandi */
+  --vermiglio-scuro:#9c2e1d;          /* vermiglio per testi piccoli ed etichette */
+  --rosa:#eec4b0;                     /* rosa dell'alba: decorazioni */
+  --ocra:#bb9138;                     /* ocra: decorazioni e filetti */
+  --velo-indaco:rgba(63,109,151,.14);
+  --velo-ocra:rgba(187,145,56,.11);
+  --contorno:rgba(31,59,99,.22);      /* la linea della matrice, in indaco */
+  --contorno-forte:rgba(31,59,99,.62);/* bordi di caselle e controlli: 3,5:1 sulla carta */
+  --trama:url("media/washi.png");     /* tessera 300 px ripetuta, trasparente, statica */
+  /* colori del menu comune (variabili previste dal blocco comune) */
+  --menu-fondo:rgba(244,236,217,.94);
+  --menu-bordo:var(--contorno);
+  --menu-focus:var(--indaco);
+}
+body{ background:var(--carta) var(--trama) 0 0 / 300px 300px; }
+/* velature leggere sulla carta: rosa in alto a sinistra, indaco in basso a destra */
+body::before{
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(238,196,176,.16) 0, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(63,109,151,.07) 0, transparent 50%);
+}
+.rail{ background:linear-gradient(90deg,var(--indaco),var(--vermiglio)); }
+.salta{ background:var(--indaco); color:var(--carta-chiara); }
+nav.nav-sito .nav-links a[href="yokai.html"]::after{
+  color:var(--vermiglio-scuro); background:var(--carta-chiara); border-color:currentColor;
+}
+
+/* ---------- SOGLIA: dall'hero alla carta ----------
+   Sta DOPO l'hero, fuori da esso: non ne cambia altezza ne' misure e non copre
+   nulla. Il fondo scuro dell'hero prosegue in una fascia d'indaco sfumata
+   (bokashi) che si scioglie in nubi kasumi sulla carta. */
+.soglia{
+  position:relative; z-index:1; height:104px; margin-bottom:-26px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='104' viewBox='0 0 720 104'%3E%3Cdefs%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='76'%3E%3Cstop offset='0' stop-color='%23100c16'/%3E%3Cstop offset='.2' stop-color='%23120f1c'/%3E%3Cstop offset='.5' stop-color='%23172b4a'/%3E%3Cstop offset='.8' stop-color='%231f3b63'/%3E%3Cstop offset='1' stop-color='%232f5680'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='720' height='104'%3E%3Crect width='720' height='104' fill='%23fff'/%3E%3Cg fill='%23000'%3E%3Crect x='-20' y='-20' width='760' height='56.4'/%3E%3Crect x='-794.4' y='13.6' width='308.8' height='36.8' rx='18.4' /%3E%3Crect x='-534.4' y='23.6' width='238.8' height='36.8' rx='18.4' /%3E%3Crect x='-352.4' y='11.6' width='218.8' height='34.8' rx='17.4' /%3E%3Crect x='-224.4' y='21.6' width='268.8' height='36.8' rx='18.4' /%3E%3Crect x='-488.4' y='41.6' width='128.8' height='30.8' rx='15.4' /%3E%3Crect x='-120.4' y='39.6' width='104.8' height='28.8' rx='14.4' /%3E%3Crect x='-684.4' y='31.6' width='118.8' height='28.8' rx='14.4' /%3E%3Crect x='-428.4' y='55.6' width='52.8' height='22.8' rx='11.4' /%3E%3Crect x='-74.4' y='13.6' width='308.8' height='36.8' rx='18.4' /%3E%3Crect x='185.6' y='23.6' width='238.8' height='36.8' rx='18.4' /%3E%3Crect x='367.6' y='11.6' width='218.8' height='34.8' rx='17.4' /%3E%3Crect x='495.6' y='21.6' width='268.8' height='36.8' rx='18.4' /%3E%3Crect x='231.6' y='41.6' width='128.8' height='30.8' rx='15.4' /%3E%3Crect x='599.6' y='39.6' width='104.8' height='28.8' rx='14.4' /%3E%3Crect x='35.6' y='31.6' width='118.8' height='28.8' rx='14.4' /%3E%3Crect x='291.6' y='55.6' width='52.8' height='22.8' rx='11.4' /%3E%3Crect x='645.6' y='13.6' width='308.8' height='36.8' rx='18.4' /%3E%3Crect x='905.6' y='23.6' width='238.8' height='36.8' rx='18.4' /%3E%3Crect x='1087.6' y='11.6' width='218.8' height='34.8' rx='17.4' /%3E%3Crect x='1215.6' y='21.6' width='268.8' height='36.8' rx='18.4' /%3E%3Crect x='951.6' y='41.6' width='128.8' height='30.8' rx='15.4' /%3E%3Crect x='1319.6' y='39.6' width='104.8' height='28.8' rx='14.4' /%3E%3Crect x='755.6' y='31.6' width='118.8' height='28.8' rx='14.4' /%3E%3Crect x='1011.6' y='55.6' width='52.8' height='22.8' rx='11.4' /%3E%3C/g%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url%28%23m%29' fill='none' stroke='%231f3b63' stroke-opacity='.6' stroke-width='2.4'%3E%3Crect x='-20' y='-20' width='760' height='57'/%3E%3Crect x='-795' y='13' width='310' height='38' rx='19.0' /%3E%3Crect x='-535' y='23' width='240' height='38' rx='19.0' /%3E%3Crect x='-353' y='11' width='220' height='36' rx='18.0' /%3E%3Crect x='-225' y='21' width='270' height='38' rx='19.0' /%3E%3Crect x='-489' y='41' width='130' height='32' rx='16.0' /%3E%3Crect x='-121' y='39' width='106' height='30' rx='15.0' /%3E%3Crect x='-685' y='31' width='120' height='30' rx='15.0' /%3E%3Crect x='-429' y='55' width='54' height='24' rx='12.0' /%3E%3Crect x='-75' y='13' width='310' height='38' rx='19.0' /%3E%3Crect x='185' y='23' width='240' height='38' rx='19.0' /%3E%3Crect x='367' y='11' width='220' height='36' rx='18.0' /%3E%3Crect x='495' y='21' width='270' height='38' rx='19.0' /%3E%3Crect x='231' y='41' width='130' height='32' rx='16.0' /%3E%3Crect x='599' y='39' width='106' height='30' rx='15.0' /%3E%3Crect x='35' y='31' width='120' height='30' rx='15.0' /%3E%3Crect x='291' y='55' width='54' height='24' rx='12.0' /%3E%3Crect x='645' y='13' width='310' height='38' rx='19.0' /%3E%3Crect x='905' y='23' width='240' height='38' rx='19.0' /%3E%3Crect x='1087' y='11' width='220' height='36' rx='18.0' /%3E%3Crect x='1215' y='21' width='270' height='38' rx='19.0' /%3E%3Crect x='951' y='41' width='130' height='32' rx='16.0' /%3E%3Crect x='1319' y='39' width='106' height='30' rx='15.0' /%3E%3Crect x='755' y='31' width='120' height='30' rx='15.0' /%3E%3Crect x='1011' y='55' width='54' height='24' rx='12.0' /%3E%3C/g%3E%3Crect x='-324' y='66' width='150' height='8' rx='4.0' fill='%237fa3bd' fill-opacity='0.62'/%3E%3Crect x='-656' y='68' width='116' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='-470' y='86' width='110' height='6' rx='3.0' fill='%237fa3bd' fill-opacity='0.42'/%3E%3Crect x='-70' y='76' width='120' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='-200' y='88' width='70' height='5' rx='2.5' fill='%237fa3bd' fill-opacity='0.36'/%3E%3Crect x='396' y='66' width='150' height='8' rx='4.0' fill='%237fa3bd' fill-opacity='0.62'/%3E%3Crect x='64' y='68' width='116' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='250' y='86' width='110' height='6' rx='3.0' fill='%237fa3bd' fill-opacity='0.42'/%3E%3Crect x='650' y='76' width='120' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='520' y='88' width='70' height='5' rx='2.5' fill='%237fa3bd' fill-opacity='0.36'/%3E%3Crect x='1116' y='66' width='150' height='8' rx='4.0' fill='%237fa3bd' fill-opacity='0.62'/%3E%3Crect x='784' y='68' width='116' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='970' y='86' width='110' height='6' rx='3.0' fill='%237fa3bd' fill-opacity='0.42'/%3E%3Crect x='1370' y='76' width='120' height='7' rx='3.5' fill='%237fa3bd' fill-opacity='0.5'/%3E%3Crect x='1240' y='88' width='70' height='5' rx='2.5' fill='%237fa3bd' fill-opacity='0.36'/%3E%3Cg fill='url%28%23b%29'%3E%3Crect x='-20' y='-20' width='760' height='52'/%3E%3Crect x='-790' y='18' width='300' height='28' rx='14.0' /%3E%3Crect x='-530' y='28' width='230' height='28' rx='14.0' /%3E%3Crect x='-348' y='16' width='210' height='26' rx='13.0' /%3E%3Crect x='-220' y='26' width='260' height='28' rx='14.0' /%3E%3Crect x='-484' y='46' width='120' height='22' rx='11.0' /%3E%3Crect x='-116' y='44' width='96' height='20' rx='10.0' /%3E%3Crect x='-680' y='36' width='110' height='20' rx='10.0' /%3E%3Crect x='-424' y='60' width='44' height='14' rx='7.0' /%3E%3Crect x='-70' y='18' width='300' height='28' rx='14.0' /%3E%3Crect x='190' y='28' width='230' height='28' rx='14.0' /%3E%3Crect x='372' y='16' width='210' height='26' rx='13.0' /%3E%3Crect x='500' y='26' width='260' height='28' rx='14.0' /%3E%3Crect x='236' y='46' width='120' height='22' rx='11.0' /%3E%3Crect x='604' y='44' width='96' height='20' rx='10.0' /%3E%3Crect x='40' y='36' width='110' height='20' rx='10.0' /%3E%3Crect x='296' y='60' width='44' height='14' rx='7.0' /%3E%3Crect x='650' y='18' width='300' height='28' rx='14.0' /%3E%3Crect x='910' y='28' width='230' height='28' rx='14.0' /%3E%3Crect x='1092' y='16' width='210' height='26' rx='13.0' /%3E%3Crect x='1220' y='26' width='260' height='28' rx='14.0' /%3E%3Crect x='956' y='46' width='120' height='22' rx='11.0' /%3E%3Crect x='1324' y='44' width='96' height='20' rx='10.0' /%3E%3Crect x='760' y='36' width='110' height='20' rx='10.0' /%3E%3Crect x='1016' y='60' width='44' height='14' rx='7.0' /%3E%3C/g%3E%3C/svg%3E") 50% 0 / 720px 104px repeat-x;
+  pointer-events:none;
+}
+@media (max-width:760px){
+  .soglia{ height:72px; margin-bottom:-18px; background-size:498px 72px; }
+}
+
+/* ---------- elementi ricorrenti delle sezioni (mai dentro l'hero) ---------- */
+/* cartiglio: l'etichetta sopra i titoli, come il riquadro del titolo in una stampa */
+main > section:not(#hero) .eyebrow{
+  color:var(--vermiglio-scuro); background:var(--carta-chiara);
+  border:1px solid var(--vermiglio-scuro); padding:5px 12px 5px 10px;
+  box-shadow:2px 2px 0 rgba(156,46,29,.16); letter-spacing:.14em;
+}
+main > section:not(#hero) .eyebrow::before{ width:6px; height:6px; background:var(--vermiglio); }
+/* fregio a onde sotto i titoli di sezione */
+.cose-testa h2::after, .sec-head h2::after, .oltre-lede h2::after,
+.omikuji h2::after, .tech h2::after{
+  content:""; display:block; width:120px; height:14px; margin:16px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='none' stroke='%231f3b63' stroke-width='1.2'%3E%3Cpath d='M36 13.4a8 8 0 0 1 16 0M52 13.4a8 8 0 0 1 16 0M68 13.4a8 8 0 0 1 16 0' /%3E%3Cpath d='M40 13.4a4 4 0 0 1 8 0M56 13.4a4 4 0 0 1 8 0M72 13.4a4 4 0 0 1 8 0' stroke-opacity='.55'/%3E%3Cpath d='M0 13.4h30M90 13.4h30' stroke-opacity='.45'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / 120px 14px no-repeat;
+}
+main > section:not(#hero) .btn-ghost{ border-color:var(--contorno-forte); color:var(--sumi); background:rgba(251,247,234,.55); }
+main > section:not(#hero) .btn-ghost:hover{ background:var(--carta-chiara); border-color:var(--indaco); }
+
+/* ---------- Che cos'e' lo Shinto ---------- */
+.cos-e{ background:none; border-bottom:1px solid var(--contorno); }
+.cose-lede .jp{ color:var(--vermiglio-scuro); }
+.cose-card{ background:var(--carta-chiara); border-color:var(--contorno); border-radius:6px; }
+.cose-card:hover{ box-shadow:0 14px 30px rgba(31,59,99,.14); }
+
+/* ---------- Sentieri ---------- */
+.path-grid{ border-top-color:var(--contorno); border-left-color:var(--contorno); background:rgba(251,247,234,.5); }
+.path-card{ border-right-color:var(--contorno); border-bottom-color:var(--contorno); }
+.path-card:hover{ background:rgba(63,109,151,.07); }
+.path-card:hover .path-num{ color:var(--vermiglio-scuro); }
+.path-arrow{ color:var(--vermiglio-scuro); }
+.path-card.path-pillole .path-num,
+.path-card.path-pillole .path-arrow{ color:var(--vermiglio-scuro); }
+.path-card.path-yokai{ background:var(--velo-indaco); color:var(--sumi); }
+.path-card.path-yokai:hover{ background:rgba(63,109,151,.22); }
+.path-card.path-yokai .path-num{ color:var(--indaco); }
+.path-card.path-yokai h3{ color:var(--indaco); }
+.path-card.path-yokai p{ color:var(--sumi-soft); }
+.path-card.path-yokai .path-arrow{ color:var(--indaco); }
+.path-card.path-yokai::before{ color:var(--indaco); opacity:.14; }
+.path-card.path-yokai .path-num::after{
+  color:var(--vermiglio-scuro); border-color:var(--vermiglio-scuro);
+  text-shadow:none; box-shadow:none; background:var(--carta-chiara);
+}
+
+/* ---------- Yokai: fascia in aizuri (blu su carta) con la stampa incorniciata ----------
+   L'illustrazione media/Yokai.webp resta: prima era un fondo scurito a tutta
+   fascia, ora e' un foglio incorniciato accanto al testo. Continua ad arrivare
+   solo quando la sezione si avvicina (classe .sfondo-on, script invariato). */
+.yokai-new{
+  padding:96px 20px 92px; color:var(--sumi);
+  background:linear-gradient(180deg,rgba(52,104,158,.27),rgba(52,104,158,.15) 46%,rgba(52,104,158,.08));
+  border-top:1px solid var(--contorno-forte); border-bottom:1px solid var(--contorno); box-shadow:none;
+}
+.yokai-new.sfondo-on{
+  background-image:linear-gradient(180deg,rgba(52,104,158,.27),rgba(52,104,158,.15) 46%,rgba(52,104,158,.08));
+}
+/* due hitodama: fiammelle pallide che salgono piano */
+.yokai-new::before,.yokai-new::after{
+  width:20px; height:20px; box-shadow:none;
+  background:radial-gradient(circle,#fff 0,#dbe8ec 36%,rgba(63,109,151,.42) 60%,rgba(63,109,151,0) 72%);
+}
+.yokai-new::before{ left:57%; bottom:16%; }
+.yokai-new::after{ right:4%; bottom:34%; }
+.yokai-new .yk-in{
+  max-width:1000px; min-height:400px; padding-right:372px; text-align:left;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+}
+.yokai-new .yk-in::after{
+  content:""; position:absolute; right:14px; top:50%;
+  width:300px; aspect-ratio:1122 / 1402;
+  transform:translateY(-50%) rotate(1.4deg);
+  background:var(--carta-ombra) center / cover no-repeat;
+  border:10px solid var(--carta-chiara);
+  outline:1px solid var(--contorno-forte);
+  box-shadow:0 0 0 5px var(--carta-chiara), 0 0 0 6px var(--contorno), 0 22px 36px rgba(23,43,74,.26);
+}
+.yokai-new.sfondo-on .yk-in::after{
+  background-image:url(media/Yokai.png);
+  background-image:image-set(url(media/Yokai.webp) type("image/webp"),url(media/Yokai.png) type("image/png"));
+}
+.yk-new{
+  color:var(--vermiglio-scuro); border-color:var(--vermiglio-scuro); background:var(--carta-chiara);
+  text-shadow:none; box-shadow:2px 2px 0 rgba(156,46,29,.16); animation:none; border-radius:0;
+}
+.yokai-new h2{ color:var(--indaco); text-shadow:none; }
+.yokai-new h2 span{ color:var(--vermiglio-scuro); text-shadow:none; }
+.yokai-new p{ color:var(--sumi-soft); margin-left:0; margin-right:0; }
+.yk-chips{ justify-content:flex-start; }
+.yk-chips span{ border-color:var(--contorno-forte); color:var(--indaco); background:rgba(251,247,234,.75); }
+.yk-btn{
+  color:var(--carta-chiara); background:var(--indaco); border-color:var(--indaco);
+  text-shadow:none; box-shadow:0 10px 22px rgba(31,59,99,.22);
+}
+.yk-btn:hover{ background:var(--indaco-fondo); color:var(--carta-chiara); box-shadow:0 14px 26px rgba(31,59,99,.3); transform:translateY(-3px); }
+@media (max-width:860px){
+  .yokai-new{ padding:72px 20px 76px; }
+  .yokai-new .yk-in{ max-width:680px; min-height:0; padding-right:0; text-align:center; align-items:center; }
+  .yokai-new .yk-in::after{
+    position:relative; right:auto; top:auto; order:-1; flex:none;
+    width:min(64vw, 270px); margin:0 0 34px; transform:rotate(-1.2deg);
+  }
+  .yokai-new p{ margin-left:auto; margin-right:auto; }
+  .yk-chips{ justify-content:center; }
+  .yokai-new::before{ left:5%; bottom:auto; top:150px; }
+  .yokai-new::after{ right:5%; bottom:auto; top:300px; }
+}
+
+/* ---------- Omikuji: velatura rosa dell'alba ---------- */
+.omikuji{
+  background:linear-gradient(180deg, rgba(200,64,42,.035), rgba(200,64,42,.12));
+  color:var(--sumi); border-bottom:1px solid var(--contorno);
+}
+.omikuji::before{
+  background-image:radial-gradient(circle at 15% 20%, rgba(251,247,234,.7), transparent 40%),
+                   radial-gradient(circle at 85% 80%, rgba(217,189,126,.22), transparent 45%);
+}
+.omikuji h2{ color:var(--sumi); }
+.omikuji p.desc{ color:var(--sumi-soft); }
+.slip{
+  background:linear-gradient(160deg,#fffdf6,#f6eedb);
+  border:1px solid var(--contorno-forte);
+  box-shadow:0 16px 30px rgba(120,50,30,.16);
+}
+.slip:focus-visible{ outline-color:var(--indaco); }
+.kami-result{ border-color:var(--contorno-forte); background:var(--carta-chiara); border-radius:2px; }
+.kami-result .kr-eyebrow{ color:var(--oro-testo); }
+.kami-result h4{ color:var(--indaco); }
+.kami-result .domain{ color:var(--vermiglio-scuro); }
+.kami-result p{ color:var(--sumi-soft); }
+.slip-hint{ color:var(--sumi-soft); }
+/* il pulsante ha colori chiari scritti in linea per il vecchio fondo scuro */
+.omikuji .cta-row .btn-ghost{ border-color:var(--contorno-forte) !important; color:var(--sumi) !important; }
+
+/* ---------- Templi ---------- */
+.stat-chip, .shrine, .place, .trip, .numbers span{ background:var(--carta-chiara); border-color:var(--contorno); }
+.shrine, .place, .trip{ border-radius:4px; }
+.shrine:hover, .place:hover, .trip:hover{ border-color:var(--vermiglio); box-shadow:0 14px 30px rgba(31,59,99,.14); }
+
+/* ---------- Oltremare: velatura ocra che comincia con una fila di onde ---------- */
+.oltre{
+  padding:112px 20px 100px; border-top:0; border-bottom:1px solid var(--contorno);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='%23e9dab9' stroke='%231f3b63' stroke-width='1.1'%3E%3Ccircle cx='0' cy='24' r='23.4'/%3E%3Ccircle cx='48' cy='24' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='0' cy='24' r='16'/%3E%3Ccircle cx='48' cy='24' r='16'/%3E%3Ccircle cx='0' cy='24' r='8.6'/%3E%3Ccircle cx='48' cy='24' r='8.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='36' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='24' cy='36' r='16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0 / 48px 24px repeat-x,
+    linear-gradient(180deg, rgba(187,145,56,.20), rgba(187,145,56,.10)) 0 23px / 100% 100% no-repeat;
+}
+.oltre::before{ top:-10px; }
+.place.first{ border-color:rgba(187,145,56,.75); background:#fffdf6; }
+.storico{ background:rgba(251,247,234,.6); }
+
+/* ---------- Viaggio ---------- */
+.season-row{ border-top-color:var(--contorno); border-left-color:var(--contorno); background:rgba(251,247,234,.5); }
+.season{ border-right-color:var(--contorno); border-bottom-color:var(--contorno); }
+.season:hover{ background:rgba(63,109,151,.07); }
+/* goshuin: un cartiglio a doppio filetto, col sigillo vermiglio */
+.goshuin{
+  background:var(--carta-chiara); color:var(--sumi);
+  border:1px solid var(--contorno-forte); outline:1px solid var(--contorno); outline-offset:4px;
+  border-radius:2px;
+}
+.goshuin h3{ color:var(--indaco); }
+.goshuin p{ color:var(--sumi-soft); }
+
+/* ---------- «Il codice del santuario»: velatura d'indaco, piu' carica in alto ---------- */
+.tech{
+  background:linear-gradient(180deg, rgba(52,104,158,.25), rgba(52,104,158,.11) 55%, rgba(52,104,158,.06));
+  color:var(--sumi); border-top:1px solid var(--contorno-forte);
+}
+.tech::after{ display:none; }
+.tech h2{ color:var(--indaco); }
+.tech p.desc{ color:var(--sumi-soft); }
+.stack-chip{ border-color:var(--contorno-forte); color:var(--indaco); background:rgba(251,247,234,.75); }
+.contatto{ border-color:var(--contorno-forte); border-radius:4px; background:var(--carta-chiara); }
+.contatto-eti{ color:var(--oro-testo); }
+.contatto-mail{ color:var(--indaco); }
+.contatto-mail:hover{ color:var(--vermiglio-scuro); }
+.contatto p{ color:var(--sumi-soft); }
+.social a{ border-color:var(--contorno-forte); color:var(--indaco); }
+.social a:hover{ border-color:var(--indaco); background:var(--velo-indaco); }
+
+/* ---------- pie' di pagina: carta velata d'ocra, con le onde in cima ---------- */
+footer.pie :focus-visible{ outline-color:var(--indaco) !important; }
+footer.pie{
+  position:relative; z-index:1;
+  background:var(--velo-ocra); color:var(--sumi-soft);
+  border-top:0; padding-top:62px;
+}
+footer.pie::before{
+  content:""; position:absolute; left:0; right:0; top:-23px; height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='%23eee2c7' stroke='%231f3b63' stroke-width='1.1'%3E%3Ccircle cx='0' cy='24' r='23.4'/%3E%3Ccircle cx='48' cy='24' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='0' cy='24' r='16'/%3E%3Ccircle cx='48' cy='24' r='16'/%3E%3Ccircle cx='0' cy='24' r='8.6'/%3E%3Ccircle cx='48' cy='24' r='8.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='36' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='24' cy='36' r='16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0 / 48px 24px repeat-x;
+  pointer-events:none;
+}
+footer.pie a{ color:var(--indaco); }
+footer.pie a:hover{ color:var(--vermiglio-scuro); }
+footer.pie .pie-brand{ color:var(--vermiglio-scuro) !important; }
+.pie-missione, .pie-sostieni p{ color:var(--sumi-soft); }
+.pie-tit{ color:#674a10; }                  /* oro-testo un tono piu' scuro: sulla velatura ocra serve */
+/* la «in» piccola del marchio: su fondo chiaro l'opacita' .72 scende sotto 4,5:1 */
+nav.nav-sito .brand .nin, footer.pie .pie-brand .nin{ opacity:.9; }
+.pie-sostieni, .pie-note{ border-top-color:var(--contorno); }
+.pie-note{ color:var(--sumi-soft); }
+footer.pie .pie-note a{ color:var(--vermiglio-scuro) !important; }
+</style>
 </head>
 <body>
 <a class="salta" href="#contenuto">Salta al contenuto</a>
@@ -1568,6 +1826,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </section>
 
 <div class="portale" id="portale" aria-hidden="true"></div>
+
+<!-- soglia decorativa fra l'hero e la carta: fuori dall'hero, solo CSS (blocco tema-chiaro) -->
+<div class="soglia" aria-hidden="true"></div>
 
 <!-- ============ SENTIERI ============ -->
 
