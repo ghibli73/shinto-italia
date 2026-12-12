@@ -17,6 +17,21 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"Shinto in Italia","inLanguage":"it","sameAs":["https://www.facebook.com/shintoinitalia","https://www.instagram.com/shintoinitalia"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⛩️%3C/text%3E%3C/svg%3E">
+<!-- il fondo dell'hero deve esserci dal primo paint: un poster per punto di rottura -->
+<link rel="preload" as="image" href="media/hero-poster.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="media/hero-poster-mobile.jpg" media="(max-width:760px)">
+<script>
+/* Ingresso dell'hero senza doppia comparsa: torii e testo restano trasparenti
+   finche' GSAP non e' pronto a farli entrare. La classe la mette solo questo
+   script (senza JS non si nasconde nulla), mai con "riduci movimento", e un
+   timer la toglie comunque dopo 3 secondi. */
+(function(){
+  var d = document.documentElement;
+  try { if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){ return; }
+  d.classList.add('intro-attesa');
+  setTimeout(function(){ d.classList.remove('intro-attesa'); }, 3000);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -153,7 +168,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   object-fit:cover;
   z-index:0;
   opacity:0;
-  transition:opacity 1.1s var(--ease);
+  /* dissolvenza d'ingresso sopra il poster (stesso fotogramma) */
+  transition:opacity 1.6s ease-in-out;
   pointer-events:none;
 }
 .hero-video.pronto{ opacity:1; }
@@ -177,7 +193,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
 .hero-velo{
   position:absolute; inset:0; z-index:2;
   pointer-events:none;
-  opacity:0; transition:opacity 1.1s var(--ease);
+  /* sempre attivo: il poster ha la stessa luminosita' del video */
+  opacity:1;
   background:linear-gradient(180deg,
     rgba(13,20,36,.26) 0%,
     rgba(13,20,36,.02) 24%,
@@ -190,7 +207,7 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
     background:linear-gradient(180deg,
       rgba(13,20,36,.20) 0%,
       rgba(13,20,36,.00) 18%,
-      rgba(18,15,28,.06) 44%,
+      rgba(18,15,28,.22) 44%,
       rgba(18,15,28,.54) 100%);
   }
 }
@@ -199,7 +216,10 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
 /* --- la scena: SVG che copre sempre tutto lo schermo --- */
 .hero-fondo{
   position:absolute; inset:0;
-  z-index:0;
+  /* sotto al video e alla tela (z-index:0): con lo stesso livello e venendo
+     dopo nel DOM il poster copriva il filmato. L'hero ha isolation:isolate,
+     quindi -1 resta comunque sopra il fondo scuro dell'hero. */
+  z-index:-1;
   background-image:url("media/hero-poster.jpg");
   background-size:cover;
   /* inquadratura identica a quella del video: e' lo stesso fotogramma,
@@ -212,6 +232,13 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
     background-position:50% 45%;
   }
 }
+
+/* --- ingresso: in attesa di GSAP torii e testo sono trasparenti (mai display/visibility:
+   il layout deve restare misurabile). La classe la mette lo script in <head>. --- */
+html.intro-attesa #torii,
+html.intro-attesa .hero-testo,          /* il suo velo scuro, altrimenti resta un riquadro vuoto */
+html.intro-attesa .hero-testo .anim,
+html.intro-attesa .hero .scroll-cue{ opacity:0; }
 
 /* --- petali --- */
 #petali{ position:absolute; inset:0; z-index:3; pointer-events:none; }
@@ -233,7 +260,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   cursor:pointer;
   pointer-events:auto;
   transform-origin:50% 76%;   /* il centro del varco */
-  transition:transform .7s var(--ease);
+  /* nessuna transizione di transform qui: andava in conflitto con l'ingresso
+     di GSAP e lasciava il torii spostato. L'hover agisce su .t-img. */
   -webkit-tap-highlight-color:transparent;
 }
 .torii-btn svg{ width:100%; height:100%; display:block; overflow:visible; }
@@ -410,8 +438,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   pointer-events:none;
   opacity:0;
   background:radial-gradient(circle at 50% 50%,
-    rgba(255,250,236,.96) 0%, rgba(255,238,200,.88) 22%, rgba(255,208,142,.66) 44%,
-    rgba(240,185,196,.34) 64%, rgba(200,64,42,0) 82%);
+    rgba(255,250,236,.96) 0%, rgba(255,238,200,.88) 18%, rgba(255,208,142,.62) 36%,
+    rgba(240,185,196,.28) 54%, rgba(200,64,42,0) 70%);
   /* la sfumatura del gradiente basta da sola: un blur ricalcolato a ogni
      fotogramma mentre l'elemento cresce di 7 volte costa carissimo */
 }
@@ -488,7 +516,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   pointer-events:none;
   opacity:0;
   background:radial-gradient(circle at var(--px,50%) var(--py,52%),
-    #fff 0%, #ffeec4 18%, rgba(240,185,196,.85) 38%, rgba(200,64,42,.55) 58%, rgba(13,20,36,0) 76%);
+    #fff 0%, #ffeec4 18%, rgba(240,185,196,.85) 38%, rgba(200,64,42,.55) 58%,
+    rgba(216,122,86,.9) 80%, #d98a5f 100%);   /* chiuso fino agli angoli: sotto non si vede il taglio di pagina */
 }
 
 /* --- indicatore di scorrimento --- */
@@ -505,6 +534,10 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   width:1px; height:28px;
   background:linear-gradient(var(--sakura), transparent);
   animation:scrollline 2.4s var(--ease) infinite;
+}
+/* su schermi larghi ma poco alti finirebbe sotto i pulsanti: lo si toglie */
+@media (min-width:761px) and (max-height:900px){
+  .hero .scroll-cue{ display:none; }
 }
 @keyframes scrollline{
   0%{ transform:scaleY(0); transform-origin:top; }
@@ -571,6 +604,22 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   .hero *{ transition-duration:.01ms !important; }
 }
 
+/* --- pulsanti dell'hero: devono entrare nel varco su una riga --- */
+.hero .hero-testo .cta-row{ gap:10px; }
+.hero .hero-testo .cta-row .btn{ padding:11px 16px; font-size:12px; }
+@media (min-width:761px){
+  .hero .hero-testo .cta-row{ flex-wrap:nowrap; }
+  .hero .hero-testo .cta-row .btn{ white-space:nowrap; }
+}
+@media (max-width:760px){
+  /* bersaglio da 44px e testo leggibile; l'etichetta puo' andare su due righe */
+  .hero .hero-testo .cta-row .btn{
+    min-height:44px; padding:8px 10px; font-size:12px; line-height:1.25;
+    white-space:normal; text-align:center; letter-spacing:.02em;
+  }
+  .hero .hero-testo .stat span{ font-size:10px; color:rgba(243,233,210,.85); }
+}
+
 .cta-row{
   margin-top:36px;
   display:flex;
@@ -604,30 +653,6 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   color:var(--sumi);
 }
 .btn-ghost:hover{ transform:translateY(-3px); background:rgba(32,26,20,.05); }
-
-.scroll-cue{
-  position:absolute;
-  bottom:26px; left:50%;
-  transform:translateX(-50%);
-  font-family:'JetBrains Mono', monospace;
-  font-size:11px;
-  letter-spacing:.2em;
-  color:var(--sumi-soft);
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  z-index:2;
-  opacity:.7;
-}
-.scroll-cue .line{
-  width:1px; height:34px;
-  background:linear-gradient(var(--torii), transparent);
-  animation:scrollline 2s var(--ease) infinite;
-}
-@keyframes scrollline{
-  0%{ transform:scaleY(0); transform-origin:top;}
-  50%{ transform:scaleY(1); transform-origin:top;}
-  50.01%{ transform-origin:bottom;}
-  100%{ transform:scaleY(0); transform-origin:bottom;}
-}
 
 /* ============ SENTIERI (feature path) ============ */
 .sentieri{
@@ -664,6 +689,8 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   font-size:15px;
 }
 .sec-head-center{ text-align:center; }
+/* riceve il focus a fine attraversamento (tabindex=-1): niente riquadro */
+#sentieri-titolo:focus, #sentieri-titolo:focus-visible{ outline:none !important; }
 
 .path-grid{
   display:grid;
@@ -686,6 +713,9 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   cursor:pointer;
 }
 .path-card.in{ opacity:1; transform:translateY(0); }
+/* durante l'arrivo dal torii le schede le anima GSAP: una transizione CSS
+   sulle stesse proprieta' le farebbe arrivare in ritardo e a scatti */
+.sentieri.in-arrivo .path-card{ transition:none; }
 .path-card:hover{ background:rgba(200,64,42,.045); }
 .path-card:hover .path-num{ color:var(--torii); }
 .path-card:hover .path-arrow{ opacity:1; transform:translateX(0); }
@@ -1214,7 +1244,8 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 
 /* quando il filmato viene tolto, il fotogramma fisso resta pienamente visibile */
 .senza-filmato .hero-fondo{ opacity:1 !important; }
-.senza-filmato .hero-velo{ opacity:.85; }
+/* il velo resta com'e': il fotogramma fisso ha la stessa luminosita' del video,
+   e cambiandolo qui la scena "respirava" quattro secondi dopo l'apertura */
 
 /* ================= CHE COS'È LO SHINTO ================= */
 .cos-e{
@@ -1520,10 +1551,10 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <p class="lede anim">Scopri miti, santuari, leggende e divinità della più antica tradizione spirituale del Giappone.</p>
 
     <div class="stat-griglia anim" id="statistiche">
-      <div class="stat"><b data-a="136">0</b><span>Kami</span></div>
-      <div class="stat"><b data-a="84">0</b><span>Santuari</span></div>
-      <div class="stat"><b data-a="300" data-suf="+">0</b><span>Schede</span></div>
-      <div class="stat"><b data-a="100" data-suf="%">0</b><span>Italiano</span></div>
+      <div class="stat"><b data-a="136">136</b><span>Kami</span></div>
+      <div class="stat"><b data-a="84">84</b><span>Santuari</span></div>
+      <div class="stat"><b data-a="300" data-suf="+">300+</b><span>Schede</span></div>
+      <div class="stat"><b data-a="100" data-suf="%">100%</b><span>Italiano</span></div>
     </div>
 
     <div class="cta-row anim">
@@ -1634,7 +1665,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <section class="sentieri" id="sentieri">
   <div class="sec-head">
     <span class="eyebrow">Nove sentieri, un solo sandō</span>
-    <h2>Come si esplora Shinto in Italia</h2>
+    <h2 id="sentieri-titolo" tabindex="-1">Come si esplora Shinto in Italia</h2>
     <p>Ogni sezione è un passo del percorso verso il santuario: si parte dalla storia e si arriva ai kami, passando per i luoghi e le storie che li custodiscono. Gli ultimi sentieri portano fuori dall'arcipelago, poi in viaggio, e infine alle pillole per chi ha solo mezzo minuto.</p>
   </div>
   <div class="path-grid">
@@ -2303,13 +2334,29 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     window.addEventListener('resize', avvia);
     avvia();
     if(MENO_MOTO){ petali.forEach(petalo); }   /* fermi, senza ciclo infinito */
-    else disegna();
+    else {
+      disegna();
+      /* fuori dallo schermo i petali si fermano. Osservatore separato da
+         quello del video, che vive in un'altra funzione e non parte con
+         "riduci movimento". */
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(voci){
+          voci.forEach(function(e){ petaliFuori(!e.isIntersecting); });
+        }, { threshold:0.01 }).observe(hero);
+      }
+    }
   })();
 
-  window.__petaliFermi = function(ferma){
-    window.__petaliInPausa = !!ferma;
+  /* due motivi per fermare i petali: l'attraversamento e l'hero fuori schermo.
+     Ripartono solo quando non vale piu' nessuno dei due. */
+  var petaliInTransito = false, petaliNonVisibili = false;
+  function aggiornaPetali(){
+    var ferma = petaliInTransito || petaliNonVisibili;
+    window.__petaliInPausa = ferma;
     if(!ferma && window.__petaliRipresa){ var f = window.__petaliRipresa; window.__petaliRipresa = null; requestAnimationFrame(f); }
-  };
+  }
+  function petaliFuori(fuori){ petaliNonVisibili = !!fuori; aggiornaPetali(); }
+  window.__petaliFermi = function(ferma){ petaliInTransito = !!ferma; aggiornaPetali(); };
 
   /* La parallasse a strati e' stata tolta insieme al paesaggio vettoriale:
      su una fotografia non avrebbe niente da muovere in modo indipendente. */
@@ -2319,32 +2366,39 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   var testo  = hero.querySelector('.hero-testo');
   var nuki   = document.getElementById('t-varco');
   var torii0 = document.getElementById('torii');
+  /* Posizione di layout rispetto all'hero. offsetTop/offsetHeight ignorano
+     le transform: la misura non cambia mentre GSAP muove torii e testo, ne'
+     per lo spostamento che questa stessa funzione applica al testo. */
+  function sopra(el){
+    var y = 0;
+    while(el && el !== hero){ y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+  var ultimoY = null;
   function posiziona(){
     if(!testo || !nuki) return;
-    testo.style.transform = 'translateY(0px)';
-    var t = testo.getBoundingClientRect();
-    var n = nuki.getBoundingClientRect();
-    var h = hero.getBoundingClientRect();
-    /* se il varco e' piu' stretto del testo (schermi piccoli) il testo
-       non ci sta dentro: lo mettiamo sotto tutto il torii. */
-    var stretto = n.width < t.width * 0.94;
-    var rif = stretto ? (torii0.getBoundingClientRect().bottom + 10) : (n.top + 4);
-    var d = rif - t.top;
-
     /* Se il blocco non entra nell'altezza disponibile, la prima cosa che
        cede e' il paragrafo descrittivo: meglio perdere quello che vedere
-       i pulsanti tagliati fuori dallo schermo. */
+       i pulsanti tagliati fuori dallo schermo. Si riparte sempre dal
+       paragrafo visibile, cosi' il risultato non dipende dalla chiamata prima. */
     var lede = testo.querySelector('.lede');
+    var altoHero = hero.offsetHeight;
     if(lede){
-      lede.style.display = '';
-      if(t.height > (h.height - 16)){   /* non entra nemmeno in tutto l'hero */
-        lede.style.display = 'none';
-        t = testo.getBoundingClientRect();
-        d = rif - t.top;
-      }
+      if(lede.style.display) lede.style.display = '';
+      if(testo.offsetHeight > (altoHero - 16)) lede.style.display = 'none';   /* non entra nemmeno in tutto l'hero */
     }
-    var max = (h.bottom - 10) - t.bottom;            /* ma senza uscire dall'hero */
-    testo.style.transform = 'translateY(' + Math.max(0, Math.min(d, max)) + 'px)';
+    var tTop = sopra(testo), tAlto = testo.offsetHeight;
+    /* se il varco e' piu' stretto del testo (schermi piccoli) il testo
+       non ci sta dentro: lo mettiamo sotto tutto il torii. */
+    var stretto = nuki.offsetWidth < testo.offsetWidth * 0.94;
+    var rif = (stretto && torii0) ? (sopra(torii0) + torii0.offsetHeight + 10) : (sopra(nuki) + 4);
+    var d = rif - tTop;
+    var max = (altoHero - 10) - (tTop + tAlto);       /* ma senza uscire dall'hero */
+    var y = Math.round(Math.max(0, Math.min(d, max)));
+    if(y !== ultimoY){
+      ultimoY = y;
+      testo.style.transform = 'translateY(' + y + 'px)';
+    }
   }
   var attesa;
   function riposiziona(){ clearTimeout(attesa); attesa = setTimeout(posiziona, 120); }
@@ -2361,54 +2415,95 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     if(torii0) ro.observe(torii0);
   }
   posiziona();
-  /* qualche ricalcolo tardivo: l'ultimo assestamento del layout puo' arrivare
-     dopo i caratteri, dopo GSAP e dopo l'altezza definitiva della barra */
-  [400, 1200, 2600].forEach(function(ms){ setTimeout(posiziona, ms); });
 
-  /* ---- contatori delle statistiche ---- */
+  /* ---- contatori delle statistiche ----
+     I valori veri sono gia' nel markup: non si vede mai "0". Il conteggio
+     parte da circa il 60% e dura quanto la dissolvenza delle statistiche. */
   function contatori(){
+    if(MENO_MOTO) return;                         /* nessun conteggio */
     var numeri = document.querySelectorAll('#statistiche b');
-    if(!numeri.length) return;
     numeri.forEach(function(n){
       var meta = parseInt(n.getAttribute('data-a'), 10) || 0;
       var suf = n.getAttribute('data-suf') || '';
-      if(MENO_MOTO){ n.textContent = meta + suf; return; }
-      var t0 = null, durata = 1500;
+      if(!meta) return;
+      var t0 = null, durata = 800;
       function passo(t){
         if(!t0) t0 = t;
         var q = Math.min((t - t0) / durata, 1);
         var e = 1 - Math.pow(1 - q, 3);           /* rallenta alla fine */
-        n.textContent = Math.round(meta * e) + suf;
+        n.textContent = Math.round(meta * (.6 + .4 * e)) + suf;
         if(q < 1) requestAnimationFrame(passo);
       }
+      n.textContent = Math.round(meta * .6) + suf;
       requestAnimationFrame(passo);
     });
   }
 
-  /* ---- ingresso in scena ---- */
+  /* ---- ingresso in scena ----
+     Una sola comparsa: lo script in <head> tiene trasparenti torii e testo
+     (classe intro-attesa); qui GSAP imposta gli stati di partenza e nello
+     stesso istante toglie la classe. Il fondo e' li' dal primo paint e non
+     viene animato. Il contenitore .hero-testo non si tocca: la sua transform
+     e' quella di posiziona(). */
   var torii = document.getElementById('torii');
+  var radice = document.documentElement;
+  var introTl = null;
   function avviaGSAP(){
-    if(!window.gsap){ mostraSubito(); return; }
-    var tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
-    /* tutto deve essere leggibile entro ~2,5 secondi: l'impatto sta nei primi 3 */
-    tl.from('.hero-fondo', { opacity:0, scale:1.06, duration:1.2, ease:'power2.out' })
-      .from(torii,    { opacity:0, y:60, scale:.92, duration:1.25, ease:'power3.out' }, '-=.85')
-      .from('.hero-testo .anim', { opacity:0, y:10, duration:.8, stagger:.1 }, '-=.75')
-      .add(contatori, '-=.55')
-      .from('.scroll-cue', { opacity:0, duration:.6 }, '-=.3')
-      .add(riposiziona);
+    /* GSAP assente, oppure il timer di sicurezza ha gia' mostrato tutto:
+       niente seconda comparsa */
+    if(!window.gsap || !radice.classList.contains('intro-attesa')){ mostraSubito(); return; }
+    var sel = function(q){ return [].slice.call(hero.querySelectorAll(q)); };
+    var titolo = sel('.hero-testo .h-sopra, .hero-testo h1');
+    var lede   = sel('.hero-testo .lede');
+    var stat   = sel('.hero-testo .stat-griglia');
+    var cta    = sel('.hero-testo .cta-row');
+    var cue    = sel('.scroll-cue');
+    var mossi  = [torii].concat(titolo, lede, stat, cta).filter(Boolean);
+
+    radice.classList.remove('intro-attesa');
+    var opCue = cue.length ? (parseFloat(getComputedStyle(cue[0]).opacity) || 1) : 1;
+
+    /* tutto leggibile entro ~1,8 secondi */
+    var tl = introTl = gsap.timeline({
+      onComplete: function(){
+        /* GSAP lascia stili inline: si tolgono, restano solo quelli del CSS */
+        gsap.set(mossi, { clearProps:'transform,opacity' });
+        gsap.set([testo].concat(cue), { clearProps:'opacity' });
+        introTl = null;
+      }
+    });
+    if(torii) tl.fromTo(torii, { opacity:0, y:28, scale:.97 },
+                               { opacity:1, y:0, scale:1, duration:1.1, ease:'power3.out' }, .15);
+    /* del contenitore si anima SOLO l'opacita' (il velo scuro dietro al testo):
+       la sua transform resta quella di posiziona() */
+    tl.fromTo(testo,  { opacity:0 }, { opacity:1, duration:.6, ease:'power1.out' }, .5)
+      .fromTo(titolo, { opacity:0, y:12 }, { opacity:1, y:0, duration:.7, ease:'power2.out' }, .6)
+      .fromTo(lede,   { opacity:0, y:12 }, { opacity:1, y:0, duration:.6, ease:'power2.out' }, .75)
+      .fromTo(stat,   { opacity:0, y:8 },  { opacity:1, y:0, duration:.5, ease:'power2.out' }, .9)
+      .add(contatori, .9)
+      .fromTo(cta,    { opacity:0, y:8 },  { opacity:1, y:0, duration:.6, ease:'power2.out' }, 1.15)
+      .fromTo(cue,    { opacity:0 },       { opacity:opCue, duration:.6, ease:'none' }, 1.8);
   }
   function mostraSubito(){
-    /* se GSAP non arriva, la pagina resta perfettamente leggibile */
-    document.querySelectorAll('.hero-testo .anim').forEach(function(el){
-      el.style.opacity = 1; el.style.transform = 'none';
-    });
-    contatori();
+    /* senza GSAP o con "riduci movimento" la pagina resta perfettamente leggibile */
+    radice.classList.remove('intro-attesa');
     posiziona();
   }
+  function ingresso(){
+    if(!window.gsap || !torii){ mostraSubito(); return; }
+    /* si aspetta che il torii sia decodificato (al massimo 1,2 s), non 'load':
+       cosi' entra gia' disegnato e non a scatti */
+    var partito = false;
+    function via(){ if(partito) return; partito = true; avviaGSAP(); }
+    setTimeout(via, 1200);
+    var img = torii.querySelector('.t-img');
+    if(img && img.decode) img.decode().then(via, via);
+    else via();
+  }
+  /* gli script di GSAP sono defer: a DOMContentLoaded sono gia' eseguiti */
   if(MENO_MOTO) mostraSubito();
-  else if(document.readyState === 'complete') avviaGSAP();
-  else window.addEventListener('load', avviaGSAP);
+  else if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ingresso);
+  else ingresso();
 
   /* ---- attraversare il portale ---- */
   var portale = document.getElementById('portale');
@@ -2420,16 +2515,23 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     inCorso = true;
 
     if(MENO_MOTO || !window.gsap){
-      meta.scrollIntoView({ behavior: MENO_MOTO ? 'auto' : 'smooth' });
+      segnaStoria();
+      meta.scrollIntoView({ behavior: MENO_MOTO ? 'instant' : 'smooth', block:'start' });
+      focusArrivo();
       inCorso = false;
       return;
     }
+    /* se l'ingresso e' ancora in corso lo si porta alla fine: due animazioni
+       sullo stesso torii si pesterebbero i piedi */
+    if(introTl) introTl.progress(1);
 
     var varco  = document.getElementById('t-varco');
     var luce   = document.getElementById('varcoLuce');
     var testoH = hero.querySelector('.hero-testo');
+    /* il contenitore del testo ha la transform di posiziona(): se ne anima
+       solo l'opacita', lo spostamento lo fanno i figli */
+    var righe  = hero.querySelectorAll('.hero-testo .anim');
     var fondo  = hero.querySelector('.hero-fondo');
-    var filma  = document.getElementById('heroVideo');
     var cue    = hero.querySelector('.scroll-cue');
     var schede = meta.querySelectorAll('.path-card');
 
@@ -2438,7 +2540,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     portale.style.setProperty('--px', (r.left + r.width/2) / window.innerWidth * 100 + '%');
     portale.style.setProperty('--py', (r.top + r.height/2) / window.innerHeight * 100 + '%');
 
-    var sfondi = [fondo, filma].filter(Boolean);
+    /* solo il fotogramma fisso: l'elemento <video> non va MAI trasformato
+       (su molti telefoni una transform lo congela a schermo) */
+    var sfondi = [fondo].filter(Boolean);
     var img = hero.querySelector('.t-img');
     if(window.__petaliFermi) window.__petaliFermi(true);   /* meno lavoro per fotogramma */
     /* le ombre sfumate costano care quando il torii viene ingrandito di 4 volte:
@@ -2447,6 +2551,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     torii.style.willChange = 'transform, opacity';
     portale.style.willChange = 'opacity';
     hero.classList.add('in-transito');
+    meta.classList.add('in-arrivo');   /* le schede le muove GSAP: ferme le transizioni CSS */
     gsap.set(torii, { transformOrigin:'50% 76%' });
 
     /* il salto alla sezione non deve dipendere dai fotogrammi: su una macchina
@@ -2459,9 +2564,13 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       /* il cambio di pagina e' un taglio netto: si vede solo se il lampo non
          e' ancora pieno. Meglio forzarlo che mostrare lo scatto. */
       gsap.set(portale, { opacity:1 });
-      meta.scrollIntoView({ behavior:'auto', block:'start' });
+      /* prima la voce di cronologia (cosi' "indietro" riporta in cima alla
+         home), poi il salto. 'instant' e non 'auto': con html{scroll-behavior:
+         smooth} 'auto' scorre in modo animato e sotto il lampo si vedeva. */
+      segnaStoria();
+      meta.scrollIntoView({ behavior:'instant', block:'start' });
     }
-    var salvagente = setTimeout(salta, 2000);
+    var salvagente = setTimeout(salta, 1700);
 
     function ripristina(){
       clearTimeout(salvagente);
@@ -2472,15 +2581,23 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       if(img){ img.style.filter = ''; }
       if(window.__petaliFermi) window.__petaliFermi(false);
       schede.forEach(function(s){ s.classList.add('in'); });
-      var primo = meta.querySelector('.path-card');
-      if(primo) primo.focus({ preventScroll:true });
+      gsap.set(schede, { clearProps:'transform,opacity' });
+      meta.classList.remove('in-arrivo');
+      focusArrivo();
+    }
+    /* l'hero torna com'era, senza stili inline lasciati da GSAP */
+    function rimettiHero(){
+      gsap.set(torii,  { clearProps:'transform,transformOrigin,opacity' });
+      gsap.set(sfondi, { clearProps:'transform' });
+      gsap.set(luce,   { opacity:0, scale:1 });
+      gsap.set(testoH, { clearProps:'opacity' });
+      gsap.set(righe,  { clearProps:'transform' });
+      gsap.set(portale,{ opacity:0 });
+      if(cue) gsap.set(cue, { clearProps:'opacity' });
     }
     /* se l'animazione si inceppa, rimettiamo comunque tutto a posto */
     var reteDiSicurezza = setTimeout(function(){
-      if(inCorso){ gsap.set([torii],{scale:1,opacity:1}); gsap.set(sfondi,{scale:1});
-        gsap.set(luce,{opacity:0,scale:1}); gsap.set(testoH,{opacity:1,y:0});
-        gsap.set(portale,{opacity:0}); if(cue) gsap.set(cue,{opacity:1});
-        ripristina(); }
+      if(inCorso){ tl.kill(); salta(); rimettiHero(); ripristina(); }
     }, 5200);
 
     var tl = gsap.timeline();
@@ -2494,36 +2611,58 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
                     { opacity:1, scale:1.6, duration:.65, ease:'power2.out' }, 0)
 
       /* 2. il testo si scosta per primo, cosi' la strada resta libera */
-      .to(testoH, { opacity:0, y:-26, duration:.6, ease:'power2.in' }, 0)
+      .to(testoH, { opacity:0, duration:.6, ease:'power2.in' }, 0)
+      .to(righe,  { y:-26, duration:.6, ease:'power2.in' }, 0)
       .to(cue,    { opacity:0, duration:.45 }, 0)
 
       /* 3. lo sfondo avanza: e' la nostra camminata verso il santuario */
-      .to(sfondi, { scale:1.30, duration:1.6, ease:'power2.in' }, .05)
+      .to(sfondi, { scale:1.22, duration:1.5, ease:'power2.inOut' }, 0)
 
-      /* 4. il torii cresce oltre lo schermo: gli passiamo attraverso */
-      .to(torii, { scale:2.0, duration:1.35, ease:'power2.in' }, .18)
-      .to(torii, { opacity:0, duration:.5, ease:'power1.in' }, 1.03)
-      .to(luce,  { scale:7, duration:1.25, ease:'power2.in' }, .18)
+      /* 4. il torii cresce oltre lo schermo: gli passiamo attraverso.
+            Sfuma solo quando il lampo e' quasi pieno, cosi' non resta
+            il paesaggio nudo */
+      .to(torii, { scale:2.2, duration:1.3, ease:'power3.in' }, .18)
+      .to(torii, { opacity:0, duration:.35, ease:'power1.in' }, 1.25)
+      .to(luce,  { scale:6, duration:1.25, ease:'power2.in' }, .18)
 
       /* 5. la luce riempie tutto e copre il salto di pagina */
       .fromTo(portale, { opacity:0 },
-                       { opacity:1, duration:.75, ease:'power2.in' }, .85)
-      .add(salta)
+                       { opacity:1, duration:.55, ease:'power2.inOut' }, .95)
+      .add(salta, 1.6)
+      /* 6. dietro il lampo pieno l'hero torna com'era, pronto per chi risale */
+      .add(rimettiHero, 1.6)
 
-      /* 6. si riapre sulla sezione, che entra a scalare */
-      .to(portale, { opacity:0, duration:1.15, ease:'power2.out' })
-      .fromTo(schede, { y:24, opacity:0 },
-                      { y:0, opacity:1, duration:.6, stagger:.07, ease:'power2.out' }, '-=.85')
-
-      /* 7. l'hero torna com'era, pronto per chi risale */
-      .set(portale, { opacity:0 })
-      .set(torii,   { scale:1, opacity:1 })
-      .set(sfondi,  { scale:1 })
-      .set(luce,    { opacity:0, scale:1 })
-      .set(testoH,  { opacity:1, y:0 })
-      .set(cue,     { opacity:1 })
+      /* 7. si riapre sulla sezione, che entra a scalare */
+      .to(portale, { opacity:0, duration:.8, ease:'power1.out' }, 1.6)
+      .fromTo(schede, { y:16, opacity:0 },
+                      { y:0, opacity:1, duration:.5, stagger:.05, ease:'power2.out' }, '-=.55')
       .add(function(){ clearTimeout(reteDiSicurezza); ripristina(); });
   }
+
+  /* ---- cronologia e focus dell'arrivo ai Sentieri ---- */
+  var spinto = false;   /* la voce #sentieri in cronologia l'ha creata il torii */
+  function segnaStoria(){
+    if(location.hash === '#sentieri') return;
+    try { history.pushState({ torii:true }, '', '#sentieri'); spinto = true; } catch(e){}
+  }
+  function focusArrivo(){
+    /* sul titolo, non sulla prima scheda: a chi usa dito o mouse non deve
+       comparire nessun riquadro; chi usa la tastiera riparte da li' */
+    var titolo = document.getElementById('sentieri-titolo');
+    if(titolo) titolo.focus({ preventScroll:true });
+  }
+  /* "indietro" dopo l'attraversamento riporta in cima alla home; "avanti"
+     di nuovo ai Sentieri. Le altre ancore restano al browser. */
+  window.addEventListener('popstate', function(e){
+    if(inCorso) return;
+    if(spinto && !location.hash){
+      window.scrollTo({ top:0, left:0, behavior:'instant' });
+      if(document.activeElement && document.activeElement.blur &&
+         document.activeElement.id === 'sentieri-titolo') document.activeElement.blur();
+    } else if(e.state && e.state.torii && location.hash === '#sentieri' && meta){
+      meta.scrollIntoView({ behavior:'instant', block:'start' });
+    }
+  });
 
   if(torii){
     ['pointerenter','focus'].forEach(function(ev){
