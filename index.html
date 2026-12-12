@@ -17,9 +17,10 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"Shinto in Italia","inLanguage":"it","sameAs":["https://www.facebook.com/shintoinitalia","https://www.instagram.com/shintoinitalia"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⛩️%3C/text%3E%3C/svg%3E">
-<!-- il fondo dell'hero deve esserci dal primo paint: un poster per punto di rottura -->
-<link rel="preload" as="image" href="media/hero-poster.jpg" media="(min-width:761px)">
-<link rel="preload" as="image" href="media/hero-poster-mobile.jpg" media="(max-width:760px)">
+<!-- il fondo dell'hero e' una scena disegnata dentro la pagina: c'e' dal primo paint.
+     I poster del video non si precaricano piu' (servono solo con data-fondo="video"). -->
+<link rel="preload" as="image" href="media/torii-stampa.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4ecd9">
 <script>
 /* Ingresso dell'hero senza doppia comparsa: torii e testo restano trasparenti
    finche' GSAP non e' pronto a farli entrare. La classe la mette solo questo
@@ -37,27 +38,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --washi:#f3e9d2;
-  --washi-2:#ece0c3;
-  --sumi:#201a14;
-  --sumi-soft:#332a20;
-  --torii:#c8402a;
-  --torii-deep:#9c2e1d;
-  --gold:#bb9138;
-  --gold-soft:#d9bd7e;
-  --matcha:#5c6e4a;
-  --night:#171225;
-  --night-2:#241b34;
-  --sakura:#f0b9c4;
-  --paper-line: rgba(32,26,20,.12);
-  --shadow: 0 18px 40px rgba(32,20,10,.18);
+  /* ===== PALETTE "HOKUSAI SU WASHI" =====
+     Carta chiara, inchiostro sumi, blu di Prussia/indaco, vermiglio del torii,
+     rosa e ocra tenui del cielo. Le fasce colorate delle sezioni sono velature
+     (colori trasparenti) stese sulla carta, cosi' la trama washi resta visibile. */
+  --carta:#f4ecd9;                    /* washi: il fondo della pagina */
+  --carta-chiara:#fbf7ea;             /* bianco riservato della carta: schede e riquadri */
+  --carta-ombra:#ebe0c6;              /* carta piu' calda: bordi, righe alterne */
+  --sumi:#201a14;                     /* inchiostro: testo e titoli */
+  --sumi-soft:#3a3027;                /* inchiostro diluito: testo secondario */
+  --indaco:#1f3b63;                   /* blu di Prussia: titoli d'accento, numeri, contorni */
+  --indaco-fondo:#172b4a;             /* indaco carico: linee di contorno della stampa */
+  --blu:#3f6d97;                      /* blu medio: campiture, filetti (non per testo piccolo) */
+  --blu-chiaro:#a9c3cf;               /* blu sfumato: bokashi, decorazioni */
+  --vermiglio:#c8402a;                /* rosso torii: pulsanti, sigilli */
+  --vermiglio-scuro:#9c2e1d;          /* vermiglio per testi piccoli ed etichette */
+  --rosa:#eec4b0;                     /* rosa del cielo all'alba: decorazioni */
+  --ocra:#bb9138;                     /* ocra/oro: decorazioni, filetti */
+  --ocra-chiara:#d9bd7e;
+  --oro-testo:#7d5c1a;                /* oro per testi piccoli su fondo chiaro (contrasto >= 4.5:1) */
+  --pino:#2f4a47;                     /* verde-blu dei pini */
+  --matcha:#4d5e3e;
+  --velo-indaco:rgba(63,109,151,.14);  /* velatura fredda per le fasce (blu diluito) */
+  --velo-alba:rgba(200,64,42,.085);   /* velatura rosata */
+  --velo-ocra:rgba(187,145,56,.11);   /* velatura calda */
+  --contorno:rgba(31,59,99,.22);      /* filetti e bordi: la linea della matrice, in indaco */
+  --contorno-forte:rgba(31,59,99,.62);  /* bordi di caselle e controlli: 3,5:1 sulla carta */
+  --trama:url("media/washi.png");     /* trama washi: tessera 300px ripetuta, trasparente */
+  --trama-lato:300px;
+  --shadow: 0 14px 30px rgba(31,59,99,.14);
   --ease: cubic-bezier(.22,1,.36,1);
-  --oro-testo:#7d5c1a; /* oro per testi piccoli su fondo chiaro (contrasto >= 4.5:1); #bb9138 resta per decorazioni e titoli grandi */
+  /* nomi storici della pagina, ora agganciati alla palette nuova */
+  --washi:var(--carta);
+  --washi-2:var(--carta-ombra);
+  --paper:var(--carta-chiara);
+  --torii:var(--vermiglio);
+  --torii-deep:var(--vermiglio-scuro);
+  --gold:var(--ocra);
+  --gold-soft:var(--ocra-chiara);
+  --sakura:#f0b9c4;
+  --paper-line:var(--contorno);
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
 body{
-  background:var(--washi);
+  background:var(--carta) var(--trama) 0 0 / var(--trama-lato);
   color:var(--sumi);
   font-family:'Zen Maru Gothic', sans-serif;
   overflow-x:hidden;
@@ -65,13 +90,13 @@ body{
 }
 img{max-width:100%; display:block;}
 
-/* texture di fondo washi */
+/* velature leggere sulla carta: rosa in alto a sinistra, indaco in basso a destra */
 body::before{
   content:"";
   position:fixed; inset:0;
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(187,145,56,.06) 0, transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(200,64,42,.05) 0, transparent 50%);
+    radial-gradient(circle at 15% 25%, rgba(238,196,176,.16) 0, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(63,109,151,.07) 0, transparent 50%);
   pointer-events:none;
   z-index:0;
 }
@@ -104,7 +129,7 @@ section{position:relative; z-index:1;}
 /* ---------- Progress rail ---------- */
 .rail{
   position:fixed; top:0; left:0; height:3px; width:0%;
-  background:linear-gradient(90deg,var(--torii),var(--gold));
+  background:linear-gradient(90deg,var(--indaco),var(--vermiglio));
   z-index:100;
   transition:width .1s linear;
 }
@@ -112,7 +137,7 @@ section{position:relative; z-index:1;}
 /* ---------- Nav ---------- */
 nav{
   position:sticky; top:0; z-index:50;
-  background:rgba(243,233,210,.88);
+  background:rgba(244,236,217,.88);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--paper-line);
   padding:14px 24px;
@@ -156,8 +181,15 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
   min-height:max(560px, calc(100svh - var(--nav, 58px)));
   display:flex; align-items:center; justify-content:center;
   overflow:hidden;
-  background:#0d1424;
+  background:var(--carta);
   isolation:isolate;
+}
+/* la trama della carta passa sopra scena e torii, sotto il testo: e' una stampa */
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:4;
+  background:var(--trama) 0 0 / var(--trama-lato);
+  opacity:.6;   /* sui colori pieni la trama si vede di piu': qui va piu' leggera */
+  pointer-events:none;
 }
 
 
@@ -189,45 +221,101 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
 }
 /* la scena disegnata sfuma solo quando il video sta davvero suonando */
 
-/* velo: senza, il testo bianco sulla foschia chiara non si legge */
-.hero-velo{
-  position:absolute; inset:0; z-index:2;
-  pointer-events:none;
-  /* sempre attivo: il poster ha la stessa luminosita' del video */
-  opacity:1;
-  background:linear-gradient(180deg,
-    rgba(13,20,36,.26) 0%,
-    rgba(13,20,36,.02) 24%,
-    rgba(18,15,28,.20) 52%,
-    rgba(18,15,28,.58) 78%,
-    rgba(18,15,28,.78) 100%);
-}
-@media (max-width:760px){
-  .hero-velo{
-    background:linear-gradient(180deg,
-      rgba(13,20,36,.20) 0%,
-      rgba(13,20,36,.00) 18%,
-      rgba(18,15,28,.22) 44%,
-      rgba(18,15,28,.54) 100%);
-  }
-}
-.hero.con-video .hero-velo{ opacity:1; }
-
-/* --- la scena: SVG che copre sempre tutto lo schermo --- */
+/* ===== FONDO DELL'HERO: UN SOLO INTERRUTTORE =====
+   L'attributo data-fondo su #hero sceglie cosa sta dietro al torii:
+     stampa  scena disegnata (predefinito). Il video non viene nemmeno richiesto.
+     video   la ripresa dell'alba trattata come stampa in bicromia indaco (aizuri-e).
+   ?video=forza passa a "video" per una visita, cosi' si possono confrontare. */
 .hero-fondo{
   position:absolute; inset:0;
-  /* sotto al video e alla tela (z-index:0): con lo stesso livello e venendo
-     dopo nel DOM il poster copriva il filmato. L'hero ha isolation:isolate,
-     quindi -1 resta comunque sopra il fondo scuro dell'hero. */
+  /* sotto al video e alla tela (z-index:0). L'hero ha isolation:isolate,
+     quindi -1 resta comunque sopra il fondo dell'hero. */
   z-index:-1;
-  background-image:url("media/hero-poster.jpg");
-  background-size:cover;
-  /* inquadratura identica a quella del video: e' lo stesso fotogramma,
-     e deve combaciare al pixel perche' il passaggio non si veda */
-  background-position:50% 50%;
+}
+
+/* ---- stampa: cielo a bokashi (blu in alto, rosa e ocra all'orizzonte) ---- */
+.hero[data-fondo="stampa"] .hero-video,
+.hero[data-fondo="stampa"] .hero-tela,
+.hero[data-fondo="stampa"] .hero-tinta,
+.hero[data-fondo="stampa"] .hero-velo{ display:none; }
+.hero[data-fondo="stampa"] .hero-fondo{
+  background:
+    linear-gradient(180deg, rgba(31,59,99,.66) 0, rgba(44,86,131,.36) 7%, rgba(122,159,186,.14) 17%, rgba(122,159,186,0) 30%),
+    radial-gradient(ellipse 95% 26% at 50% 60%, rgba(238,196,176,.78), rgba(238,196,176,0) 72%),
+    linear-gradient(180deg, rgba(217,189,126,0) 34%, rgba(217,189,126,.26) 60%, rgba(217,189,126,0) 84%),
+    var(--carta);
+}
+.scena{ position:absolute; inset:0; }
+.sc{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; display:block; }
+/* stesso riquadro di .torii-btn (vedi piu' sotto): stesse misure, stesso appoggio */
+.sc-ancora{
+  position:absolute; left:50%; bottom:0;
+  height:min(100%, 900px, calc(96vw * 1142 / 1100));
+  aspect-ratio:1100 / 1142;
+  transform:translateX(-50%);
+}
+.sc-strato{ position:absolute; left:0; right:0; }
+.sc-nubi{ top:0; height:45%; animation:sc-deriva 80s ease-in-out infinite alternate; }
+.sc-foschia{ top:40%; height:35%; animation:sc-respiro 46s ease-in-out infinite alternate; }
+.sc .solo-stretto{ display:none; }
+/* solo transform e opacity, su due <div>: lavoro del compositore, niente ridisegni */
+@keyframes sc-deriva{
+  from{ transform:translate3d(-2.4%,0,0); }
+  to{   transform:translate3d(2.4%,0,0); }
+}
+@keyframes sc-respiro{
+  from{ transform:translate3d(1.6%,0,0); opacity:1; }
+  to{   transform:translate3d(-1.6%,0,0); opacity:.84; }
+}
+/* hero fuori dallo schermo (classe messa da JS) o "riduci movimento": tutto fermo */
+.hero.fuori .sc-strato{ animation-play-state:paused; }
+@media (prefers-reduced-motion: reduce){
+  .sc-strato{ animation:none; }
 }
 @media (max-width:760px){
-  .hero-fondo{
+  /* su telefono il torii sta in alto e il testo sotto: il monte si rimpicciolisce
+     e sale dentro il varco, la foschia lo segue, le nubi si accostano */
+  .sc .solo-largo{ display:none; }
+  .sc .solo-stretto{ display:inline; }
+  .sc-ancora{ top:0; bottom:auto; margin-top:6%; height:min(44%, 330px, calc(96vw * 1142 / 1100)); }
+  .sc-monte .fuji{ transform:translate(0,207px) scale(1.36); transform-origin:200px 386px; }
+  .sc-foschia{ top:66%; }
+  .sc-foschia .nube{ transform-box:fill-box; transform-origin:50% 50%; transform:scale(1.5); }
+  .sc-nubi .nube-a{ transform-origin:-390px 179px; transform:translate(410px,71px) scale(.5); }
+  .sc-nubi .nube-b{ transform-origin:790px 253px; transform:translate(-392px,50px) scale(.5); }
+}
+
+/* ---- video: la ripresa come stampa in bicromia ----
+   Filtro STATICO sul video (mai una transform animata: su certi telefoni lo
+   congela). Sopra, due campiture: l'indaco in "screen" colora le ombre, la
+   carta in "multiply" colora le luci. Dove mix-blend-mode non c'e' restano
+   il video schiarito e un velo di carta: chiaro e leggibile comunque. */
+.hero[data-fondo="video"] .scena{ display:none; }
+.hero[data-fondo="video"] .hero-fondo{
+  background-image:url("media/hero-poster.jpg");
+  background-size:cover;
+  /* inquadratura identica a quella del video: e' lo stesso fotogramma */
+  background-position:50% 50%;
+}
+.hero[data-fondo="video"] .hero-fondo,
+.hero[data-fondo="video"] .hero-video,
+.hero[data-fondo="video"] .hero-tela{
+  filter:grayscale(1) brightness(1.9) contrast(.92);
+}
+.hero-tinta, .hero-velo{
+  position:absolute; inset:0; pointer-events:none;
+}
+.hero-tinta{ z-index:1; display:none; }
+.hero-velo{ z-index:2; background:rgba(244,236,217,.6); }
+@supports (mix-blend-mode:screen){
+  .hero[data-fondo="video"] .hero-tinta{ display:block; background:var(--indaco); mix-blend-mode:screen; }
+  .hero[data-fondo="video"] .hero-velo{
+    mix-blend-mode:multiply;
+    background:linear-gradient(180deg, #e9d9c6 0, var(--carta) 34%, var(--carta) 100%);
+  }
+}
+@media (max-width:760px){
+  .hero[data-fondo="video"] .hero-fondo{
     background-image:url("media/hero-poster-mobile.jpg");
     background-position:50% 45%;
   }
@@ -236,7 +324,7 @@ nav .nav-links a:hover{ color:var(--torii-deep); background:rgba(200,64,42,.08);
 /* --- ingresso: in attesa di GSAP torii e testo sono trasparenti (mai display/visibility:
    il layout deve restare misurabile). La classe la mette lo script in <head>. --- */
 html.intro-attesa #torii,
-html.intro-attesa .hero-testo,          /* il suo velo scuro, altrimenti resta un riquadro vuoto */
+html.intro-attesa .hero-testo,          /* il suo velo di carta, altrimenti resta un riquadro vuoto */
 html.intro-attesa .hero-testo .anim,
 html.intro-attesa .hero .scroll-cue{ opacity:0; }
 
@@ -251,10 +339,12 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 }
 .torii-btn{
   position:relative;
-  height:min(100%, 900px);
+  /* il terzo termine tiene il riquadro nelle proporzioni del disegno anche
+     quando e' la larghezza a limitarlo: senza, immagine e varco si sfalsavano */
+  height:min(100%, 900px, calc(96vw * 1142 / 1100));
   width:auto;
   max-width:96vw;
-  aspect-ratio:968 / 1142;   /* proporzioni reali della fotografia */
+  aspect-ratio:1100 / 1142;  /* proporzioni del disegno: piu' largo della vecchia fotografia, cosi' il testo entra nel varco */
   flex:none;              /* dentro un flex si restringerebbe, falsando la scena */
   background:none; border:none; padding:0; margin:0;
   cursor:pointer;
@@ -265,41 +355,39 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   -webkit-tap-highlight-color:transparent;
 }
 .torii-btn svg{ width:100%; height:100%; display:block; overflow:visible; }
-.torii-btn:focus-visible{ outline:3px solid var(--gold-soft); outline-offset:14px; border-radius:8px; }
+.torii-btn:focus-visible{ outline:3px solid var(--indaco); outline-offset:6px; border-radius:8px; }
 
-/* la fotografia del torii */
+/* il torii: disegno a stampa (media/torii-stampa.svg), vermiglio piatto e
+   contorno a inchiostro. Niente ombra portata: in una stampa non c'e'. */
 .t-img{
   width:100%; height:100%;
   object-fit:contain;
   display:block;
-  /* ombra portata: senza, il torii sembra incollato sopra al video */
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.55));
   transition:filter .55s var(--ease), transform .55s var(--ease);
 }
 .torii-btn:hover .t-img,
 .torii-btn:focus .t-img,
 .torii-btn:focus-visible .t-img{
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))
-         drop-shadow(0 0 30px rgba(200,64,42,.9))
-         brightness(1.1) saturate(1.14);
+  filter:saturate(1.12) brightness(1.04);
   transform:scale(1.022);
 }
 
-/* il varco: rettangolo invisibile che segue il vuoto sotto la shide,
-   misurato sulla foto. Serve al testo e al punto di fuga dell'attraversamento. */
+/* il varco: rettangolo invisibile che segue il vuoto fra i pilastri, sotto
+   la shimenawa, misurato sul disegno. Serve al testo e al punto di fuga
+   dell'attraversamento. */
 .t-varco{
   position:absolute;
-  left:24.8%; right:25%;
-  top:58%; bottom:6%;
+  left:18.8%; right:18.8%;
+  top:57%; bottom:5%;
   pointer-events:none;
 }
 
-/* alone rosso dietro il torii, acceso al passaggio */
+/* alone rosato dietro il torii, acceso al passaggio */
 .t-alone{
   position:absolute; left:50%; top:64%;
   width:118%; aspect-ratio:1; translate:-50% -50%;
   border-radius:50%;
-  background:radial-gradient(circle, rgba(200,64,42,.55), rgba(200,64,42,0) 62%);
+  background:radial-gradient(circle, rgba(238,170,140,.7), rgba(238,196,176,0) 62%);
   opacity:0; transition:opacity .6s var(--ease);
   pointer-events:none; z-index:-1;
   filter:blur(24px);
@@ -319,8 +407,8 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 .t-energia i{
   position:absolute; bottom:14%;
   width:4px; height:4px; border-radius:50%;
-  background:var(--gold-soft);
-  box-shadow:0 0 8px 2px rgba(217,189,126,.75);
+  background:var(--ocra);
+  box-shadow:0 0 6px 1px rgba(187,145,56,.4);
   animation:sali 3.4s linear infinite;
 }
 .t-energia i:nth-child(1){ left:20%; animation-delay:0s;   }
@@ -342,7 +430,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   translate:-50% 0;
   font-family:'JetBrains Mono', monospace;
   font-size:10.5px; letter-spacing:.22em; text-transform:uppercase;
-  color:rgba(243,233,210,.72);
+  color:var(--sumi-soft);
   white-space:nowrap;
   opacity:0; transition:opacity .45s var(--ease);
 }
@@ -356,9 +444,10 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   text-align:center;
   padding:8px 20px;
   border-radius:20px;
-  /* velo piu' deciso: il testo scavalca i pilastri e senza questo si perde */
-  background:radial-gradient(ellipse 86% 92% at 50% 50%, rgba(11,9,18,.72), rgba(11,9,18,.34) 58%, rgba(11,9,18,0) 78%);
-  max-width:434px;
+  /* velo di carta: il testo e' inchiostro su washi anche dove dietro passano
+     il monte o la foschia */
+  background:radial-gradient(ellipse closest-side at 50% 50%, rgba(251,247,234,.93), rgba(251,247,234,.86) 62%, rgba(251,247,234,0) 100%);
+  max-width:424px;
   transform:translateY(9vh);  /* poi corretto da JS */
   pointer-events:none;
 }
@@ -370,8 +459,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   display:inline-block;
   font-family:'JetBrains Mono', monospace;
   font-size:11px; letter-spacing:.36em; text-transform:uppercase;
-  color:#f0d9a4;
-  text-shadow:0 2px 10px rgba(0,0,0,.85);
+  color:var(--oro-testo);
   margin-bottom:18px;
 }
 .hero h1{
@@ -379,23 +467,21 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   font-size:clamp(30px, 5.4vw, 58px);
   line-height:1.02;
   letter-spacing:.04em;
-  color:#fdf6e6;
-  text-shadow:0 2px 34px rgba(0,0,0,.55), 0 0 90px rgba(200,64,42,.35);
+  color:var(--sumi);
 }
 .h-sotto{
   display:block;
   margin-top:16px;
   font-family:'Shippori Mincho B1', serif;
   font-size:clamp(15px, 2.5vw, 22px);
-  color:var(--sakura);
+  color:var(--vermiglio-scuro);
   letter-spacing:.16em;
 }
 .hero .lede{
   margin:20px auto 0;
   max-width:440px;
   font-size:15px; line-height:1.75;
-  color:rgba(243,233,210,.82);
-  text-shadow:0 1px 16px rgba(0,0,0,.6);
+  color:var(--sumi-soft);
 }
 
 /* --- statistiche --- */
@@ -406,16 +492,15 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 .stat{
   min-width:84px;
   padding:11px 13px;
-  border:1px solid rgba(217,189,126,.28);
-  border-radius:10px;
-  background:rgba(23,18,37,.34);
-  backdrop-filter:blur(6px);
+  border:1px solid var(--contorno-forte);
+  border-radius:4px;
+  background:rgba(251,247,234,.82);
 }
 .stat b{
   display:block;
   font-family:'Shippori Mincho B1', serif;
   font-size:clamp(19px, 3.2vw, 27px);
-  color:var(--gold-soft);
+  color:var(--indaco);
   line-height:1;
   font-variant-numeric:tabular-nums;
 }
@@ -423,7 +508,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   display:block; margin-top:7px;
   font-family:'JetBrains Mono', monospace;
   font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
-  color:rgba(243,233,210,.66);
+  color:var(--sumi-soft);
 }
 
 
@@ -437,29 +522,16 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   border-radius:50%;
   pointer-events:none;
   opacity:0;
+  /* un sole pallido dentro il varco: bianco carta al centro, alone rosato.
+     Su fondo chiaro una luce bianca non si vedrebbe. */
   background:radial-gradient(circle at 50% 50%,
-    rgba(255,250,236,.96) 0%, rgba(255,238,200,.88) 18%, rgba(255,208,142,.62) 36%,
-    rgba(240,185,196,.28) 54%, rgba(200,64,42,0) 70%);
+    rgba(255,253,245,.98) 0%, rgba(253,240,216,.94) 20%, rgba(244,205,178,.78) 40%,
+    rgba(232,160,138,.36) 56%, rgba(200,64,42,0) 72%);
   /* la sfumatura del gradiente basta da sola: un blur ricalcolato a ogni
      fotogramma mentre l'elemento cresce di 7 volte costa carissimo */
 }
 /* durante l'attraversamento nulla deve sporgere dai bordi */
 .hero{ overflow:hidden; }
-/* il bianco puro a tutto schermo acceca, soprattutto al buio e su telefono:
-   copre il salto esattamente come prima, ma con un tono caldo */
-.portale{
-  background:radial-gradient(circle at var(--px,50%) var(--py,52%),
-    #fff6e2 0%, #ffdfa8 22%, rgba(240,185,196,.82) 44%,
-    rgba(200,64,42,.6) 64%, rgba(13,20,36,0) 82%);
-}
-@media (max-width:760px){
-  .portale{
-    background:radial-gradient(circle at var(--px,50%) var(--py,52%),
-      #ffeccb 0%, #ffd79a 26%, rgba(224,140,120,.8) 50%,
-      rgba(160,52,34,.62) 70%, rgba(13,20,36,0) 86%);
-  }
-  .varco-luce{ filter:none; }
-}
 
 
 /* il torii poggia sul bordo inferiore: a parita' di spazio e' il modo
@@ -479,7 +551,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   /* il varco qui sarebbe largo meno di 200px: il testo non puo' starci dentro.
      Il torii si fa piu' piccolo, sale, e il testo gli si dispone sotto. */
   .torii-zona{ align-items:flex-start; padding-top:6%; }
-  .torii-btn{ height:min(44%, 330px); }
+  .torii-btn{ height:min(44%, 330px, calc(96vw * 1142 / 1100)); }
   .hero-testo{ max-width:min(94vw, 420px); }
 }
 
@@ -506,18 +578,18 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 
 
 @media (max-width:760px){
-  nav{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(243,233,210,.97); }
-  .hero-testo .stat{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(23,18,37,.55); }
+  nav{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(244,236,217,.97); }
 }
 
-/* --- il lampo del portale --- */
+/* --- il lampo del portale ---
+   Carta bianca al centro che sfuma nel rosa dell'alba: copre il salto di pagina
+   (opaco fino agli angoli) senza abbagliare e senza un solo tono scuro. */
 .portale{
   position:fixed; inset:0; z-index:120;
   pointer-events:none;
   opacity:0;
   background:radial-gradient(circle at var(--px,50%) var(--py,52%),
-    #fff 0%, #ffeec4 18%, rgba(240,185,196,.85) 38%, rgba(200,64,42,.55) 58%,
-    rgba(216,122,86,.9) 80%, #d98a5f 100%);   /* chiuso fino agli angoli: sotto non si vede il taglio di pagina */
+    #fffdf5 0%, #fbf4e2 22%, #f8e6d6 44%, #f2d3c1 66%, #edc8b6 84%, #e9c0ae 100%);
 }
 
 /* --- indicatore di scorrimento --- */
@@ -527,13 +599,18 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   z-index:6;
   font-family:'JetBrains Mono', monospace;
   font-size:10px; letter-spacing:.24em;
-  color:rgba(243,233,210,.6);
+  color:var(--sumi-soft);
   display:flex; flex-direction:column; align-items:center; gap:9px;
 }
 .scroll-cue .line{
   width:1px; height:28px;
-  background:linear-gradient(var(--sakura), transparent);
+  background:linear-gradient(var(--vermiglio), transparent);
   animation:scrollline 2.4s var(--ease) infinite;
+}
+/* telefoni bassi: finirebbe sopra i pulsanti, e i pini in basso spunterebbero dietro */
+@media (max-width:760px) and (max-height:700px){
+  .hero .scroll-cue{ display:none; }
+  .sc-riva .solo-stretto use{ display:none; }
 }
 /* su schermi larghi ma poco alti finirebbe sotto i pulsanti: lo si toglie */
 @media (min-width:761px) and (max-height:900px){
@@ -617,7 +694,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
     min-height:44px; padding:8px 10px; font-size:12px; line-height:1.25;
     white-space:normal; text-align:center; letter-spacing:.02em;
   }
-  .hero .hero-testo .stat span{ font-size:10px; color:rgba(243,233,210,.85); }
+  .hero .hero-testo .stat span{ font-size:10px; }
 }
 
 .cta-row{
@@ -653,6 +730,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   color:var(--sumi);
 }
 .btn-ghost:hover{ transform:translateY(-3px); background:rgba(32,26,20,.05); }
+.hero .btn-ghost{ background:var(--carta-chiara); }
 
 /* ============ SENTIERI (feature path) ============ */
 .sentieri{
@@ -768,17 +846,19 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 
 /* ============ OMIKUJI (signature interactive) ============ */
 .omikuji{
-  background:var(--sumi);
-  color:var(--washi);
+  /* velatura rosa dell'alba, piu' carica verso il basso (bokashi) */
+  background:linear-gradient(180deg, rgba(200,64,42,.04), rgba(200,64,42,.13));
+  color:var(--sumi);
   padding:100px 20px 110px;
   position:relative;
   overflow:hidden;
+  border-bottom:1px solid var(--contorno);
 }
 .omikuji::before{
   content:"";
   position:absolute; inset:0;
-  background-image:radial-gradient(circle at 15% 20%, rgba(200,64,42,.18), transparent 40%),
-                    radial-gradient(circle at 85% 80%, rgba(187,145,56,.12), transparent 45%);
+  background-image:radial-gradient(circle at 15% 20%, rgba(251,247,234,.7), transparent 40%),
+                    radial-gradient(circle at 85% 80%, rgba(217,189,126,.22), transparent 45%);
 }
 .omikuji-inner{
   max-width:640px;
@@ -786,11 +866,9 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   position:relative;
   text-align:center;
 }
-.omikuji .eyebrow{ color:var(--gold-soft); }
-.omikuji .eyebrow::before{ background:var(--gold-soft); }
-.omikuji h2{ color:var(--washi); margin-top:12px; font-size:clamp(26px,6vw,36px); }
+.omikuji h2{ color:var(--sumi); margin-top:12px; font-size:clamp(26px,6vw,36px); }
 .omikuji p.desc{
-  margin-top:14px; color:#cfc4ac; line-height:1.7; font-size:15px;
+  margin-top:14px; color:var(--sumi-soft); line-height:1.7; font-size:15px;
   max-width:440px; margin-left:auto; margin-right:auto;
 }
 
@@ -804,9 +882,10 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 }
 .slip{
   width:170px; height:230px;
-  background:linear-gradient(160deg,#faf3e0,#efe3c4);
+  background:linear-gradient(160deg,#fffdf6,#f6eedb);
+  border:1px solid var(--contorno-forte);
   border-radius:2px;
-  box-shadow:0 20px 40px rgba(0,0,0,.35);
+  box-shadow:0 16px 30px rgba(120,50,30,.16);
   cursor:pointer;
   display:flex; align-items:center; justify-content:center;
   position:relative;
@@ -814,7 +893,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   transform-style:preserve-3d;
 }
 .slip:hover{ transform:translateY(-6px) rotate(-1deg); }
-.slip:focus-visible{ outline:3px solid var(--gold); outline-offset:6px; }
+.slip:focus-visible{ outline:3px solid var(--indaco); outline-offset:6px; }
 .slip .kanji{
   font-family:'Shippori Mincho B1', serif;
   font-size:20px;
@@ -841,10 +920,10 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   min-height:150px;
   width:100%;
   max-width:420px;
-  border:1px solid rgba(217,189,126,.35);
+  border:1px solid var(--contorno-forte);
   border-radius:4px;
   padding:24px 22px;
-  background:rgba(255,255,255,.03);
+  background:var(--carta-chiara);
   opacity:0;
   transform:translateY(10px);
   transition:opacity .5s var(--ease), transform .5s var(--ease);
@@ -854,31 +933,31 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   font-family:'JetBrains Mono', monospace;
   font-size:10px;
   letter-spacing:.15em;
-  color:var(--gold-soft);
+  color:var(--oro-testo);
   text-transform:uppercase;
 }
 .kami-result h4{
   font-family:'Shippori Mincho B1', serif;
   font-size:24px;
   margin-top:8px;
-  color:var(--washi);
+  color:var(--indaco);
 }
 .kami-result .domain{
   font-size:13px;
-  color:var(--sakura);
+  color:var(--vermiglio-scuro);
   margin-top:4px;
 }
 .kami-result p{
   margin-top:12px;
   font-size:13.5px;
   line-height:1.65;
-  color:#cfc4ac;
+  color:var(--sumi-soft);
 }
 .slip-hint{
   font-family:'JetBrains Mono', monospace;
   font-size:11px;
   letter-spacing:.1em;
-  color:#8b8270;
+  color:var(--sumi-soft);
 }
 
 /* ============ TEMPLI & MAPPA ============ */
@@ -901,7 +980,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   padding:8px 16px;
   border-radius:20px;
   color:var(--sumi-soft);
-  background:#fff8ea;
+  background:var(--carta-chiara);
 }
 .stat-chip b{ color:var(--torii-deep); }
 
@@ -911,7 +990,7 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   gap:16px;
 }
 .shrine{
-  background:#fff8ea;
+  background:var(--carta-chiara);
   border:1px solid var(--paper-line);
   border-radius:6px;
   padding:20px 22px;
@@ -946,16 +1025,13 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 
 /* ============ TECH / GITHUB ============ */
 .tech{
-  background:linear-gradient(180deg,var(--night),var(--night-2));
-  color:var(--washi);
+  /* velatura d'indaco, piu' carica in alto (bokashi dal bordo) */
+  background:linear-gradient(180deg, rgba(63,109,151,.24), rgba(63,109,151,.10) 60%, rgba(63,109,151,.06));
+  color:var(--sumi);
   padding:100px 20px;
   position:relative;
   overflow:hidden;
-}
-.tech::after{
-  content:"";
-  position:absolute; inset:0;
-  background:radial-gradient(circle at 50% 0%, rgba(217,189,126,.10), transparent 55%);
+  border-top:1px solid var(--contorno-forte);
 }
 .tech-inner{
   max-width:760px;
@@ -963,11 +1039,11 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
   position:relative;
   text-align:center;
 }
-.tech .eyebrow{ color:var(--sakura); }
-.tech .eyebrow::before{ background:var(--sakura); }
-.tech h2{ color:var(--washi); margin-top:12px; font-size:clamp(26px,6vw,36px); }
+.tech .eyebrow{ color:var(--indaco); }
+.tech .eyebrow::before{ background:var(--indaco); }
+.tech h2{ color:var(--indaco); margin-top:12px; font-size:clamp(26px,6vw,36px); }
 .tech p.desc{
-  margin-top:14px; color:#c9c2d6; line-height:1.75; font-size:15px;
+  margin-top:14px; color:var(--sumi-soft); line-height:1.75; font-size:15px;
   max-width:480px; margin-left:auto; margin-right:auto;
 }
 .stack-row{
@@ -980,38 +1056,38 @@ html.intro-attesa .hero .scroll-cue{ opacity:0; }
 .stack-chip{
   font-family:'JetBrains Mono', monospace;
   font-size:12px;
-  border:1px solid rgba(240,185,196,.25);
+  border:1px solid var(--contorno-forte);
   padding:7px 14px;
   border-radius:20px;
-  color:#e4dcef;
+  color:var(--indaco);
+  background:rgba(251,247,234,.7);
 }
 .tech .cta-row{ margin-top:40px; }
-.tech .btn-primary{ background:var(--torii); }
-.tech .btn-ghost{ border-color:var(--washi); color:var(--washi); }
-.tech .btn-ghost:hover{ background:rgba(255,255,255,.06); }
 
 footer{
   padding:34px 20px;
   text-align:center;
-  background:var(--night);
-  color:#8b8299;
+  color:var(--sumi-soft);
   font-family:'JetBrains Mono', monospace;
   font-size:11.5px;
   letter-spacing:.05em;
 }
-footer a{ color:var(--sakura); text-decoration:none; }
+footer a{ color:var(--indaco); text-decoration:none; }
 
 
 /* ============ OLTREMARE ============ */
 .oltre{
-  padding:100px 20px;
-  background:linear-gradient(180deg,#efe2c6,#e7d6ae);
-  border-top:1px solid var(--paper-line);
+  padding:112px 20px 100px;
+  /* velatura ocra che comincia con una fila di onde: e' la sezione d'oltremare.
+     Le onde hanno il colore della fascia; sopra le creste resta la carta. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='%23e9dab9' stroke='%231f3b63' stroke-width='1.1'%3E%3Ccircle cx='0' cy='24' r='23.4'/%3E%3Ccircle cx='48' cy='24' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='0' cy='24' r='16'/%3E%3Ccircle cx='48' cy='24' r='16'/%3E%3Ccircle cx='0' cy='24' r='8.6'/%3E%3Ccircle cx='48' cy='24' r='8.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='36' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='24' cy='36' r='16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0 / 48px 24px repeat-x,
+    linear-gradient(180deg, rgba(187,145,56,.20), rgba(187,145,56,.10)) 0 23px / 100% 100% no-repeat;
   position:relative; overflow:hidden;
 }
 .oltre::before{
   content:"\6d77";
-  position:absolute; top:-40px; right:-20px;
+  position:absolute; top:-10px; right:-20px;
   font-family:'Shippori Mincho B1', serif; font-size:300px;
   color:var(--sumi); opacity:.04; line-height:1; pointer-events:none;
 }
@@ -1026,7 +1102,7 @@ footer a{ color:var(--sakura); text-decoration:none; }
   gap:18px; margin-bottom:20px;
 }
 .place{
-  background:#fff8ea; border:1px solid var(--paper-line); border-radius:8px;
+  background:var(--carta-chiara); border:1px solid var(--paper-line); border-radius:8px;
   padding:24px 22px; position:relative; overflow:hidden;
   opacity:0; transform:translateY(16px);
   transition:opacity .7s var(--ease), transform .5s var(--ease), box-shadow .4s var(--ease), border-color .3s var(--ease);
@@ -1053,7 +1129,7 @@ footer a{ color:var(--sakura); text-decoration:none; }
   letter-spacing:.12em; text-transform:uppercase;
   color:var(--matcha); border-top:1px solid var(--paper-line); padding-top:9px;
 }
-.place.first{ border-color:rgba(187,145,56,.55); background:#fffdf5; }
+.place.first{ border-color:rgba(187,145,56,.7); background:#fffdf6; }
 .place.first .badge{
   display:inline-block; margin-top:10px;
   background:var(--gold); color:#2b2113;
@@ -1062,7 +1138,7 @@ footer a{ color:var(--sakura); text-decoration:none; }
 }
 
 .storico{
-  margin-top:34px; background:rgba(32,26,20,.05);
+  margin-top:34px; background:rgba(251,247,234,.55);
   border-left:3px solid var(--torii-deep); border-radius:0 8px 8px 0;
   padding:24px 26px;
 }
@@ -1073,7 +1149,7 @@ footer a{ color:var(--sakura); text-decoration:none; }
 .numbers{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
 .numbers span{
   font-family:'JetBrains Mono', monospace; font-size:11.5px;
-  background:#fff8ea; border:1px solid var(--paper-line);
+  background:var(--carta-chiara); border:1px solid var(--paper-line);
   padding:7px 13px; border-radius:20px; color:var(--sumi-soft);
 }
 .numbers b{ color:var(--torii-deep); }
@@ -1106,7 +1182,7 @@ footer a{ color:var(--sakura); text-decoration:none; }
 
 .trip-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
 .trip{
-  background:#fff8ea; border:1px solid var(--paper-line); border-radius:8px;
+  background:var(--carta-chiara); border:1px solid var(--paper-line); border-radius:8px;
   padding:24px 22px;
   opacity:0; transform:translateY(16px);
   transition:opacity .7s var(--ease), transform .5s var(--ease), box-shadow .4s var(--ease), border-color .3s var(--ease);
@@ -1131,8 +1207,9 @@ footer a{ color:var(--sakura); text-decoration:none; }
 
 .goshuin{
   margin-top:44px; display:grid; grid-template-columns:auto 1fr; gap:24px;
-  align-items:center; background:var(--sumi); color:var(--washi);
-  border-radius:8px; padding:30px 32px;
+  align-items:center; background:var(--carta-chiara); color:var(--sumi);
+  border:1px solid var(--contorno-forte); outline:1px solid var(--contorno); outline-offset:4px;
+  border-radius:4px; padding:30px 32px;
 }
 .goshuin .stamp{
   width:74px; height:74px; flex:none; border:2px solid var(--torii);
@@ -1140,8 +1217,8 @@ footer a{ color:var(--sakura); text-decoration:none; }
   font-family:'Shippori Mincho B1', serif; font-size:30px; color:var(--torii);
   transform:rotate(-6deg);
 }
-.goshuin h3{ color:var(--washi); font-size:20px; }
-.goshuin p{ margin-top:10px; font-size:13.5px; line-height:1.7; color:#cfc4ac; }
+.goshuin h3{ color:var(--indaco); font-size:20px; }
+.goshuin p{ margin-top:10px; font-size:13.5px; line-height:1.7; color:var(--sumi-soft); }
 @media (max-width:560px){
   .goshuin{ grid-template-columns:1fr; text-align:center; justify-items:center; }
 }
@@ -1149,8 +1226,6 @@ footer a{ color:var(--sakura); text-decoration:none; }
 
 .path-card.path-extra{ background:rgba(187,145,56,.07); }
 .path-card.path-extra:hover{ background:rgba(187,145,56,.13); }
-.path-card.path-extra .path-num{ color:var(--gold); }
-.path-card.path-extra .path-arrow{ color:var(--gold); }
 
 .path-card.path-pillole{
   background:linear-gradient(135deg, rgba(200,64,42,.09), rgba(187,145,56,.08));
@@ -1159,49 +1234,43 @@ footer a{ color:var(--sakura); text-decoration:none; }
   background:linear-gradient(135deg, rgba(200,64,42,.15), rgba(187,145,56,.13));
 }
 .path-card.path-pillole .path-num,
-.path-card.path-pillole .path-arrow{ color:var(--torii); }
+.path-card.path-pillole .path-arrow{ color:var(--vermiglio-scuro); }
 
 
 .path-card.path-yokai{
   grid-column:1/-1;
-  background:linear-gradient(120deg,#171225,#241b34 60%,#2c2147);
-  color:#f3e9d2;
+  background:var(--velo-indaco);
 }
-.path-card.path-yokai:hover{ background:linear-gradient(120deg,#1d1730,#2b2142 60%,#352757); }
-.path-card.path-yokai .path-num{ color:#6fdcff; }
-.path-card.path-yokai h3{ color:#f3e9d2; }
-.path-card.path-yokai p{ color:#cfc4e0; max-width:620px; }
-.path-card.path-yokai .path-arrow{ color:#6fdcff; opacity:1; transform:none; }
-.path-card.path-yokai::before{ color:#6fdcff; opacity:.14; }
+.path-card.path-yokai:hover{ background:rgba(63,109,151,.22); }
+.path-card.path-yokai .path-num{ color:var(--indaco); }
+.path-card.path-yokai h3{ color:var(--indaco); }
+.path-card.path-yokai p{ max-width:620px; }
+.path-card.path-yokai .path-arrow{ color:var(--indaco); opacity:1; transform:none; }
+.path-card.path-yokai::before{ color:var(--indaco); opacity:.14; }
 
-/* ============ YOKAI: nuova sezione con effetto neon ============ */
-.yokai-new{position:relative;overflow:hidden;padding:110px 20px;text-align:center;color:#f3e9d2;
-  background:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)) center 25%/cover #0e0a1c;
-  border-bottom:3px solid #6fdcff;box-shadow:0 6px 40px rgba(111,220,255,.45)}
-/* lo sfondo illustrato arriva solo quando la sezione si avvicina (classe aggiunta da uno script in fondo alla pagina):
-   prima si scaricavano 2,6 MB di PNG all'apertura della home. WebP dove supportato, PNG come ricaduta. */
-.yokai-new.sfondo-on{
-  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),url(media/Yokai.png);
-  background-image:linear-gradient(180deg,rgba(14,10,28,.7),rgba(14,10,28,.86) 55%,rgba(14,10,28,.98)),image-set(url(media/Yokai.webp) type("image/webp"),url(media/Yokai.png) type("image/png"));
-}
-.yokai-new::before,.yokai-new::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;
-  background:radial-gradient(circle,#d8f8ff,#6fdcff 45%,transparent 70%);box-shadow:0 0 28px 12px rgba(111,220,255,.55);animation:ykfloat 9s ease-in-out infinite}
+/* ============ YOKAI: fascia in aizuri (solo blu su carta) ============
+   Era la fascia "notte" con effetto neon e un fondo illustrato scuro
+   (media/Yokai.webp, non piu' caricato qui: resta nel repository). */
+.yokai-new{position:relative;overflow:hidden;padding:104px 20px 100px;text-align:center;color:var(--sumi);
+  background:linear-gradient(180deg,rgba(63,109,151,.26),rgba(63,109,151,.14) 46%,rgba(63,109,151,.08));
+  border-top:1px solid var(--contorno-forte);border-bottom:1px solid var(--contorno)}
+/* due hitodama: fiammelle pallide che salgono piano */
+.yokai-new::before,.yokai-new::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle,#fbf7ea 0,#a9c3cf 46%,rgba(169,195,207,0) 72%);animation:ykfloat 9s ease-in-out infinite}
 .yokai-new::before{left:12%;bottom:12%}.yokai-new::after{right:14%;bottom:22%;animation-delay:-4s}
-@keyframes ykfloat{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-70px);opacity:1}}
+@keyframes ykfloat{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-70px);opacity:1}}
 .yokai-new .yk-in{position:relative;z-index:1;max-width:680px;margin:0 auto}
-.yk-new{display:inline-block;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.3em;color:#ff7ad9;padding:7px 18px;border:1px solid #ff7ad9;border-radius:30px;
-  text-shadow:0 0 8px #ff7ad9,0 0 18px #ff2fc0;box-shadow:0 0 12px rgba(255,47,192,.6),inset 0 0 12px rgba(255,47,192,.3);animation:ykflick 4s infinite}
-@keyframes ykflick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
-.yokai-new h2{font-size:clamp(54px,14vw,104px);margin-top:20px;line-height:1;color:#eaffff;
-  text-shadow:0 0 6px #fff,0 0 18px #6fdcff,0 0 42px #2bb8ff,0 0 80px #2bb8ff}
-.yokai-new h2 span{display:block;font-size:.34em;letter-spacing:.3em;color:#ff7ad9;margin-bottom:6px;text-shadow:0 0 10px #ff2fc0,0 0 28px #ff2fc0}
-.yokai-new p{margin:20px auto 0;max-width:520px;line-height:1.75;color:#ddd6ee;font-size:16.5px}
+.yk-new{display:inline-block;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--vermiglio-scuro);padding:7px 18px;
+  border:1px solid var(--vermiglio-scuro);border-radius:30px;background:rgba(251,247,234,.6)}
+.yokai-new h2{font-size:clamp(54px,14vw,104px);margin-top:20px;line-height:1;color:var(--indaco)}
+.yokai-new h2 span{display:block;font-size:.34em;letter-spacing:.3em;color:var(--vermiglio-scuro);margin-bottom:6px}
+.yokai-new p{margin:20px auto 0;max-width:520px;line-height:1.75;color:var(--sumi-soft);font-size:16.5px}
 .yk-chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.yk-chips span{font:12px 'JetBrains Mono',monospace;padding:7px 14px;border:1px solid rgba(111,220,255,.5);border-radius:20px;color:#bff3ff;background:rgba(111,220,255,.07)}
-.yk-btn{display:inline-block;margin-top:34px;padding:15px 32px;font:13px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#eaffff;text-decoration:none;
-  border:1px solid #6fdcff;border-radius:3px;text-shadow:0 0 8px #6fdcff;box-shadow:0 0 16px rgba(111,220,255,.55),inset 0 0 16px rgba(111,220,255,.2);transition:.3s}
-.yk-btn:hover{background:#6fdcff;color:#0e0a1c;text-shadow:none;box-shadow:0 0 40px rgba(111,220,255,.9)}
-.path-card.path-yokai .path-num::after{content:"NUOVO";margin-left:10px;color:#ff7ad9;border:1px solid #ff7ad9;border-radius:10px;padding:2px 8px;font-size:10px;text-shadow:0 0 6px #ff2fc0;box-shadow:0 0 10px rgba(255,47,192,.5)}
+.yk-chips span{font:12px 'JetBrains Mono',monospace;padding:7px 14px;border:1px solid var(--contorno-forte);border-radius:20px;color:var(--indaco);background:rgba(251,247,234,.7)}
+.yk-btn{display:inline-block;margin-top:34px;padding:15px 32px;font:13px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--carta-chiara);text-decoration:none;
+  background:var(--indaco);border:1px solid var(--indaco);border-radius:3px;box-shadow:0 10px 22px rgba(31,59,99,.22);transition:.3s}
+.yk-btn:hover{background:var(--indaco-fondo);transform:translateY(-3px)}
+.path-card.path-yokai .path-num::after{content:"NUOVO";margin-left:10px;color:var(--vermiglio-scuro);border:1px solid var(--vermiglio-scuro);border-radius:10px;padding:2px 8px;font-size:10px}
 @media(max-width:340px){.hero .cta-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.yokai-new::before,.yokai-new::after,.yk-new,nav .nav-links a[href="yokai.html"]::after{animation:none}}
 
@@ -1224,22 +1293,22 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 /* --- contatto --- */
 .contatto{
   max-width:440px; margin:26px auto 0; padding:18px 20px;
-  border:1px solid rgba(240,185,196,.28); border-radius:12px;
-  background:rgba(255,255,255,.04);
+  border:1px solid var(--contorno-forte); border-radius:6px;
+  background:var(--carta-chiara);
 }
 .contatto-eti{
   font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--sakura);
+  text-transform:uppercase; color:var(--oro-testo);
 }
 .contatto-mail{
   display:block; margin-top:7px; font-family:'Shippori Mincho B1',serif;
-  font-size:clamp(16px,3.2vw,20px); color:#fff8ea; text-decoration:none;
+  font-size:clamp(16px,3.2vw,20px); color:var(--indaco); text-decoration:none;
   word-break:break-all; transition:color .25s var(--ease);
 }
-.contatto-mail:hover{ color:var(--sakura); text-decoration:underline; }
+.contatto-mail:hover{ color:var(--vermiglio-scuro); text-decoration:underline; }
 .contatto p{
   margin-top:10px !important; font-size:12.5px !important;
-  line-height:1.6; color:#c9c2d6; max-width:none !important;
+  line-height:1.6; color:var(--sumi-soft); max-width:none !important;
 }
 
 /* quando il filmato viene tolto, il fotogramma fisso resta pienamente visibile */
@@ -1250,8 +1319,9 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
 /* ================= CHE COS'È LO SHINTO ================= */
 .cos-e{
   position:relative; overflow:hidden;
-  background:linear-gradient(180deg, var(--washi), #f7efdc 40%, var(--washi));
+  /* carta nuda: la trama del body resta in vista */
   padding:74px 0 64px;
+  border-bottom:1px solid var(--contorno);
 }
 .cos-e::before{
   content:"神道"; position:absolute; top:-30px; right:-20px;
@@ -1267,7 +1337,7 @@ h1 .nin{ font-size:.34em; vertical-align:.34em; opacity:.62; margin:0 .18em; }
   align-items:center; margin-top:30px;
 }
 .cose-lede{ font-size:clamp(15.5px,2.4vw,18.5px); line-height:1.75; color:var(--sumi-soft); }
-.cose-lede .jp{ font-family:'Shippori Mincho B1',serif; color:var(--torii); }
+.cose-lede .jp{ font-family:'Shippori Mincho B1',serif; color:var(--vermiglio-scuro); }
 .cose-glifo{ color:var(--torii); }
 .cg-svg{ width:100%; height:auto; display:block; }
 .cg-kanji{
@@ -1335,10 +1405,10 @@ html.tela-attiva #heroVideo{ opacity:0 !important; }
   display:inline-flex; align-items:center; gap:8px;
   font-family:'JetBrains Mono',monospace; font-size:12px;
   padding:9px 16px; border-radius:22px; text-decoration:none;
-  border:1px solid rgba(240,185,196,.32); color:#fff8ea;
+  border:1px solid var(--contorno-forte); color:var(--indaco);
   transition:border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
 }
-.social a:hover{ border-color:var(--sakura); background:rgba(240,185,196,.12); transform:translateY(-2px); }
+.social a:hover{ border-color:var(--indaco); background:var(--velo-indaco); transform:translateY(-2px); }
 .social svg{ width:16px; height:16px; }
 /* --- social nella barra di navigazione --- */
 nav .nav-links .nav-sep{ width:1px; height:18px; background:var(--paper-line); margin:0 6px; }
@@ -1484,6 +1554,44 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 }
 @media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
 </style>
+<style id="tema-hokusai">
+/* ================= TEMA CHIARO "HOKUSAI SU WASHI": PEZZI COMUNI =================
+   Il blocco comune qui sopra resta identico alle altre pagine; queste regole lo
+   ricolorano. Per portare il tema su un'altra pagina: copiare la palette di :root
+   (inizio del primo <style>), la riga del body con --trama, e questo blocco. */
+:root{
+  --menu-fondo:rgba(244,236,217,.94);
+  --menu-bordo:var(--contorno);
+  --menu-testo:var(--sumi-soft);
+  --menu-marchio:var(--vermiglio-scuro);
+  --menu-attivo:var(--vermiglio-scuro);
+  --menu-focus:var(--indaco);
+}
+.salta{ background:var(--indaco); color:var(--carta-chiara); }
+nav.nav-sito .nav-links a[href="yokai.html"]::after{
+  color:var(--vermiglio-scuro); background:var(--carta-chiara); border-color:currentColor;
+}
+footer.pie :focus-visible{ outline-color:var(--indaco) !important; }
+footer.pie{
+  position:relative;
+  background:var(--velo-ocra); color:var(--sumi-soft);
+  border-top:0; padding-top:62px;
+}
+/* il bordo superiore e' una fila di onde che sale dalla sezione precedente */
+footer.pie::before{
+  content:""; position:absolute; left:0; right:0; top:-23px; height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='%23eee2c7' stroke='%231f3b63' stroke-width='1.1'%3E%3Ccircle cx='0' cy='24' r='23.4'/%3E%3Ccircle cx='48' cy='24' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='0' cy='24' r='16'/%3E%3Ccircle cx='48' cy='24' r='16'/%3E%3Ccircle cx='0' cy='24' r='8.6'/%3E%3Ccircle cx='48' cy='24' r='8.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='36' r='23.4'/%3E%3Cg fill='none' stroke-opacity='.55'%3E%3Ccircle cx='24' cy='36' r='16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0 / 48px 24px repeat-x;
+  pointer-events:none;
+}
+footer.pie a{ color:var(--indaco); }
+footer.pie a:hover{ color:var(--vermiglio-scuro); }
+.pie-brand{ color:var(--vermiglio-scuro) !important; }
+.pie-missione, .pie-sostieni p{ color:var(--sumi-soft); }
+.pie-tit{ color:var(--oro-testo); }
+.pie-sostieni, .pie-note{ border-top-color:var(--contorno); }
+.pie-note{ color:var(--sumi-soft); }
+.pie-note a{ color:var(--vermiglio-scuro) !important; }
+</style>
 </head>
 <body>
 <a class="salta" href="#contenuto">Salta al contenuto</a>
@@ -1512,19 +1620,146 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </nav>
 <main id="contenuto">
 
-<section class="hero" id="hero">
+<section class="hero" id="hero" data-fondo="stampa">
 
-  <!-- ---------- ripresa reale (con ricaduta sulla scena disegnata) ---------- -->
-  <video class="hero-video" id="heroVideo" poster="media/hero-poster.jpg"
+  <!-- ---------- ripresa reale: in uso solo con data-fondo="video" (o ?video=forza) ---------- -->
+  <!-- spenta finche' data-fondo="stampa": nessuna sorgente e nessun poster,
+       quindi niente da scaricare. Il poster lo mette lo script se il video serve. -->
+  <video class="hero-video" id="heroVideo"
          muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="hero-tinta" aria-hidden="true"></div>
   <div class="hero-velo" aria-hidden="true"></div>
 
-  <!-- ---------- scena: cielo, Fuji, foresta ---------- -->
-  <!-- fondo: il primo fotogramma del video. Se il filmato parte, gli si
-       dissolve sopra partendo dalla stessa immagine, quindi non si vede
-       alcun salto; se non parte, resta questo. -->
   <canvas class="hero-tela" id="heroTela" aria-hidden="true"></canvas>
-  <div class="hero-fondo" aria-hidden="true"></div>
+
+  <!-- ---------- scena a stampa: cielo, Fuji, foschia, colline e pini ----------
+       Illustrazione originale disegnata con codice, nello spirito delle vedute
+       ukiyo-e (campiture piatte, sfumatura bokashi, nubi a nastro). Non riproduce
+       nessuna stampa esistente. Stessa unita' per tutti gli SVG: 1000 = altezza
+       dell'hero (per monte e foschia: altezza del torii), centro a x=200; i
+       disegni possono uscire dal proprio riquadro ai lati.
+       Si muovono solo i due <div> delle nubi e della foschia (transform/opacity). -->
+  <div class="hero-fondo" aria-hidden="true">
+    <div class="scena">
+      <!-- monte e foschia stanno in un riquadro identico a quello del torii
+           (.sc-ancora ha le stesse misure di .torii-btn): cosi' il Fuji resta
+           incorniciato nel varco su qualunque schermo -->
+      <div class="sc-ancora">
+        <svg class="sc sc-monte" viewBox="-281.6 0 963.2 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <linearGradient id="sc-fj" gradientUnits="userSpaceOnUse" x1="0" y1="386" x2="0" y2="640">
+              <stop offset="0" stop-color="#1f3b63"/>
+              <stop offset=".3" stop-color="#2c5683"/>
+              <stop offset=".6" stop-color="#7a9fba"/>
+              <stop offset=".84" stop-color="#c3d4d6" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#f4ecd9" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sc-fjl" gradientUnits="userSpaceOnUse" x1="0" y1="386" x2="0" y2="610">
+              <stop offset="0" stop-color="#172b4a"/>
+              <stop offset=".55" stop-color="#172b4a" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#172b4a" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="sc-fjc"><path d="M-360 640C-100 598 88 455 176 388l8-4 12 3 10-4 18 5C312 455 500 598 760 640z"/></clipPath>
+          </defs>
+          <g class="fuji" transform="translate(0 20)">
+            <path d="M-360 640C-100 598 88 455 176 388l8-4 12 3 10-4 18 5C312 455 500 598 760 640z" fill="url(#sc-fj)"/>
+            <!-- neve: il bianco riservato della carta, con le lingue che scendono -->
+            <path clip-path="url(#sc-fjc)" d="M96 370H304L292 440 280 470 270 432 258 476 247 428 236 462 226 424 214 456 203 420 192 452 181 424 169 466 158 428 146 474 135 432 122 468 110 440z" fill="#fbf7ea"/>
+            <path clip-path="url(#sc-fjc)" d="M292 440L280 470 270 432 258 476 247 428 236 462 226 424 214 456 203 420 192 452 181 424 169 466 158 428 146 474 135 432 122 468 110 440" fill="none" stroke="#2c5683" stroke-width="1.200" stroke-linejoin="round" opacity=".7"/>
+            <path d="M-250 618C-70 580 92 452 176 388l8-4 12 3 10-4 18 5C308 452 470 580 650 618" fill="none" stroke="url(#sc-fjl)" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div class="sc-strato sc-foschia">
+          <svg class="sc" viewBox="-281.6 400 963.2 350" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <defs>
+              <linearGradient id="sc-fo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6efdd" stop-opacity="0"/>
+                <stop offset=".4" stop-color="#f6efdd" stop-opacity=".92"/>
+                <stop offset=".72" stop-color="#f6efdd" stop-opacity=".92"/>
+                <stop offset="1" stop-color="#f6efdd" stop-opacity="0"/>
+              </linearGradient>
+              <g id="sc-fa"><rect x="-470" y="556" width="380" height="18" rx="9"/><rect x="-380" y="572" width="420" height="18" rx="9"/><rect x="-560" y="588" width="360" height="18" rx="9"/></g>
+              <g id="sc-fb"><rect x="420" y="574" width="360" height="18" rx="9"/><rect x="330" y="590" width="330" height="18" rx="9"/><rect x="520" y="606" width="400" height="18" rx="9"/></g>
+            </defs>
+            <rect x="-1700" y="540" width="3800" height="200" fill="url(#sc-fo)"/>
+            <g class="nube nube-fa"><use href="#sc-fa" fill="none" stroke="#7a9fba" stroke-width="2.600"/><use href="#sc-fa" fill="#fbf7ea"/></g>
+            <g class="nube nube-fb"><use href="#sc-fb" fill="none" stroke="#7a9fba" stroke-width="2.600"/><use href="#sc-fb" fill="#fbf7ea"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="sc-strato sc-nubi">
+        <svg class="sc" viewBox="0 0 400 450" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <g id="sc-na"><rect x="-520" y="152" width="250" height="15" rx="7.500"/><rect x="-600" y="165" width="390" height="15" rx="7.500"/><rect x="-470" y="178" width="330" height="15" rx="7.500"/><rect x="-380" y="191" width="150" height="15" rx="7.500"/></g>
+            <g id="sc-nb"><rect x="640" y="226" width="210" height="15" rx="7.500"/><rect x="580" y="239" width="330" height="15" rx="7.500"/><rect x="660" y="252" width="340" height="15" rx="7.500"/><rect x="760" y="265" width="170" height="15" rx="7.500"/></g>
+            <g id="sc-nc"><rect x="-980" y="284" width="280" height="14" rx="7"/><rect x="-900" y="296" width="330" height="14" rx="7"/></g>
+            <g id="sc-nd"><rect x="1090" y="124" width="300" height="14" rx="7"/><rect x="1020" y="136" width="250" height="14" rx="7"/></g>
+          </defs>
+          <g class="nube nube-a"><use href="#sc-na" fill="none" stroke="#3f6d97" stroke-width="2.600"/><use href="#sc-na" fill="#fbf7ea"/></g>
+          <g class="nube nube-b"><use href="#sc-nb" fill="none" stroke="#3f6d97" stroke-width="2.600"/><use href="#sc-nb" fill="#fbf7ea"/></g>
+          <g class="nube solo-largo"><use href="#sc-nc" fill="none" stroke="#3f6d97" stroke-width="2.600"/><use href="#sc-nc" fill="#fbf7ea"/></g>
+          <g class="nube solo-largo"><use href="#sc-nd" fill="none" stroke="#3f6d97" stroke-width="2.600"/><use href="#sc-nd" fill="#fbf7ea"/></g>
+        </svg>
+      </div>
+
+      <svg class="sc sc-riva" viewBox="0 0 400 1000" preserveAspectRatio="xMidYMid meet" focusable="false">
+        <defs>
+          <linearGradient id="sc-c1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9dbac8"/>
+            <stop offset=".55" stop-color="#c9d8d8" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#f4ecd9" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="sc-c2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4f7d8f"/>
+            <stop offset=".7" stop-color="#8fb0b4"/>
+            <stop offset="1" stop-color="#b9cdc8"/>
+          </linearGradient>
+          <linearGradient id="sc-su" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e6d6ae"/>
+            <stop offset="1" stop-color="#d9c38f"/>
+          </linearGradient>
+          <!-- un pino: tronco a inchiostro e palchi piatti di aghi -->
+          <path id="sc-palco" d="M-50 0C-54-13-36-23-25-16C-20-31 7-33 14-19C27-27 52-17 48 0z"/>
+          <g id="sc-pino">
+            <path d="M100 340C95 285 113 232 101 182C93 142 105 102 98 58M102 236C130 220 150 214 170 204M99 176C72 164 52 154 34 150M100 118C120 106 134 98 148 94" fill="none" stroke="#2a211c" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#2f4a47" stroke="#172b4a" stroke-width="2" stroke-linejoin="round">
+              <use href="#sc-palco" transform="translate(98 56) scale(1.050)"/>
+              <use href="#sc-palco" transform="translate(152 96) scale(.72)"/>
+              <use href="#sc-palco" transform="translate(40 150) scale(.92)"/>
+              <use href="#sc-palco" transform="translate(96 124) scale(.6)"/>
+              <use href="#sc-palco" transform="translate(172 206) scale(.86)"/>
+              <use href="#sc-palco" transform="translate(70 214) scale(.62)"/>
+            </g>
+          </g>
+        </defs>
+        <g class="solo-largo">
+          <path d="M-1700 722C-1380 652-1120 704-900 674C-700 647-520 702-330 692C-240 688-170 714-110 742V900H-1700z" fill="url(#sc-c1)"/>
+          <path d="M-1700 722C-1380 652-1120 704-900 674C-700 647-520 702-330 692C-240 688-170 714-110 742" fill="none" stroke="#3f6d97" stroke-width="1.600" opacity=".8"/>
+          <path d="M2100 704C1760 642 1470 692 1260 670C1060 648 890 692 730 686C650 684 570 708 510 740V900H2100z" fill="url(#sc-c1)"/>
+          <path d="M2100 704C1760 642 1470 692 1260 670C1060 648 890 692 730 686C650 684 570 708 510 740" fill="none" stroke="#3f6d97" stroke-width="1.600" opacity=".8"/>
+          <use href="#sc-pino" transform="translate(-890 640) scale(.42)"/>
+          <use href="#sc-pino" transform="translate(1180 636) scale(.4)"/>
+          <path d="M-1700 866C-1250 800-930 852-650 814C-480 791-330 832-190 874C-130 892-90 914-66 962H-1700z" fill="url(#sc-c2)" stroke="#172b4a" stroke-width="2"/>
+          <path d="M2100 858C1700 800 1400 846 1100 812C930 793 760 836 620 878C540 902 490 926 468 962H2100z" fill="url(#sc-c2)" stroke="#172b4a" stroke-width="2"/>
+          <use href="#sc-pino" transform="translate(-560 498) scale(1.040)"/>
+          <use href="#sc-pino" transform="translate(-330 700) scale(.58)"/>
+          <use href="#sc-pino" transform="translate(940 514) scale(-.98 .98)"/>
+          <use href="#sc-pino" transform="translate(690 716) scale(.52)"/>
+        </g>
+        <g class="solo-stretto">
+          <path d="M-80 934C-20 906 50 912 110 928C150 938 180 950 200 962H-80z" fill="url(#sc-c2)" stroke="#172b4a" stroke-width="2"/>
+          <path d="M480 926C420 904 350 912 300 930C262 944 232 954 214 962H480z" fill="url(#sc-c2)" stroke="#172b4a" stroke-width="2"/>
+          <use href="#sc-pino" transform="translate(-22 800) scale(.44)"/>
+          <use href="#sc-pino" transform="translate(424 808) scale(-.4 .4)"/>
+        </g>
+        <!-- il suolo su cui poggia il torii -->
+        <path d="M-1700 962H2100V1010H-1700z" fill="url(#sc-su)"/>
+        <path d="M-1700 962H2100" fill="none" stroke="#172b4a" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
   <canvas id="petali" aria-hidden="true"></canvas>
 
   <!-- ---------- il torii ---------- -->
@@ -1533,11 +1768,10 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
             aria-label="Attraversa il torii ed entra nella sezione Sentieri">
       <span class="t-alone" aria-hidden="true"></span>
       <span class="t-energia" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <picture>
-        <source srcset="media/torii.webp" type="image/webp">
-        <img class="t-img" src="media/torii.png" alt="" width="760" height="897"
-             decoding="async" fetchpriority="high">
-      </picture>
+      <!-- torii disegnato a stampa. La fotografia (media/torii.webp, media/torii.png)
+           resta nel repository ma non e' piu' usata in questa pagina. -->
+      <img class="t-img" src="media/torii-stampa.svg" alt="" width="1100" height="1142"
+           decoding="async" fetchpriority="high">
       <span class="t-varco" id="t-varco" aria-hidden="true"></span>
       <span class="varco-luce" id="varcoLuce" aria-hidden="true"></span>
       <span class="t-invito">Tocca il torii per attraversarlo</span>
@@ -1559,8 +1793,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 
     <div class="cta-row anim">
       <a href="#sentieri" class="btn btn-primary" id="ctaTorii">⛩ Attraversa il Torii</a>
-      <a href="viaggio.html" class="btn btn-ghost"
-         style="border-color:rgba(243,233,210,.55); color:#f3e9d2;">🗾 Esplora la Mappa</a>
+      <a href="viaggio.html" class="btn btn-ghost">🗾 Esplora la Mappa</a>
     </div>
   </div>
 
@@ -1763,7 +1996,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       </div>
     </div>
     <div class="cta-row">
-      <a href="kami.html" class="btn btn-ghost" style="border-color:var(--gold-soft); color:var(--washi);">Scopri tutti i kami →</a>
+      <a href="kami.html" class="btn btn-ghost">Scopri tutti i kami →</a>
     </div>
   </div>
 </section>
@@ -2056,13 +2289,24 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   var hero = document.getElementById('hero');
   if(!v || !hero) return;
 
-  /* Il risparmio dati e le connessioni lente non bloccano piu' il video:
-     erano una cautela mia, e impedivano l'avvio senza che si capisse perche'.
-     Resta solo il rispetto di "riduci movimento", che e' una scelta esplicita
-     di chi naviga. Con ?video=forza si puo' scavalcare anche quella, utile
-     per capire se e' quella l'impostazione che tiene fermo lo sfondo. */
+  /* ---- INTERRUTTORE DEL FONDO ----
+     L'attributo data-fondo su #hero decide cosa c'e' dietro al torii:
+       "stampa" (predefinito)  scena disegnata: il video non viene richiesto
+       "video"                 la ripresa dell'alba, trattata in bicromia
+     Per tornare stabilmente al video basta scrivere data-fondo="video" nel
+     markup. ?video=forza lo riaccende per una sola visita, cosi' le due
+     versioni si confrontano senza toccare il codice (e come prima scavalca
+     anche "riduci movimento", utile per capire se e' quella l'impostazione
+     che tiene fermo lo sfondo).
+     Il risparmio dati e le connessioni lente non bloccano il video: resta
+     solo il rispetto di "riduci movimento", scelta esplicita di chi naviga. */
   var forza = /[?&]video=forza/.test(location.search);
-  if(!forza && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(forza) hero.setAttribute('data-fondo', 'video');
+  var conVideo = hero.getAttribute('data-fondo') === 'video';
+  var menoMoto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* spento: ne' sorgenti ne' ascoltatori. Lo dice anche agli altri script. */
+  var spento = !conVideo ? 'fondo a stampa' : (!forza && menoMoto) ? 'riduci movimento' : '';
+  if(spento) window.__videoSpento = spento;
 
   /* condizioni che i browser pretendono per avviare da soli un video */
   v.muted = true;
@@ -2077,7 +2321,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   var stretto = window.matchMedia('(max-width:760px)').matches;
   var webm = v.canPlayType && v.canPlayType('video/webm; codecs="vp9"');
   var vp9  = (webm === 'probably' || webm === 'maybe');
-  if(stretto) v.poster = 'media/hero-poster-mobile.jpg';
+  if(!spento) v.poster = stretto ? 'media/hero-poster-mobile.jpg' : 'media/hero-poster.jpg';
 
   /* Catena di sorgenti invece di una sola. Prima la versione adatta allo
      schermo, poi le altre: se un file manca sul server o il codec non e'
@@ -2133,7 +2377,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     var q = v.play();
     if(q && q.catch) q.catch(function(){});
   }
-  ['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){
+  if(!spento) ['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){
     window.addEventListener(ev, alPrimoGesto, { passive:true });
   });
 
@@ -2150,6 +2394,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     var righe = [];
     function scrivi(){ box.textContent = righe.join(String.fromCharCode(10)); }
     righe.push('DIAGNOSI VIDEO');
+    righe.push('fondo: ' + (conVideo ? 'video' : 'stampa') +
+      (spento ? '  >>> video spento (' + spento + '): aggiungi ?video=forza per accenderlo' : ''));
     righe.push('schermo: ' + innerWidth + 'x' + innerHeight + (stretto ? ' (mobile)' : ' (desktop)'));
     righe.push('webm/vp9 supportato: ' + (vp9 ? 'si' : 'NO'));
     righe.push('riduci movimento: ' + (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'ATTIVO' : 'no'));
@@ -2232,9 +2478,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       var stato = !v.isConnected ? 'elemento rimosso'
         : (v.paused ? 'FERMO' : 'in riproduzione') + ' | t=' + v.currentTime.toFixed(1) +
           ' | pronto=' + v.readyState + (v.error ? ' | errore=' + v.error.code : '');
-      righe[1] = 'stato: ' + stato + '  sorgente: ' + (v.currentSrc ? v.currentSrc.split('/').pop() : 'nessuna');
+      righe[2] = 'stato: ' + stato + '  sorgente: ' + (v.currentSrc ? v.currentSrc.split('/').pop() : 'nessuna');
       if(v.isConnected){
-        righe[1] += String.fromCharCode(10) + 'giri completati: ' + giri +
+        righe[2] += String.fromCharCode(10) + 'giri completati: ' + giri +
           ' | durata ' + (v.duration ? v.duration.toFixed(1) : '?') + 's' +
           ' | loop ' + (v.loop ? 'attivo' : 'SPENTO') +
           ' | velocita ' + v.playbackRate +
@@ -2243,8 +2489,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       }
       scrivi();
     }, 500);
-    righe.splice(1, 0, 'stato: ...');
+    righe.splice(2, 0, 'stato: ...');
   }
+
+  /* video spento: il pannello di diagnosi (se richiesto) c'e' gia', il resto non serve */
+  if(spento) return;
 
   /* La clip e' girata con un movimento molto lento: sul telefono misura 9.7
      su 255, sotto la soglia di percezione. Quasi raddoppiando l'andatura la
@@ -2312,7 +2561,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot * Math.PI/180);
       ctx.globalAlpha = p.op;
-      ctx.fillStyle = '#f0b9c4';
+      ctx.fillStyle = '#e89aa6';   /* piu' carico: sulla carta il rosa pallido spariva */
       ctx.beginPath();
       ctx.moveTo(0, -p.r);
       ctx.quadraticCurveTo(p.r, -p.r*.2, 0, p.r);
@@ -2355,17 +2604,21 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     window.__petaliInPausa = ferma;
     if(!ferma && window.__petaliRipresa){ var f = window.__petaliRipresa; window.__petaliRipresa = null; requestAnimationFrame(f); }
   }
-  function petaliFuori(fuori){ petaliNonVisibili = !!fuori; aggiornaPetali(); }
+  function petaliFuori(fuori){
+    petaliNonVisibili = !!fuori; aggiornaPetali();
+    hero.classList.toggle('fuori', !!fuori);   /* ferma anche nubi e foschia (CSS) */
+  }
   window.__petaliFermi = function(ferma){ petaliInTransito = !!ferma; aggiornaPetali(); };
 
-  /* La parallasse a strati e' stata tolta insieme al paesaggio vettoriale:
-     su una fotografia non avrebbe niente da muovere in modo indipendente. */
+  /* Nessuna parallasse legata al puntatore: nella scena a stampa si muovono
+     solo nubi e foschia, per conto loro (animazioni CSS). */
 
   /* ---- il testo va appoggiato sotto la trave, qualunque sia lo schermo ----
      Tre valori fissi non reggono: cambia con larghezza, altezza e font. */
   var testo  = hero.querySelector('.hero-testo');
   var nuki   = document.getElementById('t-varco');
   var torii0 = document.getElementById('torii');
+  var indicatore = hero.querySelector('.scroll-cue');
   /* Posizione di layout rispetto all'hero. offsetTop/offsetHeight ignorano
      le transform: la misura non cambia mentre GSAP muove torii e testo, ne'
      per lo spostamento che questa stessa funzione applica al testo. */
@@ -2399,6 +2652,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       ultimoY = y;
       testo.style.transform = 'translateY(' + y + 'px)';
     }
+    /* l'indicatore "SCORRI" occupa gli ultimi 70px: se il testo ci arriva
+       sopra lo si nasconde (visibility, cosi' le dissolvenze non cambiano) */
+    if(indicatore) indicatore.style.visibility = (tTop + y + tAlto > altoHero - 72) ? 'hidden' : '';
   }
   var attesa;
   function riposiziona(){ clearTimeout(attesa); attesa = setTimeout(posiziona, 120); }
@@ -2462,6 +2718,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 
     radice.classList.remove('intro-attesa');
     var opCue = cue.length ? (parseFloat(getComputedStyle(cue[0]).opacity) || 1) : 1;
+    /* Lo stato di partenza va scritto ORA, nello stesso istante in cui cade la
+       classe. I fromTo qui sotto lo scriverebbero al primo tick di GSAP (sono
+       "lazy"): con il torii in SVG, che e' pronto subito, in mezzo ci scappava
+       un fotogramma con tutto visibile. gsap.set scrive subito. */
+    gsap.set(mossi.concat([testo], cue), { opacity:0 });
 
     /* tutto leggibile entro ~1,8 secondi */
     var tl = introTl = gsap.timeline({
@@ -2540,7 +2801,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     portale.style.setProperty('--px', (r.left + r.width/2) / window.innerWidth * 100 + '%');
     portale.style.setProperty('--py', (r.top + r.height/2) / window.innerHeight * 100 + '%');
 
-    /* solo il fotogramma fisso: l'elemento <video> non va MAI trasformato
+    /* solo il fondo (scena disegnata, o fotogramma fisso): l'elemento <video> non va MAI trasformato
        (su molti telefoni una transform lo congela a schermo) */
     var sfondi = [fondo].filter(Boolean);
     var img = hero.querySelector('.t-img');
@@ -2739,6 +3000,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 (function(){
   var v = document.getElementById('heroVideo');
   if(!v) return;
+  /* fondo a stampa (o "riduci movimento"): non c'e' nessun video da sorvegliare */
+  if(window.__videoSpento) return;
 
   var resi = 0, partito = false;
   if(v.requestVideoFrameCallback){

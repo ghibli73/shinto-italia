@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1142" width="1100" height="1142">
+  <title>Torii in stile stampa</title>
+  <desc>Illustrazione originale di Shinto in Italia: torii di tipo myōjin, vermiglio piatto con contorno a inchiostro, shimenawa con quattro shide. Non riproduce un torii reale.</desc>
+  <defs>
+    <!-- bokashi: il vermiglio si scurisce appena verso la base dei pilastri -->
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf4a30"/>
+      <stop offset=".62" stop-color="#c8402a"/>
+      <stop offset="1" stop-color="#b03722"/>
+    </linearGradient>
+    <linearGradient id="pietra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe2d8"/>
+      <stop offset="1" stop-color="#b9c4c4"/>
+    </linearGradient>
+    <path id="shide" d="M-12 0h17v18h7v20h7v24h-17v-18h-7v-20h-7z"/>
+  </defs>
+  <g stroke="#1b2540" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- basi di pietra -->
+    <path d="M70 1138l12-46h130l12 46z" fill="url(#pietra)"/>
+    <path d="M876 1138l12-46h130l12 46z" fill="url(#pietra)"/>
+    <!-- pilastri, leggermente divaricati -->
+    <path d="M124 118h80l-10 976h-98z" fill="url(#v)"/>
+    <path d="M896 118h80l28 976h-98z" fill="url(#v)"/>
+    <!-- fasce scure al piede -->
+    <path d="M98.400 1012h96.400l-.8 82h-98z" fill="#1b2540"/>
+    <path d="M905.200 1012h96.400l2.400 82h-98z" fill="#1b2540"/>
+    <!-- montante centrale -->
+    <path d="M523 136h54v170h-54z" fill="url(#v)"/>
+    <!-- nuki, la trave passante, con i cunei -->
+    <path d="M40 296h1020v56h-1020z" fill="#c8402a"/>
+    <path d="M100 286h18v76h-18zM208 286h18v76h-18zM874 286h18v76h-18zM982 286h18v76h-18z" fill="#9c2e1d"/>
+    <!-- shimaki e kasagi: le due travi superiori, con le punte rialzate -->
+    <path d="M38 78C214 118 376 128 550 128S886 118 1062 78l-13 52C876 164 716 174 550 174S224 164 51 130z" fill="#c8402a"/>
+    <path d="M2 14C192 68 364 82 550 82S908 68 1098 14l-20 66C888 122 728 132 550 132S212 122 22 80z" fill="#1b2540"/>
+    <path d="M16 46C204 96 370 108 550 108S896 96 1084 46" fill="none" stroke="#f4ecd9" stroke-width="2.500" opacity=".5"/>
+    <!-- shimenawa: corda di paglia tesa davanti ai pilastri -->
+    <path d="M108 378Q550 414 992 378" fill="none" stroke-width="24"/>
+    <path d="M108 378Q550 414 992 378" fill="none" stroke="#d2ab5c" stroke-width="15"/>
+    <path d="M108 378Q550 414 992 378" fill="none" stroke="#8a6a2c" stroke-width="15" stroke-dasharray="2.500 13" stroke-linecap="butt"/>
+    <!-- shide: strisce di carta piegate a zigzag -->
+    <g fill="#fbf7ea" stroke-width="3.200">
+      <use href="#shide" x="342" y="400"/>
+      <use href="#shide" x="481" y="405"/>
+      <use href="#shide" x="619" y="405"/>
+      <use href="#shide" x="758" y="400"/>
+    </g>
+  </g>
+</svg>
