@@ -13,19 +13,23 @@ scelte = json.load(open(sc)) if sc.exists() else {}
 scelte[slug] = []
 
 def get(u):
-    for t in range(6):
+    for t in range(12):
         try:
             time.sleep(0.5)
             return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
-            time.sleep(8 * (t + 1))
+            time.sleep(int(e.headers.get('Retry-After') or 40) + 5)
 
 for n, i in enumerate(idx, 1):
     v = voci[i]
     base = v['thumb'].split('?')[0]
-    big = base.replace('/330px-', '/960px-') if v['w'] > 960 else v['url'].split('?')[0]
-    im = Image.open(io.BytesIO(get(big))).convert('RGB')
+    big = base.replace('/330px-', '/960px-' if v['w'] > 960 else '/500px-')
+    for t in range(5):
+        try:
+            im = Image.open(io.BytesIO(get(big))).convert('RGB'); break
+        except Exception:
+            time.sleep(45)
     im.thumbnail((960, 960))
     im.save(dest / f'{slug}-{n}-g.webp', 'WEBP', quality=78, method=6)
     w, h = im.size  # miniatura 4:3 ritagliata al centro

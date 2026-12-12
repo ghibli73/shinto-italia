@@ -13,13 +13,13 @@ out = pathlib.Path('/home/claude/tools-gal/fogli'); out.mkdir(exist_ok=True)
 
 import time
 def get(u):
-    for t in range(6):
+    for t in range(12):
         try:
             time.sleep(1.5)
             return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
-            time.sleep(20 * (t + 1))
+            time.sleep(int(e.headers.get('Retry-After') or 40) + 5)
     raise RuntimeError('429 persistente')
 
 voci, visti = [], set()

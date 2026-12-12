@@ -8,5 +8,5 @@ commons.wikimedia.org, upload.wikimedia.org, thumb.wikimedia.org. Wikimedia limi
 3. Scrivere le didascalie in `scelte.json`.
 4. `python3 applica.py` → galleria nella scheda, visore, crediti in fondo alla pagina, registro immagini. Si può rilanciare.
 
-Fatti (dic 2026): Ise Jingū, Izumo Taisha, Fushimi Inari Taisha, Itsukushima Jinja, Meiji Jingū, Kasuga Taisha.
-Da fare: Atsuta Jingū, Usa Jingū, Kumano Hongū Taisha, Nikkō Tōshōgū, Dazaifu Tenmangū, Suwa Taisha.
+Fatti (dic 2026): tutti i 12 santuari principali, 4 foto ciascuno.
+Nota: le foto più strette di 960 px si scaricano come miniatura da 500 px; gli originali su upload.wikimedia.org vengono quasi sempre rifiutati (429).

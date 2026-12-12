@@ -59,7 +59,10 @@ for slug, foto in scelte.items():
             f'<img src="{v["file"]}" alt="{e(v["didascalia"])}" width="240" height="180" loading="lazy" decoding="async"></button>')
     gal = (f'\n          <div class="db-gal" role="group" aria-label="Foto di {e(nome)}">'
            + ''.join(bott) + '</div><!--/gal-->')
-    blocco = re.sub(r'(<p class="db-fonte">.*?</p>)', lambda m: m.group(1) + gal, blocco, count=1, flags=re.S)
+    if '<p class="db-fonte">' in blocco:
+        blocco = re.sub(r'(<p class="db-fonte">.*?</p>)', lambda m: m.group(1) + gal, blocco, count=1, flags=re.S)
+    else:  # schede senza fonte: galleria prima delle etichette
+        blocco = blocco.replace('\n          <div class="db-tag">', gal + '\n          <div class="db-tag">', 1)
     s = s[:i] + blocco + s[fine:]
 
 # ---- visore (una volta, prima della chiusura di main) ----
