@@ -1,0 +1,40 @@
+/* ---------- mappa (Natural Earth, in scala) ---------- */
+#mappa{ width:100%; height:auto; display:block; border-radius:8px; }
+#mappa .mare{ fill:#dce8ee; }
+#mappa .reticolo{ fill:none; stroke:#c3d4dd; stroke-width:.8; stroke-dasharray:2 4; }
+#mappa .coord{ font:9.5px 'JetBrains Mono',monospace; fill:#8aa1ad; }
+#mappa .vicini{ fill:#e7e4dc; stroke:#c9c2b2; stroke-width:.7; stroke-linejoin:round; }
+#mappa .isola{ fill:#f6ecd4; stroke:#9b7d4c; stroke-width:.9; stroke-linejoin:round; }
+#mappa .nome-mare{ font:italic 15px 'Cormorant Garamond',Georgia,serif; fill:#6d8c9c; letter-spacing:.12em; }
+#mappa .nome-isola{ font:600 11px 'JetBrains Mono',monospace; fill:#9b7d4c; letter-spacing:.14em; text-transform:uppercase; }
+#mappa .nome-vicino{ font:10px 'JetBrains Mono',monospace; fill:#a39b8a; letter-spacing:.12em; text-transform:uppercase; }
+#mappa .zona{ fill:rgba(200,64,42,.06); stroke:var(--torii,#c8402a); stroke-width:1.2; stroke-dasharray:4 3; }
+#mappa .filo{ fill:none; stroke:var(--torii,#c8402a); stroke-width:1; stroke-dasharray:4 3; opacity:.7; }
+#mappa .riq-fondo{ fill:#dce8ee; stroke:var(--torii,#c8402a); stroke-width:1.4; }
+#mappa .riq .isola{ stroke-width:1; }
+#mappa .riq-t{ font:600 10px 'JetBrains Mono',monospace; fill:#7a5a2c; letter-spacing:.06em; }
+#mappa .scala path{ fill:none; stroke:#5b4a33; stroke-width:1.4; }
+#mappa .scala text, #mappa .nord text{ font:10px 'JetBrains Mono',monospace; fill:#5b4a33; }
+#mappa .nord path{ fill:#5b4a33; }
+#mappa .punto-piccolo{ fill:var(--torii,#c8402a); }
+#mappa .pin{ cursor:pointer; outline:none; }
+#mappa .pin .tocco{ fill:transparent; }
+#mappa .pin .m{ transform-box:fill-box; transform-origin:center; transition:transform .25s ease; }
+#mappa .pin .dot{ fill:var(--torii,#c8402a); stroke:#fff8ea; stroke-width:2; }
+#mappa .pin .alone{ fill:var(--torii,#c8402a); opacity:.18; transform-box:fill-box; transform-origin:center; animation:pulsa 2.6s ease-in-out infinite; }
+#mappa .pin .num{ font:700 11.5px 'JetBrains Mono',monospace; fill:#fff8ea; pointer-events:none; }
+#mappa .pin .et{ font:600 12.5px 'Cormorant Garamond',Georgia,serif; font-size:13.5px; fill:#2f261a;
+  paint-order:stroke; stroke:#f8f1e1; stroke-width:4; stroke-linejoin:round; opacity:1; }
+#mappa .pin:hover .m, #mappa .pin:focus-visible .m{ transform:scale(1.2); }
+#mappa .pin.evid .dot{ fill:var(--gold,#b8862b); }
+#mappa .pin:focus-visible .tocco{ fill:rgba(200,64,42,.12); stroke:var(--torii-deep,#9c2f1d); stroke-width:2; stroke-dasharray:5 4; }
+@keyframes pulsa{ 0%,100%{ transform:scale(.8); opacity:.10;} 50%{ transform:scale(1.2); opacity:.28;} }
+@media (max-width:660px){
+  /* su telefono restano i numeri, grandi; i nomi sono nell'elenco sotto la mappa */
+  #mappa .pin .et, #mappa .coord, #mappa .nome-vicino{ display:none; }
+  #mappa .pin .m{ transform:scale(1.4); }
+  #mappa .pin:hover .m, #mappa .pin:focus-visible .m{ transform:scale(1.6); }
+  #mappa .nome-mare{ font-size:17px; } #mappa .nome-isola{ font-size:15px; }
+  #mappa .riq-t{ font-size:13px; }
+}
+@media (prefers-reduced-motion: reduce){ #mappa .pin .alone{ animation:none; } }
