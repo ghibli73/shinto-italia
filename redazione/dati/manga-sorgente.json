@@ -1,0 +1,3069 @@
+{
+ "nota": "Sorgente unica del compendio di manga.html. Si modifica solo questo file, poi: python3 tools/genera_manga.py. Campo g: 1 = lo Shinto è al centro, 2 = ricorre, 3 = resta sullo sfondo. Campo it: editore o distributore italiano verificato (vuoto = nessuno trovato, non «certamente inedito»). Verbale: redazione/verifiche/manga-compendio.md.",
+ "radici": [
+  {
+   "id": "amaterasu",
+   "nome": "Amaterasu e la grotta",
+   "jp": "天岩戸",
+   "txt": "La dea del Sole si chiude in una grotta e il mondo resta al buio. Gli altri kami la fanno uscire con una danza e uno specchio. È il mito più citato: ogni personaggio che «riporta la luce» gli deve qualcosa.",
+   "link": "leggende.html#amaterasu",
+   "link_t": "Leggende › Amaterasu"
+  },
+  {
+   "id": "susanoo",
+   "nome": "Susanoo e il serpente",
+   "jp": "八岐大蛇",
+   "txt": "Il fratello tempestoso di Amaterasu uccide il serpente a otto teste, Yamata no Orochi, e nella coda trova una spada. Da qui vengono molti draghi a più teste e molte spade leggendarie.",
+   "link": "leggende.html#susanoo",
+   "link_t": "Leggende › Susanoo"
+  },
+  {
+   "id": "izanagi",
+   "nome": "Izanagi, Izanami e lo Yomi",
+   "jp": "黄泉",
+   "txt": "La coppia che genera le isole del Giappone. Quando Izanami muore, Izanagi scende a cercarla nello Yomi, la terra dei morti, e non riesce a riportarla indietro.",
+   "link": "leggende.html#izanagi",
+   "link_t": "Leggende › Izanagi e Izanami"
+  },
+  {
+   "id": "okuninushi",
+   "nome": "Ōkuninushi e Izumo",
+   "jp": "出雲",
+   "txt": "Il kami che costruisce il paese e poi lo cede ai discendenti di Amaterasu. A Izumo, secondo la tradizione, tutti i kami si riuniscono nel decimo mese per decidere i legami fra le persone.",
+   "link": "leggende.html#okuninushi",
+   "link_t": "Leggende › Ōkuninushi"
+  },
+  {
+   "id": "yamato",
+   "nome": "Il Giappone antico",
+   "jp": "倭",
+   "txt": "Yamato Takeru, la regina Himiko, i primi sovrani: il confine fra mito e storia. Molti autori lo raccontano per chiedersi come nasce un mito.",
+   "link": "leggende.html#yamatotakeru",
+   "link_t": "Leggende › Yamato Takeru"
+  },
+  {
+   "id": "tesori",
+   "nome": "I tre tesori",
+   "jp": "三種の神器",
+   "txt": "Specchio, spada e gioiello: i simboli che nel mito Amaterasu consegna al nipote Ninigi. Sono custoditi ancora oggi, ma nessuno li mostra. Nelle storie diventano tre oggetti da riunire.",
+   "link": "leggende.html#ninigi",
+   "link_t": "Leggende › Ninigi"
+  },
+  {
+   "id": "inari",
+   "nome": "Inari e le volpi",
+   "jp": "稲荷",
+   "txt": "Inari è il kami del riso e della prosperità. Le volpi sono le sue messaggere, non il kami stesso. La volpe che si trasforma e inganna viene invece dal folklore: i manga mescolano volentieri le due cose.",
+   "link": "kami.html#kami-inari",
+   "link_t": "Kami › Inari"
+  },
+  {
+   "id": "fortuna",
+   "nome": "Kami della fortuna",
+   "jp": "福の神",
+   "txt": "Ebisu, Daikokuten e gli altri dei della fortuna: figure popolari di origini diverse, giapponesi, cinesi e indiane. Con loro i kami diventano personaggi di commedia.",
+   "link": "kami.html#kami-ebisu",
+   "link_t": "Kami › Ebisu"
+  },
+  {
+   "id": "miko",
+   "nome": "Miko e kagura",
+   "jp": "巫女",
+   "txt": "Le miko assistono i sacerdoti e danzano il kagura, la danza offerta ai kami. Anticamente erano sciamane; oggi nei santuari sono spesso studentesse. La miko guerriera è un'invenzione dei manga.",
+   "link": "rituali.html#riti",
+   "link_t": "Rituali"
+  },
+  {
+   "id": "santuario",
+   "nome": "Il santuario",
+   "jp": "神社",
+   "txt": "Il torii, il viale, la sala di preghiera, il bosco intorno. Per molti personaggi è semplicemente casa, o il posto dove si va alla festa d'estate. E i santuari veri diventano meta degli appassionati.",
+   "link": "templi.html#percorso",
+   "link_t": "Templi › Com'è fatto un santuario"
+  },
+  {
+   "id": "harae",
+   "nome": "Purezza e confini",
+   "jp": "祓",
+   "txt": "L'impurità (kegare) si toglie con i riti di purificazione (harae). La corda di paglia, la shimenawa, segna il confine di ciò che è sacro. Barriere, sigilli e talismani dei manga vengono da qui.",
+   "link": "rituali.html#harae",
+   "link_t": "Rituali › Purificazione"
+  },
+  {
+   "id": "matsuri",
+   "nome": "Il matsuri",
+   "jp": "祭",
+   "txt": "La festa in cui il kami esce dal santuario su un palanchino portato a spalla, il mikoshi. Le bancarelle, gli yukata e i fuochi d'artificio di tante scene estive sono il contorno di un rito.",
+   "link": "rituali.html#matsuri",
+   "link_t": "Rituali › Matsuri"
+  },
+  {
+   "id": "parata",
+   "nome": "La parata dei cento demoni",
+   "jp": "百鬼夜行",
+   "txt": "Yōkai è il nome delle creature strane del folklore. I rotoli antichi le mostrano sfilare di notte in corteo. Non sono kami, anche se il confine a volte è sottile.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "oni",
+   "nome": "Oni",
+   "jp": "鬼",
+   "txt": "Corna, clava di ferro, pelle rossa o blu. A febbraio, nel rito del Setsubun, si scacciano lanciando fagioli. Nelle storie antiche sono il nemico; in quelle moderne spesso la vittima.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "kappa",
+   "nome": "Kappa",
+   "jp": "河童",
+   "txt": "Creature dei fiumi con un piattino d'acqua sulla testa. Trascinano in acqua cavalli e bambini, ma mantengono le promesse. In alcune zone sono venerati come divinità dell'acqua.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "tengu",
+   "nome": "Tengu",
+   "jp": "天狗",
+   "txt": "Spiriti della montagna col naso lungo o il becco, maestri di spada. Sono legati agli asceti di montagna, gli yamabushi, di cui portano l'abito.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "tsukumogami",
+   "nome": "Tsukumogami",
+   "jp": "付喪神",
+   "txt": "Gli oggetti che dopo cent'anni prendono vita: ombrelli, lanterne, sandali. Dietro c'è un'idea seria: anche le cose meritano rispetto.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "tanuki",
+   "nome": "Tanuki",
+   "jp": "狸",
+   "txt": "Il cane procione: animale vero e, nel folklore, trasformista bonario e pasticcione. Molte delle sue storie più famose vengono dall'isola di Shikoku.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "neko",
+   "nome": "Gatti mutaforma",
+   "jp": "化け猫",
+   "txt": "Il gatto che invecchiando impara a trasformarsi (bakeneko) o a cui la coda si divide in due (nekomata). Una delle paure domestiche più amate dal teatro e dalle stampe.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "yurei",
+   "nome": "Fantasmi e aldilà",
+   "jp": "幽霊",
+   "txt": "Gli yūrei sono i morti che un rancore tiene legati al mondo. Qui lo Shinto c'entra poco: giudici infernali, rinascite e riti per i defunti vengono quasi sempre dal buddhismo.",
+   "link": "yokai.html",
+   "link_t": "Yōkai"
+  },
+  {
+   "id": "onmyoji",
+   "nome": "Onmyōji",
+   "jp": "陰陽師",
+   "txt": "Gli specialisti di corte per calendari, astri e divinazione. La loro arte, l'onmyōdō, viene dalla Cina. Abe no Seimei, vissuto nel X secolo, ne è l'eroe leggendario.",
+   "link": "storia.html#timeline",
+   "link_t": "Storia"
+  },
+  {
+   "id": "foresta",
+   "nome": "Alberi e boschi sacri",
+   "jp": "鎮守の森",
+   "txt": "Ogni santuario ha il suo bosco, e gli alberi più vecchi portano una corda sacra. L'idea che un luogo naturale sia abitato da un kami è il cuore più antico dello Shinto.",
+   "link": "kami.html#kami-kukunochi",
+   "link_t": "Kami › Kukunochi"
+  },
+  {
+   "id": "montagna",
+   "nome": "I kami della montagna",
+   "jp": "山の神",
+   "txt": "Per i villaggi la montagna è il luogo dei kami e dei morti: ci si entra con rispetto, seguendo divieti precisi. Molto horror rurale giapponese parte da un divieto violato.",
+   "link": "kami.html#kami-yama-no-kami",
+   "link_t": "Kami › Yama-no-kami"
+  },
+  {
+   "id": "acqua",
+   "nome": "Acqua e draghi",
+   "jp": "水神",
+   "txt": "Fiumi, sorgenti e mare hanno i loro kami, spesso in forma di drago o di serpente. Portano la pioggia per il riso, e vanno ringraziati.",
+   "link": "kami.html#kami-suijin",
+   "link_t": "Kami › Suijin"
+  }
+ ],
+ "opere": [
+  {
+   "id": "noragami",
+   "t": "Noragami",
+   "jp": "ノラガミ",
+   "aut": "Adachitoka",
+   "anni": "2010–2024",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "fortuna",
+   "txt": "Yato è un kami minore senza santuario: lavora per cinque yen, la moneta delle offerte. Intorno a lui compaiono Bishamonten, Ebisu, Tenjin e Ōkuninushi. Un kami dimenticato dai fedeli scompare: è l'idea che regge tutta la serie."
+  },
+  {
+   "id": "kamisama-kiss",
+   "t": "Kamisama Kiss",
+   "jp": "神様はじめました",
+   "aut": "Julietta Suzuki",
+   "anni": "2008–2016",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Star Comics",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "okuninushi",
+   "txt": "Una liceale eredita il ruolo di kami di un piccolo santuario e deve imparare il mestiere. C'è anche il raduno dei kami a Izumo, nel decimo mese: il tema del Kannazuki, il «mese senza dei»."
+  },
+  {
+   "id": "kamichu",
+   "t": "Kamichu!",
+   "jp": "かみちゅ!",
+   "aut": "Besame Mucho (anime); Hanaharu Naruko (manga)",
+   "anni": "2005 (anime); 2005–2007 (manga)",
+   "tipo": "anime",
+   "dem": "Slice of life",
+   "it": "",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "santuario",
+   "txt": "Una ragazzina delle medie scopre di essere diventata un kami. La serie è ambientata a Onomichi negli anni Ottanta e mostra un mondo pieno di piccole divinità di oggetti e luoghi: gli «otto milioni di kami» presi alla lettera."
+  },
+  {
+   "id": "gingitsune",
+   "t": "Gingitsune",
+   "jp": "ぎんぎつね",
+   "aut": "Sayori Ochiai",
+   "anni": "2009–2022",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "santuari",
+    "kami"
+   ],
+   "g": 1,
+   "r": "inari",
+   "txt": "La figlia di un sacerdote vede Gintarō, la volpe messaggera del santuario Inari di famiglia. È uno dei ritratti più fedeli della vita quotidiana di un santuario: pulizie, feste, amuleti, successione dei sacerdoti."
+  },
+  {
+   "id": "inari-konkon",
+   "t": "Inari, Konkon, Koi Iroha",
+   "jp": "いなり、こんこん、恋いろは。",
+   "aut": "Morohe Yoshida",
+   "anni": "2010–2015",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "inari",
+   "txt": "A Fushimi, a Kyoto, la dea Uka-no-Mitama dona a una studentessa il potere di trasformarsi. Lo sfondo è il vero Fushimi Inari Taisha, con le volpi e i tunnel di torii.",
+   "link": "templi.html#santuario-fushimi-inari-taisha",
+   "link_t": "Fushimi Inari Taisha",
+   "img": "s-fushimi"
+  },
+  {
+   "id": "kannagi",
+   "t": "Kannagi",
+   "jp": "かんなぎ",
+   "aut": "Eri Takenashi",
+   "anni": "2005–2017",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Goen",
+   "aree": [
+    "kami",
+    "natura"
+   ],
+   "g": 1,
+   "r": "foresta",
+   "txt": "Un ragazzo scolpisce una statua nel legno di un albero sacro abbattuto, e ne esce Nagi, la divinità del luogo. Al centro ci sono l'albero sacro (shinboku) e l'impurità (kegare) che va rimossa."
+  },
+  {
+   "id": "asagiri",
+   "t": "Asagiri no Miko",
+   "jp": "朝霧の巫女",
+   "aut": "Hiroki Ugawa",
+   "anni": "2000–2013",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "santuari",
+    "yokai"
+   ],
+   "g": 1,
+   "r": "miko",
+   "txt": "Tre sorelle miko a Miyoshi, nella prefettura di Hiroshima. L'autore parte da un racconto di spiriti del Settecento legato alla città e intreccia miti del Kojiki e riti di santuario."
+  },
+  {
+   "id": "kannazuki",
+   "t": "Kannazuki no Miko",
+   "jp": "神無月の巫女",
+   "aut": "Kaishaku",
+   "anni": "2004–2005",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "susanoo",
+   "txt": "Due miko, del Sole e della Luna, contro Orochi. Il titolo cita il «mese senza dei» e la trama riprende il serpente a otto teste ucciso da Susanoo e la spada trovata nella sua coda."
+  },
+  {
+   "id": "blue-seed",
+   "t": "Blue Seed",
+   "jp": "碧奇魂ブルーシード",
+   "aut": "Yūzō Takada",
+   "anni": "1992–1996",
+   "tipo": "manga",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "susanoo",
+   "txt": "Momiji, una ragazza di Izumo, discende da Kushinada-hime, la principessa che Susanoo salva dal serpente. I mostri si chiamano aragami, e il mito di Izumo diventa una storia d'azione nel Giappone degli anni Novanta."
+  },
+  {
+   "id": "hinotori",
+   "t": "La Fenice",
+   "jp": "火の鳥",
+   "aut": "Osamu Tezuka",
+   "anni": "1954–1988",
+   "tipo": "manga",
+   "dem": "",
+   "it": "J-POP (prima edizione Hazard)",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "yamato",
+   "txt": "L'opera della vita di Tezuka. I capitoli «L'alba» e «Yamato» raccontano il Giappone antico: la regina Himiko, i tumuli, Sarutahiko e Uzume. È una rilettura critica di come nascono i miti di Stato."
+  },
+  {
+   "id": "namuji",
+   "t": "Namuji",
+   "jp": "ナムジ 大國主",
+   "aut": "Yoshikazu Yasuhiko",
+   "anni": "1989–1991",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "okuninushi",
+   "txt": "La vita di Ōkuninushi raccontata come storia: un ragazzo di Izumo, non un dio. Yasuhiko tratta il Kojiki come una cronaca di uomini, e continuerà a farlo in altre opere sul Giappone antico."
+  },
+  {
+   "id": "yamato-takeru-yasuhiko",
+   "t": "Yamato Takeru",
+   "jp": "ヤマトタケル",
+   "aut": "Yoshikazu Yasuhiko",
+   "anni": "2012–2018",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "yamato",
+   "txt": "Il principe guerriero del Kojiki, mandato dal padre a sottomettere l'ovest e poi l'est. Con lui viaggia la spada Kusanagi, oggi legata al santuario Atsuta di Nagoya.",
+   "link": "leggende.html#yamatotakeru",
+   "link_t": "Leggende › Yamato Takeru"
+  },
+  {
+   "id": "amaterasu-miuchi",
+   "t": "Amaterasu",
+   "jp": "アマテラス",
+   "aut": "Suzue Miuchi",
+   "anni": "1986–2001 (incompiuto)",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "amaterasu",
+   "txt": "Un fantasy rimasto incompiuto dell'autrice di «Glass no Kamen». Prende titolo, nomi e luoghi dal mito della dea del Sole."
+  },
+  {
+   "id": "borupen-kojiki",
+   "t": "Bōrupen Kojiki",
+   "jp": "ぼおるぺん古事記",
+   "aut": "Fumiyo Kōno",
+   "anni": "2011–2013",
+   "tipo": "manga",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "izanagi",
+   "txt": "Il primo libro del Kojiki disegnato tutto a penna a sfera, con il testo antico originale nei balloon. È fra gli adattamenti a fumetti più fedeli dei miti delle origini."
+  },
+  {
+   "id": "kojiki-ishinomori",
+   "t": "Kojiki (Manga Nihon no Koten)",
+   "jp": "マンガ日本の古典 古事記",
+   "aut": "Shōtarō Ishinomori",
+   "anni": "anni Novanta",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "izanagi",
+   "txt": "Il maestro di «Cyborg 009» apre con il Kojiki una collana di classici giapponesi a fumetti, «Manga Nihon no Koten». Un volume solo."
+  },
+  {
+   "id": "ankoku-shinwa",
+   "t": "Ankoku Shinwa",
+   "jp": "暗黒神話",
+   "aut": "Daijirō Morohoshi",
+   "anni": "1976",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Dynit",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "yamato",
+   "txt": "Un ragazzo segue le tracce di Yamato Takeru fra tumuli, santuari e siti archeologici veri. Morohoshi mescola Kojiki, buddhismo e cosmologia in un racconto cupo e molto studiato."
+  },
+  {
+   "id": "yokai-hunter",
+   "t": "Yōkai Hunter",
+   "jp": "妖怪ハンター",
+   "aut": "Daijirō Morohoshi",
+   "anni": "1974–",
+   "tipo": "manga",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami",
+    "yokai"
+   ],
+   "g": 1,
+   "r": "yamato",
+   "txt": "L'ex archeologo Hieda Reijirō indaga riti e leggende di villaggio. Il cognome è un omaggio a Hieda no Are, la persona che secondo la tradizione recitò a memoria il Kojiki."
+  },
+  {
+   "id": "munakata",
+   "t": "Gli strani casi del professor Munakata",
+   "jp": "宗像教授伝奇考",
+   "aut": "Yukinobu Hoshino",
+   "anni": "dal 1994",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "001 Edizioni",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "yamato",
+   "txt": "Un professore di folklore gira il Giappone e rilegge miti e leggende come indizi storici. Nel 2009 il British Museum ha dedicato alla serie una mostra."
+  },
+  {
+   "id": "naruto",
+   "t": "Naruto",
+   "jp": "NARUTO",
+   "aut": "Masashi Kishimoto",
+   "anni": "1999–2014",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "kami",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "amaterasu",
+   "txt": "Le tecniche più potenti portano i nomi dei kami: Amaterasu, Tsukuyomi, Susanoo, Izanagi, Izanami. E il demone nel corpo del protagonista è una volpe a nove code, figura del folklore."
+  },
+  {
+   "id": "sailor-moon",
+   "t": "Sailor Moon",
+   "jp": "美少女戦士セーラームーン",
+   "aut": "Naoko Takeuchi",
+   "anni": "1991–1997",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Star Comics",
+   "aree": [
+    "santuari",
+    "kami"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Rei Hino, Sailor Mars, è una miko del santuario Hikawa e usa talismani di carta (ofuda). I tre talismani delle guerriere esterne sono specchio, spada e gioiello: come i tre tesori imperiali.",
+   "img": "l-hikawa"
+  },
+  {
+   "id": "x-clamp",
+   "t": "X",
+   "jp": "X",
+   "aut": "CLAMP",
+   "anni": "1992–2003 (interrotto)",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Planet Manga; J-POP",
+   "aree": [
+    "santuari",
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "harae",
+   "txt": "La fine del mondo si decide a Tokyo, protetta da barriere spirituali (kekkai). Arashi è una miko cresciuta a Ise, e una spada sacra è custodita in un santuario di famiglia."
+  },
+  {
+   "id": "sasami",
+   "t": "Sasami-san@Ganbaranai",
+   "jp": "ささみさん@がんばらない",
+   "aut": "Akira (light novel); Shaft (anime)",
+   "anni": "2009–2013 (light novel); 2013 (anime)",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "amaterasu",
+   "txt": "Una ragazza chiusa in casa possiede senza volerlo il potere di Amaterasu. Dai romanzi di Akira; la protagonista porta il cognome Tsukuyomi, come il kami della Luna.",
+   "link": "leggende.html#amaterasu",
+   "link_t": "Leggende › Amaterasu"
+  },
+  {
+   "id": "oshi-no-ko",
+   "t": "Oshi no Ko",
+   "jp": "【推しの子】",
+   "aut": "Aka Akasaka; Mengo Yokoyari",
+   "anni": "2020–2024",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "J-POP",
+   "aree": [
+    "kami"
+   ],
+   "g": 3,
+   "r": "amaterasu",
+   "txt": "Una storia sul mondo dello spettacolo che passa da Takachiho, nel Kyūshū: la terra del mito della grotta. Lì è venerata Ame-no-Uzume, la dea che danzò per far uscire il Sole e che protegge le arti di scena.",
+   "link": "kami.html#kami-ame-no-uzume",
+   "link_t": "Kami › Ame-no-Uzume",
+   "img": "l-aratate"
+  },
+  {
+   "id": "summer-time",
+   "t": "Summer Time Rendering",
+   "jp": "サマータイムレンダ",
+   "aut": "Yasuki Tanaka",
+   "anni": "2017–2021",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "izanagi",
+   "txt": "Su un'isola si venera Hiruko. Nel Kojiki Hiruko è il primo figlio di Izanagi e Izanami, nato imperfetto e affidato al mare su una barca di giunchi. Il manga parte da lì per costruire un thriller.",
+   "link": "leggende.html#izanagi",
+   "link_t": "Leggende › Izanagi e Izanami"
+  },
+  {
+   "id": "hozuki",
+   "t": "Hōzuki no Reitetsu",
+   "jp": "鬼灯の冷徹",
+   "aut": "Natsumi Eguchi",
+   "anni": "2011–2020",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "izanagi",
+   "txt": "Commedia d'ufficio ambientata all'inferno buddhista. Ma la carica del protagonista, braccio destro del re Enma, è stata prima di Izanami, la dea morta del Kojiki. E fra i personaggi passano molti kami, oni ed eroi delle fiabe."
+  },
+  {
+   "id": "elusive-samurai",
+   "t": "The Elusive Samurai",
+   "jp": "逃げ上手の若君",
+   "aut": "Yūsei Matsui",
+   "anni": "2021–2026",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "santuari",
+    "kami"
+   ],
+   "g": 2,
+   "r": "santuario",
+   "txt": "Nel Trecento il giovane Hōjō Tokiyuki è protetto da Suwa Yorishige, del clan che guidava il santuario di Suwa. Il sommo sacerdote di Suwa era considerato l'incarnazione vivente del dio: un caso raro nella storia giapponese.",
+   "link": "templi.html#santuario-suwa-taisha",
+   "link_t": "Suwa Taisha",
+   "img": "s-suwa"
+  },
+  {
+   "id": "heike",
+   "t": "The Heike Story",
+   "jp": "平家物語",
+   "aut": "Naoko Yamada (Science SARU), dal poema del XIII secolo",
+   "anni": "2021–2022",
+   "tipo": "anime",
+   "dem": "",
+   "it": "Crunchyroll",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "tesori",
+   "txt": "La caduta del clan Taira. Si vedono il santuario di Itsukushima, caro ai Taira, e la battaglia navale di Dan-no-ura: secondo il poema lì l'imperatore bambino affondò con la spada sacra.",
+   "link": "templi.html#santuario-itsukushima-jinja",
+   "link_t": "Itsukushima Jinja",
+   "img": "s-itsukushima"
+  },
+  {
+   "id": "hi-izuru",
+   "t": "Hi Izuru Tokoro no Tenshi",
+   "jp": "日出処の天子",
+   "aut": "Ryōko Yamagishi",
+   "anni": "1980–1984",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "yamato",
+   "txt": "Il principe Shōtoku nel VI secolo, quando il buddhismo entra in Giappone. Sullo sfondo c'è lo scontro fra il clan Soga, che lo accoglie, e i Mononobe, che difendono il culto dei kami.",
+   "link": "storia.html",
+   "link_t": "Storia"
+  },
+  {
+   "id": "kenshin",
+   "t": "Rurouni Kenshin",
+   "jp": "るろうに剣心",
+   "aut": "Nobuhiro Watsuki",
+   "anni": "1994–1999",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "kami"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "Un dettaglio di storia vera: il monaco Anji ha perso tutto quando il suo tempio fu bruciato. È la violenza contro il buddhismo che seguì, nel 1868, la separazione forzata fra kami e buddha.",
+   "link": "storia.html",
+   "link_t": "Storia"
+  },
+  {
+   "id": "orochi-film",
+   "t": "Wanpaku Ōji no Orochi Taiji",
+   "jp": "わんぱく王子の大蛇退治",
+   "aut": "Yūgo Serikawa (Tōei Dōga)",
+   "anni": "1963",
+   "tipo": "film",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 1,
+   "r": "susanoo",
+   "txt": "Un classico dell'animazione Tōei: il piccolo Susanoo cerca la madre Izanami, incontra Tsukuyomi e Amaterasu e affronta il serpente a otto teste. Il mito raccontato ai bambini, con un disegno modernissimo.",
+   "link": "leggende.html#susanoo",
+   "link_t": "Leggende › Susanoo"
+  },
+  {
+   "id": "kamiari",
+   "t": "Child of Kamiari Month",
+   "jp": "神在月のこども",
+   "aut": "Takana Shirai",
+   "anni": "2021",
+   "tipo": "film",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "okuninushi",
+   "txt": "Una bambina corre da Tokyo a Izumo per portare le offerte al raduno annuale dei kami. Nel resto del Giappone il decimo mese è «senza dei»; a Izumo è il mese in cui «gli dei ci sono».",
+   "link": "templi.html#santuario-izumo-taisha",
+   "link_t": "Izumo Taisha",
+   "img": "s-izumo"
+  },
+  {
+   "id": "lost-voices",
+   "t": "I bambini che inseguono le stelle",
+   "jp": "星を追う子ども",
+   "aut": "Makoto Shinkai",
+   "anni": "2011",
+   "tipo": "film",
+   "dem": "",
+   "it": "Dynit (prima edizione Kazé)",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "izanagi",
+   "txt": "Un viaggio nel mondo sotterraneo per riportare indietro chi è morto. Nel film un insegnante racconta proprio il mito di Izanagi, che scende nello Yomi a cercare Izanami.",
+   "link": "leggende.html#izanagi",
+   "link_t": "Leggende › Izanagi e Izanami"
+  },
+  {
+   "id": "ayashi-ceres",
+   "t": "Ayashi no Ceres",
+   "jp": "妖しのセレス",
+   "aut": "Yuu Watase",
+   "anni": "1996–2000",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Play Press; poi Panini – Planet Manga",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Riprende la leggenda della fanciulla celeste a cui un uomo ruba la veste di piume (hagoromo) per impedirle di tornare in cielo. È un racconto antico, noto in molte regioni del Giappone."
+  },
+  {
+   "id": "binbogami",
+   "t": "Binbogami!",
+   "jp": "貧乏神が!",
+   "aut": "Yoshiaki Sukeno",
+   "anni": "2008–2013",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "fortuna",
+   "txt": "Una dea della povertà (binbōgami) viene mandata a togliere la fortuna in eccesso a una ragazza troppo fortunata. Una commedia che gioca con le divinità popolari della fortuna e della sfortuna."
+  },
+  {
+   "id": "nekogami",
+   "t": "Nekogami Yaoyorozu",
+   "jp": "猫神やおよろず",
+   "aut": "FLIPFLOPs",
+   "anni": "dal 2007",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 2,
+   "r": "neko",
+   "txt": "Una dea-gatto cacciata dal cielo vive in una bottega di antiquariato. Il titolo cita gli yaoyorozu no kami, gli «otto milioni di kami»: cioè innumerevoli."
+  },
+  {
+   "id": "kamisama-dolls",
+   "t": "Kamisama Dolls",
+   "jp": "神様ドォルズ",
+   "aut": "Hajime Yamamura",
+   "anni": "2006–2013",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "kami"
+   ],
+   "g": 3,
+   "r": "montagna",
+   "txt": "In un villaggio isolato alcune famiglie controllano con la mente antichi «dei» di legno. Il culto di villaggio è lo sfondo; il resto è fantascienza."
+  },
+  {
+   "id": "arata",
+   "t": "La leggenda di Arata",
+   "jp": "アラタカンガタリ〜革神語〜",
+   "aut": "Yuu Watase",
+   "anni": "2008–2023",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "kami"
+   ],
+   "g": 3,
+   "r": "tesori",
+   "txt": "Un fantasy in cui le divinità prendono la forma di armi, quasi sempre spade, chiamate hayagami. Nomi e atmosfere vengono dal Giappone antico, ma il mondo è inventato."
+  },
+  {
+   "id": "lucky-star",
+   "t": "Lucky Star",
+   "jp": "らき☆すた",
+   "aut": "Kagami Yoshimizu",
+   "anni": "2003–",
+   "tipo": "manga",
+   "dem": "Yonkoma",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "Due gemelle sono figlie di un sacerdote e fanno le miko. Il santuario è ricalcato su quello vero di Washinomiya, nella prefettura di Saitama, diventato dal 2007 una delle mete più famose dei «pellegrinaggi» degli appassionati.",
+   "img": "l-washinomiya"
+  },
+  {
+   "id": "kuma-miko",
+   "t": "Kuma Miko",
+   "jp": "くまみこ",
+   "aut": "Masume Yoshimoto",
+   "anni": "2013–2023",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Una miko adolescente serve il santuario di un villaggio di montagna del Tōhoku, insieme a un orso parlante. Commedia sul contrasto fra tradizione di paese e vita di città."
+  },
+  {
+   "id": "amagami",
+   "t": "Amagami-san Chi no Enmusubi",
+   "jp": "甘神さんちの縁結び",
+   "aut": "Marcey Naito",
+   "anni": "2021–2025",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 2,
+   "r": "santuario",
+   "txt": "Uno studente va a vivere in un santuario di Kyoto con tre sorelle miko. Il titolo parla di enmusubi: il legame fra le persone che si chiede ai kami, soprattutto in amore."
+  },
+  {
+   "id": "ccs",
+   "t": "Card Captor Sakura",
+   "jp": "カードキャプターさくら",
+   "aut": "CLAMP",
+   "anni": "1996–2000",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Star Comics",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "La magia della serie viene da tradizioni diverse. Ma un luogo chiave è il santuario Tsukimine, con la sua festa estiva e l'insegnante Kaho Mizuki, figlia del sacerdote."
+  },
+  {
+   "id": "love-live",
+   "t": "Love Live!",
+   "jp": "ラブライブ!",
+   "aut": "Sunrise (anime)",
+   "anni": "2013–2014",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "Le protagoniste si allenano sulle scale del Kanda Myōjin, e una di loro vi aiuta come miko. Il santuario, accanto ad Akihabara, oggi vende tavolette votive illustrate con la serie.",
+   "link": "templi.html#santuario-kanda-myojin",
+   "link_t": "Kanda Myōjin",
+   "img": "l-kanda"
+  },
+  {
+   "id": "girls-panzer",
+   "t": "Girls und Panzer",
+   "jp": "ガールズ&パンツァー",
+   "aut": "Actas (anime)",
+   "anni": "2012–2013",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "La città di Ōarai è riprodotta con precisione, compreso il santuario Ōarai Isosaki con il torii sugli scogli. Dopo il terremoto del 2011 gli appassionati hanno aiutato a rilanciare la zona.",
+   "link": "templi.html#santuario-oarai-isosaki-jinja",
+   "link_t": "Ōarai Isosaki Jinja",
+   "img": "l-oarai"
+  },
+  {
+   "id": "chihayafuru",
+   "t": "Chihayafuru",
+   "jp": "ちはやふる",
+   "aut": "Yuki Suetsugu",
+   "anni": "2007–2022",
+   "tipo": "manga",
+   "dem": "Josei",
+   "it": "Goen",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "Il gioco di carte delle cento poesie ha la sua finale all'Ōmi Jingū, il santuario dedicato all'imperatore Tenji, autore della prima poesia della raccolta.",
+   "img": "l-omi"
+  },
+  {
+   "id": "hanasaku",
+   "t": "Hanasaku Iroha",
+   "jp": "花咲くいろは",
+   "aut": "P.A. Works (anime)",
+   "anni": "2011",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 2,
+   "r": "matsuri",
+   "txt": "La festa delle lanterne della serie è inventata: accompagna una piccola dea verso Izumo nel decimo mese. Dal 2011 il paese termale di Yuwaku la celebra davvero, ogni autunno."
+  },
+  {
+   "id": "hinomaru",
+   "t": "Hinomaru Sumo",
+   "jp": "火ノ丸相撲",
+   "aut": "Kawada",
+   "anni": "2014–2019",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "matsuri",
+   "txt": "Il sumo nasce come rito offerto ai kami. Il tetto sopra il ring ha la forma di un santuario, il sale purifica la terra, e la corda bianca del gran campione è una shimenawa."
+  },
+  {
+   "id": "red-data-girl",
+   "t": "Red Data Girl",
+   "jp": "RDG レッドデータガール",
+   "aut": "Noriko Ogiwara (romanzi); Ranmaru Kotone (manga)",
+   "anni": "2008–2012 (romanzi); 2012–2014 (manga)",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "santuari",
+    "kami",
+    "natura"
+   ],
+   "g": 1,
+   "r": "montagna",
+   "txt": "Izumiko cresce in un santuario sui monti di Kumano e ospita in sé una dea antichissima. Intorno a lei si muovono asceti di montagna (yamabushi) e onmyōji.",
+   "link": "templi.html#santuario-kumano-hongu-taisha",
+   "link_t": "Kumano Hongū Taisha",
+   "img": "s-kumano"
+  },
+  {
+   "id": "tsugumomo",
+   "t": "Tsugumomo",
+   "jp": "つぐもも",
+   "aut": "Yoshikazu Hamada",
+   "anni": "2007–",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Nippon Shock Edizioni",
+   "aree": [
+    "kami",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "tsukumogami",
+   "txt": "Una fascia da kimono, ricordo della madre del protagonista, prende vita: è uno tsukumogami. A vegliare sul territorio c'è una divinità locale, Kukuri."
+  },
+  {
+   "id": "touhou-suzunaan",
+   "t": "Touhou Suzunaan: Forbidden Scrollery",
+   "jp": "東方鈴奈庵 〜 Forbidden Scrollery.",
+   "aut": "ZUN (testi); Moe Harukawa (disegni)",
+   "anni": "2012–2017",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "santuari",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Dalla serie di videogiochi Touhou, il cui personaggio principale è Reimu, miko di un santuario al confine fra umani e yōkai. Qui la protagonista è Kosuzu, che lavora in un negozio di libri a noleggio e colleziona volumi scritti dagli yōkai."
+  },
+  {
+   "id": "touhou-sangetsusei",
+   "t": "Touhou Sangetsusei",
+   "jp": "東方三月精",
+   "aut": "ZUN (testi); Nemu Matsukura, poi Makoto Hirasaka (disegni)",
+   "anni": "2005–2019",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "santuari",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Tre fate dispettose vivono vicino al santuario Hakurei e combinano guai alla miko Reimu. Storie leggere, dalla serie di videogiochi Touhou."
+  },
+  {
+   "id": "citta-incantata",
+   "t": "La città incantata",
+   "jp": "千と千尋の神隠し",
+   "aut": "Hayao Miyazaki (Studio Ghibli)",
+   "anni": "2001",
+   "tipo": "film",
+   "dem": "",
+   "it": "Lucky Red",
+   "aree": [
+    "kami",
+    "natura"
+   ],
+   "g": 1,
+   "r": "acqua",
+   "txt": "Un bagno pubblico dove vengono a riposare gli «otto milioni di kami». Il dio del fiume arriva coperto di rifiuti e va purificato. Il titolo originale parla di kamikakushi: «nascosti dai kami», cioè spariti nel nulla."
+  },
+  {
+   "id": "totoro",
+   "t": "Il mio vicino Totoro",
+   "jp": "となりのトトロ",
+   "aut": "Hayao Miyazaki (Studio Ghibli)",
+   "anni": "1988",
+   "tipo": "film",
+   "dem": "",
+   "it": "Lucky Red",
+   "aree": [
+    "natura",
+    "santuari"
+   ],
+   "g": 1,
+   "r": "foresta",
+   "txt": "Totoro abita un enorme albero di canfora cinto da una shimenawa, la corda che segna ciò che è sacro, con un piccolo santuario ai suoi piedi. Alla fermata dell'autobus, sotto la pioggia, c'è un sacello di Inari con le sue volpi."
+  },
+  {
+   "id": "mononoke-hime",
+   "t": "Principessa Mononoke",
+   "jp": "もののけ姫",
+   "aut": "Hayao Miyazaki (Studio Ghibli)",
+   "anni": "1997",
+   "tipo": "film",
+   "dem": "",
+   "it": "Lucky Red",
+   "aree": [
+    "natura",
+    "kami"
+   ],
+   "g": 1,
+   "r": "foresta",
+   "txt": "Il dio della foresta, gli spiriti degli alberi (kodama) e un dio cinghiale che l'odio trasforma in dio maledetto (tatarigami). Il film mette in scena il conflitto fra i kami della natura e il ferro degli uomini.",
+   "img": "l-yakushima"
+  },
+  {
+   "id": "pom-poko",
+   "t": "Pom Poko",
+   "jp": "平成狸合戦ぽんぽこ",
+   "aut": "Isao Takahata (Studio Ghibli)",
+   "anni": "1994",
+   "tipo": "film",
+   "dem": "",
+   "it": "Lucky Red",
+   "aree": [
+    "yokai",
+    "natura"
+   ],
+   "g": 2,
+   "r": "tanuki",
+   "txt": "I tanuki delle colline di Tama usano l'arte della trasformazione per fermare i cantieri. Chiedono aiuto ai maestri di Shikoku e mettono in scena una parata di yōkai in piena città."
+  },
+  {
+   "id": "your-name",
+   "t": "Your Name.",
+   "jp": "君の名は。",
+   "aut": "Makoto Shinkai",
+   "anni": "2016",
+   "tipo": "film",
+   "dem": "",
+   "it": "Dynit; manga J-POP",
+   "aree": [
+    "santuari",
+    "kami"
+   ],
+   "g": 1,
+   "r": "miko",
+   "txt": "Mitsuha è la miko del santuario di famiglia. Danza il kagura, prepara il sake rituale masticando il riso e intreccia cordoncini. La nonna spiega tutto con una parola: musubi, il legare.",
+   "img": "l-suga"
+  },
+  {
+   "id": "weathering",
+   "t": "Weathering with You",
+   "jp": "天気の子",
+   "aut": "Makoto Shinkai",
+   "anni": "2019",
+   "tipo": "film",
+   "dem": "",
+   "it": "Dynit; manga J-POP",
+   "aree": [
+    "santuari",
+    "natura"
+   ],
+   "g": 1,
+   "r": "acqua",
+   "txt": "Una ragazza diventa «ragazza del sereno» attraversando il torii di un piccolo santuario sul tetto di un palazzo. Può far uscire il sole pregando, ma il cielo chiede qualcosa in cambio."
+  },
+  {
+   "id": "suzume",
+   "t": "Suzume",
+   "jp": "すずめの戸締まり",
+   "aut": "Makoto Shinkai",
+   "anni": "2022",
+   "tipo": "film",
+   "dem": "",
+   "it": "Sony Pictures / Crunchyroll; home video Dynit",
+   "aree": [
+    "kami",
+    "natura"
+   ],
+   "g": 1,
+   "r": "harae",
+   "txt": "Per fermare i terremoti si chiudono porte nei luoghi abbandonati, recitando una preghiera in lingua antica. Le pietre di chiusura riprendono la kaname-ishi, la pietra che secondo la leggenda tiene fermo il pesce-gatto dei terremoti."
+  },
+  {
+   "id": "mushishi",
+   "t": "Mushishi",
+   "jp": "蟲師",
+   "aut": "Yuki Urushibara",
+   "anni": "1999–2008",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Star Comics",
+   "aree": [
+    "natura"
+   ],
+   "g": 2,
+   "r": "foresta",
+   "txt": "Ginko cura le persone toccate dai mushi, forme di vita primitive e invisibili. Non c'è un kami per nome, ma l'idea è la stessa: la natura è abitata e va trattata con rispetto."
+  },
+  {
+   "id": "natsume",
+   "t": "Natsume degli spiriti",
+   "jp": "夏目友人帳",
+   "aut": "Yuki Midorikawa",
+   "anni": "2003–",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "yokai",
+    "kami",
+    "natura"
+   ],
+   "g": 1,
+   "r": "montagna",
+   "txt": "Natsume restituisce agli spiriti i nomi che la nonna aveva raccolto in un quaderno. In un episodio celebre un piccolo kami di campagna rimpicciolisce e svanisce quando muore l'ultima persona che lo pregava."
+  },
+  {
+   "id": "hotarubi",
+   "t": "Hotarubi no Mori e",
+   "jp": "蛍火の杜へ",
+   "aut": "Yuki Midorikawa",
+   "anni": "2002",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "",
+   "aree": [
+    "natura",
+    "yokai"
+   ],
+   "g": 1,
+   "r": "montagna",
+   "txt": "Nel bosco del dio della montagna una bambina incontra Gin, un ragazzo che svanirebbe se un essere umano lo toccasse. Dall'autrice di Natsume; film d'animazione nel 2011."
+  },
+  {
+   "id": "kappa-coo",
+   "t": "Un'estate con Coo",
+   "jp": "河童のクゥと夏休み",
+   "aut": "Keiichi Hara",
+   "anni": "2007",
+   "tipo": "film",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "yokai",
+    "natura"
+   ],
+   "g": 2,
+   "r": "kappa",
+   "txt": "Un bambino trova un cucciolo di kappa rimasto pietrificato per più di duecento anni. Insieme partono per il nord del Giappone, nella prefettura di Iwate, in cerca di altri kappa."
+  },
+  {
+   "id": "shinsekai",
+   "t": "Shin Sekai Yori",
+   "jp": "新世界より",
+   "aut": "Yūsuke Kishi (romanzo); A-1 Pictures (anime)",
+   "anni": "2012–2013 (anime); romanzo 2008",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "natura",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "harae",
+   "txt": "In un Giappone del futuro i villaggi sono chiusi da una corda sacra che nessun bambino deve oltrepassare, e i riti di purificazione regolano la vita. La shimenawa come confine, portata all'estremo."
+  },
+  {
+   "id": "denno-coil",
+   "t": "Dennō Coil",
+   "jp": "電脳コイル",
+   "aut": "Mitsuo Iso (Madhouse)",
+   "anni": "2007",
+   "tipo": "anime",
+   "dem": "",
+   "it": "Dynit",
+   "aree": [
+    "santuari"
+   ],
+   "g": 3,
+   "r": "santuario",
+   "txt": "In una città coperta dalla realtà aumentata, i programmi di controllo non possono entrare nei santuari. I bambini si rifugiano oltre il torii: la soglia sacra diventa un confine digitale."
+  },
+  {
+   "id": "hikaru",
+   "t": "L'estate in cui Hikaru è morto",
+   "jp": "光が死んだ夏",
+   "aut": "Mokumokuren",
+   "anni": "2021–",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "J-POP",
+   "aree": [
+    "natura",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "montagna",
+   "txt": "In un villaggio fra i monti qualcosa prende il posto di un ragazzo scomparso. Dietro c'è un culto locale della montagna, con i suoi divieti e i suoi riti per tenere buono ciò che vive lassù."
+  },
+  {
+   "id": "uchoten",
+   "t": "The Eccentric Family",
+   "jp": "有頂天家族",
+   "aut": "Tomihiko Morimi (romanzo); P.A. Works (anime)",
+   "anni": "2013 e 2017 (anime); romanzo 2007",
+   "tipo": "anime",
+   "dem": "",
+   "it": "Crunchyroll (seconda stagione)",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "tanuki",
+   "txt": "Una famiglia di tanuki vive nel bosco del santuario Shimogamo, a Kyoto, fra tengu orgogliosi e umani pericolosi. La città è riprodotta con grande fedeltà.",
+   "link": "templi.html#santuario-shimogamo-jinja",
+   "link_t": "Shimogamo Jinja",
+   "img": "l-tadasu"
+  },
+  {
+   "id": "kitaro",
+   "t": "Kitaro",
+   "jp": "ゲゲゲの鬼太郎",
+   "aut": "Shigeru Mizuki",
+   "anni": "1960–1969 (serie principale)",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP (prima edizione d/visual)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 1,
+   "r": "parata",
+   "txt": "L'opera che ha dato agli yōkai l'aspetto con cui oggi li immaginiamo. Mizuki recupera creature dai racconti di paese e dai rotoli antichi e le consegna alla cultura popolare del dopoguerra."
+  },
+  {
+   "id": "nonnonba",
+   "t": "NonNonBa",
+   "jp": "のんのんばあとオレ",
+   "aut": "Shigeru Mizuki",
+   "anni": "1977 (manga 1992)",
+   "tipo": "manga",
+   "dem": "Autobiografia",
+   "it": "Rizzoli Lizard",
+   "aree": [
+    "yokai"
+   ],
+   "g": 1,
+   "r": "parata",
+   "txt": "Mizuki bambino a Sakaiminato e l'anziana donna che gli insegnò i nomi degli spiriti. Il modo migliore per capire come si credeva agli yōkai in un paese di provincia negli anni Trenta."
+  },
+  {
+   "id": "tono-mizuki",
+   "t": "Tono Monogatari",
+   "jp": "水木しげるの遠野物語",
+   "aut": "Shigeru Mizuki (da Kunio Yanagita)",
+   "anni": "2010",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Canicola",
+   "aree": [
+    "yokai",
+    "natura",
+    "kami"
+   ],
+   "g": 1,
+   "r": "kappa",
+   "txt": "Mizuki disegna le «Leggende di Tōno», il libro del 1910 che fonda gli studi sul folklore giapponese. Ci sono kappa, zashiki-warashi, il dio della montagna e il culto domestico di Oshira-sama."
+  },
+  {
+   "id": "mizuki-enciclopedia",
+   "t": "Enciclopedia dei mostri giapponesi",
+   "jp": "妖怪事典",
+   "aut": "Shigeru Mizuki",
+   "anni": "1981–1984",
+   "tipo": "saggio",
+   "dem": "",
+   "it": "Kappalab",
+   "aree": [
+    "yokai"
+   ],
+   "g": 1,
+   "r": "parata",
+   "txt": "Centinaia di schede illustrate, ciascuna con la zona d'origine della creatura. Non è un fumetto ma un repertorio: il punto di partenza per chiunque voglia riconoscere uno yōkai."
+  },
+  {
+   "id": "kappa-sanpei",
+   "t": "Kappa no Sanpei",
+   "jp": "河童の三平",
+   "aut": "Shigeru Mizuki",
+   "anni": "1961–1962; nuova versione 1968–1969",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "kappa",
+   "txt": "Un ragazzino che somiglia a un kappa finisce a vivere nel loro paese, scambiandosi di posto con uno di loro. Il Mizuki dei primi anni, già con tutta la sua tenerezza per le creature dell'acqua."
+  },
+  {
+   "id": "inuyasha",
+   "t": "Inuyasha",
+   "jp": "犬夜叉",
+   "aut": "Rumiko Takahashi",
+   "anni": "1996–2008",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "miko",
+   "txt": "Kagome vive in un santuario di Tokyo, con un albero sacro e un pozzo che porta nel Cinquecento. Là scopre di essere la reincarnazione di una miko che custodiva un gioiello capace di esaudire i desideri."
+  },
+  {
+   "id": "lamu",
+   "t": "Lamù – Urusei Yatsura",
+   "jp": "うる星やつら",
+   "aut": "Rumiko Takahashi",
+   "anni": "1978–1987",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "Lamù è un'aliena disegnata come un oni: corna e pelle di tigre. La serie comincia con una partita ad acchiapparello, che in giapponese si chiama proprio «gioco dell'oni», e fra i personaggi c'è una miko che fa l'infermiera della scuola."
+  },
+  {
+   "id": "rinne",
+   "t": "Rinne",
+   "jp": "境界のRINNE",
+   "aut": "Rumiko Takahashi",
+   "anni": "2009–2017",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Un ragazzo in parte umano e in parte shinigami accompagna gli spiriti rimasti legati al mondo verso la ruota delle rinascite. L'aldilà è buddhista; gli oggetti di scena sono amuleti e offerte da pochi yen."
+  },
+  {
+   "id": "demon-slayer",
+   "t": "Demon Slayer",
+   "jp": "鬼滅の刃",
+   "aut": "Koyoharu Gotōge",
+   "anni": "2016–2020",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "La tecnica più importante del protagonista nasce da una danza: il kagura che suo padre offriva al dio del fuoco ogni Capodanno. Gli oni vengono invece dal folklore."
+  },
+  {
+   "id": "nura",
+   "t": "Nura – I signori dei mostri",
+   "jp": "ぬらりひょんの孫",
+   "aut": "Hiroshi Shiibashi",
+   "anni": "2008–2012",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "yokai",
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Il nipote di Nurarihyon deve guidare la «parata notturna dei cento demoni», il corteo di yōkai dei rotoli medievali. Fra gli avversari ci sono altri clan di yōkai e una grande volpe; gli onmyōji sono prima rivali, poi alleati."
+  },
+  {
+   "id": "ushio-tora",
+   "t": "Ushio e Tora",
+   "jp": "うしおととら",
+   "aut": "Kazuhiro Fujita",
+   "anni": "1990–1996",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Il figlio di un monaco libera uno yōkai inchiodato da cinquecento anni. Il nemico finale è una creatura a nove code che riprende la leggenda della volpe Tamamo-no-Mae."
+  },
+  {
+   "id": "xxxholic",
+   "t": "xxxHOLiC",
+   "jp": "×××HOLiC",
+   "aut": "CLAMP",
+   "anni": "2003–2011",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Watanuki attira gli spiriti e lavora per una strega che esaudisce desideri. Sfilano la zashiki-warashi, le volpi che vendono oden, la parata dei cento demoni."
+  },
+  {
+   "id": "dororo",
+   "t": "Dororo",
+   "jp": "どろろ",
+   "aut": "Osamu Tezuka",
+   "anni": "1967–1969",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Goen",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "Un signore della guerra offre a quarantotto demoni il corpo del figlio non ancora nato. Il ragazzo dovrà ucciderli uno a uno per riavere ciò che gli appartiene."
+  },
+  {
+   "id": "yokai-watch",
+   "t": "Yo-kai Watch",
+   "jp": "妖怪ウォッチ",
+   "aut": "Noriyuki Konishi",
+   "anni": "dal 2012",
+   "tipo": "manga",
+   "dem": "Kodomo",
+   "it": "Panini – Planet Manga (interrotta)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "neko",
+   "txt": "Un orologio permette di vedere gli yōkai che causano i piccoli guai di ogni giorno. Molti sono giochi di parole su creature tradizionali, come il gatto a due code."
+  },
+  {
+   "id": "hanako",
+   "t": "Hanako-kun – I sette misteri dell'Accademia Kamome",
+   "jp": "地縛少年花子くん",
+   "aut": "AidaIro",
+   "anni": "2014–",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Le leggende scolastiche giapponesi, a partire dal fantasma del bagno. La serie insiste su un'idea antica: una voce che gira dà forma e potere a ciò che racconta."
+  },
+  {
+   "id": "mononokean",
+   "t": "Mononokean l'imbronciato",
+   "jp": "不機嫌なモノノケ庵",
+   "aut": "Kiri Wazawa",
+   "anni": "2013–2021",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Goen (interrotta)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Due studenti accompagnano gli yōkai smarriti dal mondo degli umani al loro. Più che cacciarli, li ascoltano."
+  },
+  {
+   "id": "zakuro",
+   "t": "Otome Yōkai Zakuro",
+   "jp": "おとめ妖怪 ざくろ",
+   "aut": "Lily Hoshino",
+   "anni": "2006–",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "In un Giappone alternativo che si sta occidentalizzando, ragazze metà spirito, con orecchie di volpe, e giovani ufficiali lavorano insieme in un ministero degli spiriti. Il tema è il vecchio mondo spinto ai margini."
+  },
+  {
+   "id": "konohana",
+   "t": "Konohana Kitan",
+   "jp": "このはな綺譚",
+   "aut": "Sakuya Amano",
+   "anni": "2009–2010; dal 2014",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "kami"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Giovani volpi lavorano in una locanda termale frequentata da kami e spiriti di passaggio. Ogni ospite porta una piccola storia."
+  },
+  {
+   "id": "kokkuri",
+   "t": "Gugure! Kokkuri-san",
+   "jp": "繰繰れ! コックリさん",
+   "aut": "Midori Endō",
+   "anni": "2011–2016",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Una bambina evoca per gioco Kokkuri-san, lo spirito-volpe delle sedute spiritiche scolastiche, e lui decide di restare a farle da tutore. Arrivano poi uno spirito-cane e un tanuki."
+  },
+  {
+   "id": "senko",
+   "t": "The Helpful Fox Senko-san",
+   "jp": "世話やきキツネの仙狐さん",
+   "aut": "Rimukoro",
+   "anni": "2017–2022",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "kami"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Una volpe divina di ottocento anni scende a prendersi cura di un impiegato sfinito dal lavoro. La volpe benevola, in versione domestica."
+  },
+  {
+   "id": "oinari",
+   "t": "Wagaya no Oinari-sama",
+   "jp": "我が家のお稲荷さま。",
+   "aut": "Jin Shibamura (light novel); Suiren Matsukaze (manga)",
+   "anni": "2004–2007 (light novel); 2007–2013 (manga)",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "kami"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Due fratelli liberano la volpe che la loro famiglia teneva sigillata da generazioni, e lei diventa la loro guardiana. Intorno si muovono vari kami locali."
+  },
+  {
+   "id": "sengoku-youko",
+   "t": "Sengoku Youko – Creature arcane",
+   "jp": "戦国妖狐",
+   "aut": "Satoshi Mizukami",
+   "anni": "2007–2016",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Flashbook",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Nel Cinquecento una volpe che ama gli umani e suo fratello adottivo, un umano che disprezza gli umani, viaggiano raddrizzando torti. Compaiono dèi della montagna e monaci guerrieri."
+  },
+  {
+   "id": "yozakura",
+   "t": "Yozakura Quartet",
+   "jp": "夜桜四重奏",
+   "aut": "Suzuhito Yasuda",
+   "anni": "2006–2025",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "parata",
+   "txt": "Una città costruita perché umani e yōkai possano convivere, protetta da sette pilastri-ciliegio. A governarla è una sedicenne."
+  },
+  {
+   "id": "mokke",
+   "t": "Mokke",
+   "jp": "もっけ",
+   "aut": "Takatoshi Kumakura",
+   "anni": "2000–2009",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "natura"
+   ],
+   "g": 1,
+   "r": "parata",
+   "txt": "Due sorelle: una vede gli spiriti, l'altra ne viene posseduta. Il nonno le istruisce con pazienza. È uno dei manga più precisi nel riportare credenze e rimedi della tradizione di campagna."
+  },
+  {
+   "id": "hyakki-yakosho",
+   "t": "La corte dei cento demoni",
+   "jp": "百鬼夜行抄",
+   "aut": "Ichiko Ima",
+   "anni": "1995–",
+   "tipo": "manga",
+   "dem": "Josei",
+   "it": "Goen (interrotta)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Ritsu eredita dal nonno la capacità di vedere gli spiriti, insieme a un demone guardiano e a parecchi guai. Racconti brevi, eleganti, spesso malinconici."
+  },
+  {
+   "id": "in-spectre",
+   "t": "In/Spectre",
+   "jp": "虚構推理",
+   "aut": "Kyō Shirodaira (storia); Chashiba Katase (disegni)",
+   "anni": "2015–",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Da bambina Kotoko è stata rapita dagli yōkai, che le hanno chiesto di diventare la loro «dea della saggezza» in cambio di un occhio e di una gamba. Da allora risolve le loro dispute."
+  },
+  {
+   "id": "midnight-occult",
+   "t": "Midnight Occult Civil Servants",
+   "jp": "真夜中のオカルト公務員",
+   "aut": "Yōko Tamotsu",
+   "anni": "2015–2022",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "",
+   "aree": [
+    "yokai",
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Un ufficio del comune di Shinjuku gestisce di notte i rapporti con tengu, angeli e yōkai. Il nuovo assunto capisce la loro lingua: lo scambiano per Abe no Seimei."
+  },
+  {
+   "id": "yokai-apato",
+   "t": "Elegant Yokai Apartment Life",
+   "jp": "妖怪アパートの幽雅な日常",
+   "aut": "Hinowa Kōzuki (romanzi); Waka Miyama (manga)",
+   "anni": "2011–2021",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Un orfano trova una stanza a buon prezzo in una pensione abitata da fantasmi e yōkai gentili."
+  },
+  {
+   "id": "kemono-jihen",
+   "t": "Kemono Jihen",
+   "jp": "怪物事変",
+   "aut": "Shō Aimoto",
+   "anni": "2016–",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "tanuki",
+   "txt": "Un'agenzia di Tokyo risolve i casi che coinvolgono creature del folklore. Il capo è un tanuki; fra gli avversari ci sono le volpi, e i tanuki di Shikoku hanno un ruolo importante."
+  },
+  {
+   "id": "dandadan",
+   "t": "Dandadan",
+   "jp": "ダンダダン",
+   "aut": "Yukinobu Tatsu",
+   "anni": "2021–",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Alieni e leggende metropolitane giapponesi nello stesso calderone. La nonna della protagonista è una medium che lavora con sale, talismani e barriere."
+  },
+  {
+   "id": "mieruko",
+   "t": "Mieruko-chan",
+   "jp": "見える子ちゃん",
+   "aut": "Tomoki Izumi",
+   "anni": "2018–",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "inari",
+   "txt": "Miko vede i fantasmi e finge di no. Quando chiede aiuto a un piccolo santuario di montagna, ottiene la protezione dei suoi guardiani-volpe. Ma la protezione ha un prezzo."
+  },
+  {
+   "id": "bakemonogatari",
+   "t": "Bakemonogatari – Monster Tale",
+   "jp": "化物語",
+   "aut": "Nisio Isin (romanzi); Oh! great (manga)",
+   "anni": "2018–2023",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "acqua",
+   "txt": "Ogni ragazza è legata a una «stranezza»: un granchio, una lumaca, un serpente. Al centro della mappa c'è un santuario abbandonato, e il vuoto lasciato dal suo kami attira guai."
+  },
+  {
+   "id": "tsukumogami-kashimasu",
+   "t": "Tsukumogami Kashimasu",
+   "jp": "つくもがみ貸します",
+   "aut": "Megumi Hatakenaka (romanzo)",
+   "anni": "2007; anime 2018",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "tsukumogami",
+   "txt": "Nella Edo del periodo Tokugawa Okō e Seiji, sorella e fratello, noleggiano oggetti di casa. Alcuni hanno cent'anni e sono diventati tsukumogami: parlano, spettegolano e aiutano a risolvere piccoli misteri."
+  },
+  {
+   "id": "mononogatari",
+   "t": "Malevolent Spirits: Mononogatari",
+   "jp": "もののがたり",
+   "aut": "Onigunsō",
+   "anni": "2014–2023",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "tsukumogami",
+   "txt": "Un ragazzo che odia gli tsukumogami è costretto a vivere con sei di loro. Gli spiriti che arrivano dall'altro mondo sono chiamati marebito, un termine preso dagli studi sul folklore."
+  },
+  {
+   "id": "mononoke-ninagawa",
+   "t": "Mononoke",
+   "jp": "モノノ怪",
+   "aut": "Yaeko Ninagawa (manga), dall'anime Toei Animation",
+   "anni": "2007–2008",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "yurei",
+   "txt": "Un venditore di medicine può sguainare la spada solo dopo aver scoperto forma, verità e ragione dello spirito. Ogni storia è un'indagine sul rancore che lo ha generato."
+  },
+  {
+   "id": "onikirimaru",
+   "t": "Slayer – Onikirimaru",
+   "jp": "鬼切丸",
+   "aut": "Kei Kusunoki",
+   "anni": "1992–2001",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga (interrotta)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "Un oni nato senza corna, ma con una spada in mano, dà la caccia ai suoi simili. La spada si chiama Onikirimaru, e dà il titolo alla serie."
+  },
+  {
+   "id": "shutendoji",
+   "t": "Shutendoji",
+   "jp": "手天童子",
+   "aut": "Gō Nagai",
+   "anni": "1976–1978",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP (prima edizione d/visual)",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "Nagai riprende la leggenda di Shuten-dōji, il capo degli oni del monte Ōe ucciso dal guerriero Minamoto no Raikō, e la trasforma in un viaggio fra epoche e dimensioni."
+  },
+  {
+   "id": "enma-kun",
+   "t": "Dororon Enma-kun",
+   "jp": "ドロロンえん魔くん",
+   "aut": "Gō Nagai",
+   "anni": "1973–1974",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "Il nipote del re dell'inferno viene mandato sulla terra a riacciuffare gli yōkai scappati. Commedia sgangherata, con una principessa delle nevi e un kappa."
+  },
+  {
+   "id": "inugami",
+   "t": "Inugami",
+   "jp": "犬神",
+   "aut": "Masaya Hokazono",
+   "anni": "1996–2002",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "montagna",
+   "txt": "Un liceale incontra un cane misterioso. Il titolo richiama gli inugami, gli spiriti-cane che secondo le credenze di Shikoku e del Giappone occidentale si legano a una famiglia."
+  },
+  {
+   "id": "otogi-matsuri",
+   "t": "Otogi Matsuri",
+   "jp": "おとぎ奉り",
+   "aut": "Junya Inoue",
+   "anni": "2002–2008",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "santuario",
+   "txt": "Uno studente rompe per sbaglio un piccolo altare e riceve un arco sacro. Dovrà difendere la città da una serie di creature."
+  },
+  {
+   "id": "sarazanmai",
+   "t": "Sarazanmai",
+   "jp": "さらざんまい",
+   "aut": "Kunihiko Ikuhara (MAPPA, Lapin Track)",
+   "anni": "2019",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "kappa",
+   "txt": "Ad Asakusa tre ragazzi vengono trasformati in kappa. Per tornare umani devono estrarre ai nemici lo shirikodama, la sfera che secondo la leggenda i kappa rubano alle loro vittime."
+  },
+  {
+   "id": "gs-mikami",
+   "t": "Ghost Sweeper Mikami",
+   "jp": "GS美神 極楽大作戦!!",
+   "aut": "Takashi Shiina",
+   "anni": "1991–1999",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "yokai",
+    "onmyodo"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Un'agenzia di esorcisti a pagamento nella Tokyo della bolla. Fra i personaggi c'è Okinu, il fantasma di una ragazza sacrificata trecento anni prima per placare un vulcano."
+  },
+  {
+   "id": "yatagarasu",
+   "t": "Yatagarasu",
+   "jp": "八咫烏シリーズ",
+   "aut": "Chisato Abe (romanzi)",
+   "anni": "2012–; anime 2024",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "kami",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "montagna",
+   "txt": "Un regno di montagna abitato da corvi a tre zampe che prendono forma umana. Il nome viene dallo Yatagarasu, il corvo che nel mito guida il primo imperatore Jinmu.",
+   "link": "kami.html#kami-yatagarasu",
+   "link_t": "Kami › Yatagarasu"
+  },
+  {
+   "id": "momochi",
+   "t": "Gli spiriti di casa Momochi",
+   "jp": "百千さん家のあやかし王子",
+   "aut": "Aya Shōoto",
+   "anni": "2013–2019",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Una ragazza eredita una casa che sta sul confine fra il mondo umano e quello degli spiriti. Il custode del confine prende la forma di un nue, la chimera dei racconti medievali."
+  },
+  {
+   "id": "ayashimon",
+   "t": "Ayashimon",
+   "jp": "アヤシモン",
+   "aut": "Yūji Kaku",
+   "anni": "2021–2022",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "Yōkai organizzati come clan della yakuza si contendono Shinjuku. Dall'autore di Hell's Paradise."
+  },
+  {
+   "id": "kyogokudo",
+   "t": "Moryo's Box",
+   "jp": "魍魎の匣",
+   "aut": "Natsuhiko Kyōgoku (romanzo); Aki Shimizu (manga)",
+   "anni": "2007–2010",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "Star Comics",
+   "aree": [
+    "onmyodo",
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Il protagonista dei romanzi di Kyōgoku è un libraio che fa anche l'onmyōji. Non crede agli spiriti: libera le persone dalle possessioni spiegandole, con la parola."
+  },
+  {
+   "id": "onmyoji-okano",
+   "t": "Onmyōji",
+   "jp": "陰陽師",
+   "aut": "Baku Yumemakura (racconti); Reiko Okano (manga)",
+   "anni": "1993–2005",
+   "tipo": "manga",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 1,
+   "r": "onmyoji",
+   "txt": "Abe no Seimei alla corte di Heian, fra calendari, direzioni proibite e spiriti. L'onmyōdō viene dalla Cina e non è Shinto, ma per secoli ha convissuto con il culto dei kami."
+  },
+  {
+   "id": "shonen-onmyoji",
+   "t": "Shōnen Onmyōji",
+   "jp": "少年陰陽師",
+   "aut": "Mitsuru Yūki (light novel)",
+   "anni": "dal 2001; anime 2006–2007",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Il giovane nipote di Abe no Seimei studia per superare il nonno, accompagnato da uno degli spiriti guardiani della famiglia."
+  },
+  {
+   "id": "tokyo-babylon",
+   "t": "Tokyo Babylon",
+   "jp": "東京BABYLON",
+   "aut": "CLAMP",
+   "anni": "1990–1993",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Subaru è il giovane capo di una famiglia di onmyōji e lavora nella Tokyo della bolla economica. Ogni caso è una persona sola, più che uno spirito."
+  },
+  {
+   "id": "twin-star",
+   "t": "Twin Star Exorcists",
+   "jp": "双星の陰陽師",
+   "aut": "Yoshiaki Sukeno",
+   "anni": "2013–2024",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Due giovani onmyōji combattono mostri chiamati kegare. La parola è presa dallo Shinto, dove indica l'impurità che i riti di purificazione devono togliere.",
+   "link": "rituali.html#harae",
+   "link_t": "Rituali › Purificazione"
+  },
+  {
+   "id": "tokyo-ravens",
+   "t": "Tokyo Ravens",
+   "jp": "東京レイヴンズ",
+   "aut": "Kōhei Azano (light novel); Atsushi Suzumi (manga)",
+   "anni": "2010–2017",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Un'onmyōdō modernizzata, con un'agenzia, un'accademia e squadre che intervengono nei «disastri spirituali»."
+  },
+  {
+   "id": "jujutsu",
+   "t": "Jujutsu Kaisen",
+   "jp": "呪術廻戦",
+   "aut": "Gege Akutami",
+   "anni": "2018–2024",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "Le maledizioni nascono dalle emozioni negative delle persone. Il nome del grande antagonista, Ryōmen Sukuna, viene dal Nihon Shoki, che descrive un essere con due volti e quattro braccia."
+  },
+  {
+   "id": "kekkaishi",
+   "t": "Kekkaishi – Professione acchiappademoni",
+   "jp": "結界師",
+   "aut": "Yellow Tanabe",
+   "anni": "2003–2011",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "harae",
+   "txt": "Due famiglie proteggono di notte un terreno che fa crescere a dismisura gli spiriti. Usano barriere chiamate kekkai; sotto la scuola dorme il signore del luogo."
+  },
+  {
+   "id": "blue-exorcist",
+   "t": "Blue Exorcist",
+   "jp": "青の祓魔師",
+   "aut": "Kazue Katō",
+   "anni": "2009–",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo",
+    "santuari"
+   ],
+   "g": 3,
+   "r": "inari",
+   "txt": "L'impianto è cristiano. Ma Izumo Kamiki è una miko che evoca due volpi bianche, e un lungo arco narrativo ruota intorno alla sua famiglia e al culto di Inari."
+  },
+  {
+   "id": "shaman-king",
+   "t": "Shaman King",
+   "jp": "シャーマンキング",
+   "aut": "Hiroyuki Takei",
+   "anni": "1998–2004",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Star Comics",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Sciamani di tutto il mondo. Dal Giappone arrivano Anna, che è una itako, erede delle medium del nord del Giappone, e una famiglia di Izumo che discende da un onmyōji."
+  },
+  {
+   "id": "ghost-hunt",
+   "t": "Ghost Hunt",
+   "jp": "ゴーストハント",
+   "aut": "Fuyumi Ono (romanzi); Shiho Inada (manga)",
+   "anni": "1998–2010",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "",
+   "aree": [
+    "onmyodo",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "foresta",
+   "txt": "Una squadra di investigatori del paranormale con un monaco, un prete, una medium e una miko. La miko trae forza dagli spiriti degli alberi vivi: dove non ce ne sono, può poco."
+  },
+  {
+   "id": "ga-rei",
+   "t": "Ga-Rei",
+   "jp": "喰霊",
+   "aut": "Hajime Segawa",
+   "anni": "2005–2010",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Un'agenzia segreta dello Stato combatte gli spiriti. La trama gira intorno alla pietra sesshōseki, legata alla leggenda della volpe a nove code."
+  },
+  {
+   "id": "nube",
+   "t": "Hell Teacher Nūbē",
+   "jp": "地獄先生ぬ〜べ〜",
+   "aut": "Shō Makura; Takeshi Okano",
+   "anni": "1993–1999",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "Un maestro elementare protegge gli alunni con una mano in cui è sigillato un oni. Ogni capitolo presenta una creatura o una leggenda scolastica."
+  },
+  {
+   "id": "omamori-himari",
+   "t": "Il talismano – Omamori Himari",
+   "jp": "おまもりひまり",
+   "aut": "Milan Matra",
+   "anni": "2006–2013",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "Panini – Planet Manga",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 3,
+   "r": "neko",
+   "txt": "L'erede di una famiglia di cacciatori di demoni è protetto da una spadaccina-gatto. Omamori è il nome degli amuleti che si comprano nei santuari."
+  },
+  {
+   "id": "tactics",
+   "t": "Tactics",
+   "jp": "タクティクス",
+   "aut": "Sakura Kinoshita; Kazuko Higashiyama",
+   "anni": "2001–2013",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "tengu",
+   "txt": "All'inizio del Novecento uno studioso di folklore che fa anche l'esorcista libera un leggendario tengu e gli dà un nome."
+  },
+  {
+   "id": "higurashi",
+   "t": "Higurashi no Naku Koro ni",
+   "jp": "ひぐらしのなく頃に",
+   "aut": "Ryukishi07 (07th Expansion)",
+   "anni": "2002–2006; anime 2006",
+   "tipo": "anime",
+   "dem": "",
+   "it": "Musubi Edizioni (manga)",
+   "aree": [
+    "santuari"
+   ],
+   "g": 2,
+   "r": "matsuri",
+   "txt": "Ogni anno, dopo la festa del santuario del villaggio, qualcuno muore. Rika è la miko, Oyashiro-sama la divinità locale. Il villaggio è modellato su Shirakawa-gō, nella prefettura di Gifu.",
+   "img": "l-shirakawa"
+  },
+  {
+   "id": "kakuriyo",
+   "t": "Kakuriyo: Bed & Breakfast for Spirits",
+   "jp": "かくりよの宿飯",
+   "aut": "Midori Yūma (romanzi); Waco Ioka (manga)",
+   "anni": "2016–",
+   "tipo": "manga",
+   "dem": "Josei",
+   "it": "",
+   "aree": [
+    "yokai",
+    "kami"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "Una ragazza finisce nel mondo nascosto degli spiriti per saldare un debito del nonno, e si mette a cucinare in una locanda frequentata da ayakashi e divinità."
+  },
+  {
+   "id": "yuuna",
+   "t": "Ghost Inn – La locanda di Yuna",
+   "jp": "ゆらぎ荘の幽奈さん",
+   "aut": "Tadahiro Miura",
+   "anni": "2016–2020",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "J-POP",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Una pensione termale abitata dal fantasma di una ragazza e da altre creature del folklore. Commedia leggera."
+  },
+  {
+   "id": "yokai-giga",
+   "t": "Yōkai Giga",
+   "jp": "妖怪ギガ",
+   "aut": "Satsuki Satō",
+   "anni": "2017–2021",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Racconti brevi, ciascuno dedicato a uno yōkai diverso."
+  },
+  {
+   "id": "mononoke-sharing",
+   "t": "Mononoke Sharing",
+   "jp": "もののけ◇しぇありんぐ",
+   "aut": "Cool-kyō Shinja",
+   "anni": "dal 2015",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "parata",
+   "txt": "Una studentessa divide casa con cinque coinquiline yōkai."
+  },
+  {
+   "id": "ayakashiko",
+   "t": "Ayakashiko",
+   "jp": "あやかしこ",
+   "aut": "Hijiki",
+   "anni": "2015–2020",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "parata",
+   "txt": "Una liceale amministra una pensione dove vivono una zashiki-warashi, una volpe e una donna delle nevi."
+  },
+  {
+   "id": "aono-kun",
+   "t": "Aono-kun ni sawaritai kara shinitai",
+   "jp": "青野くんに触りたいから死にたい",
+   "aut": "Umi Shiina",
+   "anni": "2016–2025",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Una ragazza continua a frequentare il suo ragazzo dopo che è morto ed è diventato un fantasma. La storia vira presto verso l'orrore e i riti popolari."
+  },
+  {
+   "id": "kudan",
+   "t": "Kudan no Gotoshi",
+   "jp": "クダンノゴトシ",
+   "aut": "Jun Watanabe",
+   "anni": "2015–2017",
+   "tipo": "manga",
+   "dem": "Seinen",
+   "it": "",
+   "aree": [
+    "yokai"
+   ],
+   "g": 2,
+   "r": "parata",
+   "txt": "Un gruppo di studenti incontra un kudan, la creatura con corpo di vitello e volto umano che predice sventure. Da quel momento hanno i giorni contati."
+  },
+  {
+   "id": "ayakashi-hisen",
+   "t": "Il ventaglio scarlatto",
+   "jp": "あやかし緋扇",
+   "aut": "Kyōko Kumagai",
+   "anni": "2011–2014",
+   "tipo": "manga",
+   "dem": "Shōjo",
+   "it": "Star Comics",
+   "aree": [
+    "yokai"
+   ],
+   "g": 3,
+   "r": "yurei",
+   "txt": "Una ragazza perseguitata dagli spiriti e un compagno di classe che li scaccia con un ventaglio scarlatto."
+  },
+  {
+   "id": "kijin",
+   "t": "Kijin Gentōshō",
+   "jp": "鬼人幻燈抄",
+   "aut": "Motoo Nakanishi (romanzi)",
+   "anni": "2019–2023 (romanzi); anime 2025",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "yokai",
+    "santuari"
+   ],
+   "g": 2,
+   "r": "oni",
+   "txt": "Nell'epoca Edo il guardiano di una miko di villaggio diventa lui stesso un oni e attraversa i secoli fino al presente."
+  },
+  {
+   "id": "otogi-zoshi",
+   "t": "Otogi Zōshi",
+   "jp": "お伽草子",
+   "aut": "Production I.G (anime)",
+   "anni": "2004–2005",
+   "tipo": "anime",
+   "dem": "",
+   "it": "",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 2,
+   "r": "onmyoji",
+   "txt": "Nell'epoca Heian la sorella minore di Minamoto no Raikō parte al posto del fratello malato, a cercare cinque gioielli sacri (magatama). Compare Abe no Seimei."
+  },
+  {
+   "id": "ayashiya",
+   "t": "Ayashiya",
+   "jp": "あやしや",
+   "aut": "坂ノ睦",
+   "anni": "2012–2017",
+   "tipo": "manga",
+   "dem": "Shōnen",
+   "it": "",
+   "aree": [
+    "onmyodo",
+    "yokai"
+   ],
+   "g": 3,
+   "r": "oni",
+   "txt": "In una capitale immaginaria che ricorda la Kyoto di una volta, un ragazzo sopravvive al massacro della famiglia per mano di un oni. Unito a un oni che divora gli oni, comincia a dar loro la caccia."
+  }
+ ],
+ "luoghi": [
+  {
+   "id": "suga",
+   "nome": "Suga Jinja, Tokyo",
+   "opera": "Your Name.",
+   "txt": "La scalinata della scena finale del film. Una scala qualsiasi del quartiere di Yotsuya, diventata meta fissa degli appassionati.",
+   "link": ""
+  },
+  {
+   "id": "washinomiya",
+   "nome": "Washinomiya Jinja, Saitama",
+   "opera": "Lucky Star",
+   "txt": "Il modello del santuario delle gemelle Hiiragi. Le visite dei primi tre giorni dell'anno sono passate da 130.000 nel 2007 a 300.000 nel 2008, dopo la serie animata.",
+   "link": ""
+  },
+  {
+   "id": "kanda",
+   "nome": "Kanda Myōjin, Tokyo",
+   "opera": "Love Live!",
+   "txt": "Accanto ad Akihabara. Vende amuleti per proteggere computer e telefoni, e nel 2015 ha scelto come mascotte un personaggio della serie.",
+   "link": "templi.html#santuario-kanda-myojin"
+  },
+  {
+   "id": "hida",
+   "nome": "Hida-Furukawa, Gifu",
+   "opera": "Your Name.",
+   "txt": "La stazione e la biblioteca della cittadina compaiono nel film. Quale santuario abbia ispirato quello di Mitsuha non è mai stato dichiarato: le guide ne indicano più d'uno.",
+   "link": ""
+  },
+  {
+   "id": "hikawa",
+   "nome": "Hikawa Jinja di Azabu, Tokyo",
+   "opera": "Sailor Moon",
+   "txt": "Il modello del santuario di Rei. Nel manga il nome cambia un solo carattere: da «fiume di ghiaccio» a «fiume di fuoco».",
+   "link": ""
+  },
+  {
+   "id": "tadasu",
+   "nome": "Shimogamo Jinja, Kyoto",
+   "opera": "The Eccentric Family",
+   "txt": "Nel bosco del santuario, il Tadasu no Mori, vive la famiglia di tanuki dei romanzi. Il santuario ha ospitato eventi ufficiali della serie.",
+   "link": "templi.html#santuario-shimogamo-jinja"
+  },
+  {
+   "id": "oarai",
+   "nome": "Ōarai Isosaki Jinja, Ibaraki",
+   "opera": "Girls und Panzer",
+   "txt": "Il santuario con il torii sugli scogli. Il turismo nato dalla serie ha aiutato la città a riprendersi dopo lo tsunami del 2011.",
+   "link": "templi.html#santuario-oarai-isosaki-jinja"
+  },
+  {
+   "id": "shirakawa",
+   "nome": "Shirakawa Hachiman Jinja, Gifu",
+   "opera": "Higurashi",
+   "txt": "Il villaggio della serie è modellato su Shirakawa-gō. Gli appassionati identificano questo santuario con quello della storia e vi lasciano tavolette votive disegnate.",
+   "link": ""
+  },
+  {
+   "id": "yakushima",
+   "nome": "Yakushima, Kagoshima",
+   "opera": "Principessa Mononoke",
+   "txt": "Nel 1995 Miyazaki portò sull'isola i suoi direttori artistici a disegnare la foresta. La valle di Shiratani Unsuikyō è il punto che oggi viene indicato ai visitatori.",
+   "link": ""
+  },
+  {
+   "id": "omi",
+   "nome": "Ōmi Jingū, Shiga",
+   "opera": "Chihayafuru",
+   "txt": "Dedicato all'imperatore Tenji. Ogni gennaio ospita le finali nazionali del gioco di carte delle cento poesie.",
+   "link": ""
+  },
+  {
+   "id": "aratate",
+   "nome": "Aratate Jinja, Takachiho",
+   "opera": "Oshi no Ko",
+   "txt": "Dedicato a Sarutahiko e ad Ame-no-Uzume, dea della danza e delle arti di scena. È frequentato da attori e artisti.",
+   "link": "kami.html#kami-ame-no-uzume"
+  }
+ ],
+ "immagini": {
+  "amaterasu": {
+   "file": "media/manga/amaterasu.webp",
+   "alt": "Amaterasu esce dalla grotta: stampa di Shunsai Toshimasa, 1889",
+   "autore": "Shunsai Toshimasa",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Origin_of_the_Cave_Door_Dance_(Amaterasu)_by_Shunsai_Toshimasa_1889.jpg",
+   "titolo": "File:Origin of the Cave Door Dance (Amaterasu) by Shunsai Toshimasa 1889.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "susanoo": {
+   "file": "media/manga/susanoo.webp",
+   "alt": "Susanoo uccide il serpente a otto teste: stampa di Tsukioka Yoshitoshi",
+   "autore": "Tsukioka Yoshitoshi",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Nihon-ryakushi_Susanoo-no-mikoto.jpg",
+   "titolo": "File:Yoshitoshi Nihon-ryakushi Susanoo-no-mikoto.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "izanagi": {
+   "file": "media/manga/izanagi.webp",
+   "alt": "Izanagi e Izanami creano le isole: dipinto di Kobayashi Eitaku, 1885 circa",
+   "autore": "Kobayashi Eitaku",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Izanami_and_Izanagi_create_the_1st_Japanese_isles,_Kobayashi_Eitaku_MFA_1880s.jpg",
+   "titolo": "File:Izanami and Izanagi create the 1st Japanese isles, Kobayashi Eitaku MFA 1880s.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "yamato": {
+   "file": "media/manga/yamato.webp",
+   "alt": "Yamato Takeru con la spada Kusanagi: stampa di Ogata Gekkō",
+   "autore": "Ogata Gekkō",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Yamato-Takeru-with-Sword-Kusanagi-no-Tsurugi-by-Ogata-Gekko.png",
+   "titolo": "File:Yamato-Takeru-with-Sword-Kusanagi-no-Tsurugi-by-Ogata-Gekko.png",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "tesori": {
+   "file": "media/manga/tesori.webp",
+   "alt": "Specchio, spada e gioiello: ricostruzione moderna, i tre tesori veri non sono mai stati mostrati",
+   "autore": "Kikutake Wakasa",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E7%A8%AE%E3%81%AE%E7%A5%9E%E5%99%A8_1200x1200.png",
+   "titolo": "File:三種の神器 1200x1200.png",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "inari": {
+   "file": "media/manga/inari.webp",
+   "alt": "Fuochi di volpe a Ōji la notte di Capodanno: stampa di Utagawa Hiroshige, 1857",
+   "autore": "Utagawa Hiroshige",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hiroshige,_New_Year%27s_Eve_foxfires_at_the_changing_tree,_Oji,_1857.jpg",
+   "titolo": "File:Hiroshige, New Year's Eve foxfires at the changing tree, Oji, 1857.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "fortuna": {
+   "file": "media/manga/fortuna.webp",
+   "alt": "I sette dei della fortuna: stampa di Utagawa Kuniyoshi",
+   "autore": "Utagawa Kuniyoshi",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Kuniyoshi_Utagawa,_The_seven_goods_of_good_fortune.jpg",
+   "titolo": "File:Kuniyoshi Utagawa, The seven goods of good fortune.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "miko": {
+   "file": "media/manga/miko.webp",
+   "alt": "Due miko danzano l'Urayasu no Mai, una danza kagura",
+   "autore": "Mikomai",
+   "licenza": "CC BY 2.5",
+   "licenza_url": "https://creativecommons.org/licenses/by/2.5",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Urayasu-no-Mai-Kagura.jpg",
+   "titolo": "File:Urayasu-no-Mai-Kagura.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "santuario": {
+   "file": "media/manga/santuario.webp",
+   "alt": "L'alba al santuario Kanda Myōjin: stampa di Utagawa Hiroshige, 1857",
+   "autore": "Utagawa Hiroshige",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:100_views_edo_010.jpg",
+   "titolo": "File:100 views edo 010.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "harae": {
+   "file": "media/manga/harae.webp",
+   "alt": "Le «rocce sposate» di Futami, unite da una corda sacra shimenawa",
+   "autore": "Jean-Pierre Dalbéra",
+   "licenza": "CC BY 2.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Meoto_Iwa,_les_rochers_mari%C3%A9s_(Ise,_Japon)_(41314901970).jpg",
+   "titolo": "File:Meoto Iwa, les rochers mariés (Ise, Japon) (41314901970).jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "matsuri": {
+   "file": "media/manga/matsuri.webp",
+   "alt": "Il corteo di una festa per le strade di Edo: stampa di Utagawa Hirokage",
+   "autore": "Utagawa Hirokage",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edo_meisho_d%C5%8Dke_zukushi,_T%C5%8Dri-itch%C5%8Dme_Gion-e_by_HiroKage.jpg",
+   "titolo": "File:Edo meisho dōke zukushi, Tōri-itchōme Gion-e by HiroKage.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "parata": {
+   "file": "media/manga/parata.webp",
+   "alt": "La parata notturna dei cento demoni, da un dipinto giapponese",
+   "autore": "",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hyakki_Yako.jpg",
+   "titolo": "File:Hyakki Yako.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "oni": {
+   "file": "media/manga/oni.webp",
+   "alt": "Un oni assale un guerriero: particolare di una stampa giapponese dell'Ottocento",
+   "autore": "",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Demon_detail,_Taira_Koresshige_attacked_by_a_demon_(cropped).jpg",
+   "titolo": "File:Demon detail, Taira Koresshige attacked by a demon (cropped).jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "kappa": {
+   "file": "media/manga/kappa.webp",
+   "alt": "Un kappa, dal rotolo Bakemono no e, 1700 circa",
+   "autore": "Brigham Young University, collezione Harry F. Bruning",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:8.Kappa.jpg",
+   "titolo": "File:8.Kappa.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "tengu": {
+   "file": "media/manga/tengu.webp",
+   "alt": "Il giovane Ushiwakamaru si allena con i tengu: stampa di Utagawa Kuniyoshi",
+   "autore": "Utagawa Kuniyoshi",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:KuniyoshiUshiwakaTengu.jpg",
+   "titolo": "File:KuniyoshiUshiwakaTengu.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "tsukumogami": {
+   "file": "media/manga/tsukumogami.webp",
+   "alt": "Oggetti che hanno preso vita, da un rotolo della parata dei cento demoni",
+   "autore": "",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hyakki-Yagyo-Emaki_Tsukumogami_1.jpg",
+   "titolo": "File:Hyakki-Yagyo-Emaki Tsukumogami 1.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "neko": {
+   "file": "media/manga/neko.webp",
+   "alt": "La gatta strega di Okabe: stampa di Utagawa Kuniyoshi",
+   "autore": "Utagawa Kuniyoshi",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Okabe_-_The_cat_witch.jpg",
+   "titolo": "File:Okabe - The cat witch.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "yurei": {
+   "file": "media/manga/yurei.webp",
+   "alt": "Un fantasma, disegno attribuito a Katsushika Hokusai",
+   "autore": "Katsushika Hokusai (attribuzione)",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hokusai_yurei.jpg",
+   "titolo": "File:Hokusai yurei.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "onmyoji": {
+   "file": "media/manga/onmyoji.webp",
+   "alt": "Abe no Seimei e il rivale Ashiya Dōman negli Hokusai Manga, volume 11",
+   "autore": "Katsushika Hokusai",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Abe_Seimei_and_Ashiya_Doman_Hokusaimanga.jpg",
+   "titolo": "File:Abe Seimei and Ashiya Doman Hokusaimanga.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "foresta": {
+   "file": "media/manga/foresta.webp",
+   "alt": "Un albero sacro cinto dalla corda shimenawa",
+   "autore": "SC36",
+   "licenza": "CC BY-SA 3.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Shinboku_at_kasukabe_hachiman_jinja.jpg",
+   "titolo": "File:Shinboku at kasukabe hachiman jinja.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "montagna": {
+   "file": "media/manga/montagna.webp",
+   "alt": "Il Fuji rosso: stampa di Katsushika Hokusai, 1830 circa",
+   "autore": "Katsushika Hokusai",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg",
+   "titolo": "File:Red Fuji southern wind clear morning.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "acqua": {
+   "file": "media/manga/acqua.webp",
+   "alt": "Drago fra le onde: dipinto di Katsushika Hokusai per un carro da festa, Obuse",
+   "autore": "Katsushika Hokusai",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hokusai_Dragon.jpg",
+   "titolo": "File:Hokusai Dragon.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-suga": {
+   "file": "media/manga/l-suga.webp",
+   "alt": "La scalinata del santuario Suga a Yotsuya, Tokyo",
+   "autore": "Hisagi",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Suga_Shrine_stairs_low-angle_20161113-071158.jpg",
+   "titolo": "File:Suga Shrine stairs low-angle 20161113-071158.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-washinomiya": {
+   "file": "media/manga/l-washinomiya.webp",
+   "alt": "Il torii del santuario Washinomiya",
+   "autore": "LERK",
+   "licenza": "CC BY 3.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Washinomiya-Shrine-Washimiya-Saitama-Japan.jpg",
+   "titolo": "File:Washinomiya-Shrine-Washimiya-Saitama-Japan.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-kanda": {
+   "file": "media/manga/l-kanda.webp",
+   "alt": "La porta Zuishinmon del Kanda Myōjin",
+   "autore": "KENPEI",
+   "licenza": "CC BY-SA 3.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Kanda-Myojin_Zuishinmon.jpg",
+   "titolo": "File:Kanda-Myojin Zuishinmon.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-hida": {
+   "file": "media/manga/l-hida.webp",
+   "alt": "I magazzini bianchi lungo il canale Seto a Hida-Furukawa",
+   "autore": "Asturio Cantabrio",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hida_Furukawa_Seto_river_ac.jpg",
+   "titolo": "File:Hida Furukawa Seto river ac.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-hikawa": {
+   "file": "media/manga/l-hikawa.webp",
+   "alt": "Il torii dello Hikawa Jinja di Azabu",
+   "autore": "Asanagi",
+   "licenza": "CC0",
+   "licenza_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hikawa-jinja_torii_gate_(2)_2026-05-04.jpg",
+   "titolo": "File:Hikawa-jinja torii gate (2) 2026-05-04.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-tadasu": {
+   "file": "media/manga/l-tadasu.webp",
+   "alt": "Il bosco Tadasu no Mori, al santuario Shimogamo",
+   "autore": "Cun Cun",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Shimogamo_Forest_(Tadasu_no_Mori).jpg",
+   "titolo": "File:Shimogamo Forest (Tadasu no Mori).jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-oarai": {
+   "file": "media/manga/l-oarai.webp",
+   "alt": "Il torii sugli scogli dell'Ōarai Isosaki Jinja",
+   "autore": "Saigen Jiro",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Kamiiso_torii_at_Oarai_Isosaki_Jinja.jpg",
+   "titolo": "File:Kamiiso torii at Oarai Isosaki Jinja.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-shirakawa": {
+   "file": "media/manga/l-shirakawa.webp",
+   "alt": "L'ingresso dello Shirakawa Hachiman Jinja",
+   "autore": "小石川人晃",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Shirakawa_Hachiman_Shrine_(Shirakawa_Village,_Gifu_Prefecture)_01.jpg",
+   "titolo": "File:Shirakawa Hachiman Shrine (Shirakawa Village, Gifu Prefecture) 01.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-yakushima": {
+   "file": "media/manga/l-yakushima.webp",
+   "alt": "La foresta di muschio di Shiratani Unsuikyō, Yakushima",
+   "autore": "MaedaAkihiko",
+   "licenza": "CC0",
+   "licenza_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Yaku-Island_Shiratani-Unsui-Gorge.jpg",
+   "titolo": "File:Yaku-Island Shiratani-Unsui-Gorge.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-omi": {
+   "file": "media/manga/l-omi.webp",
+   "alt": "La porta a torre dell'Ōmi Jingū",
+   "autore": "663highland",
+   "licenza": "CC BY 2.5",
+   "licenza_url": "https://creativecommons.org/licenses/by/2.5",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Omi-jingu01n4592.jpg",
+   "titolo": "File:Omi-jingu01n4592.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "l-aratate": {
+   "file": "media/manga/l-aratate.webp",
+   "alt": "La sala di preghiera dell'Aratate Jinja a Takachiho",
+   "autore": "ja:User:Sanjo",
+   "licenza": "CC BY 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aratate_Jinja_Haiden_2022.jpg",
+   "titolo": "File:Aratate Jinja Haiden 2022.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "hokusai-manga": {
+   "file": "media/manga/hokusai-manga.webp",
+   "alt": "Una doppia pagina degli Hokusai Manga, volume 4: bagnanti e nuotatori",
+   "autore": "Katsushika Hokusai",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hokusai-MangaBathingPeople.jpg",
+   "titolo": "File:Hokusai-MangaBathingPeople.jpg",
+   "larghezza": 500,
+   "altezza": 309
+  },
+  "choju": {
+   "file": "media/manga/choju.webp",
+   "alt": "Rane e conigli lottano a sumo: rotolo Chōjū-jinbutsu-giga, XII secolo",
+   "autore": "",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chouju_1st_scroll-05.jpg",
+   "titolo": "File:Chouju 1st scroll-05.jpg",
+   "larghezza": 960,
+   "altezza": 210
+  },
+  "tanuki": {
+   "file": "media/manga/tanuki.webp",
+   "alt": "La teiera-tanuki del tempio Morin-ji: stampa di Tsukioka Yoshitoshi",
+   "autore": "Tsukioka Yoshitoshi",
+   "licenza": "Pubblico dominio",
+   "licenza_url": "",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bunbuku_chagama_LCCN2008660401.jpg",
+   "titolo": "File:Bunbuku chagama LCCN2008660401.jpg",
+   "larghezza": 560,
+   "altezza": 420
+  },
+  "okuninushi": {
+   "file": "media/santuari/izumo-taisha-3-g.webp",
+   "alt": "La grande corda sacra del santuario di Izumo",
+   "autore": "the.Firebottle",
+   "licenza": "CC BY-SA 2.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Kaguraden_Shimenawa,_Izumo_Shrine_-_May_8,_2013.jpg",
+   "titolo": "File:Kaguraden Shimenawa, Izumo Shrine - May 8, 2013.jpg",
+   "larghezza": 960,
+   "altezza": 636,
+   "fuoco": ""
+  },
+  "s-fushimi": {
+   "file": "media/santuari/fushimi-inari-taisha-1-g.webp",
+   "alt": "I tunnel di torii del Fushimi Inari Taisha, Kyoto",
+   "autore": "Basile Morin",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+   "titolo": "File:Double torii path at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg",
+   "larghezza": 960,
+   "altezza": 640,
+   "fuoco": ""
+  },
+  "s-suwa": {
+   "file": "media/santuari/suwa-taisha-3-g.webp",
+   "alt": "L'ingresso del santuario di Suwa",
+   "autore": "Immanuelle",
+   "licenza": "CC BY 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Suwa_Taisha_Kamisha_Honmiya_entrance.jpg",
+   "titolo": "File:Suwa Taisha Kamisha Honmiya entrance.jpg",
+   "larghezza": 720,
+   "altezza": 960,
+   "fuoco": ""
+  },
+  "s-itsukushima": {
+   "file": "media/santuari/itsukushima-jinja-1-g.webp",
+   "alt": "Il torii nel mare di Itsukushima",
+   "autore": "Jakub Hałun",
+   "licenza": "CC BY 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii,_Miyajima,_Japan,_20240816_1716_4048.jpg",
+   "titolo": "File:Itsukushima-jinja torii, Miyajima, Japan, 20240816 1716 4048.jpg",
+   "larghezza": 960,
+   "altezza": 641,
+   "fuoco": ""
+  },
+  "s-izumo": {
+   "file": "media/santuari/izumo-taisha-1-g.webp",
+   "alt": "La sala di preghiera del santuario di Izumo",
+   "autore": "MaedaAkihiko",
+   "licenza": "CC BY-SA 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Izumo-Taisha_Haiden.jpg",
+   "titolo": "File:Izumo-Taisha Haiden.jpg",
+   "larghezza": 960,
+   "altezza": 640,
+   "fuoco": ""
+  },
+  "s-kumano": {
+   "file": "media/santuari/kumano-hongu-taisha-1-g.webp",
+   "alt": "Le sale del Kumano Hongū Taisha",
+   "autore": "Zairon",
+   "licenza": "CC BY 4.0",
+   "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tanabe_Kumano_Hongu-Taisha_Honden_2.jpg",
+   "titolo": "File:Tanabe Kumano Hongu-Taisha Honden 2.jpg",
+   "larghezza": 960,
+   "altezza": 601,
+   "fuoco": ""
+  }
+ },
+ "evidenza": [
+  "citta-incantata",
+  "your-name",
+  "noragami",
+  "natsume",
+  "totoro",
+  "mononoke-hime",
+  "kamisama-kiss",
+  "kitaro",
+  "inuyasha",
+  "demon-slayer",
+  "sailor-moon",
+  "naruto"
+ ]
+}

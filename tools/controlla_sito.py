@@ -182,6 +182,23 @@ def controlla_conteggio_kami():
     return schede
 
 
+def controlla_manga():
+    """manga.html nasce da redazione/dati/manga-sorgente.json: deve essere quella che il generatore scriverebbe oggi,
+    e i collegamenti interni delle schede devono portare a un id che esiste."""
+    try:
+        sys.path.insert(0, str(RADICE / "tools"))
+        import genera_manga
+        d = genera_manga.carica()
+        pagina = leggi("manga.html")
+        if genera_manga.pagina_attesa(d, pagina) != pagina: err("manga.html non è allineata a redazione/dati/manga-sorgente.json (python3 tools/genera_manga.py)")
+        for im in d["immagini"].values():
+            if not (RADICE / im["file"]).exists(): err(f"manga: manca il file {im['file']}")
+        for h in sorted(set(re.findall(r'href="([a-z]+\.html)#([^"]+)"', pagina))):
+            if not re.search(r'\sid="%s"' % re.escape(h[1]), leggi(h[0])): err(f"manga.html: collegamento a {h[0]}#{h[1]}, che non esiste")
+    except SystemExit as e:
+        err(f"manga: {e}")
+
+
 def sitemap_attesa():
     oggi = datetime.date.today().isoformat()
     righe = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -220,6 +237,7 @@ def main():
     controlla_redazione()
     controlla_sitemap()
     n_kami = controlla_conteggio_kami()
+    controlla_manga()
     if "--seo" in args:
         print("| Pagina | Title | Description | H1 | Canonical | OG | JSON-LD |")
         print("| --- | --- | --- | --- | --- | --- | --- |")

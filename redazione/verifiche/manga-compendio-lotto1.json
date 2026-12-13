@@ -1,0 +1,829 @@
+[
+ {
+  "id": "noragami",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ノラガミ",
+  "aut": "Adachitoka",
+  "anni": "2010–2024",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Noragami"
+  ],
+  "note": "Monthly Shōnen Magazine, numero di gennaio 2011 (uscito dicembre 2010) – gennaio 2024, 27 volumi. In Italia prima GP Publishing (2012, sospeso 2016), poi Planet Manga (2017–2024): il campo 'it' è corretto. Bishamonten, Ebisu, Tenjin, Ōkuninushi e i 5 yen confermati."
+ },
+ {
+  "id": "kamisama-kiss",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "神様はじめました",
+  "aut": "Julietta Suzuki",
+  "anni": "2008–2016",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Kamisama_Kiss"
+  ],
+  "note": "Hana to Yume, 20/2/2008 – 20/5/2016; Star Comics 2013–2018, titolo 'Kamisama Kiss'. L'arco del raduno a Izumo non è stato ricontrollato su fonte: conoscenza generale."
+ },
+ {
+  "id": "kamichu",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "かみちゅ!",
+  "aut": "Besame Mucho (anime); Hanaharu Naruko (manga)",
+  "anni": "2005 (anime); 2005–2007 (manga)",
+  "tipo": "anime",
+  "dem": "Slice of life (manga su Dengeki Daioh, rivista shōnen)",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: l'anime è del 2005 (28 giugno – 27 settembre 2005, studio Brain's Base, 16 episodi di cui 12 in TV); '2005–2007' vale solo per il manga di Hanaharu Naruko su Dengeki Daioh → separare le due date.",
+   "«negli anni Ottanta» → corretto; si può precisare: dalla primavera 1983 al 1984, a Onomichi (prefettura di Hiroshima)."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Kamichu!",
+   "https://www.animeclick.it/anime/642/kamichu"
+  ],
+  "note": "Besame Mucho è lo pseudonimo collettivo di Tomonori Ochikoshi, Kōji Masunari e Hideyuki Kurata. AnimeClick: inedito in Italia (solo fansub)."
+ },
+ {
+  "id": "gingitsune",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "ぎんぎつね",
+  "aut": "Sayori Ochiai",
+  "anni": "2009–2022",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: la serializzazione regolare su Ultra Jump va dal 19 maggio 2009 al 19 ottobre 2022; nel 2008 uscirono solo due capitoli autoconclusivi (one-shot) → '2009–2022' oppure '2008 (one-shot), 2009–2022'.",
+   "«È il ritratto più fedele…» → giudizio non verificabile: meglio «uno dei ritratti più fedeli»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Gingitsune",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=15282"
+  ],
+  "note": "Nessun editore italiano trovato (Wikipedia en e ANN non ne elencano). La pagina AnimeClick del manga non è stata raggiungibile."
+ },
+ {
+  "id": "inari-konkon",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "いなり、こんこん、恋いろは。",
+  "aut": "Morohe Yoshida",
+  "anni": "2010–2015",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Inari+Konkon+Koi+Iroha"
+  ],
+  "note": "AnimeClick: 2010–2015, seinen, 10 volumi, inedito in Italia. Rivista Young Ace e nome della dea (Uka-no-Mitama) da conoscenza generale, non ricontrollati."
+ },
+ {
+  "id": "kannagi",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "かんなぎ",
+  "aut": "Eri Takenashi",
+  "anni": "2005–2017",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Goen (RW Edizioni)",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → AnimeClick indica un'edizione italiana Goen, stato in Italia 'completato' (12 volumi)."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Kannagi"
+  ],
+  "note": "Comic REX, 2005–2017, shōnen secondo AnimeClick. Titolo italiano: 'Kannagi'. Trama (statua scolpita dal legno dell'albero sacro, impurità) da conoscenza generale."
+ },
+ {
+  "id": "asagiri",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "朝霧の巫女",
+  "aut": "Hiroki Ugawa",
+  "anni": "2000–2013",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Shrine_of_the_Morning_Mist",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=2408"
+  ],
+  "note": "Young King OURs, 2000 – aprile 2013, 9 volumi (vol. 9: 30/4/2013): Wikipedia en. ANN riporta invece fine nel 2007: dato discordante, ma le date dei volumi confermano il 2013. Tre sorelle miko, Miyoshi (Hiroshima) e ispirazione dall'«Inō Mononoke» confermati. Il legame con i miti del Kojiki non è confermato dalle fonti lette. Nessun editore italiano elencato. Pagina ja.wikipedia non letta (richiesta bloccata)."
+ },
+ {
+  "id": "kannazuki",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "神無月の巫女",
+  "aut": "Kaishaku",
+  "anni": "2004–2005",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Kannazuki_no_miko",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=5474",
+   "https://www.animeclick.it/anime/408/kannazuki-no-miko"
+  ],
+  "note": "Monthly Shōnen Ace, 26/3/2004 – 26/4/2005, 2 volumi. Nessun editore italiano (ANN); anime del 2004 inedito in Italia (AnimeClick). Nella serie la spada si chiama Ame no Murakumo, nome antico della Kusanagi: il testo è coerente."
+ },
+ {
+  "id": "blue-seed",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "碧奇魂ブルーシード",
+  "aut": "Yūzō Takada",
+  "anni": "1992–1996",
+  "tipo": "manga",
+  "dem": "Seinen (secondo AnimeClick; Wikipedia non indica il target)",
+  "it": "",
+  "correzioni_txt": [
+   "Titolo giapponese completo: 碧奇魂ブルーシード (Aokushimitama Blue Seed).",
+   "Target: la scheda dice Shōnen; AnimeClick classifica Comic Gamma (Takeshobo) come seinen. Wikipedia non indica il target → dato dubbio, da non dare per certo.",
+   "«nella Tokyo degli anni Novanta» → corretto ma incompleto: la protagonista Momiji viene da Izumo (Shimane) e la storia parte nel 1992."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Blue_Seed",
+   "https://www.animeclick.it/manga/45931/aokushimitama-blue-seed"
+  ],
+  "note": "Anni: Wikipedia en dà marzo 1992 – giugno 1996 (2 volumi, 1994 e 1995); AnimeClick dà 1994–1995. Tengo 1992–1996. Manga inedito in Italia (AnimeClick). Un'eventuale edizione italiana dell'anime non è stata verificata."
+ },
+ {
+  "id": "hinotori",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "火の鳥",
+  "aut": "Osamu Tezuka",
+  "anni": "1954–1988",
+  "tipo": "manga",
+  "dem": "Vario (riviste shōnen, shōjo e seinen)",
+  "it": "J-POP (prima edizione Hazard)",
+  "correzioni_txt": [
+   "Target 'Seinen' → impreciso: l'opera uscì su riviste diverse (Manga Shōnen 1954–55, Shōjo Club 1956–57, COM 1967–73, Manga Shōnen 1976–81, Yasei Jidai 1986–88)."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/La_fenice_(manga)"
+  ],
+  "note": "Edizioni italiane: Hazard (2005–2012) e J-POP (dal 2019). Himiko nell'«Alba» e il periodo Kofun in «Yamato» confermati; Sarutahiko e Uzume non compaiono nella pagina letta (li conosco come personaggi dell'«Alba», ma non è stato ricontrollato)."
+ },
+ {
+  "id": "namuji",
+  "esito": "non verificabile",
+  "t_it": "",
+  "jp": "ナムジ 大國主",
+  "aut": "Yoshikazu Yasuhiko",
+  "anni": "1989–1991",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Yoshikazu_Yasuhiko"
+  ],
+  "note": "Confermati solo autore e anni (1989–1991). Titolo completo, target, e il seguito «Jinmu» non verificati: pagina ja.wikipedia non letta (richiesta bloccata). Per quanto ricordo uscì direttamente in volume (Tokuma Shoten), quindi 'Seinen' non deriva da una rivista. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "yamato-takeru-yasuhiko",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ヤマトタケル",
+  "aut": "Yoshikazu Yasuhiko",
+  "anni": "2012–2018",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://mangapedia.com/%E3%83%A4%E3%83%9E%E3%83%88%E3%82%BF%E3%82%B1%E3%83%AB-p769nxxiy",
+   "https://www.kadokawa.co.jp/product/321806000643/"
+  ],
+  "note": "Serializzato dal 2012 su Samurai Ace; 6 volumi Kadokawa Comics Ace, l'ultimo (conclusivo) uscito il 26/10/2018. Kusanagi e Atsuta: fatto noto, non ricontrollato. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "amaterasu-miuchi",
+  "esito": "non verificabile",
+  "t_it": "",
+  "jp": "アマテラス",
+  "aut": "Suzue Miuchi",
+  "anni": "1986–2001 (incompiuto)",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: Wikipedia en indica 1986–2001 → meglio «1986–2001 (incompiuto)» che «1986–».",
+   "«una ragazza che è la reincarnazione della dea del Sole» → non confermato dalle fonti lette; da verificare prima di pubblicare."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Suzue_Miuchi"
+  ],
+  "note": "Rivista e trama non verificate: pagina ja.wikipedia non letta (richiesta bloccata). Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "borupen-kojiki",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "ぼおるぺん古事記",
+  "aut": "Fumiyo Kōno",
+  "anni": "2011–2012 (serie web); volumi 2012–2013",
+  "tipo": "manga",
+  "dem": "Serie web (Heibonsha), nessun target di rivista",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: la serializzazione è del 2011–2012 (Wikipedia en); i volumi, per quanto ricordo, sono del 2012–2013.",
+   "Target 'Seinen' → non deriva da una rivista: uscì sul web dell'editore Heibonsha.",
+   "«dalla nascita delle isole a Ninigi» → da verificare: per quanto ricordo copre l'intero primo libro del Kojiki, dai primi kami fino a Hoori e alla nascita di Ugayafukiaezu, quindi oltre Ninigi. Non confermato online.",
+   "«È l'adattamento a fumetti più fedele» → giudizio: meglio «fra i più fedeli»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Fumiyo_K%C5%8Dno"
+  ],
+  "note": "Pagina ja.wikipedia non letta (richiesta bloccata). Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "kojiki-ishinomori",
+  "esito": "non verificabile",
+  "t_it": "",
+  "jp": "マンガ日本の古典 古事記",
+  "aut": "Shōtarō Ishinomori",
+  "anni": "1994",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.kinokuniya.co.jp/f/dsg-01-9784122034501",
+   "https://ci.nii.ac.jp/ncid/BA43369800?l=en"
+  ],
+  "note": "La ricerca conferma che il Kojiki è il volume 1 della collana «Manga Nihon no Koten» (Chūōkōron). Anno 1994 e resto del testo non ricontrollati (le pagine trovate non sono state lette). Target 'Seinen' non deriva da una rivista: uscì direttamente in volume. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "ankoku-shinwa",
+  "esito": "correggere",
+  "t_it": "Ankoku Shinwa – Il mito oscuro",
+  "jp": "暗黒神話",
+  "aut": "Daijirō Morohoshi",
+  "anni": "1976",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Dynit",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → esiste un'edizione italiana in volume unico: Dynit, 26 novembre 2020."
+  ],
+  "fonti": [
+   "https://www.anisearch.com/manga/51814,ankoku-shinwa",
+   "https://versedb.com/index.php/series/157221/ankoku-shinwa-il-mito-oscuro",
+   "https://www.animeclick.it/autore/66992/daijirou-morohoshi",
+   "https://en.wikipedia.org/wiki/Daijiro_Morohoshi"
+  ],
+  "note": "Sottotitolo italiano discordante: «Il mito oscuro» (VerseDB, AnimeClick) contro «La leggenda oscura» (aniSearch): controllare sulla copertina. Weekly Shōnen Jump, 4 maggio – 8 giugno 1976. Il protagonista ha 13 anni. Tumuli e siti archeologici: non ricontrollati."
+ },
+ {
+  "id": "yokai-hunter",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "妖怪ハンター",
+  "aut": "Daijirō Morohoshi",
+  "anni": "1974–",
+  "tipo": "manga",
+  "dem": "Shōnen all'inizio (Weekly Shōnen Jump), poi riviste seinen",
+  "it": "",
+  "correzioni_txt": [
+   "Target 'Seinen' → la serie nasce nel 1974 su Weekly Shōnen Jump (shōnen); solo in seguito passa ad altre riviste.",
+   "«L'archeologo Hieda Reijirō» → corretto; AniList precisa: ex professore di archeologia, espulso dall'associazione degli archeologi."
+  ],
+  "fonti": [
+   "https://www.anilist.co/manga/77421/Youkai-Hunter/",
+   "https://en.wikipedia.org/wiki/Daijiro_Morohoshi",
+   "https://www.animeclick.it/autore/66992/daijirou-morohoshi"
+  ],
+  "note": "L'omaggio a Hieda no Are non è confermato dalle fonti lette (pagina ja.wikipedia bloccata): è notizia diffusa, ma da verificare. Nessuna edizione italiana risulta su AnimeClick."
+ },
+ {
+  "id": "munakata",
+  "esito": "correggere",
+  "t_it": "Gli strani casi del professor Munakata",
+  "jp": "宗像教授伝奇考",
+  "aut": "Yukinobu Hoshino",
+  "anni": "1995–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "001 Edizioni (Hikari)",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → esiste l'edizione italiana: 001 Edizioni, «Gli strani casi del professor Munakata», completa.",
+   "«Nel 2009 il British Museum ha dedicato alla serie una mostra e un volume» → la mostra è del 5 novembre 2009 – 3 gennaio 2010; il volume «Professor Munakata's British Museum Adventure» è uscito nel 2011 (British Museum Press), dopo la serializzazione su Big Comic nel 2010.",
+   "Campo anni: «1995–» è dubbio. AnimeClick dà la prima serie come 1994–1999; le serie successive arrivano almeno al 2010."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/20113/munakata-kyouju-denkikou",
+   "https://en.wikipedia.org/wiki/Yukinobu_Hoshino"
+  ],
+  "note": "Anno di inizio (1994 o 1995) non risolto. AnimeClick indica Big Comic come rivista, ma per quanto ricordo la prima serie uscì su Comic Tom: non verificato."
+ },
+ {
+  "id": "naruto",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "NARUTO",
+  "aut": "Masashi Kishimoto",
+  "anni": "1999–2014",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricontrollato online in questa sessione: dato confermato solo da conoscenza generale. Weekly Shōnen Jump 1999–2014, Planet Manga. Nomi delle tecniche e volpe a nove code: noti."
+ },
+ {
+  "id": "sailor-moon",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "美少女戦士セーラームーン",
+  "aut": "Naoko Takeuchi",
+  "anni": "1991–1997",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Sailor_Moon"
+  ],
+  "note": "Nakayoshi, dal numero di febbraio 1992 (uscito a fine dicembre 1991) al 1997. Italia: Star Comics 1995–1999, GP Publishing dal 2010, poi di nuovo Star Comics. Rei miko confermata; nome del santuario (Hikawa) e i tre talismani (specchio, spada, sfera di granato) da conoscenza generale."
+ },
+ {
+  "id": "x-clamp",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "X",
+  "aut": "CLAMP",
+  "anni": "1992–2003 (interrotto)",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Jade; Planet Manga; J-POP",
+  "correzioni_txt": [
+   "Campo 'it': Star Comics non risulta. Wikipedia it e AnimeClick indicano tre edizioni: Jade (Ediperiodici), Planet Manga (Panini) e J-POP (2012 circa, 18 volumi).",
+   "Campo anni: la serie è sospesa dal 2003 → «1992–2003 (interrotto)»."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/X_(manga)",
+   "https://www.animeclick.it/manga/X+1999",
+   "https://www.animeclick.it/edizione/1364904/x"
+  ],
+  "note": "Arashi miko di Ise e spada sacra nel santuario Togakushi: conoscenza generale; la pagina letta conferma solo il santuario Togakushi della famiglia Monou. Non ho trovato conferma di una nuova edizione Star Comics: se il proprietario ne ha il volume, il dato va ripristinato."
+ },
+ {
+  "id": "sasami",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "ささみさん@がんばらない",
+  "aut": "Akira (light novel); Shaft (anime)",
+  "anni": "2009–2013 (light novel); 2013 (anime)",
+  "tipo": "anime",
+  "dem": "Light novel (Gagaga Bunko)",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: 2009–2013 è la light novel (11 volumi); l'anime di Shaft è del 2013 (11 gennaio – 29 marzo, 12 episodi) → separare.",
+   "Il riferimento al mito della grotta non compare nella fonte letta: plausibile, ma non confermato."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Sasami-san@Ganbaranai"
+  ],
+  "note": "Autore Akira, illustrazioni di Hidari. Sasami è una hikikomori e detiene il potere di Amaterasu: confermato. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "oshi-no-ko",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "【推しの子】",
+  "aut": "Aka Akasaka; Mengo Yokoyari",
+  "anni": "2020–2024",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "J-POP",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Oshi_no_ko",
+   "https://en.wikipedia.org/wiki/Oshi_no_Ko"
+  ],
+  "note": "Weekly Young Jump, 23/4/2020 – 14/11/2024, 16 volumi; J-POP. Takachiho confermata come luogo della storia. Che a Takachiho sia venerata Ame-no-Uzume (santuario Aratate) è conoscenza generale, non ricontrollata."
+ },
+ {
+  "id": "summer-time",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "サマータイムレンダ",
+  "aut": "Yasuki Tanaka",
+  "anni": "2017–2021",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Summer_Time_Rendering",
+   "https://en.wikipedia.org/wiki/Summer_Time_Rendering"
+  ],
+  "note": "Shōnen Jump+, 23/10/2017 – 1/2/2021, 13 volumi; Star Comics dal 2019. Hiruko dea dell'isola confermata. Il racconto del Kojiki (primo figlio, barca di giunchi) è corretto per conoscenza generale."
+ },
+ {
+  "id": "hozuki",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "鬼灯の冷徹",
+  "aut": "Natsumi Eguchi",
+  "anni": "2011–2020",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "«il primo capo dell'aldilà è Izanami» → impreciso: nella serie Izanami è la prima a ricoprire la carica di assistente capo di re Enma, quella che poi passa a Hōzuki; non è presentata come primo sovrano. Proposta: «la prima assistente di re Enma, prima di Hōzuki, è Izanami»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Hozuki%27s_Coolheadedness",
+   "https://www.animeclick.it/manga/Hoozuki+no+Reitetsu"
+  ],
+  "note": "Morning, 3/3/2011 – 9/1/2020, 31 volumi, seinen. Inedito in Italia (AnimeClick). Momotarō e altri eroi delle fiabe confermati."
+ },
+ {
+  "id": "elusive-samurai",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "逃げ上手の若君",
+  "aut": "Yūsei Matsui",
+  "anni": "2021–2026",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "Campo anni: la serie è conclusa → 25 gennaio 2021 – 16 febbraio 2026."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/The_Elusive_Samurai",
+   "https://it.wikipedia.org/wiki/The_Elusive_Samurai"
+  ],
+  "note": "Planet Manga dal 27/10/2022, titolo «The Elusive Samurai». Yorishige presentato come dio nella serie: confermato. «caso raro e ben documentato» è una valutazione storica non ricontrollata su fonte."
+ },
+ {
+  "id": "heike",
+  "esito": "correggere",
+  "t_it": "The Heike Story",
+  "jp": "平家物語",
+  "aut": "Science SARU (anime), dal poema del XIII secolo",
+  "anni": "2021–2022",
+  "tipo": "anime",
+  "dem": "Storico",
+  "it": "Crunchyroll",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → la serie è disponibile in Italia in streaming su Crunchyroll (JustWatch), con il titolo «The Heike Story».",
+   "Campo anni: streaming dal 16 settembre al 25 novembre 2021, TV giapponese dal 13 gennaio al 17 marzo 2022.",
+   "Campo autori: si può aggiungere la regista Naoko Yamada; la serie si basa sulla versione in giapponese moderno di Hideo Furukawa (2016)."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/The_Heike_Story_(anime)",
+   "https://www.justwatch.com/it/serie-tv/the-heike-story/stagione-1",
+   "https://it.wikipedia.org/wiki/Heike_monogatari_(serie_animata)"
+  ],
+  "note": "11 episodi. Itsukushima, Dan-no-ura e l'imperatore Antoku con la spada: fatti del poema noti, non ricontrollati."
+ },
+ {
+  "id": "hi-izuru",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "日出処の天子",
+  "aut": "Ryōko Yamagishi",
+  "anni": "1980–1984",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Hi+Izuru+Tokoro+no+Tenshi"
+  ],
+  "note": "AnimeClick: 1980, shōjo, inedito in Italia. Rivista LaLa e fine nel 1984 da conoscenza generale. Soga e Mononobe: storia nota."
+ },
+ {
+  "id": "kenshin",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "るろうに剣心",
+  "aut": "Nobuhiro Watsuki",
+  "anni": "1994–1999",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricontrollato online in questa sessione: dato confermato solo da conoscenza generale. Weekly Shōnen Jump 1994–1999, Star Comics. Anji e la persecuzione antibuddhista: coerente con la separazione di kami e buddha del 1868."
+ },
+ {
+  "id": "orochi-film",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "わんぱく王子の大蛇退治",
+  "aut": "Yūgo Serikawa (Tōei Dōga)",
+  "anni": "1963",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/The_Little_Prince_and_the_Eight-Headed_Dragon"
+  ],
+  "note": "Uscita 24 marzo 1963, regia di Yūgo Serikawa. Ricerca della madre Izanami e scontro con il serpente confermati; Tsukuyomi è nel cast, Amaterasu non è citata nella pagina letta (la ricordo nel film, non ricontrollato). Nessuna distribuzione italiana trovata."
+ },
+ {
+  "id": "kamiari",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "神在月のこども",
+  "aut": "Takana Shirai",
+  "anni": "2021",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Netflix",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Child_of_Kamiari_Month"
+  ],
+  "note": "Uscita in Giappone 8/10/2021, su Netflix dall'8/2/2022; studio Liden Films. Titolo mostrato su Netflix Italia non verificato: la pagina netflix.com/it/title/81478031 non è stata letta (richiesta bloccata)."
+ },
+ {
+  "id": "lost-voices",
+  "esito": "correggere",
+  "t_it": "I bambini che inseguono le stelle (prima edizione: Viaggio verso Agartha)",
+  "jp": "星を追う子ども",
+  "aut": "Makoto Shinkai",
+  "anni": "2011",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Dynit (prima edizione Kazé)",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → il film è uscito in Italia in home video: Kazé, luglio 2012, «Viaggio verso Agartha»; Dynit, giugno 2019, «I bambini che inseguono le stelle», con nuovo doppiaggio.",
+   "Il titolo mostrato dovrebbe essere quello italiano."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Viaggio_verso_Agartha"
+  ],
+  "note": "L'insegnante che racconta il mito di Izanagi: lo ricordo nel film, ma la pagina letta non lo cita."
+ },
+ {
+  "id": "ayashi-ceres",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "妖しのセレス",
+  "aut": "Yuu Watase",
+  "anni": "1996–2000",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Play Press; poi Panini – Planet Manga",
+  "correzioni_txt": [
+   "Campo 'it': la prima edizione italiana è Play Press (2003); Panini lo ha ristampato in seguito."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Ayashi_no_Ceres"
+  ],
+  "note": "Leggenda dell'hagoromo confermata. Rivista (Shōjo Comic) e anno di fine (2000) da conoscenza generale."
+ },
+ {
+  "id": "binbogami",
+  "esito": "correggere",
+  "t_it": "Binbogami!",
+  "jp": "貧乏神が!",
+  "aut": "Yoshiaki Sukeno",
+  "anni": "2008–2013",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → AnimeClick indica l'edizione italiana J-POP, titolo «Binbogami!», 16 volumi, completa."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Binbougami+ga"
+  ],
+  "note": "Jump SQ, dal 2008, shōnen. Anno di fine 2013 non ricontrollato."
+ },
+ {
+  "id": "nekogami",
+  "esito": "non verificabile",
+  "t_it": "",
+  "jp": "猫神やおよろず",
+  "aut": "FLIPFLOPs",
+  "anni": "2007–2013",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: AnimeClick dà 2007–2012 (6 volumi), la scheda 2007–2013 → anno di fine da verificare."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Nekogami+Yaoyorozu"
+  ],
+  "note": "Champion RED Ichigo, seinen, inedito in Italia. Trama non ricontrollata."
+ },
+ {
+  "id": "kamisama-dolls",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "神様ドォルズ",
+  "aut": "Hajime Yamamura",
+  "anni": "2006–2013",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Kamisama+Dolls"
+  ],
+  "note": "Sunday GX, 2006–2013, seinen, 12 volumi, inedito in Italia. Trama non ricontrollata."
+ },
+ {
+  "id": "arata",
+  "esito": "correggere",
+  "t_it": "La leggenda di Arata",
+  "jp": "アラタカンガタリ〜革神語〜",
+  "aut": "Yuu Watase",
+  "anni": "2008–2023",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → edizione italiana Planet Manga, «La leggenda di Arata», dal 2010 al 2016 (24 volumi).",
+   "Campo anni: la serie non è più in pausa: è ripresa nel 2021 e si è conclusa il 1º novembre 2023 → «2008–2023».",
+   "«i kami vivono dentro spade sacre» → più esatto: gli hayagami sono divinità in forma di arma, quasi sempre spade."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Arata_Kangatari",
+   "https://en.wikipedia.org/wiki/Arata:_The_Legend"
+  ],
+  "note": "Weekly Shōnen Sunday fino al 2022, poi Sunday Webry."
+ },
+ {
+  "id": "lucky-star",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "らき☆すた",
+  "aut": "Kagami Yoshimizu",
+  "anni": "2003–",
+  "tipo": "manga",
+  "dem": "Yonkoma (Comptiq; target non indicato da Wikipedia, 'shōnen' per AnimeClick)",
+  "it": "",
+  "correzioni_txt": [
+   "«a Saitama» → nella prefettura di Saitama (ex comune di Washimiya, oggi Kuki), non nella città di Saitama.",
+   "«la meta più famosa» → meglio «una delle mete più famose».",
+   "Target 'Seinen' → non confermato dalle fonti."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Lucky_Star_(manga)",
+   "https://www.animeclick.it/manga/Lucky+Star"
+  ],
+  "note": "Comptiq dal numero di gennaio 2004 (uscito il 10/12/2003): «2003–» è corretto; pausa dal 2014, ripresa nel 2022. Pellegrinaggi dal 2007 confermati. Padre sacerdote: conoscenza generale. Inedito in Italia."
+ },
+ {
+  "id": "kuma-miko",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "くまみこ",
+  "aut": "Masume Yoshimoto",
+  "anni": "2013–2023",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: la serie si è conclusa il 5 dicembre 2023 (20 volumi) → «2013–2023»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Kuma_Miko:_Girl_Meets_Bear",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=17713"
+  ],
+  "note": "Monthly Comic Flapper, seinen. Tōhoku confermato da ANN. Nessun editore italiano elencato."
+ },
+ {
+  "id": "amagami",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "甘神さんちの縁結び",
+  "aut": "Marcey Naito",
+  "anni": "2021–2025",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "Campo anni: la serie si è conclusa il 27 agosto 2025 (22 volumi) → «2021–2025»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Tying_the_Knot_with_an_Amagami_Sister",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=25229"
+  ],
+  "note": "Weekly Shōnen Magazine. Tre sorelle confermate; Kyoto non è esplicita nelle fonti lette (solo l'Università di Kyoto). Nessuna edizione italiana del manga trovata; l'anime ha una scheda AnimeClick con titoli di episodi in italiano, quindi una distribuzione in streaming è probabile ma non verificata."
+ },
+ {
+  "id": "ccs",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "カードキャプターさくら",
+  "aut": "CLAMP",
+  "anni": "1996–2000",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricontrollato online in questa sessione: dato confermato solo da conoscenza generale. Nakayoshi 1996–2000, Star Comics. Santuario Tsukimine e Kaho Mizuki: noti."
+ },
+ {
+  "id": "love-live",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ラブライブ!",
+  "aut": "Sunrise (anime)",
+  "anni": "2013–2014",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Love_Live!_School_Idol_Project",
+   "https://www.animeclick.it/anime/4123/love-live-tv"
+  ],
+  "note": "Stagione 1: 6/1 – 31/3/2013; stagione 2: 6/4 – 29/6/2014; Sunrise. AnimeClick: anime inedito in Italia. Esiste invece un'edizione italiana del manga (J-POP/Edizioni BD). Kanda Myōjin, Nozomi come miko e le ema: conoscenza generale, non ricontrollata."
+ },
+ {
+  "id": "girls-panzer",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ガールズ&パンツァー",
+  "aut": "Actas (anime)",
+  "anni": "2012–2013",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Girls_und_Panzer",
+   "https://www.animeclick.it/anime/Girls+und+Panzer"
+  ],
+  "note": "Dall'8 ottobre 2012 a marzo 2013, Actas. AnimeClick: inedito in Italia. Ōarai Isosaki e il rilancio dopo il 2011: conoscenza generale, non ricontrollata."
+ },
+ {
+  "id": "chihayafuru",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "ちはやふる",
+  "aut": "Yuki Suetsugu",
+  "anni": "2007–2022",
+  "tipo": "manga",
+  "dem": "Josei",
+  "it": "Goen (RW Edizioni)",
+  "correzioni_txt": [
+   "Campo 'it' vuoto → edizione italiana Goen (RW Edizioni) dal 16 dicembre 2022."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Chihayafuru"
+  ],
+  "note": "Be Love, 28/12/2007 – 1/8/2022, 50 volumi, josei. Ōmi Jingū e imperatore Tenji: fatti noti, non ricontrollati. Stato della pubblicazione italiana non verificato."
+ },
+ {
+  "id": "hanasaku",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "花咲くいろは",
+  "aut": "P.A. Works (anime)",
+  "anni": "2011",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Hanasaku_iroha",
+   "https://www.animeclick.it/anime/Hanasaku+Iroha"
+  ],
+  "note": "3 aprile – 25 settembre 2011, 26 episodi, P.A. Works. Inedito in Italia. Yuwaku Onsen (Kanazawa) confermata come ambientazione; la festa Bonbori reale dal 2011 è conoscenza generale, non ricontrollata."
+ },
+ {
+  "id": "hinomaru",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "火ノ丸相撲",
+  "aut": "Kawada",
+  "anni": "2014–2019",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Hinomaru+Zumou"
+  ],
+  "note": "Weekly Shōnen Jump, 2014–2019, 28 volumi, inedito in Italia. La lettura corretta è «Hinomaru Zumō». Le affermazioni sul sumo sono corrette per conoscenza generale; «la corda bianca è una shimenawa» è esatto."
+ }
+]

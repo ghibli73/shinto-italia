@@ -1,0 +1,856 @@
+[
+ {
+  "id": "yokai-apato",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "妖怪アパートの幽雅な日常",
+  "aut": "Hinowa Kōzuki (romanzi); Waka Miyama (manga)",
+  "anni": "2011–2021",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Elegant_Yokai_Apartment_Life",
+   "https://www.animeclick.it/manga/12959/youkai-apato-no-yuuga-na-nichijou"
+  ],
+  "note": "Manga su Monthly Shōnen Sirius (Kodansha), 26/5/2011–26/8/2021. Romanzi originali 2003–2009 (+1 vol. 2013). AnimeClick: inedito in Italia. Il protagonista ha perso i genitori in un incidente: 'orfano' corretto. Nota: Wikipedia EN indica 24 volumi, AnimeClick 33 e 'in corso' (dato AnimeClick non aggiornato/discordante)."
+ },
+ {
+  "id": "kemono-jihen",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "怪物事変",
+  "aut": "Shō Aimoto",
+  "anni": "2016–",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [
+   "«i tanuki di Shikoku hanno un ruolo importante» → verificato solo in parte: Wikipedia EN elenca capitoli su Yashima e sui tanuki ma non descrive l'arco; affermazione plausibile, non confermata testualmente"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Kemono_Jihen",
+   "https://www.libraccio.it/libro/9788834911693/sho-aimoto/kemono-jihen.-vol.-13.html"
+  ],
+  "note": "Jump Square dal 2/12/2016, in corso (24 vol. a dic. 2025). Inugami è un bakedanuki; la kitsune Inari è l'antagonista principale. Edizione italiana J-POP (ISBN 978-88-349 = Edizioni BD)."
+ },
+ {
+  "id": "dandadan",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ダンダダン",
+  "aut": "Yukinobu Tatsu",
+  "anni": "2021–",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Dandadan"
+  ],
+  "note": "Shōnen Jump+ (Shueisha), in corso; in Italia J-POP, in corso. La nonna Seiko Ayase come medium: non riverificata in questa sessione (dato noto dell'opera)."
+ },
+ {
+  "id": "mieruko",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "見える子ちゃん",
+  "aut": "Tomoki Izumi",
+  "anni": "2018–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "campo it vuoto → esiste l'edizione italiana Panini/Planet Manga (dal 2/2/2023), titolo «Mieruko-chan»",
+   "«i suoi guardiani-volpe la proteggono tre volte, e poi pretendono il conto» → non verificato su fonte scritta in questa sessione; coerente con l'episodio del santuario (anime ep. 4 e 12) ma da ricontrollare"
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Mieruko-chan"
+  ],
+  "note": "Serializzato sul sito ComicWalker (Kadokawa) dal 2/11/2018; il target 'seinen' non è indicato dalla fonte consultata (rivista web senza target dichiarato): lasciato com'era, dubbio."
+ },
+ {
+  "id": "bakemonogatari",
+  "esito": "ok",
+  "t_it": "Bakemonogatari – Monster Tale",
+  "jp": "化物語",
+  "aut": "Nisio Isin (romanzi); Oh! great (manga)",
+  "anni": "2018–2023",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/24538/bakemonogatari"
+  ],
+  "note": "Weekly Shōnen Magazine, 22 vol., concluso. Affermazioni sul santuario abbandonato (Kita-Shirahebi) non riverificate su fonte in questa sessione."
+ },
+ {
+  "id": "tsukumogami-kashimasu",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "つくもがみ貸します",
+  "aut": "Megumi Hatakenaka (romanzo)",
+  "anni": "2007; anime 2018",
+  "tipo": "anime",
+  "dem": "Storico",
+  "it": "",
+  "correzioni_txt": [
+   "«due fratelli» → Okō e Seiji sono presentati come sorella maggiore e fratello minore che gestiscono la bottega Izumo-ya; la fonte non precisa se siano fratelli di sangue: meglio «una sorella e un fratello» o «Okō e Seiji»",
+   "«Nella Edo del periodo Tokugawa» → corretto; si può precisare il quartiere di Fukagawa"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/We_Rent_Tsukumogami"
+  ],
+  "note": "Romanzo Kadokawa 25/9/2007; anime Telecom Animation Film, NHK, 22/7–14/10/2018. Streaming Crunchyroll col titolo «We Rent Tsukumogami»: disponibilità ufficiale in italiano NON confermata, quindi it lasciato vuoto."
+ },
+ {
+  "id": "mononogatari",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "もののがたり",
+  "aut": "Onigunsō",
+  "anni": "2014–2023",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "J-POP",
+  "correzioni_txt": [
+   "campo it vuoto → AnimeClick indica edizione italiana J-POP, completata (16 vol.), titolo «Mononogatari»"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Mononogatari",
+   "https://en.wikipedia.org/wiki/Malevolent_Spirits:_Mononogatari"
+  ],
+  "note": "Miracle Jump (2014–2015) poi Ultra Jump (2016–19/6/2023), 16 vol. I sei tsukumogami della casa Nagatsuki e il termine marebito sono confermati da Wikipedia EN."
+ },
+ {
+  "id": "mononoke-ninagawa",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "モノノ怪",
+  "aut": "Yaeko Ninagawa (manga), dall'anime Toei Animation",
+  "anni": "2007–2008",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Mononoke_(TV_series)",
+   "https://www.animeclick.it/manga/Mononoke"
+  ],
+  "note": "Young Gangan 17/8/2007–1/8/2008, 2 vol. (arco Bakeneko). Esiste una seconda serie «Mononoke: Umibōzu» su Monthly Comic Zenon, 2013–2014, 2 vol. Inedito in Italia. Forma, verità e ragione (katachi, makoto, kotowari) confermati."
+ },
+ {
+  "id": "onikirimaru",
+  "esito": "correggere",
+  "t_it": "Slayer",
+  "jp": "鬼切丸",
+  "aut": "Kei Kusunoki",
+  "anni": "1992–2001",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana Panini col titolo «Slayer» (pubblicazione sospesa, ultima uscita indicata: vol. 4)",
+   "«Gli oni qui nascono dalle passioni umane» → non confermato dalle fonti consultate (Wikipedia dice solo che gli oni nascono da corpi umani): affermazione da attenuare o riverificare",
+   "«con la spada che porta il nome del titolo» → corretto: è nato con la spada Onikirimaru al posto delle corna"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/11588/slayer",
+   "https://en.wikipedia.org/wiki/Ogre_Slayer"
+  ],
+  "note": "Shōnen Sunday Zōkan (1992–1995) poi Shōnen Sunday Super (1995–2001), 20 vol. AnimeClick indica 1991–2001."
+ },
+ {
+  "id": "shutendoji",
+  "esito": "correggere",
+  "t_it": "Shutendoji",
+  "jp": "手天童子",
+  "aut": "Gō Nagai",
+  "anni": "1976–1978",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP (in precedenza d/visual)",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana esistente: d/visual e poi J-POP (AnimeClick: completata)"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/11069/shutendoji",
+   "https://it.wikipedia.org/wiki/Shutendoji_(manga)"
+  ],
+  "note": "Weekly Shōnen Magazine, 5/9/1976–30/4/1978. Il titolo usa 手 («mano») al posto di 酒 della leggenda: grafia 手天童子 corretta. Anni delle edizioni italiane non indicati dalla fonte."
+ },
+ {
+  "id": "enma-kun",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "ドロロンえん魔くん",
+  "aut": "Gō Nagai",
+  "anni": "1973–1974",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Hikari (001 Edizioni)",
+  "correzioni_txt": [
+   "campo it vuoto → una recensione di AnimeClick cita l'edizione italiana Hikari in volume unico (18 €): da ricontrollare sul catalogo dell'editore prima di pubblicare",
+   "«una principessa delle nevi e un kappa» → corretto: Yukiko-hime (yuki-onna) e Kapaeru"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/recensione/51831",
+   "https://en.wikipedia.org/wiki/Dororon_Enma-kun"
+  ],
+  "note": "Weekly Shōnen Sunday 30/9/1973–31/3/1974, 3 vol.; anime Toei 1973–1974. Enma-kun è nipote (di zio) del Grande Re Enma: confermato."
+ },
+ {
+  "id": "inugami",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "犬神",
+  "aut": "Masaya Hokazono",
+  "anni": "1996–2002",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/12795/inugami"
+  ],
+  "note": "Afternoon (Kodansha), 14 vol.; inedito in Italia. La credenza degli inugami di Shikoku non è stata riverificata su fonte in questa sessione (dato folklorico noto)."
+ },
+ {
+  "id": "otogi-matsuri",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "おとぎ奉り",
+  "aut": "Junya Inoue",
+  "anni": "2002–2008",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "«rompe per errore il sigillo di un santuario» → più preciso: rompe per sbaglio un piccolo altare (hokora) e riceve l'arco di Suzaku"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/12634/otogi-matsuri"
+  ],
+  "note": "Comic Gum (Wani Books), 12 vol.; inedito in Italia."
+ },
+ {
+  "id": "sarazanmai",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "さらざんまい",
+  "aut": "Kunihiko Ikuhara (MAPPA, Lapin Track)",
+  "anni": "2019",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [
+   "«devono estrarre lo shirikodama» → precisare: devono sconfiggere degli zombie-kappa estraendo il loro shirikodama"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Sarazanmai"
+  ],
+  "note": "Fuji TV noitaminA, 11/4–20/6/2019, 11 episodi; studi MAPPA e Lapin Track. Simulcast Crunchyroll: disponibilità ufficiale in italiano non confermata in questa sessione, it lasciato vuoto."
+ },
+ {
+  "id": "gs-mikami",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "GS美神 極楽大作戦!!",
+  "aut": "Takashi Shiina",
+  "anni": "1991–1999",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«sacrificata trecento anni prima» → la fonte dice «oltre 300 anni fa»; corretto"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Ghost_Sweeper_Mikami"
+  ],
+  "note": "Weekly Shōnen Sunday 17/7/1991–22/9/1999, 39 vol. Editore italiano Star Comics non riverificato su fonte in questa sessione (la scheda AnimeClick non si è aperta): dato del lotto lasciato invariato."
+ },
+ {
+  "id": "yatagarasu",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "烏は主を選ばない",
+  "aut": "Chisato Abe (romanzi)",
+  "anni": "2012–; anime 2024",
+  "tipo": "anime",
+  "dem": "Romanzo",
+  "it": "",
+  "correzioni_txt": [
+   "campo jp → 烏は主を選ばない è il titolo dell'anime e del secondo romanzo; la serie di romanzi si chiama 八咫烏シリーズ (Yatagarasu)",
+   "«corvi a tre zampe che prendono forma umana» → non descritto nella fonte consultata; coerente con l'opera ma non riverificato"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Yatagarasu_(novel_series)"
+  ],
+  "note": "Romanzi Bungeishunjū da giugno 2012, in corso. Anime Pierrot, NHK, 6/4–21/9/2024, 20 episodi; streaming Crunchyroll (italiano non confermato, it vuoto)."
+ },
+ {
+  "id": "momochi",
+  "esito": "correggere",
+  "t_it": "Gli spiriti di casa Momochi",
+  "jp": "百千さん家のあやかし王子",
+  "aut": "Aya Shōoto",
+  "anni": "2013–2019",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "J-POP",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana J-POP, completata (16 vol.), titolo «Gli spiriti di casa Momochi»"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/14223/momochi-san-chi-no-ayakashi-ouji"
+  ],
+  "note": "Asuka (Kadokawa), 16 vol. Il nue come custode non è stato riverificato su fonte scritta in questa sessione."
+ },
+ {
+  "id": "ayashimon",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "アヤシモン",
+  "aut": "Yūji Kaku",
+  "anni": "2021–2022",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana Panini Comics, 3 volumi, titolo «Ayashimon»"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/public/app.php/manga/41685/ayashimon/recensioni",
+   "https://en.wikipedia.org/wiki/Ayashimon"
+  ],
+  "note": "Weekly Shōnen Jump, 3 vol. (25 capitoli), chiuso anticipatamente."
+ },
+ {
+  "id": "kyogokudo",
+  "esito": "correggere",
+  "t_it": "Moryo's Box",
+  "jp": "魍魎の匣",
+  "aut": "Natsuhiko Kyōgoku (romanzo); Aki Shimizu (manga)",
+  "anni": "2007–2010",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "campo it vuoto → AnimeClick indica edizione italiana Star Comics, completata (5 vol.), titolo «Moryo's Box»",
+   "«libraio che è anche sacerdote di un piccolo santuario» → la fonte consultata lo descrive come libraio e onmyōji; il sacerdozio (santuario Musashi Seimei) non è stato confermato in questa sessione: riverificare",
+   "«scaccia le possessioni spiegandole, con la parola» → non verificato su fonte in questa sessione (tsukimono-otoshi)"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Mouryou+no+Hako",
+   "https://en.wikipedia.org/wiki/M%C5%8Dry%C5%8D_no_Hako"
+  ],
+  "note": "Romanzo Kodansha 1995 (secondo della serie Kyōgokudō). Manga su Comic Kwai (Kadokawa), agosto 2007–aprile 2010, 5 vol."
+ },
+ {
+  "id": "onmyoji-okano",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "陰陽師",
+  "aut": "Baku Yumemakura (racconti); Reiko Okano (manga)",
+  "anni": "1993–2005",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "dem «Josei» → AnimeClick classifica l'opera come Seinen (13 vol., Hakusensha/Jets Comics); la classificazione josei non è confermata dalla fonte consultata"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/11033/onmyouji"
+  ],
+  "note": "Inedito in Italia. Le riviste di serializzazione non sono state riverificate (AnimeClick riporta solo l'etichetta Jets Comics)."
+ },
+ {
+  "id": "shonen-onmyoji",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "少年陰陽師",
+  "aut": "Mitsuru Yūki (light novel)",
+  "anni": "2001–; anime 2006–2007",
+  "tipo": "anime",
+  "dem": "Light novel",
+  "it": "",
+  "correzioni_txt": [
+   "«tredicenne» → età non indicata nella fonte consultata: non verificata",
+   "«protetto da dodici spiriti guardiani» → i dodici Shinshō sono gli shikigami al servizio del nonno Seimei; accanto a Masahiro c'è soprattutto Tōda/Guren (Mokkun)"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Sh%C5%8Dnen_Onmy%C5%8Dji"
+  ],
+  "note": "Light novel dal 26/12/2001, in corso (56 vol.). Anime Studio Deen, 3/10/2006–marzo 2007, 26 episodi. Nessuna distribuzione italiana trovata."
+ },
+ {
+  "id": "tokyo-babylon",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "東京BABYLON",
+  "aut": "CLAMP",
+  "anni": "1990–1993",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Tokyo+Babylon"
+  ],
+  "note": "Wings, 7 vol. AnimeClick elenca anche un'edizione d/visual oltre a Panini."
+ },
+ {
+  "id": "twin-star",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "双星の陰陽師",
+  "aut": "Yoshiaki Sukeno",
+  "anni": "2013–2024",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Twin_Star_Exorcists"
+  ],
+  "note": "Jump Square 2/11/2013–4/9/2024, 35 vol. I Kegare sono confermati. Editore italiano non riverificato su fonte in questa sessione (scheda AnimeClick non raggiunta): lasciato il dato del lotto."
+ },
+ {
+  "id": "tokyo-ravens",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "東京レイヴンズ",
+  "aut": "Kōhei Azano (light novel); Atsushi Suzumi (manga)",
+  "anni": "2010–2017",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "«gestita dallo Stato» → la fonte parla di Agenzia Onmyō e Accademia Onmyō e di «disastri spirituali», ma non dice esplicitamente che sia statale: da attenuare o riverificare"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Tokyo+Ravens",
+   "https://en.wikipedia.org/wiki/Tokyo_Ravens"
+  ],
+  "note": "Monthly Shōnen Ace 26/4/2010–26/7/2017, 15 vol.; inedito in Italia."
+ },
+ {
+  "id": "jujutsu",
+  "esito": "non verificabile",
+  "t_it": "",
+  "jp": "呪術廻戦",
+  "aut": "Gege Akutami",
+  "anni": "2018–2024",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non riverificato su fonte in questa sessione per limiti di tempo: dati del lotto coerenti con quanto noto (Weekly Shōnen Jump; nel Nihon Shoki Ryōmen Sukuna ha due volti, quattro braccia e quattro gambe). Titolo italiano Planet Manga: «Jujutsu Kaisen – Sorcery Fight» (da confermare sul catalogo Panini)."
+ },
+ {
+  "id": "kekkaishi",
+  "esito": "ok",
+  "t_it": "Kekkaishi – Professione acchiappademoni",
+  "jp": "結界師",
+  "aut": "Yellow Tanabe",
+  "anni": "2003–2011",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Kekkaishi"
+  ],
+  "note": "Weekly Shōnen Sunday, 35 vol. AnimeClick indica 2004–2011: l'inizio 2003 non è stato riverificato su altra fonte. Titolo italiano «Kekkaishi – Professione acchiappademoni». Dettagli di trama non riverificati."
+ },
+ {
+  "id": "blue-exorcist",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "青の祓魔師",
+  "aut": "Kazue Katō",
+  "anni": "2009–",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "«Izumo Kamiki è una miko che evoca due volpi bianche, e un intero arco narrativo si svolge intorno a un santuario Inari» → non descritto nella pagina consultata (che cita solo la «Shimane Illuminati Saga», vol. 10–15): non verificato in questa sessione"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Blue_Exorcist"
+  ],
+  "note": "Jump Square dal 4/4/2009, in corso (34 vol. a maggio 2026). Editore italiano non riverificato su fonte in questa sessione."
+ },
+ {
+  "id": "shaman-king",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "シャーマンキング",
+  "aut": "Hiroyuki Takei",
+  "anni": "1998–2004",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«Anna, che è una itako, cioè una medium cieca della tradizione del nord» → Anna è una itako ma NON è cieca; cieca è la sua maestra Kino Asakura. Proposta: «Anna, che è una itako, erede delle medium (tradizionalmente cieche) del nord del Giappone»",
+   "«una famiglia di Izumo che discende da un onmyōji» → corretto: gli Asakura, con sede a Izumo, fondati dall'onmyōji Hao"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/List_of_Shaman_King_characters",
+   "https://www.animeclick.it/manga/Shaman+King"
+  ],
+  "note": "Weekly Shōnen Jump 1998–2004; AnimeClick indica 1998–2009 contando il finale della Kanzenban."
+ },
+ {
+  "id": "ghost-hunt",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "ゴーストハント",
+  "aut": "Fuyumi Ono (romanzi); Shiho Inada (manga)",
+  "anni": "1998–2010",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "",
+  "correzioni_txt": [
+   "«La miko trae forza solo dagli alberi vivi» → la fonte dice che i poteri di Ayako dipendono dagli spiriti degli alberi vivi; il «solo» non è confermato testualmente"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Ghost_Hunt_(novel_series)",
+   "https://www.animeclick.it/manga/Ghost+Hunt"
+  ],
+  "note": "Romanzi (serie Akuryō) 1989–1992. Manga su Amie e Nakayoshi, 7/7/1998–30/9/2010, 12 vol.; inedito in Italia."
+ },
+ {
+  "id": "ga-rei",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "喰霊",
+  "aut": "Hajime Segawa",
+  "anni": "2005–2010",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana Panini/Planet Manga, completata (12 vol.)"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Ga-Rei",
+   "https://en.wikipedia.org/wiki/Ga-Rei"
+  ],
+  "note": "Shōnen Ace 26/10/2005–26/1/2010. Agenzia governativa (Ministero dell'Ambiente) e sesshōseki/volpe a nove code confermati."
+ },
+ {
+  "id": "nube",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "地獄先生ぬ〜べ〜",
+  "aut": "Shō Makura; Takeshi Okano",
+  "anni": "1993–1999",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/manga/Jigoku+Sensei+Nube"
+  ],
+  "note": "Shueisha (Weekly Shōnen Jump), 31 vol.; inedito in Italia."
+ },
+ {
+  "id": "omamori-himari",
+  "esito": "correggere",
+  "t_it": "Il talismano – Omamori Himari",
+  "jp": "おまもりひまり",
+  "aut": "Milan Matra",
+  "anni": "2006–2013",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana Panini, completata (12 vol.), titolo «Il talismano – Omamori Himari»"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Omamori+Himari"
+  ],
+  "note": "Monthly Dragon Age (Kadokawa/Fujimi Shobō)."
+ },
+ {
+  "id": "tactics",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "tactics (タクティクス)",
+  "aut": "Sakura Kinoshita; Kazuko Higashiyama",
+  "anni": "2001–2013; seguito «Tactics Shinsetsu» 2018–2022",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "anni «2001–» → la serie principale si ferma al vol. 15 (maggio 2013); la ripresa web «Tactics Shinsetsu» è iniziata nel 2018 e, secondo ANN, si è chiusa con il 2º volume (ottobre 2022). Non è più in corso",
+   "«Nell'era Taishō» → fonti discordanti: il riassunto ottenuto da Wikipedia EN parla di tardo periodo Meiji; non ho potuto aprire Wikipedia JA. Da riverificare prima di pubblicare",
+   "anno d'inizio → AnimeClick indica 2001, Wikipedia EN 2000, ANN dà il primo volume Mag Garden nel 2002: dato incerto"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Tactics_(manga)",
+   "https://www.animeclick.it/manga/Tactics",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=3090"
+  ],
+  "note": "Riviste: Monthly GFantasy (Enix) → Comic Blade Masamune/Comic Blade (Mag Garden) → Comic Avarus. AnimeClick classifica «Shoujo» (per Avarus); le prime riviste sono shōnen: target dubbio. Inedito in Italia. URL bloccato: https://ja.wikipedia.org/wiki/Tactics_(漫画)."
+ },
+ {
+  "id": "higurashi",
+  "esito": "correggere",
+  "t_it": "Higurashi. Il pianto delle cicale",
+  "jp": "ひぐらしのなく頃に",
+  "aut": "Ryukishi07 (07th Expansion)",
+  "anni": "2002–2006; anime 2006",
+  "tipo": "anime",
+  "dem": "Visual novel",
+  "it": "Musubi Edizioni (manga)",
+  "correzioni_txt": [
+   "campo it vuoto → esiste l'edizione italiana del MANGA: «Higurashi. Il pianto delle cicale – Atto 1: Rapiti dai demoni» (Musubi Edizioni, 2 vol., disegni di Karin Suzuragi). Nessuna distribuzione italiana dell'anime trovata",
+   "«Ogni giugno» → il mese non compare nella fonte consultata; coerente con l'opera (festa Watanagashi) ma non riverificato",
+   "«Il santuario è ricalcato su quello di Shirakawa-gō» → il villaggio è modellato su Shirakawa-gō; l'identificazione del santuario Furude con lo Shirakawa Hachiman Jinja è corrente fra i fan (ema con Rika nel santuario) ma non ho trovato una dichiarazione ufficiale"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Higurashi_When_They_Cry",
+   "https://www.animeclick.it/manga/17664/higurashi-no-naku-koro-ni-onikakushi-hen",
+   "https://www.travel.co.jp/guide/article/875/"
+  ],
+  "note": "Visual novel: 10/8/2002 (Onikakushi) – 13/8/2006 (Matsuribayashi). Primo anime Studio Deen, 4/4–26/9/2006."
+ },
+ {
+  "id": "yaiba",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "YAIBA",
+  "aut": "Gōshō Aoyama",
+  "anni": "1988–1993",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«trova le sfere di Raijin e Fūjin» → nelle fonti Raijin e Fūjin sono legati a due SPADE (spada di Raijin per Yaiba, spada di Fūjin per Onimaru); le sfere sono altre (sfera dorata, del fuoco, del dio drago ecc.). Proposta: «impugna la spada del dio del tuono Raijin, mentre il rivale ha quella del dio del vento Fūjin»",
+   "«fra i nemici c'è il serpente a otto teste» → non confermato dalla fonte consultata (che cita gli Otto Demoni e Kaguya): da riverificare"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Yaiba",
+   "https://www.animeclick.it/manga/Yaiba"
+  ],
+  "note": "Weekly Shōnen Sunday 7/9/1988–1/12/1993, 24 vol.; Star Comics, completato."
+ },
+ {
+  "id": "kakuriyo",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "かくりよの宿飯",
+  "aut": "Midori Yūma (romanzi); Waco Ioka (manga)",
+  "anni": "2016–",
+  "tipo": "manga",
+  "dem": "Josei",
+  "it": "",
+  "correzioni_txt": [
+   "campo it «J-POP» → nessuna conferma di un'edizione italiana (né su ANN né su Wikipedia; ricerca su AnimeClick senza esito): lasciare vuoto finché non si trova il volume a catalogo",
+   "dem «Shōjo» → B's-Log Comic (Enterbrain) è descritta come rivista josei",
+   "«apre una cucina in una locanda» → le fonti dicono che lavora nella locanda Tenjin-ya per ripagare il debito del nonno (in alternativa al matrimonio con il padrone, un oni); l'apertura di un proprio locale non è confermata dalle fonti consultate"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Kakuriyo:_Bed_%26_Breakfast_for_Spirits",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=21743"
+  ],
+  "note": "Romanzi Fujimi L Bunko 2015–2025 (13 vol.). Manga di Waco Ioka dal 30/4/2016, in corso (12 vol.). Esiste un secondo manga di Tsugaru Toba (Monthly Shōnen Sirius, 2023–2026)."
+ },
+ {
+  "id": "yuuna",
+  "esito": "ok",
+  "t_it": "Ghost Inn – La locanda di Yuna",
+  "jp": "ゆらぎ荘の幽奈さん",
+  "aut": "Tadahiro Miura",
+  "anni": "2016–2020",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animeclick.it/anime/22589/yuragi-sou-no-yuuna-san",
+   "https://en.wikipedia.org/wiki/Yuuna_and_the_Haunted_Hot_Springs"
+  ],
+  "note": "Titolo italiano su AnimeClick: «Ghost Inn – La locanda di Yuna». L'editore J-POP non compare nel testo recuperato (la scheda manga non si è aperta): dato del lotto mantenuto, da confermare sul catalogo. Anime inedito in Italia."
+ },
+ {
+  "id": "yokai-giga",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "妖怪ギガ",
+  "aut": "Satsuki Satō",
+  "anni": "2017–2021",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "anni «2016–2021» → Wikipedia EN: serializzato dal 26/4/2017 al 24/11/2021 su Weekly Shōnen Sunday, 11 volumi"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Y%C5%8Dkai_Giga"
+  ],
+  "note": "Raccolta a episodi raccontata dal punto di vista degli yōkai. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "mononoke-sharing",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "もののけ◇しぇありんぐ",
+  "aut": "Cool-kyō Shinja",
+  "anni": "2015–2018 (fine non verificata)",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "anni «2014–2018» → ANN e MangaUpdates danno l'inizio a gennaio 2015 (Young Magazine the 3rd, Kodansha); 4 volumi, concluso. L'anno di fine non è stato verificato"
+  ],
+  "fonti": [
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=18082",
+   "https://www.mangaupdates.com/series/qzl1hio/mononoke-sharing"
+  ],
+  "note": "Cinque coinquiline yōkai confermate (kappa, oni, inu, yuki-onna, rokurokubi). La protagonista Yata è una liceale povera. Nessuna edizione italiana trovata. URL bloccato: https://myanimelist.net/manga/93603."
+ },
+ {
+  "id": "ayakashiko",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "あやかしこ",
+  "aut": "Hijiki (ヒジキ)",
+  "anni": "2015–2020",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "autore «Hiro» → l'autore è Hijiki (ヒジキ)",
+   "anni «2014–» → Monthly Comic Alive (maggio 2015–agosto 2017) poi Comic Cune (settembre 2017–ottobre 2020); 8 volumi, concluso",
+   "«Una studentessa vive in una casa gestita da ayakashi» → è il contrario: la liceale Mahoro Miyatsuka è l'amministratrice della pensione Ayakashi-sō, dove vivono yōkai (zashiki-warashi, kitsune, yuki-onna)"
+  ],
+  "fonti": [
+   "https://mangapedia.com/%E3%81%82%E3%82%84%E3%81%8B%E3%81%97%E3%81%93-e8xeesuld",
+   "https://www.animeclick.it/manga/Ayakashiko"
+  ],
+  "note": "Inedito in Italia."
+ },
+ {
+  "id": "aono-kun",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "青野くんに触りたいから死にたい",
+  "aut": "Umi Shiina",
+  "anni": "2016–2025",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "titolo «Voglio toccare Aono-kun…» → non risulta un'edizione italiana: è una traduzione redazionale. Usare il titolo originale «Aono-kun ni sawaritai kara shinitai» (ingl. «I Want to Hold Aono-kun so Badly I Could Die»)",
+   "anni «2016–» → concluso: Monthly Afternoon dal 24/12/2016 al 2025 (ultimo capitolo 25/9/2025, epilogo 24/10/2025), 14 volumi"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/I_Want_to_Hold_Aono-kun_so_Badly_I_Could_Die",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=20328"
+  ],
+  "note": "Trama confermata (il ragazzo muore in un incidente, torna come fantasma, emerge un «Aono nero»). Nessun editore italiano nelle fonti."
+ },
+ {
+  "id": "kudan",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "クダンノゴトシ",
+  "aut": "Jun Watanabe",
+  "anni": "2015–2017",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "campo jp «くだんのごとし» → il titolo è scritto in katakana: クダンノゴトシ",
+   "«Un gruppo di amici investe un kudan» → sette studenti universitari, di ritorno dal viaggio di laurea, incontrano (secondo una recensione: investono) una creatura bovina dal volto umano; da quel momento hanno sette giorni di vita. L'investimento non è nella sinossi ufficiale"
+  ],
+  "fonti": [
+   "https://myanimelist.net/manga/92369/Kudan_no_Gotoshi/reviews"
+  ],
+  "note": "Weekly Young Magazine (Kodansha), 10/8/2015–23/1/2017, 6 vol. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "ayakashi-hisen",
+  "esito": "correggere",
+  "t_it": "Il ventaglio scarlatto",
+  "jp": "あやかし緋扇",
+  "aut": "Kyōko Kumagai",
+  "anni": "2011–2014 (AnimeClick; inizio serializzazione da riverificare)",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "campo it vuoto → edizione italiana Star Comics, completata (12 vol.), titolo «Il ventaglio scarlatto»",
+   "anni «2010–2013» → AnimeClick indica 2011–2014: date discordanti, non ho una seconda fonte"
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Ayakashi+Hisen"
+  ],
+  "note": "Sho-Comi (Shogakukan), 12 vol. Il ragazzo, Ryō, viene da una famiglia di tradizione shintoista."
+ },
+ {
+  "id": "kijin",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "鬼人幻燈抄",
+  "aut": "Motoo Nakanishi (romanzi)",
+  "anni": "2019–2023; anime 2025",
+  "tipo": "anime",
+  "dem": "Romanzo",
+  "it": "",
+  "correzioni_txt": [
+   "anni «2019–» → l'edizione Futabasha va dal 21/6/2019 al 22/11/2023 (14 volumi); la versione web risale al 2013–2016",
+   "«fino al presente» → le fonti citano un arco Heisei nei titoli dei volumi: coerente"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Sword_of_the_Demon_Hunter:_Kijin_Gent%C5%8Dsh%C5%8D"
+  ],
+  "note": "Anime Yokohama Animation Laboratory, 31/3–29/9/2025, 24 episodi. Jinta custodisce la miko Itsukihime nel villaggio di Kadono. Nessuna distribuzione italiana trovata (licenze: Hidive, Medialink)."
+ },
+ {
+  "id": "otogi-zoshi",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "お伽草子",
+  "aut": "Production I.G (anime)",
+  "anni": "2004–2005",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [
+   "«la figlia di Minamoto no Raikō parte al posto del fratello» → Hikaru è la SORELLA minore di Minamoto no Raikō e parte al posto di lui, malato",
+   "«a cercare un gioiello sacro» → cerca i cinque magatama",
+   "«Compare Abe no Seimei» → corretto"
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Otogi_Zoshi_(TV_series)"
+  ],
+  "note": "Nippon TV, 6/7/2004–29/3/2005 (24 episodi + 2 speciali). Nessuna distribuzione italiana trovata."
+ },
+ {
+  "id": "ayashiya",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "あやしや",
+  "aut": "Mutsumi Sakano (坂ノ睦)",
+  "anni": "2012–2017",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "«DA VERIFICARE: esiste?» → sì, esiste. Titolo in hiragana あやしや (non アヤシヤ); autore 坂ノ睦; Gessan (Monthly Shōnen Sunday, Shogakukan), dal n. 3/2012 al n. 6/2017; 10 volumi, concluso",
+   "trama proposta → in una capitale immaginaria ispirata alla Kyoto di epoca Edo, il dodicenne Jin, figlio di mercanti di kimono, sopravvive al massacro della famiglia per mano di un «oni senza volto»; fuso con Damari, un oni che divora gli oni, dà loro la caccia per vendetta"
+  ],
+  "fonti": [
+   "https://mangapedia.com/%E3%81%82%E3%82%84%E3%81%97%E3%82%84-nt6b3uzqn",
+   "https://www.animeclick.it/manga/Ayashiya"
+  ],
+  "note": "Inedito in Italia. AnimeClick traslittera l'autore «Mutsumi Banno» e dà una trama diversa (protagonista «Kazuya»): la lettura del nome e la trama seguono Mangapedia (fonte giapponese); la lettura «Sakano» va ricontrollata."
+ }
+]

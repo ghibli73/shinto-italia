@@ -1,0 +1,822 @@
+[
+ {
+  "id": "red-data-girl",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "RDG レッドデータガール",
+  "aut": "Noriko Ogiwara (romanzi); Ranmaru Kotone (manga)",
+  "anni": "2008–2012 (romanzi); 2012–2014 (manga)",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "«cresce in un santuario sui monti di Kumano» → corretto: è il santuario Tamakura, nell'area dei santuari di Kumano. Nessun errore nel testo; da correggere solo anni e target."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Red_Data_Girl",
+   "https://www.animeclick.it/manga/13799/red-data-girl"
+  ],
+  "note": "Gli anni 2008–2012 sono quelli dei romanzi; il manga di Kotone è uscito su Shōnen Ace (Kadokawa) dal 2012 al 2014, quindi il target per rivista è shōnen, non shōjo. AnimeClick: manga inedito in Italia. Anime 2013 (P.A. Works): distribuzione italiana non verificata."
+ },
+ {
+  "id": "tsugumomo",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "つぐもも",
+  "aut": "Yoshikazu Hamada",
+  "anni": "2007–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Nippon Shock Edizioni (Xpublishing)",
+  "correzioni_txt": [
+   "«dopo anni di uso affettuoso» → non verificato nel dettaglio: Kiriha è lo tsukumogami di un obi che il protagonista porta sempre con sé (ricordo della madre). Formula generica accettabile.",
+   "«Kukuri, che porta il nome della dea del monte Hakusan» → plausibile (Kukurihime no kami è la dea di Hakusan) ma non confermato dalle pagine lette, che su Kukuri dicono poco."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Tsugumomo",
+   "https://www.animeclick.it/edizione/3102608/tsugumomo",
+   "https://www.animeclick.it/news/111292-nippon-shock-edizioni-annuncia-la-sospensione-di-tsugumomo-e-ancient-warrior-haniwatt"
+  ],
+  "note": "Edizione italiana ESISTE: Nippon Shock Edizioni (etichetta Xpublishing), vol. 1 uscito il 15/10/2024. Una news AnimeClick del 2026 (solo titolo letto, pagina non raggiungibile) annuncia la sospensione della serie in Italia. Riviste: Comic Seed! → WEB Comic High! → Monthly Action (Futabasha). Non ho potuto verificare se la serie sia conclusa in Giappone."
+ },
+ {
+  "id": "touhou-suzunaan",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "東方鈴奈庵 〜 Forbidden Scrollery.",
+  "aut": "ZUN (testi); Moe Harukawa (disegni)",
+  "anni": "2012–2017",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "«qui indaga sui libri posseduti di una biblioteca» → Suzunaan non è una biblioteca ma un negozio di libri a noleggio (kashihon-ya); la protagonista del manga è Kosuzu Motoori, che vi lavora e colleziona «libri demoniaci» (yōma-bon). Reimu è la protagonista della serie di videogiochi e qui affianca Kosuzu. Proposta: «qui la giovane Kosuzu, che lavora in un negozio di libri a noleggio, raccoglie libri posseduti dagli yōkai, e Reimu deve rimediare ai guai»."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Forbidden_Scrollery",
+   "https://it.wikipedia.org/wiki/Touhou_Project"
+  ],
+  "note": "Rivista: Comp Ace (Kadokawa), ott. 2012 – lug. 2017. Target: le fonti lette non lo indicano; Comp Ace è di norma classificata seinen (da mia conoscenza, non verificato in questa sessione). In ogni caso Suzunaan e Sangetsusei escono sulla stessa rivista, quindi le due schede devono avere lo stesso dem. Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "touhou-sangetsusei",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "東方三月精",
+  "aut": "ZUN (testi); Nemu Matsukura (prima serie); Makoto Hirasaka (serie successive)",
+  "anni": "2005–2019",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "anni «2006–2019» → 2005–2019: la prima serie (Eastern and Little Nature Deity, disegni di Nemu Matsukura) va da maggio 2005 a maggio 2006; Hirasaka subentra nel 2006.",
+   "«Altri capitoli della saga citano per nome kami del mito di Suwa» → dubbio/impreciso: non verificato in questa sessione. Per quanto mi risulta, i personaggi dei videogiochi (Kanako Yasaka, Suwako Moriya) sono ISPIRATI ai kami di Suwa (Takeminakata/Yasakatome, Moreya, Mishaguji) più che citarli per nome. Proposta: «Altri capitoli della saga si ispirano ai kami del mito di Suwa»."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Touhou_Project"
+  ],
+  "note": "Quattro serie: Eastern and Little Nature Deity (2005–06), Strange and Bright Nature Deity (2006–09), Oriental Sacred Place (2009–12), Visionary Fairies in Shrine (2016–19). Target: vedi nota su Suzunaan (stessa rivista, Comp Ace). Nessuna edizione italiana trovata."
+ },
+ {
+  "id": "citta-incantata",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "千と千尋の神隠し",
+  "aut": "Hayao Miyazaki (Studio Ghibli)",
+  "anni": "2001",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Lucky Red",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Dati noti e coerenti; non ho fatto ricerche dedicate in questa sessione. Da mia conoscenza: prima distribuzione italiana Mikado (2003), poi riedizione Lucky Red (2014). Il testo è corretto (yaoyorozu no kami, dio del fiume scambiato per spirito del fetore, kamikakushi)."
+ },
+ {
+  "id": "totoro",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "となりのトトロ",
+  "aut": "Hayao Miyazaki (Studio Ghibli)",
+  "anni": "1988",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Lucky Red",
+  "correzioni_txt": [
+   "«Accanto ci sono un piccolo santuario e le volpi di pietra di Inari» → impreciso: accanto al canforo c'è sì un piccolo santuario, ma le volpi di Inari stanno in un altro punto del film, il sacello presso la fermata dell'autobus (fermata «Inari-mae»). Proposta: «Ai suoi piedi c'è un piccolo santuario; alla fermata dell'autobus, un sacello di Inari con le volpi di pietra». La parte su Inari viene dalla mia conoscenza del film: non l'ho trovata confermata nelle fonti lette."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
+  ],
+  "note": "Wikipedia EN conferma canforo, shimenawa e santuario shintoista (Totoro «mori no nushi»). Lucky Red (2009) da mia conoscenza, non ricercato."
+ },
+ {
+  "id": "mononoke-hime",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "もののけ姫",
+  "aut": "Hayao Miyazaki (Studio Ghibli)",
+  "anni": "1997",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Lucky Red",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (opera notissima). Da mia conoscenza: prima uscita italiana Buena Vista (2000), riedizione Lucky Red (2014). Testo corretto (Shishigami, kodama, il cinghiale Nago che diventa tatarigami)."
+ },
+ {
+  "id": "pom-poko",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "平成狸合戦ぽんぽこ",
+  "aut": "Isao Takahata (Studio Ghibli)",
+  "anni": "1994",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Lucky Red",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione. Da mia conoscenza: Lucky Red (2011). Testo corretto; i tanuki mandano messaggeri sia a Shikoku sia a Sado, ma arrivano i maestri di Shikoku."
+ },
+ {
+  "id": "your-name",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "君の名は。",
+  "aut": "Makoto Shinkai",
+  "anni": "2016",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Dynit (con Nexo Digital); manga J-POP",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Your_Name."
+  ],
+  "note": "Cinema italiano 23–25 gennaio 2017 (Dynit con Nexo Digital); manga J-POP da settembre 2017. Kuchikamizake e kumihimo confermati; il kagura non è citato dalla pagina letta ma è nel film (da mia conoscenza). Musubi è anche il nome del kami del santuario."
+ },
+ {
+  "id": "weathering",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "天気の子",
+  "aut": "Makoto Shinkai",
+  "anni": "2019",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Dynit (con Nexo Digital); manga J-POP",
+  "correzioni_txt": [
+   "«fanciulla del sereno» → la resa italiana corrente è «ragazza del sereno» / «portatrice di sereno» (hare-onna). Solo una sfumatura di traduzione."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Weathering_with_You"
+  ],
+  "note": "Cinema italiano 14–16 ottobre 2019 (Nexo Digital con Dynit). Il manga J-POP non è stato verificato in questa sessione (la pagina letta non ne parla): mi risulta, ma va confermato."
+ },
+ {
+  "id": "suzume",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "すずめの戸締まり",
+  "aut": "Makoto Shinkai",
+  "anni": "2022",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Sony Pictures / Crunchyroll (cinema, distribuito da Warner Bros. Italia); Dynit (home video); manga J-POP",
+  "correzioni_txt": [
+   "Nessun errore nel testo. Da precisare solo il campo «it»."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/news/98517-suzume-no-tojimari-il-nuovo-film-di-makoto-shinkai-arrivera-in-italia-ad-aprile",
+   "https://www.mymovies.it/dizionario/recensione.asp?id=110988",
+   "https://www.cinefilos.it/cinema-news/2023/suzume-dal-27-aprile-al-cinema-il-nuovo-film-di-makoto-shinkai-568364",
+   "https://www.animeclick.it/news/103900-suzume-focus-on-sulledizione-home-video-di-dynit",
+   "https://www.animeclick.it/news/98357-j-pop-manga-portera-il-romanzo-di-suzume-di-makoto-shinkai"
+  ],
+  "note": "Cinema Italia 27 aprile 2023: Crunchyroll/Sony Pictures, distribuzione Warner Bros. Entertainment Italia. Dynit è l'editore home video (uscita 30 ottobre 2024, dal titolo della news AnimeClick). J-POP ha pubblicato il romanzo; il manga risulta fra le uscite italiane di fine 2024 ma non ho letto la conferma dell'editore. Kaname-ishi e namazu: non ricercati, coerenti con la leggenda del santuario di Kashima."
+ },
+ {
+  "id": "mushishi",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "蟲師",
+  "aut": "Yuki Urushibara",
+  "anni": "1999–2008",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (dati noti: Afternoon/Kōdansha, 10 volumi; Star Comics in Italia)."
+ },
+ {
+  "id": "natsume",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "夏目友人帳",
+  "aut": "Yuki Midorikawa",
+  "anni": "2003–",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Natsume%27s_Book_of_Friends",
+   "https://it.wikipedia.org/wiki/Natsume_degli_spiriti"
+  ],
+  "note": "Anno d'inizio: Wikipedia EN dà 10 giugno 2003 (LaLa DX), Wikipedia IT gennaio 2005; la differenza è fra prima storia e serializzazione regolare. Su LaLa dal 2007; in corso (vol. 33 nell'aprile 2026). Planet Manga dal 19 aprile 2014. L'episodio del piccolo kami (Tsuyukami) non è stato verificato sulle fonti lette, ma corrisponde alla serie."
+ },
+ {
+  "id": "hotarubi",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "蛍火の杜へ",
+  "aut": "Yuki Midorikawa",
+  "anni": "2002",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Hotarubi_no_mori_e",
+   "https://www.animeclick.it/manga/11971/hotarubi-no-mori-e",
+   "https://www.animeclick.it/anime/3562/hotarubi-no-mori-e"
+  ],
+  "note": "Racconto unico su LaLa DX (luglio 2002), in volume nel 2003. AnimeClick: manga inedito in Italia; film del 2011 (regia di Takahiro Ōmori, circa 45 minuti) inedito in Italia. Trama confermata."
+ },
+ {
+  "id": "kappa-coo",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "河童のクゥと夏休み",
+  "aut": "Keiichi Hara",
+  "anni": "2007",
+  "tipo": "film",
+  "dem": "Film",
+  "it": "Kazé",
+  "correzioni_txt": [
+   "«rimasto addormentato per secoli» → nel film Coo resta fossilizzato per oltre duecento anni. Proposta: «rimasto pietrificato per più di duecento anni».",
+   "«Insieme vanno a Tōno» → non confermato dalle fonti lette: Wikipedia EN parla solo di un viaggio «in campagna», in una casa tradizionale della prefettura di Iwate dove Coo incontra una zashiki-warashi. Tōno è coerente (è in Iwate) e mi risulta, ma non l'ho trovato scritto."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Summer_Days_with_Coo",
+   "https://it.wikipedia.org/wiki/Un%27estate_con_Coo",
+   "https://m.blu-ray.com/movies/Un-Estate-Con-Coo-Blu-ray/33040"
+  ],
+  "note": "Edizione italiana in Blu-ray uscita il 2 marzo 2011; la scheda di blu-ray.com riporta «Kaze» senza dire esplicitamente che è l'editore: attribuzione molto probabile ma da confermare."
+ },
+ {
+  "id": "shinsekai",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "新世界より",
+  "aut": "Yūsuke Kishi (romanzo); A-1 Pictures (anime)",
+  "anni": "2012–2013 (anime); romanzo 2008",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "",
+  "correzioni_txt": [
+   "Nessun errore trovato nel testo (non verificato nel dettaglio: la corda sacra è lo hachijōjime, da mia conoscenza)."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Shinsekai_yori",
+   "https://www.animeclick.it/public/app.php/manga/13237/shinsekai-yori"
+  ],
+  "note": "La scheda è di tipo anime: l'anime va dal 29 settembre 2012 al 23 marzo 2013; il 2008 è l'anno del romanzo. Nessuna distribuzione italiana ufficiale trovata (manga inedito per AnimeClick; la pagina ANN non era raggiungibile)."
+ },
+ {
+  "id": "denno-coil",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "電脳コイル",
+  "aut": "Mitsuo Iso (Madhouse)",
+  "anni": "2007",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "Dynit",
+  "correzioni_txt": [
+   "Nessun errore trovato nel testo (il divieto di entrare nei santuari per i programmi di controllo non è stato verificato sulle fonti lette; mi risulta corretto)."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Denn%C5%8D_Coil"
+  ],
+  "note": "Distribuzione italiana ESISTE: diritti Dynit, trasmesso su Rai 4 dal 30 settembre 2012 al 7 aprile 2013, cofanetto di 4 DVD Dynit il 24 aprile 2013. In Giappone: NHK Educational, 12 maggio – 1 dicembre 2007."
+ },
+ {
+  "id": "hikaru",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "光が死んだ夏",
+  "aut": "Mokumokuren",
+  "anni": "2021–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "J-POP",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (dati noti: Young Ace Up/Kadokawa; J-POP con il titolo indicato)."
+ },
+ {
+  "id": "uchoten",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "有頂天家族",
+  "aut": "Tomihiko Morimi (romanzo); P.A. Works (anime)",
+  "anni": "2013; 2017 (anime); romanzo 2007",
+  "tipo": "anime",
+  "dem": "Serie TV",
+  "it": "Crunchyroll (solo seconda stagione, sottotitoli)",
+  "correzioni_txt": [
+   "«La città è riprodotta strada per strada» → esagerato: meglio «riprodotta con grande fedeltà».",
+   "Il bosco del santuario Shimogamo (Tadasu no Mori) non è stato verificato sulle fonti lette; mi risulta corretto."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Uch%C5%8Dten_kazoku",
+   "https://www.animeclick.it/anime/4593/uchouten-kazoku"
+  ],
+  "note": "Romanzo: 25 settembre 2007. Anime: prima stagione 7 luglio – 29 settembre 2013, seconda 9 aprile – 25 giugno 2017. Wikipedia IT: seconda stagione in simulcast su Crunchyroll con sottotitoli italiani; la prima risulta inedita (AnimeClick). Nessun titolo italiano ufficiale."
+ },
+ {
+  "id": "kitaro",
+  "esito": "correggere",
+  "t_it": "Kitaro",
+  "jp": "ゲゲゲの鬼太郎",
+  "aut": "Shigeru Mizuki",
+  "anni": "1960–1969 (serie principale)",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [
+   "Nessun errore di fatto. «rotoli antichi» è una sintesi accettabile."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Kitaro_dei_cimiteri",
+   "https://www.animeclick.it/manga/9749/kitaro-dei-cimiteri",
+   "https://www.animeclick.it/edizione/407127/kitaro-dei-cimiteri",
+   "https://iris.unive.it/bitstream/10278/5020326/1/Zappa_Nippop_Mizuki.pdf"
+  ],
+  "note": "ATTENZIONE AL TITOLO: «Kitaro dei cimiteri» è il titolo dell'edizione d/visual (3 volumi, 2006–2008, storie delle origini). L'edizione J-POP (3 volumi, fine 2018 – fine 2019) è un'antologia di episodi con titoli di volume come «Le spaventose avventure di Kitaro» e «Le inquietanti avventure di Kitaro». Se «it» resta J-POP, il titolo mostrato dovrebbe essere «Kitaro»; altrimenti indicare «d/visual; J-POP». Date: le fonti divergono (Wikipedia IT: manga dal 1959, titolo GeGeGe dal 1967, su Shōnen Magazine fino al 1969; AnimeClick: 1959–1986). L'indicazione «serie principale» fino al 1969 regge; l'anno iniziale 1960 non è confermato (le fonti lette dicono 1959)."
+ },
+ {
+  "id": "nonnonba",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "のんのんばあとオレ",
+  "aut": "Shigeru Mizuki",
+  "anni": "1977 (manga 1992)",
+  "tipo": "manga",
+  "dem": "Autobiografia",
+  "it": "Rizzoli Lizard",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://iris.unive.it/bitstream/10278/5020326/1/Zappa_Nippop_Mizuki.pdf",
+   "https://it.wikipedia.org/wiki/Shigeru_Mizuki"
+  ],
+  "note": "Prima edizione giapponese 1977 confermata; premio per il miglior album ad Angoulême nel 2007. L'anno del manga (1992) e l'editore Rizzoli Lizard non sono stati riconfermati sulle fonti lette (mi risultano corretti: Rizzoli Lizard, 2012)."
+ },
+ {
+  "id": "tono-mizuki",
+  "esito": "correggere",
+  "t_it": "Tono Monogatari",
+  "jp": "水木しげるの遠野物語",
+  "aut": "Shigeru Mizuki (da Kunio Yanagita)",
+  "anni": "2010",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Canicola",
+  "correzioni_txt": [
+   "Nessun errore nel testo. Da correggere il campo «it»."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/news/94275-nuove-opere-di-shigeru-mizuki-e-yoshiharu-tsuge-per-canicola-edizioni",
+   "https://www.animeclick.it/news/94933-manga-uscite-italiane-settimana-dal-23-al-29-maggio-2022",
+   "https://it.wikipedia.org/wiki/Shigeru_Mizuki"
+  ],
+  "note": "Edizione italiana ESISTE: «Tono Monogatari», Canicola Edizioni, volume unico, 240 pp., 19 euro, uscito nella settimana 23–29 maggio 2022. L'anno 2010 è quello del volume giapponese; mi risulta una serializzazione 2008–2009 su Big Comic, ma la pagina di Wikipedia JA non era raggiungibile: non verificato."
+ },
+ {
+  "id": "mizuki-enciclopedia",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "妖怪事典",
+  "aut": "Shigeru Mizuki",
+  "anni": "1981–1984",
+  "tipo": "saggio",
+  "dem": "Repertorio",
+  "it": "Kappalab",
+  "correzioni_txt": [
+   "«regione per regione» → dubbio: non ho trovato conferma che le schede siano ordinate per regione. Mi risulta che l'edizione italiana sia in ordine alfabetico e che ogni scheda indichi la zona d'origine. Proposta: «Centinaia di schede illustrate, ciascuna con la regione di provenienza»."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Shigeru_Mizuki"
+  ],
+  "note": "Kappalab, Bologna, 2013 confermato (stessa collana: «Enciclopedia degli spiriti giapponesi», 2015). Titolo originale e anni 1981–1984 (Yōkai jiten e seguito) non verificati sulle fonti lette."
+ },
+ {
+  "id": "kappa-sanpei",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "河童の三平",
+  "aut": "Shigeru Mizuki",
+  "anni": "1961–1962 (versione a noleggio); 1968–1969 (Weekly Shōnen Sunday)",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "«Mizuki prima di Kitaro» → dubbio/errato: Kitarō esisteva già (le fonti lette datano il manga di Kitarō al 1959). Sanpei è contemporaneo ai primi Kitarō, non precedente. Proposta: «Il Mizuki degli anni del noleggio, già con tutta la sua tenerezza…».",
+   "«finisce nel loro villaggio sul fondo del fiume» → la fonte letta conferma che Sanpei somiglia a un kappa (un suo antenato lo era) e che va a vivere nel paese dei kappa scambiandosi di posto con il kappa Kanpei; non dice dove si trovi il paese. «Sul fondo del fiume» non è confermato."
+  ],
+  "fonti": [
+   "https://sgttanuki.blogspot.com/2010/07/mizuki-shigeru-kappa-no-sanpei.html",
+   "https://it.wikipedia.org/wiki/Shigeru_Mizuki"
+  ],
+  "note": "Nessuna edizione italiana trovata (Wikipedia IT lo elenca senza editore). Le date 1961–1962 della versione kashihon non sono state confermate (Wikipedia JA non raggiungibile); la riscrittura su Shōnen Sunday 1968–1969 viene da un blog specializzato."
+ },
+ {
+  "id": "inuyasha",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "犬夜叉",
+  "aut": "Rumiko Takahashi",
+  "anni": "1996–2008",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«Là è creduta la reincarnazione di una miko» → nella storia Kagome È la reincarnazione della miko Kikyō, non è solo creduta tale. Proposta: «Là scopre di essere la reincarnazione di una miko…»."
+  ],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (opera notissima; Weekly Shōnen Sunday; Star Comics). La correzione viene dalla mia conoscenza dell'opera."
+ },
+ {
+  "id": "lamu",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "うる星やつら",
+  "aut": "Rumiko Takahashi",
+  "anni": "1978–1987",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«una partita ad acchiapparello che cita il rito del Setsubun» → non confermato: Wikipedia EN spiega che gli Oni scelgono l'acchiapparello perché in giapponese si chiama onigokko, «gioco dell'oni». Il Setsubun non è citato. Proposta: «una partita ad acchiapparello, che in giapponese si chiama onigokko, il gioco dell'oni».",
+   "«fra i personaggi c'è una miko infermiera» → Sakura, miko e infermiera della scuola: non confermato dalle pagine lette, ma mi risulta corretto."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Urusei_Yatsura",
+   "https://it.wikipedia.org/wiki/Lam%C3%B9"
+  ],
+  "note": "Weekly Shōnen Sunday, 30 agosto 1978 – 21 gennaio 1987. In Italia: Granata Press (1991–1995, interrotta), poi Star Comics (48 volumi, 1997–2001)."
+ },
+ {
+  "id": "rinne",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "境界のRINNE",
+  "aut": "Rumiko Takahashi",
+  "anni": "2009–2017",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [
+   "«Un ragazzo metà umano» → sfumatura: Rinne è di sangue misto umano e shinigami; «in parte umano, in parte shinigami» è più prudente."
+  ],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (Weekly Shōnen Sunday; Star Comics)."
+ },
+ {
+  "id": "demon-slayer",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "鬼滅の刃",
+  "aut": "Koyoharu Gotōge",
+  "anni": "2016–2020",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (Weekly Shōnen Jump; Star Comics). Hinokami Kagura offerto al dio del fuoco a inizio anno: corretto."
+ },
+ {
+  "id": "nura",
+  "esito": "correggere",
+  "t_it": "I signori dei mostri",
+  "jp": "ぬらりひょんの孫",
+  "aut": "Hiroshi Shiibashi",
+  "anni": "2008–2012",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Panini – Planet Manga",
+  "correzioni_txt": [
+   "«I nemici sono onmyōji e una volpe a nove code» → impreciso, da mia conoscenza: gli avversari sono soprattutto altri clan di yōkai (fra cui la volpe Hagoromo-gitsune); gli onmyōji della famiglia Keikain sono rivali e poi alleati, e l'avversario finale è Abe no Seimei. Proposta: «Fra rivali e nemici ci sono onmyōji, clan di yōkai avversari e una volpe a nove code». Non verificato sulle fonti lette."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/10518/nurarihyon-no-mago"
+  ],
+  "note": "Titolo dell'edizione italiana: «I signori dei mostri» (Panini Comics, 25 volumi, completa). «Nura – Rise of the Yokai Clan» è il titolo inglese."
+ },
+ {
+  "id": "ushio-tora",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "うしおととら",
+  "aut": "Kazuhiro Fujita",
+  "anni": "1990–1996",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (Weekly Shōnen Sunday). Da mia conoscenza: prima Granata Press, poi Star Comics."
+ },
+ {
+  "id": "xxxholic",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "×××HOLiC",
+  "aut": "CLAMP",
+  "anni": "2003–2011",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "Star Comics",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione. Da mia conoscenza: Young Magazine, poi dal 2010 Bessatsu Shōnen Magazine; Star Comics."
+ },
+ {
+  "id": "dororo",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "どろろ",
+  "aut": "Osamu Tezuka",
+  "anni": "1967–1969",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Goen (RW Edizioni)",
+  "correzioni_txt": [
+   "Nessun errore nel testo: 48 demoni confermati per il manga (l'anime del 2019 li riduce a 12)."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Dororo",
+   "https://www.animeclick.it/manga/10610/dororo"
+  ],
+  "note": "Edizione italiana: NON ho trovato conferma di un'edizione J-POP. Risultano Kabuki Publishing (2 volumi su 4, interrotta) e Goen (4 volumi, gennaio–luglio 2013, più un «Dororo Omnibus»). Il sito J-POP non era consultabile. Planet Manga pubblica solo il remake di Satoshi Shiki. Date: Weekly Shōnen Sunday dal 27 agosto 1967 al 22 luglio 1968 (Wikipedia IT); AnimeClick cita anche Bōken Ō, dove mi risulta la conclusione nel 1969 (non verificato)."
+ },
+ {
+  "id": "yokai-watch",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "妖怪ウォッチ",
+  "aut": "Noriyuki Konishi",
+  "anni": "2012–",
+  "tipo": "manga",
+  "dem": "Kodomo",
+  "it": "Panini – Planet Manga (interrotta)",
+  "correzioni_txt": [
+   "Nessun errore nel testo (il «gatto a due code» è il nekomata; non verificato sulle fonti lette)."
+  ],
+  "fonti": [
+   "https://it.wikipedia.org/wiki/Yo-kai_Watch"
+  ],
+  "note": "Edizione italiana ESISTE: Planet Manga, collana Manga Monster, dal 26 gennaio 2017; interrotta al decimo numero (quinto volume originale) il 25 gennaio 2018. Date: su CoroCoro Comic dal 15 dicembre 2012 al 15 dicembre 2022; dal gennaio 2023 prosegue su Coro Coro Ichiban e Bessatsu CoroCoro. Il «2023» come anno di fine non è confermato. Wikipedia IT lo etichetta shōnen; Kodomo è coerente con la rivista."
+ },
+ {
+  "id": "hanako",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "地縛少年花子くん",
+  "aut": "AidaIro",
+  "anni": "2014–",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "J-POP",
+  "correzioni_txt": [],
+  "fonti": [],
+  "note": "Non ricercato in questa sessione (Monthly G Fantasy, Square Enix; J-POP)."
+ },
+ {
+  "id": "mononokean",
+  "esito": "correggere",
+  "t_it": "Mononokean l'imbronciato",
+  "jp": "不機嫌なモノノケ庵",
+  "aut": "Kiri Wazawa",
+  "anni": "2013–2021",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Goen (interrotta)",
+  "correzioni_txt": [
+   "Nessun errore nel testo."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/The_Morose_Mononokean",
+   "https://www.animeclick.it/manga/Fukigen+na+Mononokean"
+  ],
+  "note": "Edizione italiana ESISTE: «Mononokean l'imbronciato», Goen, interrotta al volume 7. Gangan Online (Square Enix), 12 settembre 2013 – 8 aprile 2021. Target non indicato dalle fonti lette."
+ },
+ {
+  "id": "zakuro",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "おとめ妖怪 ざくろ",
+  "aut": "Lily Hoshino",
+  "anni": "2006–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "«ragazze metà volpe» → più esatto «ragazze metà spirito, con orecchie di volpe».",
+   "«era Meiji alternativa» → la fonte letta parla di un Giappone alternativo in piena occidentalizzazione, senza nominare l'era Meiji."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Otome_Y%C5%8Dkai_Zakuro",
+   "https://www.animeclick.it/manga/Otome+Youkai+Zakuro"
+  ],
+  "note": "Comic Birz (Gentosha) dal 30 novembre 2006; in pausa dall'ottobre 2016, ripreso su Comic Boost il 26 gennaio 2024. Inedito in Italia (AnimeClick)."
+ },
+ {
+  "id": "konohana",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "このはな綺譚",
+  "aut": "Sakuya Amano",
+  "anni": "2009–2010; 2014–",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "Nessun errore nel testo (locanda termale Konohanatei confermata)."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Konohana_Kitan",
+   "https://www.animeclick.it/public/app.php/anime/19510/konohana-kitan"
+  ],
+  "note": "La serie nasce come «Konohana-tei Kitan» su Comic Yuri Hime S (giugno 2009 – giugno 2010), poi riparte come «Konohana Kitan» su Comic Birz dal dicembre 2014; 17 volumi a settembre 2025. Manga: nessuna edizione italiana confermata (la pagina AnimeClick del manga non era raggiungibile). L'anime è su Crunchyroll con sottotitoli italiani."
+ },
+ {
+  "id": "kokkuri",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "繰繰れ! コックリさん",
+  "aut": "Midori Endō",
+  "anni": "2011–2016",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Gugure!_Kokkuri-san",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=14011"
+  ],
+  "note": "Gangan Joker (Square Enix), 22 luglio 2011 – 22 novembre 2016. Nessun editore italiano trovato (ANN non ne elenca; la pagina AnimeClick del manga non era raggiungibile). Target non indicato dalle fonti lette."
+ },
+ {
+  "id": "senko",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "世話やきキツネの仙狐さん",
+  "aut": "Rimukoro",
+  "anni": "2017–2022",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [
+   "«La volpe come messaggera benevola» → la fonte letta la chiama «semidea volpe» di 800 anni, mandata dal mondo degli spiriti; non usa il termine «messaggera». Formula accettabile come lettura."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/The_Helpful_Fox_Senko-san",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=21907"
+  ],
+  "note": "Serie CONCLUSA: Comic Newtype (web, Kadokawa), 6 ottobre 2017 – 18 novembre 2022, 12 volumi. Nessun editore italiano trovato. Target non indicato dalle fonti lette."
+ },
+ {
+  "id": "oinari",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "我が家のお稲荷さま。",
+  "aut": "Jin Shibamura (light novel); Suiren Matsukaze (manga)",
+  "anni": "2004–2007 (light novel); 2007–2013 (manga)",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "autore del manga «Suiren Shōfū» → Suiren Matsukaze (松風水蓮).",
+   "«Fra i comprimari ci sono una miko» → dubbio: Kō è descritta dalla fonte letta come «sentinella» della famiglia Mizuchi, non come miko. Proposta: «una custode mandata dalla famiglia».",
+   "«la volpe che la loro famiglia teneva sigillata da generazioni» → sostanzialmente corretto: Kūgen è da secoli guardiana della famiglia, sigillata per lunghi periodi; a liberarla è il fratello maggiore Noboru per proteggere Tōru."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Our_Home%27s_Fox_Deity.",
+   "https://www.animeclick.it/manga/13284/wagaya-no-oinarisama"
+  ],
+  "note": "«Light novel» non è un target: per rivista (Dengeki Comic Gao!, poi Dengeki Daioh) il manga è shōnen (deduzione dalla rivista, le fonti non lo scrivono). Light novel: 7 volumi, 2004 – ottobre 2007, illustrazioni di Eizō Hōden. Manga: 27 febbraio 2007 – 27 maggio 2013, 11 volumi. Kami locale: Ebisu. Inedito in Italia (AnimeClick)."
+ },
+ {
+  "id": "sengoku-youko",
+  "esito": "correggere",
+  "t_it": "Creature arcane",
+  "jp": "戦国妖狐",
+  "aut": "Satoshi Mizukami",
+  "anni": "2007–2016",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "Flashbook",
+  "correzioni_txt": [
+   "«una volpe che ama gli umani e suo fratello adottivo, che li disprezza» → corretto; da precisare che il fratello, Jinka, è lui stesso un umano che odia gli umani."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/manga/Sengoku+Youko",
+   "https://en.wikipedia.org/wiki/Sengoku_Youko",
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=26499"
+  ],
+  "note": "Edizione italiana ESISTE: «Creature arcane», Flashbook Edizioni, 17 volumi, completa. Monthly Comic Blade (28 dicembre 2007 – 30 luglio 2014), poi online fino al 20 maggio 2016. Target non indicato dalle fonti lette."
+ },
+ {
+  "id": "yozakura",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "夜桜四重奏",
+  "aut": "Suzuhito Yasuda",
+  "anni": "2006–2025",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [
+   "Nessun errore nel testo (sette pilastri che sono ciliegi spirituali; Hime ha 16 anni ed è sindaca)."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Yozakura_Quartet",
+   "https://www.animeclick.it/manga/Yozakura+Quartet"
+  ],
+  "note": "Serie CONCLUSA: Monthly Shōnen Sirius (Kōdansha), 26 gennaio 2006 – 26 luglio 2025, 34 volumi. Inedito in Italia (AnimeClick)."
+ },
+ {
+  "id": "mokke",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "もっけ",
+  "aut": "Takatoshi Kumakura",
+  "anni": "2000–2009",
+  "tipo": "manga",
+  "dem": "Seinen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Mokke",
+   "https://www.animeclick.it/manga/Mokke"
+  ],
+  "note": "Afternoon Season Zōkan (2000–2002), poi Monthly Afternoon (2003–2009), 9 volumi. Inedito in Italia. Trama confermata."
+ },
+ {
+  "id": "hyakki-yakosho",
+  "esito": "correggere",
+  "t_it": "La corte dei cento demoni",
+  "jp": "百鬼夜行抄",
+  "aut": "Ichiko Ima",
+  "anni": "1995–",
+  "tipo": "manga",
+  "dem": "Josei",
+  "it": "Goen (interrotta)",
+  "correzioni_txt": [
+   "«Il nipote di uno scrittore che sapeva comandare gli spiriti» → AnimeClick conferma solo che Ritsu eredita il sesto senso dal nonno, insieme a un demone guardiano; che il nonno fosse uno scrittore non è stato verificato (mi risulta corretto)."
+  ],
+  "fonti": [
+   "https://www.animeclick.it/public/app.php/manga/12137/hyakki-yakoushou"
+  ],
+  "note": "Edizione italiana ESISTE: «La corte dei cento demoni», Goen, interrotta (ultima uscita: volume 9). Rivista Nemuki+ (Asahi Shimbun Shuppan), in corso, 32 volumi. Wikipedia JA non raggiungibile. Un risultato di ricerca segnala un anime annunciato nel febbraio 2026 (solo titolo, non letto)."
+ },
+ {
+  "id": "in-spectre",
+  "esito": "ok",
+  "t_it": "",
+  "jp": "虚構推理",
+  "aut": "Kyō Shirodaira (storia); Chashiba Katase (disegni)",
+  "anni": "2015–",
+  "tipo": "manga",
+  "dem": "Shōnen",
+  "it": "",
+  "correzioni_txt": [],
+  "fonti": [
+   "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=18161",
+   "https://www.animeclick.it/manga/Kyokou+Suiri"
+  ],
+  "note": "Shōnen Magazine R (Kōdansha) dal 20 aprile 2015; in corso. Inedito in Italia (AnimeClick). I dettagli della trama (occhio e gamba, «dea della saggezza») non sono stati verificati sulle fonti lette; mi risultano corretti."
+ },
+ {
+  "id": "midnight-occult",
+  "esito": "correggere",
+  "t_it": "",
+  "jp": "真夜中のオカルト公務員",
+  "aut": "Yōko Tamotsu",
+  "anni": "2015–2022",
+  "tipo": "manga",
+  "dem": "Shōjo",
+  "it": "",
+  "correzioni_txt": [
+   "«tengu, fate e divinità» → la fonte letta elenca angeli, tengu e yōkai; formula comunque accettabile.",
+   "«lo scambiano per Abe no Seimei» → corretto; il motivo è che gli somiglia ed è suo discendente."
+  ],
+  "fonti": [
+   "https://en.wikipedia.org/wiki/Midnight_Occult_Civil_Servants",
+   "https://www.animeclick.it/public/app.php/manga/24679/mayonaka-no-occult-koumuin"
+  ],
+  "note": "Serie CONCLUSA: Monthly Asuka (Kadokawa), 23 maggio 2015 – 22 febbraio 2022, 17 volumi. Inedito in Italia (AnimeClick)."
+ }
+]
