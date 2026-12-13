@@ -2118,6 +2118,22 @@
       "autore": "artista di epoca Muromachi",
       "data": "2026-12-12",
       "uso": "templi.html, galleria della scheda santuario-usa-jingu: Disegno di epoca Muromachi: il santuario e il tempio buddhista Mirokuji, un tempo uniti"
+    },
+    {
+      "file": "media/washi.png",
+      "tipo": "illustrazione",
+      "origine": "trama di carta washi generata con codice (Python con Pillow e NumPy, seme fisso: rumore sfocato per grana e disomogeneità, fibre disegnate); tessera ripetibile 300×300 px con trasparenza; nessuna fotografia o scansione. Stesso file del prototipo «Hokusai su washi».",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-12",
+      "uso": "Fondo di index.html sotto l'hero nel tema chiaro «stampa su washi» (ramo design/chiaro-washi, in attesa di approvazione del proprietario): variabile CSS --trama, immagine statica ripetuta, 44 KB."
+    },
+    {
+      "file": "index.html#tema-chiaro (SVG in linea nel CSS: soglia a nubi kasumi, onde seigaiha, fregio dei titoli)",
+      "tipo": "illustrazione",
+      "origine": "motivi decorativi originali disegnati con codice (SVG) dalla redazione nello spirito della stampa giapponese: fascia d'indaco sfumata (bokashi) che termina in nubi kasumi, fila di onde seigaiha, fregio a tre onde; non riproducono nessuna stampa esistente",
+      "licenza": "proprietà del progetto",
+      "data": "2026-12-12",
+      "uso": "index.html, tema chiaro (ramo design/chiaro-washi): passaggio dall'hero alla carta (.soglia), bordo superiore di Oltremare e del piè di pagina, fregio sotto i titoli di sezione. Nessun file in media/."
     }
   ]
 }
