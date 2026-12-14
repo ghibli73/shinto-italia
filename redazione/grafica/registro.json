@@ -2134,6 +2134,330 @@
       "licenza": "proprietà del progetto",
       "data": "2026-12-12",
       "uso": "index.html, tema chiaro (ramo design/chiaro-washi): passaggio dall'hero alla carta (.soglia), bordo superiore di Oltremare e del piè di pagina, fregio sotto i titoli di sezione. Nessun file in media/."
+    },
+    {
+      "file": "media/manga/amaterasu.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Origin_of_the_Cave_Door_Dance_(Amaterasu)_by_Shunsai_Toshimasa_1889.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Shunsai Toshimasa",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «amaterasu» — Amaterasu esce dalla grotta: stampa di Shunsai Toshimasa, 1889"
+    },
+    {
+      "file": "media/manga/susanoo.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Yoshitoshi_Nihon-ryakushi_Susanoo-no-mikoto.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Tsukioka Yoshitoshi",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «susanoo» — Susanoo uccide il serpente a otto teste: stampa di Tsukioka Yoshitoshi"
+    },
+    {
+      "file": "media/manga/izanagi.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Izanami_and_Izanagi_create_the_1st_Japanese_isles,_Kobayashi_Eitaku_MFA_1880s.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Kobayashi Eitaku",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «izanagi» — Izanagi e Izanami creano le isole: dipinto di Kobayashi Eitaku, 1885 circa"
+    },
+    {
+      "file": "media/manga/yamato.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Yamato-Takeru-with-Sword-Kusanagi-no-Tsurugi-by-Ogata-Gekko.png (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Ogata Gekkō",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «yamato» — Yamato Takeru con la spada Kusanagi: stampa di Ogata Gekkō"
+    },
+    {
+      "file": "media/manga/tesori.webp",
+      "tipo": "illustrazione",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%E4%B8%89%E7%A8%AE%E3%81%AE%E7%A5%9E%E5%99%A8_1200x1200.png (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "Kikutake Wakasa",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «tesori» — Specchio, spada e gioiello: ricostruzione moderna, i tre tesori veri non sono mai stati mostrati (ricostruzione moderna, dichiarata come tale nel testo alternativo)"
+    },
+    {
+      "file": "media/manga/inari.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hiroshige,_New_Year%27s_Eve_foxfires_at_the_changing_tree,_Oji,_1857.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Hiroshige",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «inari» — Fuochi di volpe a Ōji la notte di Capodanno: stampa di Utagawa Hiroshige, 1857"
+    },
+    {
+      "file": "media/manga/fortuna.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuniyoshi_Utagawa,_The_seven_goods_of_good_fortune.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Kuniyoshi",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «fortuna» — I sette dei della fortuna: stampa di Utagawa Kuniyoshi"
+    },
+    {
+      "file": "media/manga/miko.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Urayasu-no-Mai-Kagura.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY 2.5",
+      "autore": "Mikomai",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «miko» — Due miko danzano l'Urayasu no Mai, una danza kagura"
+    },
+    {
+      "file": "media/manga/santuario.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:100_views_edo_010.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Hiroshige",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «santuario» — L'alba al santuario Kanda Myōjin: stampa di Utagawa Hiroshige, 1857"
+    },
+    {
+      "file": "media/manga/harae.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Meoto_Iwa,_les_rochers_mari%C3%A9s_(Ise,_Japon)_(41314901970).jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY 2.0",
+      "autore": "Jean-Pierre Dalbéra",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «harae» — Le «rocce sposate» di Futami, unite da una corda sacra shimenawa"
+    },
+    {
+      "file": "media/manga/matsuri.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Edo_meisho_d%C5%8Dke_zukushi,_T%C5%8Dri-itch%C5%8Dme_Gion-e_by_HiroKage.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Hirokage",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «matsuri» — Il corteo di una festa per le strade di Edo: stampa di Utagawa Hirokage"
+    },
+    {
+      "file": "media/manga/parata.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hyakki_Yako.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "non indicato su Commons",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «parata» — La parata notturna dei cento demoni, da un dipinto giapponese"
+    },
+    {
+      "file": "media/manga/oni.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Demon_detail,_Taira_Koresshige_attacked_by_a_demon_(cropped).jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "non indicato su Commons",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «oni» — Un oni assale un guerriero: particolare di una stampa giapponese dell'Ottocento"
+    },
+    {
+      "file": "media/manga/kappa.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:8.Kappa.jpg (ritagliata, ridimensionata e convertita in WebP; contrasto aumentato)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "Brigham Young University, collezione Harry F. Bruning",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «kappa» — Un kappa, dal rotolo Bakemono no e, 1700 circa"
+    },
+    {
+      "file": "media/manga/tengu.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:KuniyoshiUshiwakaTengu.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Kuniyoshi",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «tengu» — Il giovane Ushiwakamaru si allena con i tengu: stampa di Utagawa Kuniyoshi"
+    },
+    {
+      "file": "media/manga/tsukumogami.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hyakki-Yagyo-Emaki_Tsukumogami_1.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "non indicato su Commons",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «tsukumogami» — Oggetti che hanno preso vita, da un rotolo della parata dei cento demoni"
+    },
+    {
+      "file": "media/manga/neko.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Okabe_-_The_cat_witch.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Utagawa Kuniyoshi",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «neko» — La gatta strega di Okabe: stampa di Utagawa Kuniyoshi"
+    },
+    {
+      "file": "media/manga/yurei.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hokusai_yurei.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Katsushika Hokusai (attribuzione)",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «yurei» — Un fantasma, disegno attribuito a Katsushika Hokusai"
+    },
+    {
+      "file": "media/manga/onmyoji.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Abe_Seimei_and_Ashiya_Doman_Hokusaimanga.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Katsushika Hokusai",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «onmyoji» — Abe no Seimei e il rivale Ashiya Dōman negli Hokusai Manga, volume 11"
+    },
+    {
+      "file": "media/manga/foresta.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shinboku_at_kasukabe_hachiman_jinja.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 3.0",
+      "autore": "SC36",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «foresta» — Un albero sacro cinto dalla corda shimenawa"
+    },
+    {
+      "file": "media/manga/montagna.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Katsushika Hokusai",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «montagna» — Il Fuji rosso: stampa di Katsushika Hokusai, 1830 circa"
+    },
+    {
+      "file": "media/manga/acqua.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hokusai_Dragon.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Katsushika Hokusai",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «acqua» — Drago fra le onde: dipinto di Katsushika Hokusai per un carro da festa, Obuse"
+    },
+    {
+      "file": "media/manga/l-suga.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Suga_Shrine_stairs_low-angle_20161113-071158.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "Hisagi",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — La scalinata del santuario Suga a Yotsuya, Tokyo"
+    },
+    {
+      "file": "media/manga/l-washinomiya.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Washinomiya-Shrine-Washimiya-Saitama-Japan.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY 3.0",
+      "autore": "LERK",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — Il torii del santuario Washinomiya"
+    },
+    {
+      "file": "media/manga/l-kanda.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kanda-Myojin_Zuishinmon.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 3.0",
+      "autore": "KENPEI",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — La porta Zuishinmon del Kanda Myōjin"
+    },
+    {
+      "file": "media/manga/l-hida.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hida_Furukawa_Seto_river_ac.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "Asturio Cantabrio",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — I magazzini bianchi lungo il canale Seto a Hida-Furukawa"
+    },
+    {
+      "file": "media/manga/l-hikawa.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hikawa-jinja_torii_gate_(2)_2026-05-04.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC0",
+      "autore": "Asanagi",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — Il torii dello Hikawa Jinja di Azabu"
+    },
+    {
+      "file": "media/manga/l-tadasu.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shimogamo_Forest_(Tadasu_no_Mori).jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "Cun Cun",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — Il bosco Tadasu no Mori, al santuario Shimogamo"
+    },
+    {
+      "file": "media/manga/l-oarai.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kamiiso_torii_at_Oarai_Isosaki_Jinja.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Saigen Jiro",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — Il torii sugli scogli dell'Ōarai Isosaki Jinja"
+    },
+    {
+      "file": "media/manga/l-shirakawa.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Shirakawa_Hachiman_Shrine_(Shirakawa_Village,_Gifu_Prefecture)_01.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY-SA 4.0",
+      "autore": "小石川人晃",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — L'ingresso dello Shirakawa Hachiman Jinja"
+    },
+    {
+      "file": "media/manga/l-yakushima.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Yaku-Island_Shiratani-Unsui-Gorge.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC0",
+      "autore": "MaedaAkihiko",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — La foresta di muschio di Shiratani Unsuikyō, Yakushima"
+    },
+    {
+      "file": "media/manga/l-omi.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Omi-jingu01n4592.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY 2.5",
+      "autore": "663highland",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — La porta a torre dell'Ōmi Jingū"
+    },
+    {
+      "file": "media/manga/l-aratate.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Aratate_Jinja_Haiden_2022.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "CC BY 4.0",
+      "autore": "ja:User:Sanjo",
+      "data": "2026-12-14",
+      "uso": "manga.html: luoghi del pellegrinaggio — La sala di preghiera dell'Aratate Jinja a Takachiho"
+    },
+    {
+      "file": "media/manga/hokusai-manga.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hokusai-MangaBathingPeople.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Katsushika Hokusai",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «hokusai-manga» — Una doppia pagina degli Hokusai Manga, volume 4: bagnanti e nuotatori"
+    },
+    {
+      "file": "media/manga/choju.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Chouju_1st_scroll-05.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "non indicato su Commons",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «choju» — Rane e conigli lottano a sumo: rotolo Chōjū-jinbutsu-giga, XII secolo"
+    },
+    {
+      "file": "media/manga/tanuki.webp",
+      "tipo": "documento",
+      "origine": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Bunbuku_chagama_LCCN2008660401.jpg (ritagliata, ridimensionata e convertita in WebP)",
+      "licenza": "Pubblico dominio",
+      "autore": "Tsukioka Yoshitoshi",
+      "data": "2026-12-14",
+      "uso": "manga.html: radice «tanuki» — La teiera-tanuki del tempio Morin-ji: stampa di Tsukioka Yoshitoshi"
     }
   ]
 }
