@@ -238,7 +238,7 @@
       "slug": "kamidana-3d",
       "titolo": "Gioco «Costruisci il tuo kamidana»: pagina 3D con modelli Blender (strutture, tetti, frontali, interni, oggetti)",
       "tipo": "pagina",
-      "stato": "Da verificare",
+      "stato": "In lavorazione",
       "responsabile": "sviluppo",
       "file": [
         "kamidana.html",
@@ -305,6 +305,11 @@
           "data": "2026-12-17",
           "stato": "Da verificare",
           "nota": "livello 2: 80 modelli (frontale a cinque porte, tetti irimoya e taisha, stanza, sanbō, kagami mochi, specchio grande, masakaki, volpi e komainu rifatti in coppia a-un) con poligoni circa raddoppiati; testi del verbale kamidana-3d-livello2 applicati alla lettera; in attesa della seconda verifica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "seconda verifica del livello 2: esito «approvato» (17 stringhe conformi). Restano prima di «Da approvare»: prova su un telefono vero, decisione del proprietario sul nome della tappa «Antico», aggiornamento di fonti.json e glossario, nove correzioni al dossier livello 2."
         }
       ]
     }
