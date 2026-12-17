@@ -2701,6 +2701,15 @@
       "autore": "ambientCG (Lennart Demes); Shinto in Italia (elaborazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: cursore «Età dei materiali»"
+    },
+    {
+      "file": "media/kamidana/anteprima.jpg",
+      "tipo": "ai",
+      "origine": "Immagine generata dal gioco «Costruisci il tuo kamidana» (resa 3D dei modelli originali del sito, con texture da scansioni CC0 di Poly Haven e ambientCG)",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "index.html: richiamo al gioco in home; kamidana.html: immagine di anteprima per i social (og:image)"
     }
   ]
 }

@@ -256,7 +256,8 @@
         "redazione/dossier/kamidana-3d-livello2.md",
         "tools/kamidana_texture_eta.py",
         "redazione/verifiche/kamidana-3d-livello2.md",
-        "tools/kamidana_modelli_oggetti.py"
+        "tools/kamidana_modelli_oggetti.py",
+        "media/kamidana/anteprima.jpg"
       ],
       "pagina": "kamidana.html",
       "uscita_prevista": null,
@@ -310,6 +311,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "seconda verifica del livello 2: esito «approvato» (17 stringhe conformi). Restano prima di «Da approvare»: prova su un telefono vero, decisione del proprietario sul nome della tappa «Antico», aggiornamento di fonti.json e glossario, nove correzioni al dossier livello 2."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "home: richiamo in evidenza al gioco (riquadro con immagine tra «Cos'è» e i sentieri) al posto del pulsante piccolo; kamidana.html: immagine di anteprima per i social. Testo del richiamo scritto con la formula già verificata («l'altare shintoista di casa»); la formula proposta dal proprietario («santuario domestico giapponese») non è passata dal Fact Checker."
         }
       ]
     }
