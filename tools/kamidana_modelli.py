@@ -1,4 +1,3 @@
-# Uso: python3 tools/kamidana_modelli.py media/kamidana   (richiede Blender come modulo Python: pip install bpy)
 # Genera i modelli .glb del gioco "Costruisci il tuo kamidana" (Shinto in Italia).
 # Uso: python3 gen.py <cartella_uscita> [filtro_nome]
 # Coordinate di lavoro: x a destra, y in alto, z verso chi guarda (come nella pagina). 1 unita' = larghezza della mensola / 1.9.
@@ -19,7 +18,7 @@ def T(x, y, z): return Matrix.Translation((x, y, z))
 def R(a, ax): return Matrix.Rotation(a, 4, ax)
 I4 = Matrix()
 def uvs(slot): return 1.6 if slot == 'ROOF' else 2.0
-WOOD = ('MAIN', 'SHELF'); WHITE = (1.0, 1.0, 1.0, 1.0)
+WOOD = ('MAIN', 'SHELF', 'ROOMWOOD'); WHITE = (1.0, 1.0, 1.0, 1.0)
 def tint():
     l = .86 + .14 * rnd(); d = (rnd() - .5) * .06
     return (min(1, l * (1 + d)), l, min(1, l * (1 - d)), 1.0)
@@ -57,9 +56,24 @@ def frame(o, ydir, zhint):
     for i in range(3): M[i][0] = x[i]; M[i][1] = y[i]; M[i][2] = z[i]; M[i][3] = o[i]
     return M
 
+def rich(prof):
+    # profilo piu' ricco: nei tratti curvi inserisce un punto intermedio sulla spline che passa per i punti dati
+    n = len(prof); out = [prof[0]]
+    def ang(i):
+        if i <= 0 or i >= n - 1: return 9.
+        a = Vector(prof[i]) - Vector(prof[i - 1]); b = Vector(prof[i + 1]) - Vector(prof[i])
+        return a.angle(b) if a.length > 1e-9 and b.length > 1e-9 else 9.
+    for i in range(n - 1):
+        p1, p2 = prof[i], prof[i + 1]; a1, a2 = ang(i), ang(i + 1)
+        if math.hypot(p2[0] - p1[0], p2[1] - p1[1]) > .004 and max(a1, a2) < .95 and max(a1, a2) > .12:
+            p0, p3 = prof[i - 1], prof[i + 2]
+            out.append((max(1e-4, (-p0[0] + 9 * p1[0] + 9 * p2[0] - p3[0]) / 16), (-p0[1] + 9 * p1[1] + 9 * p2[1] - p3[1]) / 16))
+        out.append(p2)
+    return out
+
 class Piece:
     def __init__(s, name, wn=True):
-        s.name = name; s.bm = newbm(); s.slots = []; s.bm.loops.layers.float_color.new('Col'); s.wn = wn
+        s.name = name; s.bm = newbm(); s.slots = []; s.bm.loops.layers.float_color.new('Col'); s.wn = wn; s.hi = name not in ('kitsune', 'komainu')   # hi: versione ad alta definizione (non per i pezzi del collega)
         random.seed('k85' + name)
     def si(s, n):
         if n not in s.slots: s.slots.append(n)
@@ -73,13 +87,31 @@ class Piece:
             for l in f.loops: l[C] = c
         if M is not None: bmesh.ops.transform(tb, matrix=M, verts=tb.verts)
         me = bpy.data.meshes.new('tmp'); tb.to_mesh(me); tb.free(); s.bm.from_mesh(me); bpy.data.meshes.remove(me)
-    def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True):
+    def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True, warp=False):
         tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
         for v in tb.verts: v.co.x *= w; v.co.y *= h; v.co.z *= d
         if bev and min(w, h, d) > bev * 2.6:
-            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=seg or (2 if bev >= .003 else 1), affect='EDGES', profile=.5)
-        tb.normal_update(); dims = (w, h, d)
-        boxuv(tb, uvs(slot), grain if grain is not None else dims.index(max(dims)))
+            sg = seg or (2 if bev >= .003 else 1)
+            if s.hi: sg = max(sg, 3 if bev >= .004 else 2 if bev >= .002 else 1)   # smussi: 3 segmenti sui pezzi grandi, 2 sui medi
+            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=sg, affect='EDGES', profile=.5)
+        dims = (w, h, d); g = grain if grain is not None else dims.index(max(dims)); wp = None
+        if warp and s.hi and dims[g] > .1:
+            # tavola vera: suddivisa lungo la fibra, con un filo di imbarcamento e spigoli appena ondulati (sotto 0,8 mm)
+            nc = min(6, int(dims[g] / .1)); no = [0, 0, 0]; no[g] = 1
+            for i in range(1, nc + 1):
+                co = [0, 0, 0]; co[g] = -dims[g] / 2 + dims[g] * i / (nc + 1)
+                bmesh.ops.bisect_plane(tb, geom=tb.verts[:] + tb.edges[:] + tb.faces[:], dist=1e-6, plane_co=co, plane_no=no)
+            th = dims.index(min(dims)); wa = [i for i in range(3) if i not in (g, th)]
+            if wa and dims[th] < .05:
+                wp = (th, wa[0], (.0003 + .0004 * rnd()) * (1 if rnd() > .5 else -1), .5 + rnd(), rnd() * PI, (rnd() - .5) * .0006, .00012 + .0002 * rnd(), 1 + 2 * rnd(), rnd() * 6)
+        tb.normal_update()
+        boxuv(tb, uvs(slot), g)
+        if wp:
+            th, wa, bow, kk, ph, cup, ew, ff, ph2 = wp
+            for v in tb.verts:
+                tt = v.co[g] / dims[g] + .5; u = v.co[wa] / dims[wa]
+                v.co[th] += bow * .6 * math.sin(PI * kk * tt + ph) + cup * (4 * u * u - .33)
+                v.co[wa] += ew * 2 * u * math.sin(2 * PI * ff * tt + ph2)
         m = T(x, y, z) @ (rot if rot is not None else I4)
         s.merge(tb, slot, (M @ m) if M is not None else m, smooth=smooth)
     def planks(s, w, h, d, x, y, z, slot='MAIN', L=0, A=2, n=None, pw=.055, gap=.0008, bev=.0015, seg=None, M=None, rot=None):
@@ -89,15 +121,21 @@ class Piece:
         base = (M if M is not None else I4) @ T(x, y, z) @ (rot if rot is not None else I4)
         for q in ws:
             ww = q * k; dd = list(dims); dd[A] = ww - gap; c = [0, 0, 0]; c[A] = pos + ww / 2
-            s.box(dd[0], dd[1], dd[2], c[0], c[1], c[2], slot, bev=bev, grain=L, M=base, seg=seg); pos += ww
+            s.box(dd[0], dd[1], dd[2], c[0], c[1], c[2], slot, bev=bev, grain=L, M=base, seg=seg, warp=True); pos += ww
     def cyl(s, r1, r2, h, x, y, z, slot='MAIN', rot=None, seg=None, M=None):
-        seg = seg or (32 if max(r1, r2) >= .0095 else 16)
+        r = max(r1, r2)
+        if s.hi: seg = max(seg or 0, 48 if r >= .0095 else 24 if r >= .006 else 16)
+        else: seg = seg or (32 if r >= .0095 else 16)
         tb = newbm(); bmesh.ops.create_cone(tb, cap_ends=True, cap_tris=False, segments=seg, radius1=r1, radius2=r2, depth=h)
         bmesh.ops.transform(tb, matrix=R(-PI / 2, 'X'), verts=tb.verts); tb.normal_update(); cyluv(tb, uvs(slot), max(r1, r2))
         m = T(x, y, z) @ (rot if rot is not None else I4)
         s.merge(tb, slot, (M @ m) if M is not None else m)
-    def lathe(s, prof, x, y, z, slot='VESSEL', seg=48, M=None, rip=None):
-        # prof: punti (raggio, y). rip=(n, ampiezza): scanalature radiali
+    def lathe(s, prof, x, y, z, slot='VESSEL', seg=48, M=None, rip=None, hs=None):
+        # prof: punti (raggio, y). rip=(n, ampiezza): scanalature radiali. hs: numero di lati imposto nella versione hi
+        if s.hi and seg > 8:
+            r0 = max(q[0] for q in prof)
+            if r0 >= .008: prof = rich(prof)
+            seg = hs or max(seg, 64 if r0 >= .03 else 48 if r0 >= .014 else 32 if r0 >= .008 else 20)
         tb = newbm(); L = tb.loops.layers.uv.verify(); rings = []; cl = [0]
         for i in range(1, len(prof)): cl.append(cl[-1] + math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]))
         rm = max(p[0] for p in prof); sc = uvs(slot); ou, ov = rnd(), rnd()
@@ -169,6 +207,22 @@ class Piece:
         for ring in (rings[0], rings[-1]):
             if len(ring) > 2: tb.faces.new(ring)
         bmesh.ops.recalc_face_normals(tb, faces=tb.faces[:]); s.merge(tb, slot, M)
+    def rail(s, pts, w, h, slot='MAIN', M=None, up=(0, 1, 0)):
+        # listello a sezione rettangolare (w di lato, h lungo 'up') lungo una spezzata; V lungo la lunghezza
+        tb = newbm(); L = tb.loops.layers.uv.verify(); sc = uvs(slot); ou, ov = rnd(), rnd(); up = Vector(up)
+        pts = [Vector(q) for q in pts]; n = len(pts); rings = []; cl = [0]; pu = [0, w, w + h, 2 * w + h, 2 * w + 2 * h]
+        for i in range(n):
+            tg = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized(); sd = tg.cross(up).normalized(); u2 = sd.cross(tg).normalized()
+            if i: cl.append(cl[-1] + (pts[i] - pts[i - 1]).length)
+            rings.append([tb.verts.new(pts[i] + sd * a * w / 2 + u2 * b * h / 2) for (a, b) in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        for i in range(n - 1):
+            for j in range(4):
+                f = tb.faces.new((rings[i][j], rings[i + 1][j], rings[i + 1][(j + 1) % 4], rings[i][(j + 1) % 4]))
+                for l, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[L].uv = (pu[jj] * sc + ou, cl[ii] * sc + ov)
+        for ring in (rings[0], rings[-1]):
+            f = tb.faces.new(ring)
+            for l, q in zip(f.loops, ((0, 0), (w, 0), (w, h), (0, h))): l[L].uv = (q[0] * sc + ou, q[1] * sc + ov)
+        bmesh.ops.recalc_face_normals(tb, faces=tb.faces[:]); s.merge(tb, slot, M, smooth=False)
     def ball(s, c, r, slot, sc3=(1, 1, 1), rot=None, sub=2, M=None):
         from mathutils import Euler
         tb = newbm(); bmesh.ops.create_icosphere(tb, subdivisions=sub, radius=1.0); L = tb.loops.layers.uv.verify(); sc = uvs(slot); ou = rnd()
@@ -240,7 +294,9 @@ def shelf():
     for i in range(15):
         t = i / 14; br.append((.135 - .445 * t, -.082 - .258 * t ** 1.55 + .012 * math.sin(2 * PI * t)))
     br += [(-.31, -.34), (-.4, -.34)]
-    for sx in (-.7, .7): p.prism(br, sx - .018, sx + .018, 'SHELF')
+    for sx in (-.7, .7):
+        p.prism(br, sx - .018, sx + .018, 'SHELF')
+        for (y, z) in ((-.078, .03), (-.165, -.27)): p.cyl(.0055, .0055, .046, sx, y, z, 'SHELF', rot=R(PI / 2, 'Z'), seg=16)   # spine a vista
     p.export()
 
 def cornice():
@@ -269,27 +325,35 @@ def teca():
 
 # ================= FRONTALI =================
 FR = {'issha': (.62, [(0, .3)], True, .07, .3), 'sansha': (1.1, [(-.335, .24), (0, .24), (.335, .24)], True, .07, .3),
-      'scala': (.7, [(0, .2)], True, .1, .28), 'moderno': (.84, [(0, .68)], False, .04, .36)}
+      'scala': (.7, [(0, .2)], True, .1, .28), 'moderno': (.84, [(0, .68)], False, .04, .36),
+      'gosha': (1.5, [(-.56, .2), (-.28, .2), (0, .2), (.28, .2), (.56, .2)], True, .07, .3)}
+ANTE = {'gosha': 1.66}   # angolo di apertura delle ante (rad); gli altri frontali 1.83
 KNOB = [(.0001, .011), (.003, .0105), (.0052, .008), (.0058, .0055), (.004, .003), (.0035, .0015), (.0065, .001), (.007, 0)]
 
-def leaf(p, hx, yc, lw, oh, d):
-    M = T(hx, yc, ZF + .006) @ R(-d * 1.83, 'Y'); k = -d  # l'anta si estende verso -d dal cardine
+STUD = [(.0001, .0021), (.0019, .0017), (.003, .0006), (.0033, 0)]
+
+def leaf(p, hx, yc, lw, oh, d, ang=1.83):
+    M = T(hx, yc, ZF + .006) @ R(-d * ang, 'Y'); k = -d  # l'anta si estende verso -d dal cardine
     hh = oh - .008
     for sx in (.007, lw - .007): p.box(.014, hh, .012, k * sx, 0, 0, M=M, bev=.002, grain=1)
     for sy in (-hh / 2 + .007, 0, hh / 2 - .007): p.box(lw - .028, .014, .012, k * lw / 2, sy, 0, M=M, grain=0, bev=.002)
     p.planks(lw - .026, hh - .026, .005, k * lw / 2, 0, 0, M=M, L=1, A=0, n=2 if lw > .07 else 1, bev=.001, gap=.0006)
     for sy in (-hh * .32, hh * .32):
         p.box(.03, .012, .015, k * .014, sy, 0, 'BRASS', M=M, bev=.001); p.cyl(.004, .004, .018, 0, sy, .0, 'BRASS', M=M, seg=12)
-    for sg in (-1, 1): p.lathe(KNOB, 0, 0, 0, 'BRASS', seg=16, M=M @ T(k * (lw - .014), 0, sg * .006) @ R(sg * PI / 2, 'X'))
+    for sg in (-1, 1):
+        p.lathe(KNOB, 0, 0, 0, 'BRASS', seg=16, M=M @ T(k * (lw - .014), 0, sg * .006) @ R(sg * PI / 2, 'X'))
+        for sx in (.007, lw - .007):    # borchie agli angoli del telaio
+            for sy in (-hh / 2 + .007, hh / 2 - .007): p.lathe(STUD, 0, 0, 0, 'BRASS', seg=8, M=M @ T(k * sx, sy, sg * .006) @ R(sg * PI / 2, 'X'))
 
 def front(shape, var):
     name = 'fronte_%s_%s' % (shape, var)
     if not want(name): return
     Wd, ops, doors, yb, oh = FR[shape]; H = .6 if var == 't' else .46; Y0 = .17 if var == 'r' else .05; TOP = Y0 + H; oh += H - .46
     p = Piece(name)
-    p.box(Wd + .1, .03, D + .06, 0, .015, ZC, bev=.004, grain=0); p.box(Wd + .06, .02, D + .03, 0, .04, ZC, grain=0)
+    p.box(Wd + .1, .023, D + .06, 0, .0185, ZC, bev=.004, grain=0); p.box(Wd + .06, .02, D + .03, 0, .04, ZC, grain=0)
+    for fx in ([-1, 0, 1] if Wd > .9 else [-1, 1]): p.box(.034, .0085, D + .05, fx * (Wd / 2 + .018), .00425, ZC, grain=2, bev=.002)   # piedini a traversa
     if var == 'r':
-        nx = 4 if Wd > .9 else 3
+        nx = 5 if Wd > 1.3 else 4 if Wd > .9 else 3
         for a in range(nx):
             for sz in (-1, 1): p.cyl(.017, .017, Y0 - .05, (a / (nx - 1) - .5) * (Wd - .06), (Y0 + .05) / 2, ZC + sz * (D / 2 - .03), seg=24)
         for sz in (-1, 1): p.box(Wd - .02, .016, .014, 0, .05 + (Y0 - .05) * .5, ZC + sz * (D / 2 - .03), grain=0, bev=.002)
@@ -304,6 +368,8 @@ def front(shape, var):
     p.box(Wd + .03, .024, D + .03, 0, TOP - .012, ZC, grain=0, bev=.004)
     hT = H - yb - oh; yc = fy + oh / 2
     p.planks(Wd - .03, hT, .012, 0, fy + oh + hT / 2, ZF - .012, L=0, A=1, n=2 if hT > .07 else 1)
+    for sx in (-1, 1):   # cunei a vista dell'incastro dell'architrave
+        p.box(.007, .013, .012, sx * (Wd / 2 - .016), fy + oh + .011, ZF + .008, bev=.0015, grain=2)
     p.box(Wd + .01, .022, .026, 0, fy + oh + .011, ZF - .008, grain=0); p.box(Wd + .01, .014, .026, 0, fy + .007, ZF - .008, grain=0)
     def panel(x0, x1):
         if x1 - x0 > .004: p.planks(x1 - x0, oh, .012, (x0 + x1) / 2, yc, ZF - .012, L=1, A=0, n=max(1, int(round((x1 - x0) / .048))))
@@ -315,7 +381,7 @@ def front(shape, var):
     panel(x, Wd / 2 - .016)
     if doors:
         for (ox, ow) in ops:
-            for d in (-1, 1): leaf(p, ox + d * ow / 2, yc, ow / 2 - .003, oh, -d)
+            for d in (-1, 1): leaf(p, ox + d * ow / 2, yc, ow / 2 - .003, oh, -d, ANTE.get(shape, 1.83))
     if shape == 'scala':
         py = fy; p.planks(Wd + .16, .022, .13, 0, py - .011, ZF + .065, L=0, A=2, n=3, bev=.002)
         for sx in (-1, 1):
@@ -360,7 +426,7 @@ def spike(tb, L, base, d, ln, w, sc, out=(0, 1, 0)):
 
 def thatch(p, a, L, t, c, RW, Mk):
     # falda di paglia: corsi sovrapposti a dente di sega, gronda spessa tagliata netta, fianchi arrotondati, frangia di steli
-    pt = mkpt(a, L, c); ca, sa = math.cos(a), math.sin(a); e = .024; nc = 4; r = .032; sb = .078 / ca + .012; ta = sa / ca
+    pt = mkpt(a, L, c); ca, sa = math.cos(a), math.sin(a); e = .022; nc = 5; r = .032; sb = .078 / ca + .012; ta = sa / ca
     def sec(dl, js):
         te = t - dl; P = [pt(dl * ta, dl), pt(sb + js[0] + .003, dl), pt(sb + js[0] + .004, dl + e * .5)]
         bd = [sb + js[0]] + [sb + (L - sb) * k / nc + js[k] for k in range(1, nc)] + [L]
@@ -371,7 +437,7 @@ def thatch(p, a, L, t, c, RW, Mk):
         P += [pt(L - .008, dl + te * .36), pt(L - .013, dl + te * .39), pt(L - .02, t - .014), pt(L - .032, t)]
         P += [pt(L * .66, t), pt(L * .33, t), pt(t * ta, t)]
         return P, bd
-    xs = []; secs = []; bds = []; hw = RW / 2 - r; ni = max(6, int(round(2 * hw / .05)))
+    xs = []; secs = []; bds = []; hw = RW / 2 - r; ni = max(8, int(round(2 * hw / .036)))
     js = [0.0] * nc; dw = [.003]
     def step():
         for k in range(nc): js[k] = max(-.005, min(.005, js[k] + (rnd() - .5) * .005))
@@ -387,15 +453,16 @@ def thatch(p, a, L, t, c, RW, Mk):
     def P3(x, s, off): z, y = pt(s, off); return (x, y, z)
     def dr(b, jx=0.): return (jx, -math.sin(a + b), math.cos(a + b))
     nrm = (0, ca, sa)
-    for i in range(int(RW / .007)):   # dalla faccia di gronda
+    fd = min(1., 1.2 / RW)   # sui tetti larghi la frangia e' un po' meno fitta per restare nel peso
+    for i in range(int(fd * RW / .0048)):   # dalla faccia di gronda
         x = (rnd() - .5) * (RW - .05); off = .003 + rnd() * t * .85
         spike(tb, Lu, P3(x, L - .012 - off / t * .022, off), dr(rnd() * .45 - .05, (rnd() - .5) * .4), .014 + rnd() * .02, .0028 + rnd() * .0022, sc, (0, ca - .6, sa + .5))
     for k in range(0, nc):            # dal bordo di ogni corso
-        for i in range(int(RW / .016)):
+        for i in range(int(fd * RW / .012)):
             x = (rnd() - .5) * (RW - .07); j = min(range(len(xs)), key=lambda q: abs(xs[q] - x))
             spike(tb, Lu, P3(x, bds[j][k] - .008, .005 + rnd() * .012), dr(-.04 + rnd() * .16, (rnd() - .5) * .35), .014 + rnd() * .016, .0028 + rnd() * .0022, sc, nrm)
     for sx in (-1, 1):                # dai fianchi
-        for i in range(int(L / .012)):
+        for i in range(int(L / .008)):
             s = .13 + rnd() * (L - .15); off = r + .004 + rnd() * (t - r) * .7
             spike(tb, Lu, P3(sx * (RW / 2 - .008), s, off), (sx, -.5 - rnd() * .5, (rnd() - .5) * .5), .014 + rnd() * .014, .003 + rnd() * .002, sc, (sx * .3, ca, sa))
     tb.normal_update(); p.merge(tb, 'ROOF', Mk)
@@ -412,11 +479,13 @@ def roof(shape, fshape):
         p.planks(Wd + .14, .03, D - .02, 0, .012, ZC, 'MAIN', L=0, A=2, n=3)
         for i in range(7): p.box(.014, .02, D + .2, (i / 6 - .5) * (Wd + .1), -.024, 0, 'MAIN', M=M, bev=.002)
         p.export(); return
+    if shape == 'irimoya': return irimoya(p, Wd)
     P = {'shinmei': dict(a=.7, t=.032, ov=.12, ff=1, c=0, orn=1), 'nagare': dict(a=.49, t=.036, ov=.1, ff=1.5, c=.022),
          'kirizuma': dict(a=.66, t=.06, ov=.1, ff=1, c=0), 'kayabuki': dict(a=.82, t=.1, ov=.07, ff=1, c=-.012),
-         'kasuga': dict(a=.45 if Wd > .9 else .62, t=.032, ov=.1, ff=1, c=.014, orn=1, turn=1)}[shape]
-    turn = P.get('turn'); ln = D if turn else Wd; span = Wd if turn else D
-    RW = ln + (.14 if turn else .26); zr = (-.39 + RW / 2) if turn else ZC; off = zr - ZC
+         'kasuga': dict(a=.45 if Wd > .9 else .62, t=.032, ov=.1, ff=1, c=.014, orn=1, turn=1),
+         'taisha': dict(a=math.atan(min(.93, .31 / (Wd / 2))), t=.055, ov=.13, ff=1, c=.02, orn=1, turn=1, big=1)}[shape]
+    turn = P.get('turn'); ln = D if turn else Wd; span = Wd if turn else D; big = P.get('big')
+    RW = ln + (.2 if big else .14 if turn else .26); zr = (-.378 + RW / 2) if big else (-.39 + RW / 2) if turn else ZC; off = zr - ZC
     Mr = T(0, 0, zr) @ (R(PI / 2, 'Y') if turn else I4)
     a = P['a']; t = P['t']; rise = span / 2 * math.tan(a); ry = rise + t / math.cos(a); L = (span / 2 + P['ov']) / math.cos(a)
     ca, sa = math.cos(a), math.sin(a)
@@ -426,10 +495,17 @@ def roof(shape, fshape):
             thatch(p, a, Lk, t, cc, RW, Mk); continue
         pt = mkpt(a, Lk, cc); n = 18 if cc else 6; st = .018
         poly = [pt(s) for s in lin(0, Lk, n + 1)] + [pt(Lk, t * .5), pt(Lk - st, t * .5)] + [pt(s, t) for s in lin(Lk - st, t * sa / ca, n + 1)]
-        p.prism(poly, -RW / 2, RW / 2, 'ROOF', M=Mk)
+        if p.hi:   # falda suddivisa, con un filo di irregolarita' in superficie e la linea di gronda non perfettamente dritta
+            n2 = 18 if cc else 10; xs = lin(-RW / 2, RW / 2, max(6, int(RW / .07) + 1)); f1, f2, f3 = 5 + 4 * rnd(), 9 + 6 * rnd(), 8 + 6 * rnd(); q1, q2, q3 = rnd() * 6, rnd() * 6, rnd() * 6
+            def sec(x):
+                wn = 1 - (2 * x / RW) ** 6; e = .0008 * wn * (math.sin(x * f3 + q3) + .5 * math.sin(x * f3 * 2.7 + q1)) / 1.5
+                def o(s): return -.0006 * wn * math.sin(x * f1 + q1 + s * 7) * math.sin(x * f2 + q2 - s * 4)
+                return [pt(s, o(s)) for s in lin(0, Lk + e, n2 + 1)] + [pt(Lk + e, t * .5), pt(Lk + e - st, t * .5)] + [pt(s, t) for s in lin(Lk + e - st, t * sa / ca, n2 + 1)]
+            p.loft([sec(x) for x in xs], xs, 'ROOF', M=Mk)
+        else: p.prism(poly, -RW / 2, RW / 2, 'ROOF', M=Mk)
         p.box(RW - .03, .01, .014, 0, -t * .5 - .005, Lk - st * .5 + .001, 'MAIN', M=Mk @ R(a, 'X'), grain=0, bev=.0015)
         # tavole di bordo (hafu), piu' alte al colmo
-        band = [pt(s, -.006) for s in lin(-.006 * sa / ca, Lk + .004, n + 1)] + [pt(s, .052 - .016 * s / Lk) for s in lin(Lk + .004, .05 * sa / ca, n + 1)]
+        band = [pt(s, -.006) for s in lin(-.006 * sa / ca, Lk + .004, n + 1)] + [pt(s, (.078 if big else .052) - .016 * s / Lk) for s in lin(Lk + .004, .05 * sa / ca, n + 1)]
         for sx in (-1, 1): p.prism(band, sx * (RW / 2 + .003) - .007, sx * (RW / 2 + .003) + .007, 'MAIN', M=Mk, gdir=(ca, -sa))
         # travetti
         s0 = (span / 2 - .02) / ca; s1 = Lk - st - .006; nr = max(3, int(RW / .058))
@@ -461,9 +537,9 @@ def roof(shape, fshape):
         prof += [(.0098, bl / 2 - .0005), (.0001, bl / 2)]
         for e in (-1, 1):
             z = e * (wz - .014); y = -abs(z) * ta + .003 + .011 + .0098
-            p.lathe(prof, 0, 0, 0, 'BAMBOO', seg=14, M=Mt @ T(0, y, z) @ R(PI / 2, 'Z') @ R(rnd() * 6, 'Y'))
+            p.lathe(prof, 0, 0, 0, 'BAMBOO', seg=14, hs=18, M=Mt @ T(0, y, z) @ R(PI / 2, 'Z') @ R(rnd() * 6, 'Y'))
             z = e * .026; y = -abs(z) * ta + .014 + .008 + .0105
-            p.lathe(prof, 0, 0, 0, 'BAMBOO', seg=14, M=Mt @ T(0, y, z) @ R(-PI / 2, 'Z') @ R(rnd() * 6, 'Y'))
+            p.lathe(prof, 0, 0, 0, 'BAMBOO', seg=14, hs=18, M=Mt @ T(0, y, z) @ R(-PI / 2, 'Z') @ R(rnd() * 6, 'Y'))
         # cavalletti incrociati a cavallo del colmo
         nk = max(4, int(round(RW / .2)) + 1)
         for j in range(nk):
@@ -474,20 +550,23 @@ def roof(shape, fshape):
         p.box(RW + .03, .022, .075, 0, top_y + .006, 0, 'MAIN', M=Mr, grain=0, bev=.004)
         if not P.get('orn'): p.box(RW + .0, .02, .045, 0, top_y + .026, 0, 'MAIN', M=Mr, grain=0, bev=.004)
     if P.get('orn'):
-        n = 7 if RW > 1.2 else 5 if RW > .7 else 3
+        n = 3 if big else 9 if RW > 1.6 else 7 if RW > 1.2 else 5 if RW > .7 else 3
+        kq = .3 if big else .74; Sg = Matrix.Diagonal((1.25, 1.12, 1.25, 1)) if big else I4
         log = [(.0166, -.076), (.0192, -.04), (.0204, 0), (.0192, .04), (.0166, .076)]
         cap = [(.0001, .0925), (.006, .0925), (.008, .0905), (.014, .0905), (.0172, .0885), (.0184, .086), (.0184, .073), (.0172, .0725)]
         for i in range(n):
-            Mg = Mr @ T((i / (n - 1) - .5) * RW * .74, top_y + .038, 0) @ R(PI / 2, 'X')
+            Mg = Mr @ T((i / (n - 1) - .5) * RW * kq, top_y + (.043 if big else .038), 0) @ R(PI / 2, 'X') @ Sg
             p.lathe(log, 0, 0, 0, 'MAIN', seg=24, M=Mg)
             for e in (-1, 1): p.lathe([(r, e * y) for (r, y) in cap], 0, 0, 0, 'BRASS', seg=24, M=Mg)
-        cl, cc2 = (.34, -.04) if turn else (.44, -.07); h = .034; z0 = cc2 - cl / 2; z1 = cc2 + cl / 2; ct = h / math.tan(a); hh = h / 2 + .0015
+        cl, cc2 = (.34, -.04) if turn else (.44, -.07); h = .034; th = .01
+        if big: h = .046; th = .013; cl = .112 / sa + .15; cc2 = .15 - cl / 2   # chigi grandi: circa 0.10 sopra il colmo
+        z0 = cc2 - cl / 2; z1 = cc2 + cl / 2; ct = h / math.tan(a); hh = h / 2 + .0015
         for sx in (-1, 1):
             for k in (0, 1):
-                Mc = Mr @ T(sx * (RW / 2 - .05) + (.013 if k else -.013), top_y + .008, 0) @ (R(PI, 'Y') if k else I4) @ R(a, 'X')
-                p.prism([(z1, -h / 2), (z1, h / 2), (z0 + ct, h / 2), (z0, -h / 2)], -.01, .01, 'MAIN', M=Mc, gdir=(1, 0))
+                Mc = Mr @ T(sx * (RW / 2 - (.115 if big else .05)) + (th + .003 if k else -th - .003), top_y + .008, 0) @ (R(PI, 'Y') if k else I4) @ R(a, 'X')
+                p.prism([(z1, -h / 2), (z1, h / 2), (z0 + ct, h / 2), (z0, -h / 2)], -th, th, 'MAIN', M=Mc, gdir=(1, 0))
                 zb = z0 + ct + .024; zt = z0 - .003
-                p.prism([(zb, -hh), (zb, hh), (zt + 2 * hh / math.tan(a), hh), (zt, -hh)], -.0115, .0115, 'BRASS', M=Mc)
+                p.prism([(zb, -hh), (zb, hh), (zt + 2 * hh / math.tan(a), hh), (zt, -hh)], -th - .0015, th + .0015, 'BRASS', M=Mc)
     if shape == 'kasuga':
         Lc = .22; pt = mkpt(.35, Lc, .008); tc = .022; Mc = T(0, -.02, ZF - .005)
         poly = [pt(s) for s in lin(0, Lc, 13)] + [pt(Lc, tc * .5), pt(Lc - .014, tc * .5)] + [pt(s, tc) for s in lin(Lc - .014, 0, 13)]
@@ -500,11 +579,144 @@ def roof(shape, fshape):
             p.prism(rb, sx * Wd * .11 - .006, sx * Wd * .11 + .006, 'MAIN', M=Mc, gdir=(.94, -.34))
     p.export()
 
+def irimoya(p, Wd):
+    # irimoya-zukuri: gonna a quattro falde in basso, due falde con timpani laterali in alto, gronde rialzate agli angoli.
+    # Il dietro del tetto e' tagliato sul piano della parete (z = -0.398).
+    a = .7; ca, sa = math.cos(a), math.sin(a); ta = sa / ca; ov = .11; t = .03; tv = t / ca; m1 = .14; cq = .012; og = .035
+    ex = Wd / 2 + ov; ez = D / 2 + ov; gx = ex - m1; zg = ez - m1; sc = uvs('ROOF'); Mz = T(0, 0, ZC)
+    def g(d): return ta * d - cq * math.sin(PI * min(max(d, 0), ez) / ez)
+    ye = .004 + tv - g(ov); w1, w2, w3 = 6 + 4 * rnd(), 10 + 5 * rnd(), rnd() * 6
+    def top(x, zl):
+        dx = ex - abs(x); dz = ez - abs(zl); m = min(dx, dz, m1)
+        return ye + g(m) + .034 * max(0, 1 - max(dx, dz) / .26) ** 2 * max(0, 1 - max(m, 0) / m1) + .0006 * math.sin(x * w1 + zl * 9 + w3) * math.sin(x * w2 - zl * 6) * min(1, dx / .05)
+    # --- gonna a quattro falde: guscio con faccia sopra, frontalino di gronda e faccia sotto
+    nx = max(18, int(round(2 * ex / .036))); nz = 14; nm = 10
+    def ring(m):
+        hx = ex - m; hz = ez - m; o = []
+        o += [(-hx + 2 * hx * i / nx, hz, 0) for i in range(nx)]; o += [(hx, hz - 2 * hz * i / nz, 1) for i in range(nz)]
+        o += [(hx - 2 * hx * i / nx, -hz, 2) for i in range(nx)]; o += [(-hx, -hz + 2 * hz * i / nz, 3) for i in range(nz)]
+        return o
+    tb = newbm(); L = tb.loops.layers.uv.verify(); ou, ovv = rnd(), rnd(); info = {}; TT = []; BB = []; N = 2 * (nx + nz)
+    for j in range(nm + 1):
+        m = m1 * j / nm; rt = []; rb = []
+        for (x, zl, sec) in ring(m):
+            y = top(x, zl); v1 = tb.verts.new((x, y, zl)); v2 = tb.verts.new((x, y - tv, zl)); info[v1] = info[v2] = (x, zl, m); rt.append(v1); rb.append(v2)
+        TT.append(rt); BB.append(rb)
+    secs = [q[2] for q in ring(0)]
+    def face(vs, sec, want_n, fascia=False):
+        f = tb.faces.new(vs); f.normal_update()
+        if f.normal.dot(Vector(want_n)) < 0: f.normal_flip()
+        for l in f.loops:
+            x, zl, m = info[l.vert]; u = x if sec in (0, 2) else zl
+            l[L].uv = (u * sc + ou, ((l.vert.co.y if fascia else m / ca)) * sc + ovv)
+    outn = {0: (0, 0, 1), 1: (1, 0, 0), 2: (0, 0, -1), 3: (-1, 0, 0)}
+    for k in range(N):
+        k2 = (k + 1) % N; sec = secs[k]
+        face((TT[0][k], TT[0][k2], BB[0][k2], BB[0][k]), sec, outn[sec], True)
+        for j in range(nm):
+            face((TT[j][k], TT[j][k2], TT[j + 1][k2], TT[j + 1][k]), sec, (0, 1, 0)); face((BB[j][k], BB[j][k2], BB[j + 1][k2], BB[j + 1][k]), sec, (0, -1, 0))
+    p.merge(tb, 'ROOF', Mz)
+    # --- tetto alto a due falde, in continuita' con le falde davanti e dietro
+    n = 11; zs = lin(zg, 0, n) + lin(0, -zg, n)[1:]
+    poly = [(z, ye + g(ez - abs(z))) for z in zs] + [(z, ye + g(ez - abs(z)) - tv) for z in zs[::-1]]
+    xr = gx + og; xs = lin(-xr, xr, max(6, int(2 * xr / .07) + 1))
+    def secb(x):
+        def o(z): return .0006 * (1 - (x / xr) ** 6) * math.sin(x * w1 + z * 9 + w3) * math.sin(x * w2 - z * 6)
+        return [(z, ye + g(ez - abs(z)) + o(z)) for z in zs] + [(z, ye + g(ez - abs(z)) - tv) for z in zs[::-1]]
+    p.loft([secb(x) for x in xs], xs, 'ROOF', M=Mz)
+    ytop = ye + g(ez); ybase = ye + g(m1)
+    for sx in (-1, 1):
+        # timpano con listelli verticali
+        p.prism([(-zg, ybase - .012), (zg, ybase - .012), (0, ytop - tv + .004)], sx * gx - .008, sx * gx + .004, 'MAIN', M=Mz, gdir=(0, 1))
+        for i in range(-4, 5):
+            z = i * .03; hb = ye + g(ez - abs(z) - .005) - tv - .003 - ybase
+            if hb > .018: p.box(.006, hb, .008, sx * (gx + .0055), ybase + hb / 2, z, 'MAIN', M=Mz, bev=.001, grain=1)
+        p.box(.008, .014, 2 * zg - .03, sx * (gx + .006), ybase + .007, 0, 'MAIN', M=Mz, bev=.0015, grain=2)
+        # tavole di bordo (hafu) e pendente
+        for e in (-1, 1):
+            zz = lin(0, e * (zg + .012), n)
+            band = [(z, ye + g(ez - abs(z)) + .006) for z in zz] + [(z, ye + g(ez - abs(z)) - .05 + .014 * abs(z) / zg) for z in zz[::-1]]
+            p.prism(band, sx * (xr + .003) - .007, sx * (xr + .003) + .007, 'MAIN', M=Mz, gdir=(e * ca, -sa))
+        gg = [(0, -.05), (.012, -.036), (.03, -.022), (.034, -.004), (.02, .012), (0, .02), (-.02, .012), (-.034, -.004), (-.03, -.022), (-.012, -.036)]
+        p.prism([(z, y + ytop - .05) for (z, y) in gg], sx * (xr + .012) - .005, sx * (xr + .012) + .005, 'MAIN', M=Mz)
+        # displuvi sugli angoli
+        for e in (-1, 1):
+            p.rail([(sx * (ex - m), top(sx * (ex - m), e * (ez - m)) + .006, e * (ez - m)) for m in lin(-.004, m1 - .004, 10)], .02, .016, 'MAIN', M=Mz)
+        # listello sotto la gronda e travetti dei lati
+        p.rail([(sx * (ex - .013), top(sx * (ex - .013), z) - tv - .006, z) for z in lin(ez - .006, -ez + .006, 15)], .016, .014, 'MAIN', M=Mz)
+        nr = max(2, int((2 * (ez - ov)) / .06)); Ms = Mz @ R(PI / 2, 'Y')
+        for i in range(nr + 1):
+            zl = (i / nr - .5) * 2 * (ez - ov - .012); ms = lin(.022, ov + .004, 5)
+            rb = [(sx * (ex - m), top(sx * (ex - m), zl) - tv + .0005) for m in ms] + [(sx * (ex - m), top(sx * (ex - m), zl) - tv - .014) for m in ms[::-1]]
+            p.prism(rb, -zl - .006, -zl + .006, 'MAIN', M=Ms, gdir=(sx * ca, -sa))
+    # listello sotto la gronda davanti e travetti davanti
+    p.rail([(x, top(x, ez - .013) - tv - .006, ez - .013) for x in lin(-ex + .006, ex - .006, max(15, nx))], .016, .014, 'MAIN', M=Mz)
+    nr = max(4, int((2 * (ex - ov)) / .06))
+    for i in range(nr + 1):
+        x = (i / nr - .5) * 2 * (ex - ov - .012); ms = lin(.022, ov + .004, 5)
+        rb = [(ez - m, top(x, ez - m) - tv + .0005) for m in ms] + [(ez - m, top(x, ez - m) - tv - .014) for m in ms[::-1]]
+        p.prism(rb, x - .006, x + .006, 'MAIN', M=Mz, gdir=(ca, -sa))
+    # colmo: trave, tavola e terminali
+    Lr = 2 * xr + .05
+    p.box(Lr, .03, .07, 0, ytop + .006, 0, 'MAIN', M=Mz, grain=0, bev=.004); p.box(Lr + .02, .014, .05, 0, ytop + .028, 0, 'MAIN', M=Mz, grain=0, bev=.003)
+    med = [(.0001, .0045), (.006, .0045), (.009, .003), (.013, .003), (.016, .0052), (.021, .0052), (.023, .003), (.023, 0)]
+    for sx in (-1, 1):
+        p.prism([(-.045, -.016), (.045, -.016), (.05, .0), (.03, .034), (.012, .05), (0, .062), (-.012, .05), (-.03, .034), (-.05, .0)], sx * (Lr / 2 + .004) - .007, sx * (Lr / 2 + .004) + .007,
+                'MAIN', M=Mz @ T(0, ytop + .004, 0), gdir=(0, 1))
+        p.lathe(med, 0, 0, 0, 'BRASS', seg=24, M=Mz @ T(sx * (Lr / 2 + .011), ytop + .018, 0) @ R(-sx * PI / 2, 'Z'))
+    # taglio sul piano della parete
+    geom = p.bm.verts[:] + p.bm.edges[:] + p.bm.faces[:]
+    bmesh.ops.bisect_plane(p.bm, geom=geom, dist=1e-5, plane_co=(0, 0, -.398), plane_no=(0, 0, -1), clear_outer=True)
+    p.export()
+
+# ================= STANZA =================
+def stanza():
+    if not want('stanza'): return
+    p = Piece('stanza'); RWD = 'ROOMWOOD'; X0, X1, Z0, Z1 = -2.6, 2.6, -.4, 1.6; YC = 1.45; YF = -2.0; zc = (Z0 + Z1) / 2; dz = Z1 - Z0
+    # soffitto a listelli (saobuchi tenjo): tavole lungo x, listelli lungo z
+    p.planks(X1 - X0, .012, dz, 0, YC + .006, zc, RWD, L=0, A=2, n=6, bev=.002, gap=.002)
+    for i in range(13): p.box(.03, .028, dz - .04, -2.4 + i * .4, YC - .014, zc + .02, RWD, grain=2, bev=.003)
+    p.box(X1 - X0, .05, .04, 0, YC - .025, Z0 + .02, RWD, grain=0, bev=.004)            # mawaribuchi lungo la parete
+    # pilastri (hashira) e trave a parete (nageshi)
+    for sx in (-1, 1): p.box(.12, YC - .05 - YF, .07, sx * 1.75, (YC - .05 + YF) / 2, Z0 + .035, RWD, grain=1, bev=.006)
+    p.prism([(Z0, -.6), (Z0 + .085, -.6), (Z0 + .085, -.52), (Z0 + .07, -.5), (Z0, -.5)], X0, X1, RWD, swap=True)
+    med = [(.0001, .0045), (.006, .0045), (.009, .003), (.013, .003), (.016, .0052), (.024, .0052), (.027, .004), (.03, .003), (.03, 0)]
+    for x in (-1.75, 0, 1.75): p.lathe(med, 0, 0, 0, 'BRASS', seg=32, M=T(x, -.56, Z0 + .085) @ R(PI / 2, 'X'))   # coprichiodi (kugikakushi)
+    # shoji a sinistra: porta sotto il nageshi e sopraluce sopra
+    def shoji(x0, x1, y0, y1, nv, nh, koshi=0.):
+        w = x1 - x0; h = y1 - y0; xc = (x0 + x1) / 2; zf = Z0 + .024; st = .034
+        p.box(w - .01, h - .01, .004, xc, (y0 + y1) / 2, Z0 + .008, 'PAPER', bev=0, grain=1)
+        for x in (x0 + st / 2, x1 - st / 2): p.box(st, h, .03, x, (y0 + y1) / 2, zf, RWD, grain=1, bev=.003)
+        p.box(w - 2 * st, .04, .028, xc, y1 - .02, zf, RWD, grain=0, bev=.003); p.box(w - 2 * st, .05, .028, xc, y0 + .025, zf, RWD, grain=0, bev=.003)
+        yb = y0 + .05
+        if koshi:
+            p.planks(w - 2 * st, koshi, .01, xc, yb + koshi / 2, zf - .004, RWD, L=1, A=0, n=4, bev=.0015)
+            p.box(w - 2 * st, .03, .026, xc, yb + koshi + .015, zf, RWD, grain=0, bev=.003); yb += koshi + .03
+        yt = y1 - .04; iw = w - 2 * st
+        for i in range(1, nv): p.box(.009, yt - yb, .014, x0 + st + iw * i / nv, (yb + yt) / 2, zf - .004, RWD, grain=1, bev=.0015)
+        for i in range(1, nh): p.box(iw, .009, .012, xc, yb + (yt - yb) * i / nh, zf - .003, RWD, grain=0, bev=.0015)
+    shoji(X0, -1.85, YF + .03, -.6, 4, 6, koshi=.3)
+    shoji(X0, -1.85, -.5, YC - .05, 4, 9)
+    p.box(-1.81 - X0, .03, .075, (X0 - 1.81) / 2, YF + .015, Z0 + .0375, RWD, grain=0, bev=.003)   # shikii (soglia)
+    # tatami: stuoia con la fibra lungo il lato corto, bordi di stoffa (heri) sui lati lunghi
+    mw = (X1 - X0) / 5
+    mats = [(X0 + mw / 2, zc, mw, dz), (X0 + 2 * mw, Z0 + dz / 4, 2 * mw, dz / 2), (X0 + 2 * mw, Z0 + dz * 3 / 4, 2 * mw, dz / 2), (X0 + 3.5 * mw, zc, mw, dz), (X0 + 4.5 * mw, zc, mw, dz)]
+    for (cx, cz, w, d) in mats:
+        lg = 0 if w > d else 2; k = (.93 + .07 * rnd()); col = (k, k, k * (.96 + .04 * rnd()), 1.0)
+        tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
+        for v in tb.verts: v.co.x *= w - .002; v.co.y *= .03; v.co.z *= d - .002
+        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=.003, segments=1, affect='EDGES', profile=.5); tb.normal_update(); boxuv(tb, uvs('TATAMI'), 2 if lg == 0 else 0)
+        p.merge(tb, 'TATAMI', T(cx, YF - .015, cz), col=col)
+        for e in (-1, 1):
+            if lg == 0: p.box(w - .002, .004, .04, cx, YF - .0012, cz + e * (d / 2 - .021), 'CLOTH', bev=0, grain=0)
+            else: p.box(.04, .004, d - .002, cx + e * (w / 2 - .021), YF - .0012, cz, 'CLOTH', bev=0, grain=2)
+    p.export()
+
 # ================= OGGETTI =================
 def rope(kind):
     if not want('corda_' + kind): return
     p = Piece('corda_' + kind, wn=False); tb = newbm(); Lu = tb.loops.layers.uv.verify(); sc = uvs('ROPE')
-    ns = 2 if kind == 'thin' else 3; N = 164; seg = 10; turns = 13
+    ns = 2 if kind == 'thin' else 3; N = 192; seg = 14; turns = 13
     co, cr = (.5, .62) if ns == 2 else (.58, .54)  # distanza dal centro e raggio del trefolo (raggio corda = 1.12 come nella pagina)
     def rad(u):
         e = min(1, (1 - abs(u)) * 12) ** .5
@@ -525,8 +737,9 @@ def rope(kind):
 def paper(p, cx, cy, cz, w, h, tilt, curl=.004, M=None):
     def fn(u, v):
         x = (u - .5) * w; y = (v - .5) * h
-        return (cx + x, cy + y * math.cos(tilt), cz + y * math.sin(tilt) + curl * (4 * (u - .5) ** 2 - .5) + curl * .6 * math.sin(v * PI))
-    p.grid(fn, 3, 4, 'PAPER', M=M, su=w, sv=h)
+        fold = .09 * w * (1 - 2 * abs(u - .5)) + .0012 * math.sin(v * 2 * PI + cx * 300)   # piega al centro e leggera onda
+        return (cx + x, cy + y * math.cos(tilt), cz + y * math.sin(tilt) + curl * (4 * (u - .5) ** 2 - .5) + curl * .6 * math.sin(v * PI) + fold)
+    p.grid(fn, 6, 8, 'PAPER', M=M, su=w, sv=h)
 
 def small():
     if want('nappa'):
@@ -556,7 +769,9 @@ def small():
                  (.0102, .101), (.0125, .1045), (.0155, .1065), (.0155, .1085), (.012, .1105), (.0075, .113), (.005, .115), (.0058, .1175), (.004, .1195), (.0001, .12)], 0, 0, 0); p.export()
     if want('lanterna'):
         p = Piece('lanterna')
-        p.box(.075, .014, .075, 0, .007, 0, grain=0); p.box(.05, .008, .05, 0, .018, 0, grain=0, bev=.002)
+        p.box(.075, .0105, .075, 0, .00875, 0, grain=0); p.box(.05, .008, .05, 0, .018, 0, grain=0, bev=.002)
+        for fx in (-1, 1):
+            for fz in (-1, 1): p.box(.014, .004, .014, fx * .027, .002, fz * .027, bev=.001)   # piedini
         p.lathe([(.0125, 0), (.0115, .003), (.009, .009), (.0078, .03), (.0078, .055), (.009, .074), (.0115, .081), (.0125, .084)], 0, .022, 0, 'MAIN', seg=20)
         p.box(.078, .01, .078, 0, .111, 0, grain=0, bev=.003); p.box(.05, .062, .05, 0, .147, 0, 'GLOW', bev=0)
         for cx in (-1, 1):
@@ -609,7 +824,8 @@ def small():
         p.export()
     if want('gohei'):
         p = Piece('gohei'); gh = .22
-        p.box(.08, .012, .05, 0, .006, 0, grain=0); p.box(.05, .01, .035, 0, .017, 0, grain=0)
+        p.box(.08, .0085, .05, 0, .00775, 0, grain=0); p.box(.05, .01, .035, 0, .017, 0, grain=0)
+        for fx in (-1, 1): p.box(.012, .004, .044, fx * .03, .002, 0, bev=.001, grain=2)   # piedini
         p.box(.0085, gh, .0085, 0, .02 + gh / 2, 0, bev=.0015, grain=1)
         paper(p, 0, gh + .002, .006, .034, .036, .0, curl=.002); paper(p, 0, gh + .002, -.006, .034, .036, .0, curl=-.002)
         for sx in (-1, 1):
@@ -621,22 +837,23 @@ def small():
             def cl(u, v, sx=sx):
                 pinch = 1 - .45 * math.sin(PI * min(1, max(0, (v - .15) / .6))) ** 2
                 x = sx * (.5 - (1 - u) * .27 * pinch); return (x, v, .012 * math.sin(u * 5 * PI + v * 1.2) * (.4 + .6 * pinch) + .003 * math.sin(u * 13 * PI))
-            p.grid(cl, 28, 16, 'CLOTH', su=.1, sv=.3)
+            p.grid(cl, 40, 22, 'CLOTH', su=.1, sv=.3)
             p.box(.05, .02, .02, sx * .4, .45, .0, 'BRASS', bev=.002, seg=1)
             p.lathe([(.0001, 0), (.012, -.004), (.014, -.014), (.008, -.022), (.012, -.03), (.018, -.07), (.0001, -.071)], sx * .4, .44, .012, 'BRASS', seg=16)
         def val(u, v): return (u - .5, .87 + v * .13, .006 * math.sin(u * 9 * PI) * (1 - v) + .002)
-        p.grid(val, 36, 3, 'CLOTH', su=.25, sv=.04); p.export()
+        p.grid(val, 54, 5, 'CLOTH', su=.25, sv=.04); p.export()
 
 def sakaki():
     p = Piece('sakaki', wn=False)
     p.lathe([(.0001, 0), (.027, 0), (.03, .002), (.031, .005), (.0345, .012), (.037, .022), (.0372, .032), (.0355, .045), (.031, .062), (.0255, .08), (.0205, .096), (.0172, .11),
              (.0162, .12), (.017, .128), (.02, .135), (.0215, .138), (.02, .1392), (.017, .135), (.0142, .127), (.0135, .118), (.0001, .116)], 0, 0, 0, 'VESSEL')
     def leaf_at(o, d, nrm, Lf):
-        M = frame(o, d, nrm); w = Lf * (.19 + rnd() * .04); bend = .1 + rnd() * .25
+        o = Vector(o); d = Vector(d).normalized(); p.tube([o, o + d * .0045, o + d * .009], .0011, 'STEM', seg=5)   # picciolo
+        M = frame(o + d * .007, d, nrm); w = Lf * (.19 + rnd() * .04); bend = .1 + rnd() * .25
         def lf(u, v):
             prof = math.sin(PI * min(1, v * 1.04) ** .85) ** .75; x = (u - .5) * 2 * w * prof
             return (x, v * Lf, abs(x) * .42 - bend * Lf * v * v + .0015 * math.sin(v * 9) * (1 if u in (0, 1) else 0))
-        p.grid(lf, 4, 6, 'LEAF', M=M, su=2 * w, sv=Lf)
+        p.grid(lf, 6, 7, 'LEAF', M=M, su=2 * w, sv=Lf)
     def branch(o, d, ln, r0, nl, up=.25, plane=None):
         o = Vector(o); d = Vector(d).normalized(); n = 9
         side = d.cross(Vector((0, 1, 0)))
@@ -645,7 +862,7 @@ def sakaki():
         if plane is not None: nrm = Vector(plane).normalized(); side = d.cross(nrm).normalized()
         wob = (rnd() - .5) * .25
         pts = [o + d * ln * t + Vector((0, 1, 0)) * up * ln * t * t + side * wob * ln * math.sin(t * PI) for t in lin(0, 1, n)]
-        p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=7)
+        p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=10)
         for i in range(nl):
             t = .22 + .78 * i / (nl - 1); k = min(int(t * (n - 1)), n - 2); f = t * (n - 1) - k
             q = pts[k].lerp(pts[k + 1], f); tg = (pts[k + 1] - pts[k]).normalized(); sg = 1 if i % 2 else -1
@@ -662,7 +879,7 @@ def sakaki():
 def E(x, y, z, r, s=None, rot=None, neg=False): return (Vector((x, y, z)), r, s, rot, neg)
 
 def animals():
-    if want('kitsune'):
+    if want('kitsune') and not os.path.exists(os.path.join(OUT, 'kitsune.glb')):
         p = Piece('kitsune', wn=False); p.box(.075, .018, .11, 0, .009, -.01, 'STONE', bev=.003, smooth=False)
         e = [E(0, .05, -.024, .035, (1.0, .88, 1.2)), E(0, .082, -.008, .0255, (.9, 1.45, .82), (-.3, 0, 0)), E(0, .104, .012, .0235, (.92, 1.15, .9)),
              E(0, .128, .018, .0155, (.85, 1.5, .85), (-.15, 0, 0)), E(0, .152, .024, .0195, (1.0, .92, 1.05)),
@@ -681,7 +898,7 @@ def animals():
         ring = [(.0168 * math.cos(q), .1285 + .004 * math.sin(q), .0185 + .0168 * math.sin(q)) for q in lin(0, 2 * PI, 25)]
         p.tube(ring[:-1] + [ring[0]], .0026, 'RED', seg=8)
         p.export()
-    if want('komainu'):
+    if want('komainu') and not os.path.exists(os.path.join(OUT, 'komainu.glb')):
         p = Piece('komainu', wn=False); p.box(.09, .02, .12, 0, .01, -.005, 'STONE', bev=.003, smooth=False)
         hc = Vector((0, .143, .018))
         e = [E(0, .058, -.03, .04, (1.05, .85, 1.05)), E(0, .092, .004, .036, (1.08, 1.3, .88), (-.25, 0, 0)), E(0, .118, -.004, .026),
@@ -713,8 +930,10 @@ def animals():
 shelf(); cornice(); teca()
 for sh in FR:
     for v in 'ntr': front(sh, v)
-for rs in ('shinmei', 'nagare', 'kirizuma', 'kayabuki', 'kasuga', 'piano'):
+TETTI = ('shinmei', 'nagare', 'kirizuma', 'kayabuki', 'kasuga', 'piano', 'irimoya', 'taisha')
+for rs in TETTI:
     for sh in FR: roof(rs, sh)
+stanza()
 for k in ('thin', 'gobo', 'izumo'): rope(k)
 small(); animals()
 fl = [f for f in os.listdir(OUT) if f.endswith('.glb')]
@@ -722,15 +941,26 @@ tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in fl)
 print('TOTALE %d file, %.2f MB' % (len(fl), tot / 1e6))
 
 # ---- controllo automatico dei GLB: UV non degeneri e COLOR_0 presente in ogni primitiva
+SLOT = set('MAIN ROOF INNER SHELF BRASS PAPER VESSEL LEAF STEM STONE RED BLACK ROPE GLOW FLAME RICE BARK BAMBOO MIRROR GLASS CLOTH'.split())
+SLOT_STANZA = {'ROOMWOOD', 'TATAMI'}   # ammessi solo nel file stanza
+ATTESI = (['mensola', 'cornice', 'teca', 'stanza'] + ['fronte_%s_%s' % (sh, v) for sh in FR for v in 'ntr'] + ['tetto_%s_%s' % (rs, sh) for rs in TETTI for sh in FR]
+          + ['corda_thin', 'corda_gobo', 'corda_izumo', 'nappa', 'shide', 'sakaki', 'shinsen', 'sake', 'lanterna', 'candela', 'torii', 'specchio', 'gohei', 'tobari', 'kitsune', 'komainu'])
 def controlla(cartella):
     import json, struct
-    bad = []; nprim = 0
+    bad = []; nprim = 0; nomi = set(f[:-4] for f in fl)
+    if not ONLY:
+        for n in ATTESI:
+            if n not in nomi: bad.append((n + '.glb', 'file atteso mancante'))
+    altri = sorted(nomi - set(ATTESI))
+    if altri: print('File non in elenco (di altri script, controllati lo stesso): ' + ', '.join(altri))
     for f in sorted(fl):
+        if os.path.getsize(os.path.join(cartella, f)) > 1200 * 1000: bad.append((f, 'oltre 1,2 MB'))
         b = open(os.path.join(cartella, f), 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin0 = 20 + n + 8
         if len(j['meshes']) != 1 or len(j['nodes']) != 1: bad.append((f, 'piu\' di una mesh/nodo'))
         if j.get('images') or j.get('textures'): bad.append((f, 'texture nel GLB'))
         for pr in j['meshes'][0]['primitives']:
             nprim += 1; at = pr['attributes']; mn = j['materials'][pr['material']]['name']
+            if mn not in SLOT and not (mn in SLOT_STANZA and f == 'stanza.glb'): bad.append((f, mn + ': slot non ammesso'))
             if 'COLOR_0' not in at: bad.append((f, mn + ': manca COLOR_0'))
             if 'TEXCOORD_1' in at: bad.append((f, mn + ': secondo set UV inatteso'))
             if 'TEXCOORD_0' not in at: bad.append((f, mn + ': manca TEXCOORD_0')); continue
