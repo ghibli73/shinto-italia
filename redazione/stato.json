@@ -323,6 +323,26 @@
           "nota": "prova su telefono del proprietario (Samsung Galaxy S23 Ultra): esito positivo. Verbali kamidana-3d e kamidana-3d-livello2 con esito approvato; controlla_sito.py senza errori. Pull request #35 tolta dalla bozza, in attesa di unione da parte del proprietario. Non provati su telefono reale: scaricamento e condivisione di foto e video (disattivati nell'anteprima), iPhone."
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d-reel",
+      "titolo": "Reel di lancio: Costruisci il tuo kamidana",
+      "tipo": "reel",
+      "stato": "In lavorazione",
+      "responsabile": "video",
+      "file": [
+        "redazione/video/kamidana-3d-reel.md",
+        "redazione/verifiche/kamidana-3d-reel.md"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "pacchetto scritto dal ruolo Video; verbale del Fact Checker: da correggere (solo caption), correzioni O1–O3 applicate. Montato il video 1080×1920 di 23 s senza audio da riprese del gioco; voce (profilo madrelingua giapponese in italiano) e musica generate con ElevenLabs ma non ancora unite al video. Da fare: unire l'audio, seconda verifica, prova di scaricamento di foto e video su telefono reale (condizione C1), registrazione dei fotogrammi come ai, licenza della musica."
+        }
+      ]
     }
   ]
 }
