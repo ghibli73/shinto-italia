@@ -326,6 +326,18 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   .kd-leggera input{ width:22px; height:22px; }
   .kd-info summary{ min-height:44px; display:flex; align-items:center; }
 }
+/* versione 3, materiali: famiglie e campioni che vanno a capo (niente scorrimento nascosto); parete a capo anche su telefono */
+.kd-fami{ gap:6px; padding-top:0; padding-bottom:8px; }
+.kd-fam{ flex:none; border:1.5px solid var(--paper-line); background:transparent; color:var(--sumi-soft); border-radius:22px; min-height:36px; padding:0 12px; font:700 12.5px 'Zen Maru Gothic',sans-serif; cursor:pointer; }
+.kd-fam[aria-pressed="true"]{ border-color:var(--torii-deep); color:var(--torii-deep); background:#fff; }
+.kd-fam.scelto::after{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--torii-deep); margin-left:6px; vertical-align:middle; }
+.kd-fam:focus-visible{ outline:2px solid var(--torii-deep); outline-offset:2px; }
+.kd-fami[hidden]{ display:none; }
+@media (max-width:900px),(pointer:coarse){ .kd-fam{ min-height:44px; } }
+@media (max-width:900px){
+  .kd-riga.kd-sw-griglia,#kdParete{ flex-wrap:wrap; overflow:visible; -webkit-mask-image:none; mask-image:none; padding:4px 12px 4px; gap:8px 6px; }
+  .kd-fami{ padding-left:12px; }
+}
 @media (max-width:900px){
   .kd-azioni{ left:6px; right:6px; bottom:6px; }
   .kd-aiuto{ right:6px; top:6px; }
@@ -388,7 +400,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <div id="kdScheda" role="tabpanel">
     <div class="kd-eti"><span id="kdEtiForma">Forma</span><b id="kdNomeForma"></b></div>
     <div class="kd-riga" id="kdForme" aria-labelledby="kdEtiForma"></div>
-    <div class="kd-eti"><span id="kdEtiMat">Materiale</span><b id="kdNomeMat"></b></div>
+    <div class="kd-eti"><span id="kdEtiMat">Materiale</span><b id="kdNomeMat" aria-live="polite"></b></div>
+    <div class="kd-riga kd-fami" id="kdFam" role="group" aria-label="Famiglie di materiali" hidden></div>
     <div class="kd-riga" id="kdMat" role="radiogroup" aria-labelledby="kdEtiMat"></div>
     <div id="kdPareteBox" hidden>
       <div class="kd-eti"><span id="kdEtiParete">Parete</span><b id="kdNomeParete"></b></div>
@@ -499,10 +512,47 @@ var MATS={
   parete:{n:'Intonaco chiaro',k:'washi',a:'#efe9da',b:'#d8cfbb',r:.95},
   terra:{n:'Intonaco di terra',k:'washi',a:'#c9a777',b:'#b08e5e',r:.95},
   grigio:{n:'Intonaco grigio',k:'washi',a:'#b9b5ab',b:'#a39f95',r:.95},
-  bambu:{n:'Canne di bambù',k:'wood',a:'#9a7a58',b:'#6a4f36',rings:30,r:.7}
+  bambu:{n:'Canne di bambù',k:'wood',a:'#9a7a58',b:'#6a4f36',rings:30,r:.7},
+  /* v3: legni */
+  ciliegio:{n:'Ciliegio',k:W,a:'#d08d63',b:'#9a5a38',rings:7,r:.55},
+  rosato:{n:'Legno chiaro rosato',k:W,a:'#e0b394',b:'#b98564',rings:5,r:.6},
+  mogano:{n:'Legno tono mogano',k:W,a:'#8a4a32',b:'#5a2a18',rings:9,r:.5},
+  frassino:{n:'Frassino',k:W,a:'#c2aa90',b:'#8f775f',rings:8,r:.6},
+  sbiancato:{n:'Legno sbiancato grigio argento',k:W,a:'#c6c2bb',b:'#99948c',rings:6,r:.7},
+  sugiScuro:{n:'Sugi tinto scuro',k:W,a:'#6a4128',b:'#3a2414',rings:9,r:.6},
+  venato:{n:'Legno scuro venato',k:W,a:'#736050',b:'#40332a',rings:14,r:.65},
+  laccaNera:{n:'Laccato nero, venatura visibile',k:LQ,a:'#191513',rough:.3},
+  laccaRossa:{n:'Laccato rosso, venatura visibile',k:LQ,a:'#9c2417',rough:.32},
+  bambuScuro:{n:'Canne di bambù scure',k:W,a:'#76623f',b:'#4a3c25',rings:30,r:.6},
+  doghe:{n:'Doghe di legno scuro',k:W,a:'#4a3830',b:'#2a1e18',rings:10,r:.8},
+  /* v3: tetti */
+  rameScuro:{n:'Rame brunito',k:'copper'},
+  cortecciaChiara:{n:'Corteccia chiara',k:'layers',a:'#7d6150',b:'#4f3a2c',rows:24,cols:0,r:.9},
+  kawaraScuro:{n:'Tegole grigio scuro',k:'layers',a:'#45474a',b:'#26282a',rows:9,cols:10,r:.5,metal:.1,bump:.012},
+  ardesia:{n:'Ardesia',k:'layers',a:'#6c6c6c',b:'#474747',rows:12,cols:8,r:.6,bump:.01},
+  /* v3: metalli */
+  ottoneBrunito:{n:'Ottone brunito',k:'brass'},
+  bronzo:{n:'Bronzo scuro',k:'brass'},
+  ferro:{n:'Ferro scuro',k:'stone'},
+  peltro:{n:'Peltro',k:'stone'},
+  argento:{n:'Argento',k:'stone'},
+  /* v3: ceramiche (tinta unita) */
+  smaltoCeladon:{n:'Smalto celadon',k:LQ,a:'#aaccb6'},
+  smaltoBlu:{n:'Smalto blu',k:LQ,a:'#264487'},
+  smaltoNero:{n:'Ceramica nera lucida',k:LQ,a:'#0c0c0c',rough:.15},
+  terracotta:{n:'Terracotta non smaltata',k:'washi',a:'#9a5d40',b:'#80492f',r:.9},
+  /* v3: tessuti e carta (tinta unita) */
+  avorio:{n:'Tessuto avorio',k:'weave',a:'#dcd2bc',b:'#bfb39a',r:.8},
+  rosso:{n:'Velluto rosso',k:'weave',a:'#9e2037',b:'#6a1222',r:.75},
+  verde:{n:'Tessuto verde scuro',k:'weave',a:'#2a4a36',b:'#16291d',r:.8},
+  cartaFibre:{n:'Carta con fibre',k:'washi',a:'#e2d9c6',b:'#c9bea8',r:.9},
+  /* v3: pareti */
+  sabbia:{n:'Intonaco color sabbia',k:'washi',a:'#cfb48e',b:'#b89c76',r:.95}
 };
-var WALLS=[{id:'parete',n:'Intonaco chiaro',m:'parete'},{id:'terra',n:'Intonaco di terra',m:'terra'},{id:'grigio',n:'Intonaco grigio',m:'grigio'},{id:'washi',n:'Carta washi',m:'washi',rep:1.1},{id:'legno',n:'Perlinato di sugi',m:'sugi',rep:.5},{id:'bambu',n:'Canne di bambù',m:'bambu'}];
-var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradient(135deg,#7fb3a1,#8a5a3c)',oro:'linear-gradient(135deg,#f4d67a,#b98a22)',ottone:'linear-gradient(135deg,#e8cf86,#a58436)',kinran:'linear-gradient(135deg,#8f1d1d 55%,#dcb44e)'};
+var WALLS=[{id:'parete',n:'Intonaco chiaro',m:'parete'},{id:'terra',n:'Intonaco di terra',m:'terra'},{id:'grigio',n:'Intonaco grigio',m:'grigio'},{id:'washi',n:'Carta washi',m:'washi',rep:1.1},{id:'legno',n:'Perlinato di sugi',m:'sugi',rep:.5},{id:'bambu',n:'Canne di bambù',m:'bambu'},
+  {id:'sabbia',n:'Intonaco color sabbia',m:'sabbia'},{id:'doghe',n:'Doghe di legno scuro',m:'doghe'},{id:'cartaFibre',n:'Carta con fibre',m:'cartaFibre',rep:1.1},{id:'bambuScuro',n:'Canne di bambù scure',m:'bambuScuro'}];
+var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradient(135deg,#7fb3a1,#8a5a3c)',oro:'linear-gradient(135deg,#f4d67a,#b98a22)',ottone:'linear-gradient(135deg,#e8cf86,#a58436)',kinran:'linear-gradient(135deg,#8f1d1d 55%,#dcb44e)',
+  rameScuro:'linear-gradient(135deg,#9a6a50,#4e3326)',ottoneBrunito:'linear-gradient(135deg,#b08040,#5e3f1a)',bronzo:'linear-gradient(135deg,#9a8a68,#4e4330)',ferro:'linear-gradient(135deg,#6a6a6c,#262628)',peltro:'linear-gradient(135deg,#c4c6c8,#7d8083)',argento:'linear-gradient(135deg,#ffffff,#a8a8aa)'};
 var MODS={
   struct:{label:'Struttura',
     shapes:[
@@ -511,7 +561,7 @@ var MODS={
       {id:'rialzata',n:'Su pilastri',d:'Pavimento rialzato su pilastri (takayuka). Si ritiene che lo stile di Ise derivi dagli antichi granai rialzati.'},
       {id:'cornice',n:'Con cornice',d:'Mensola con tettuccio e fascia frontale che incorniciano il santuario dall\'alto.'},
       {id:'teca',n:'In teca',d:'Hakomiya: il santuario racchiuso in una cassa, una forma compatta oggi molto diffusa; qui con il fronte in vetro.'}],
-    mats:['hinokiAntico','hinoki','sugi','keyaki','kiri','noce','nera']},
+    mats:['hinokiAntico','hinoki','sugi','keyaki','kiri','noce','nera','ciliegio','rosato','frassino','sbiancato','mogano','sugiScuro','venato','laccaNera','laccaRossa']},
   roof:{label:'Tetto',
     shapes:[
       {id:'nessuno',n:'Nessuno',d:'Nessun tetto: scegli una forma per coprire il santuario.'},
@@ -522,8 +572,8 @@ var MODS={
       {id:'kasuga',n:'Kasuga',d:'Kasuga-zukuri: il timpano guarda in avanti e una tettoia ripara l\'ingresso, come a Kasuga Taisha, a Nara.'},
       {id:'irimoya',n:'Irimoya',d:'Irimoya-zukuri: tetto a padiglione con timpani, arrivato dalla Cina insieme al buddhismo e usato anche per santuari come Kitano Tenmangū, a Kyoto. Su un kamidana è un\'aggiunta del gioco.'},
       {id:'taisha',n:'Taisha',d:'Taisha-zukuri: lo stile di Izumo Taisha. Il timpano guarda in avanti e sul colmo stanno due chigi e tre katsuogi; nel santuario l\'ingresso è spostato di lato, qui è al centro.'},
-      {id:'piano',n:'Moderno',d:'Moderno: una lastra sottile appena inclinata, per i kamidana da parete di oggi.'}],
-    mats:['hinoki','hiwada','kaya','kokera','kawara','rame','verderame','nera']},
+      {id:'piano',n:'Piano',d:'Piano: una lastra sottile appena inclinata, per i kamidana da parete di oggi.'}],
+    mats:['hinoki','hiwada','kaya','kokera','kawara','rame','verderame','nera','rameScuro','cortecciaChiara','kawaraScuro','ardesia','laccaNera']},
   front:{label:'Frontale',
     shapes:[
       {id:'nessuno',n:'Nessuno',d:'La mensola è vuota: scegli un frontale per posare il santuario.'},
@@ -532,7 +582,7 @@ var MODS={
       {id:'gosha',n:'Cinque porte',d:'Cinque porte. Le indicazioni dei santuari danno una regola solo per tre ofuda (al centro Ise, a destra di chi guarda l\'ujigami, a sinistra il santuario di devozione): qui occupano le tre porte centrali e le due esterne restano senza ofuda.'},
       {id:'scala',n:'Con scalinata',d:'Veranda e scalinata, come in un honden, il santuario principale, in miniatura.'},
       {id:'moderno',n:'Moderno',d:'Moderno: cornice aperta senza porte, con grate di listelli ai lati.'}],
-    mats:['hinoki','hinokiAntico','sugi','keyaki','kiri','noce','yakisugi','vermiglio','nera','bianco']},
+    mats:['hinoki','hinokiAntico','sugi','keyaki','kiri','noce','yakisugi','vermiglio','nera','bianco','ciliegio','rosato','frassino','sbiancato','mogano','sugiScuro','venato','laccaNera','laccaRossa']},
   inner:{label:'Interno',
     shapes:[
       {id:'nessuno',n:'Vuoto',d:'Interno vuoto: scegli che cosa custodisce il santuario.'},
@@ -544,7 +594,7 @@ var MODS={
       {id:'inari',n:'Ofuda di Inari',d:'Ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Nei suoi santuari si incontrano le volpi, sue messaggere, e i torii vermigli.'},
       {id:'gohei',n:'Gohei',d:'Gohei: l\'asta con le strisce di carta a zigzag. Nata come offerta al kami, è usata anche come oggetto in cui il kami risiede e per purificare.'},
       {id:'tobari',n:'Tende',d:'Tende di stoffa aperte ai lati, davanti all\'ofuda: qui la forma è una scelta del gioco.'}],
-    mats:['washi','oro','hinoki','murasaki','vermiglio','indaco','kinran','nera']},
+    mats:['washi','oro','hinoki','murasaki','vermiglio','indaco','kinran','nera','avorio','rosso','verde','cartaFibre','frassino']},
   ext:{label:'Oggetti',multi:true,
     shapes:[
       {id:'shimenawa',n:'Corda sottile',grp:1},{id:'gobo',n:'Corda gobō-jime',grp:1},{id:'izumo',n:'Corda spessa al centro',grp:1},
@@ -552,9 +602,18 @@ var MODS={
       {id:'sanbo',n:'Sanbō'},{id:'kagamimochi',n:'Kagami mochi'},{id:'specchioG',n:'Specchio grande'},{id:'masakaki',n:'Masakaki'},
       {id:'kitsune',n:'Volpi di Inari'},{id:'komainu',n:'Komainu'},{id:'torii',n:'Torii'},{id:'kumo',n:'Kumo 雲'}],
     d:'Tocca per aggiungere o togliere; delle tre corde (shimenawa) ne resta una. La gobō-jime qui ha un\'estremità più spessa: di norma va a destra di chi guarda, ma l\'uso cambia da zona a zona. La terza corda è spessa al centro. Se sopra il kamidana c\'è un altro piano, a volte si attacca sopra il santuario un foglio con il carattere 雲 (kumo, «nuvola»). Il sanbō è il supporto per le offerte: il lato senza apertura si rivolge al kami. Il kagami mochi è l\'offerta di Capodanno; lo specchio grande (shinkyō) sta davanti al miyagata. Le aste del masakaki di norma portano uno specchio e un gioiello a destra di chi guarda e una spada a sinistra: qui mancano. Komainu e volpi stanno in coppia come nei santuari; in genere il komainu a bocca aperta è a destra di chi guarda.',
-    mats:['porcellana','celadon','ottone','ceramicaNera']}
+    mats:['porcellana','celadon','ottone','ceramicaNera','ottoneBrunito','bronzo','ferro','peltro','argento','smaltoCeladon','smaltoBlu','smaltoNero','terracotta','rameScuro']}
 };
 var ORDER=['struct','front','roof','inner','ext'];
+/* famiglie dei campioni: solo per l'interfaccia (l'ordine di «mats» resta quello del link) */
+var FAM={
+  struct:[['Legni chiari',['hinoki','hinokiAntico','kiri','ciliegio','rosato','frassino','sbiancato']],['Legni scuri',['sugi','keyaki','noce','mogano','sugiScuro','venato']],['Lacche',['nera','laccaNera','laccaRossa']]],
+  front:[['Legni chiari',['hinoki','hinokiAntico','kiri','ciliegio','rosato','frassino','sbiancato']],['Legni scuri',['sugi','keyaki','noce','mogano','sugiScuro','venato','yakisugi']],['Lacche e tinte',['vermiglio','nera','laccaNera','laccaRossa','bianco']]],
+  roof:[['Legno e fibre',['hinoki','hiwada','cortecciaChiara','kokera','kaya']],['Tegole',['kawara','kawaraScuro','ardesia']],['Metalli',['rame','rameScuro','verderame']],['Lacche',['nera','laccaNera']]],
+  inner:[['Carta e legno',['washi','cartaFibre','hinoki','frassino']],['Tessuti',['murasaki','indaco','kinran','avorio','rosso','verde']],['Oro e lacche',['oro','vermiglio','nera']]],
+  ext:[['Ceramiche',['porcellana','celadon','ceramicaNera','smaltoCeladon','smaltoBlu','smaltoNero','terracotta']],['Metalli',['ottone','ottoneBrunito','bronzo','rameScuro','ferro','peltro','argento']]]};
+var famVista={};
+function famDi(k,id){var f=FAM[k];if(!f)return -1;for(var i=0;i<f.length;i++)if(f[i][1].indexOf(id)>=0)return i;return -1}
 function vuoto(){return {tab:'struct',wall:'parete',eta:0,stanza:false,struct:{s:'classica',m:'hinokiAntico'},roof:{s:'nessuno',m:'hinoki'},front:{s:'nessuno',m:'hinoki'},inner:{s:'nessuno',m:'washi'},ext:{on:[],m:'porcellana'}}}
 var state=vuoto();
 var CHIAVE='kamidana-v2',CHIAVE_GRAFICA='kamidana-grafica';
@@ -572,7 +631,7 @@ function swatchCss(id){var d=MATS[id];return SW[id]||('linear-gradient(135deg,'+
 function isGrp(id){return MODS.ext.shapes.some(function(s){return s.id===id&&s.grp})}
 /* scelta singola = pulsante radio (un solo fermo di tabulazione, le frecce spostano); scelta multipla = pulsante a due stati */
 function segna(b,on,multi){if(multi){b.setAttribute('aria-pressed',String(on));return}b.setAttribute('role','radio');b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1}
-var FUOCHI=['kdSchede','kdForme','kdMat','kdParete','kdAmb'],schedaVista=null;
+var FUOCHI=['kdSchede','kdForme','kdFam','kdMat','kdParete','kdAmb'],schedaVista=null;
 function renderUI(){
   /* le righe vengono ricostruite: ricordo dove sono il fuoco e lo scorrimento per rimetterli dov'erano */
   var af=document.activeElement,fc=af&&af.parentNode?af.parentNode.id:'',fi=FUOCHI.indexOf(fc)>=0?[].indexOf.call(af.parentNode.children,af):-1;
@@ -583,8 +642,15 @@ function renderUI(){
   $('kdEtiForma').textContent=mod.multi?'Oggetti':'Forma';
   mod.shapes.forEach(function(s){var on=mod.multi?st.on.indexOf(s.id)>=0:st.s===s.id;var b=el('button','kd-chip',s.n);b.type='button';segna(b,on,mod.multi);if(senza&&((k==='roof'||k==='inner')||(k==='ext'&&s.grp)))b.disabled=true;
     b.onclick=function(){ricorda();if(mod.multi){var i=st.on.indexOf(s.id);if(i>=0)st.on.splice(i,1);else{if(s.grp)st.on=st.on.filter(function(q){return !isGrp(q)});st.on.push(s.id)}}else{st.s=s.id;if(k==='roof'&&s.id==='kayabuki')st.m='kaya'}changed()};rs.appendChild(b)});
-  mod.mats.forEach(function(id){var b=el('button','kd-sw');b.type='button';b.title=MATS[id].n;b.setAttribute('aria-label',MATS[id].n);b.style.background=swatchCss(id);segna(b,st.m===id);
+  /* materiali: una riga di famiglie, poi i campioni della famiglia aperta (di partenza quella del materiale scelto) */
+  var fam=FAM[k],rf=$('kdFam'),fs=famDi(k,st.m),fv=famVista[k]&&famVista[k].m===st.m?famVista[k].i:fs,vis=mod.mats;rf.textContent='';rf.hidden=!fam;
+  if(fam){if(fv<0)fv=0;famVista[k]={i:fv,m:st.m};vis=fam[fv][1].filter(function(id){return mod.mats.indexOf(id)>=0});
+    fam.forEach(function(f,i){var b=el('button','kd-fam',f[0]);b.type='button';b.setAttribute('aria-pressed',String(i===fv));if(i===fs){b.className+=' scelto';b.setAttribute('aria-label',f[0]+' (c\u2019\u00e8 il materiale scelto)')}
+      b.onclick=function(){famVista[k]={i:i,m:st.m};renderUI()};rf.appendChild(b)})}
+  rm.classList.toggle('kd-sw-griglia',!!fam);
+  vis.forEach(function(id){var b=el('button','kd-sw');b.type='button';b.title=MATS[id].n;b.setAttribute('aria-label',MATS[id].n);b.style.background=swatchCss(id);segna(b,st.m===id);
     b.onclick=function(){ricorda();st.m=id;changed()};rm.appendChild(b)});
+  if(vis.indexOf(st.m)<0&&rm.firstChild)rm.firstChild.tabIndex=0;
   var cur=mod.multi?null:mod.shapes.filter(function(s){return s.id===st.s})[0];
   $('kdNomeForma').textContent=mod.multi?(st.on.length+' su '+mod.shapes.length):cur.n;
   $('kdNomeMat').textContent=MATS[st.m].n;
@@ -743,7 +809,8 @@ var matCache={},matP={},manifest=null,manP=null,texLoader=null;
 /* ---------- invecchiamento: un solo valore (0 nuovo, 1 antico) letto da tutti i materiali ---------- */
 var uEta={value:0},tEta=null;
 function L3(h){var c=new THREE.Color(h).convertSRGBToLinear();return new THREE.Vector3(c.r,c.g,c.b)}
-/* modo: 1 legno (crepe lungo la fibra), 2 metallo (ossido), 3 muschio, 0 solo aloni. t tinta, g quanto ingrigisce, r ruvidita, p tinta del deposito, q copertura massima, s scala */
+/* modo: 1 legno (usura a stadi), 2 metallo (ossido), 3 muschio, 0 solo aloni. t tinta, g quanto ingrigisce, r ruvidita, p tinta del deposito, q copertura massima, s scala, ds saturazione del deposito (1 = colore della texture),
+   e colore che affiora sugli spigoli consumati (solo modo 1; se manca, il legno nudo) */
 var ETA={
   chiaro:{modo:1,t:[.74,.72,.68],g:.55,r:.88},
   caldo:{modo:1,t:[.7,.66,.61],g:.32,r:.85},
@@ -751,57 +818,137 @@ var ETA={
   copertura:{modo:3,t:[.7,.67,.62],g:.42,r:1,p:[.62,.68,.5],q:.2,s:1.7},
   tegole:{modo:3,t:[.88,.88,.85],g:.12,r:.8,p:[.7,.76,.6],q:.14,s:1.5},
   pietra:{modo:3,t:[.88,.88,.84],g:.08,r:1,p:[.62,.7,.52],q:.18,s:1.4},
-  rame:{modo:2,t:[.5,.42,.37],g:.1,r:.55,p:[.5,.62,.56],q:.36,s:.8},
-  verderame:{modo:2,t:[.86,.92,.86],g:.1,r:.7,p:[.66,.78,.72],q:.3,s:.8},
+  rame:{modo:2,t:[.16,.11,.09],g:.2,r:.62,p:[.42,.5,.46],q:.22,s:.8,ds:.6},
+  verderame:{modo:2,t:[.8,.84,.8],g:.2,r:.75,p:[.5,.58,.54],q:.3,s:.8,ds:.6},
   ottone:{modo:2,t:[.6,.54,.42],g:.2,r:.5,p:[.3,.36,.3],q:.18,s:1.0},
   oro:{modo:2,t:[.88,.82,.7],g:.1,r:.36,p:[.42,.3,.2],q:.06,s:1.0},
   carta:{modo:0,t:[.93,.85,.68],g:.08,r:1},
   stoffa:{modo:0,t:[1.06,1.02,.98],g:.45,r:1},
-  lacca:{modo:1,t:[.82,.8,.78],g:.12,r:.5}};
+  lacca:{modo:1,t:[.82,.8,.78],g:.12,r:.5},
+  laccaNera:{modo:1,t:[.86,.84,.82],g:.08,r:.45,e:[.05,.03,.02]},     /* sotto il nero affiora il legno scuro */
+  laccaRossa:{modo:1,t:[.86,.82,.8],g:.1,r:.45,e:[.012,.01,.009]},    /* sotto il rosso affiora il fondo nero */
+  rameScuro:{modo:2,t:[.7,.62,.56],g:.08,r:.6,p:[.42,.5,.46],q:.2,s:.8,ds:.6},
+  bronzo:{modo:2,t:[.72,.68,.6],g:.1,r:.6,p:[.48,.58,.52],q:.2,s:1.0,ds:.7},
+  ferro:{modo:2,t:[.82,.76,.7],g:.05,r:.8,p:[2.4,.3,.16],q:.22,s:1.0}, /* p rende bruno-ruggine il colore della texture d'ossido */
+  argento:{modo:2,t:[.45,.43,.42],g:.35,r:.4,p:[1.0,.3,.42],q:.3,s:1.2}, /* annerimento grigio scuro, non verde */
+  ceramica:{modo:0,t:[.97,.95,.92],g:.04,r:.2}};
 var ETAID={hinoki:'chiaro',kiri:'chiaro',bianco:'carta',hinokiAntico:'caldo',sugi:'caldo',keyaki:'caldo',noce:'caldo',yakisugi:'bruciato',kaya:'copertura',hiwada:'copertura',kokera:'copertura',kawara:'tegole',
-  rame:'rame',verderame:'verderame',ottone:'ottone',oro:'oro',washi:'carta',murasaki:'stoffa',indaco:'stoffa',kinran:'stoffa',vermiglio:'lacca',nera:'lacca',porcellana:'lacca',celadon:'lacca',ceramicaNera:'lacca',pietra:'pietra',bambu:'caldo'};
-var ETAD=[null,{value:null},{value:null},{value:null}],ETAFILE=[null,'eta_legno','eta_ossido','eta_muschio'];
+  rame:'rame',verderame:'verderame',ottone:'ottone',oro:'oro',washi:'carta',murasaki:'stoffa',indaco:'stoffa',kinran:'stoffa',vermiglio:'laccaRossa',nera:'laccaNera',porcellana:'ceramica',celadon:'ceramica',ceramicaNera:'ceramica',pietra:'pietra',bambu:'caldo',
+  ciliegio:'caldo',rosato:'caldo',mogano:'caldo',frassino:'caldo',sugiScuro:'caldo',venato:'caldo',bambuScuro:'caldo',doghe:'caldo',
+  sbiancato:'chiaro',laccaNera:'laccaNera',laccaRossa:'laccaRossa',
+  rameScuro:'rameScuro',cortecciaChiara:'copertura',kawaraScuro:'tegole',ardesia:'tegole',
+  ottoneBrunito:'ottone',bronzo:'bronzo',ferro:'ferro',peltro:'argento',argento:'argento',
+  smaltoCeladon:'ceramica',smaltoBlu:'ceramica',smaltoNero:'ceramica',terracotta:'pietra',
+  avorio:'stoffa',rosso:'stoffa',verde:'stoffa',cartaFibre:'carta',sabbia:'carta'};
+/* texture dell'invecchiamento: uniform condivise da tutti i materiali. Partono da un pixel neutro e si scaricano una volta sola,
+   la prima volta che l'eta supera 0 (versione piccola su telefono e con la grafica leggera).
+   usura_legno_a: R rilievo della venatura, G crepe, B graffi (si legge con vUv); usura_legno_b: R macchie, G polvere, B lucidatura (vUv*0.37) */
+var ETAD=[null,{value:null},{value:null},{value:null}],ETAFILE=[null,null,'eta_ossido','eta_muschio'],tUsuraA={value:null},tUsuraB={value:null},usuraChiesta=false,usuraPronta=0;
 function mascheraEta(){
   if(tEta)return tEta;var S=256,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),im=x.createImageData(S,S),p=0;
   for(var yy=0;yy<S;yy++)for(var xx=0;xx<S;xx++){var u=xx/S,v=yy/S,a=clamp((fbm(u,v,3,3)-.3)*2.2),b=Math.pow(noise(u*22,v*2,22,2),2.2),g=noise(u*48,v*48,48,48);
     im.data[p]=a*255;im.data[p+1]=b*255;im.data[p+2]=g*255;im.data[p+3]=255;p+=4}
   x.putImageData(im,0,0);tEta=new THREE.CanvasTexture(c);tEta.wrapS=tEta.wrapT=THREE.RepeatWrapping;
   var vuota=new THREE.DataTexture(new Uint8Array([128,128,128,0]),1,1,THREE.RGBAFormat);vuota.needsUpdate=true;
-  [1,2,3].forEach(function(i){ETAD[i].value=vuota;texLoader.load(BASE+'tex/'+ETAFILE[i]+'.webp',function(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;ETAD[i].value=t},undefined,function(){dbg('ERRORE texture '+ETAFILE[i])})});
+  var vuotaU=new THREE.DataTexture(new Uint8Array([128,0,0,255]),1,1,THREE.RGBAFormat);vuotaU.needsUpdate=true;
+  [1,2,3].forEach(function(i){ETAD[i].value=vuota});tUsuraA.value=tUsuraB.value=vuotaU;
   return tEta}
+function caricaUsura(){
+  if(usuraChiesta||!texLoader)return;usuraChiesta=true;var pic=TEXSZ==='_512'||leggera;
+  var l=[[ETAD[2],'eta_ossido'],[ETAD[3],'eta_muschio'],[tUsuraA,'usura_legno_a'+(pic?'_512':'')],[tUsuraB,'usura_legno_b'+(pic?'_256':'')]];
+  l.forEach(function(q){texLoader.load(BASE+'tex/'+q[1]+'.webp',function(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;q[0].value=t;usuraPronta++;dbg('texture '+q[1])},undefined,function(){usuraPronta++;dbg('ERRORE texture '+q[1])})})}
+/* blocco GLSL iniettato al posto di color_fragment: i valori k* servono poi a ruvidita, metallo, normale e vernice */
+var ETA_GLSL=['#include <color_fragment>',
+'#ifdef USE_COLOR_ALPHA',
+'  float kW=clamp(vColor.a,0.0,1.0);',     // esposizione all'usura: alta su spigoli e zone toccate
+'#else',
+'  float kW=ETA_W0;',                      // modello senza maschera: neutro
+'#endif',
+'vec3 kBase=diffuseColor.rgb;',
+'float kPat=0.0,kCrepa=0.0,kPol=0.0,kLuc=0.0,kGr=0.0,kMac=0.0,kRil=0.0,kA=0.0,kE=0.0;',
+'float kS1=smoothstep(0.0,0.3,uEta),kS2=smoothstep(0.3,0.6,uEta),kS3=smoothstep(0.6,0.85,uEta),kS4=smoothstep(0.85,1.0,uEta);',
+'#if ETA_MODO==1',
+'  vec3 kU=texture2D(tUsuraA,vUv*2.5).rgb;',
+'  vec3 kV=texture2D(tUsuraB,vUv*1.0).rgb;',
+   // 0-0.3: opacizzazione, ingrigimento, scurimento a chiazze larghe
+'  kA=clamp((0.5*kS1+0.5*uEta)*(0.75+0.5*kV.b),0.0,1.0);',
+'  float kL=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));',
+'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(kL),uEtaGrigio*kA);',
+'  diffuseColor.rgb*=mix(vec3(1.0),uEtaTinta,kA);',
+   // 0.3-0.6: venatura in rilievo e crepe fini lungo la fibra
+'  kRil=kU.r*2.0-1.0;',
+'  diffuseColor.rgb*=1.0+0.2*kS2*(1.0+0.6*kS4)*kRil;',
+'  float kC=(0.45*kS2+0.35*kS3+0.2*kS4)*clamp(0.45+1.1*kV.b,0.0,1.0);',  // a zone, non uniforme su tutto il pezzo
+'  kCrepa=smoothstep(1.0-kC,1.08-kC,kU.g)*step(0.01,kU.g);',
+'  diffuseColor.rgb*=1.0-0.5*kCrepa;',
+   // 0.6-1: spigoli consumati, lucidatura, graffi, macchie, polvere
+'  float kWn=clamp(kW+0.25*kU.b+0.15*kRil,0.0,1.0);',
+'  kE=smoothstep(0.72-0.22*kS4,0.95-0.15*kS4,kWn)*(0.6*kS3+0.4*kS4);',
+'  kLuc=smoothstep(0.4,0.8,kW)*(1.0-kE)*(0.5+0.5*kV.b)*max(0.4*kS1,kS3);',
+'  float kG=(0.6*kS3+0.4*kS4)*(0.3+0.7*kW)*(0.5+kV.r);',
+'  kGr=smoothstep(1.0-kG,1.1-kG,kU.b)*step(0.01,kU.b);',
+'  float kMq=(0.2*kS3+0.15*kS4)*(1.2-0.8*kW);',
+'  kMac=smoothstep(1.0-kMq,1.2-kMq,kV.r);',
+'  float kP=(0.12*kS2+0.18*kS3+0.1*kS4)*(1.0-smoothstep(0.0,0.35,kW));',
+'  kPol=smoothstep(1.0-kP,1.35-kP,kV.g);',
+'  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.5+0.03,kGr*0.5);',   // graffio: fibra fresca, piu chiara
+'  diffuseColor.rgb*=1.0-0.25*kMac;',                                             // macchia d'acqua o d'unto
+'  vec3 kSp=uEtaSpigolo.x<0.0?kBase*1.12:uEtaSpigolo;',                           // spigolo: legno nudo o fondo della lacca
+'  diffuseColor.rgb=mix(diffuseColor.rgb,kSp,kE*0.75);',
+'  diffuseColor.rgb*=1.0-0.12*kLuc;',                                             // zone toccate: appena piu scure
+'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.42,0.40,0.37),kPol*0.3);',        // polvere
+'#else',
+'  vec3 kM=texture2D(tEta,vUv*0.6).rgb;',
+'  kA=clamp(uEta*(0.5+0.8*kM.r),0.0,1.0);',
+'  #if ETA_MODO==2',
+'    kA=clamp(uEta*(1.0+0.6*kM.r),0.0,1.0);',   // i metalli si bruniscono presto e in modo uniforme; il deposito arriva dopo
+'  #endif',
+'  float kL=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));',
+'  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(kL),uEtaGrigio*kA);',
+'  diffuseColor.rgb*=mix(vec3(1.0),uEtaTinta,kA);',
+'  #if ETA_MODO>=2',
+'    vec4 kD=texture2D(tEtaD,vUv*uEtaS);',
+'    float kQ=uEtaQ*pow(uEta,1.6);',                      // il deposito arriva tardi e cresce piano
+'    float kS=1.0-kQ;',
+'    float kRip=1.0-0.75*smoothstep(0.5,0.9,kW);',        // dove si tocca il deposito resta poco
+'    kPat=smoothstep(kS,kS+0.26,kD.a+(kM.b-0.5)*0.14)*step(0.002,uEta)*0.92*kRip;',
+'    #if ETA_MODO==2',
+'      diffuseColor.rgb=mix(diffuseColor.rgb,kBase,smoothstep(0.6,0.95,kW)*0.6*uEta);',  // prese e spigoli lucidati dall'uso
+'    #endif',
+'    vec3 kPc=pow(kD.rgb,vec3(2.2))*uEtaPatina;',
+'    kPc=mix(vec3(dot(kPc,vec3(0.3,0.59,0.11))),kPc,uEtaSat);',
+'    diffuseColor.rgb=mix(diffuseColor.rgb,kPc,kPat);',
+'  #else',
+'    diffuseColor.rgb*=1.0-0.22*uEta*kM.g;',
+'  #endif',
+'#endif'].join('\n');
+var ETA_RUV=['#include <roughnessmap_fragment>',
+'roughnessFactor=mix(roughnessFactor,max(roughnessFactor,uEtaRuv),kA);',
+'roughnessFactor=mix(roughnessFactor,0.95,max(max(kPat,kCrepa),kPol));',
+'#if ETA_MODO==1',
+'  roughnessFactor=mix(roughnessFactor,roughnessFactor*0.55,kLuc);',
+'  roughnessFactor=mix(roughnessFactor,0.9,kGr*0.4);',
+'  roughnessFactor=mix(roughnessFactor,roughnessFactor*0.75,kMac*0.5);',
+'#endif'].join('\n');
+/* vernice delle lacche: con l'eta si opacizza, sugli spigoli consumati sparisce */
+var ETA_VERNICE='#include <lights_physical_fragment>\n#ifdef CLEARCOAT\n  material.clearcoat*=clamp(1.0-0.55*kA-0.9*kE-0.6*kCrepa,0.0,1.0);\n  material.clearcoatRoughness=min(1.0,mix(material.clearcoatRoughness,0.5,kA));\n#endif';
 function eta(m,id,tetto){
   var k=ETA[ETAID[id]];if(!k)return m;
-  m.defines=m.defines||{};m.defines.USE_UV='';m.defines.ETA_MODO=k.modo;
+  m.defines=m.defines||{};m.defines.USE_UV='';m.defines.ETA_MODO=k.modo;m.defines.ETA_W0='0.5';
   m.onBeforeCompile=function(sh){
-    mascheraEta();var p=k.p||[1,1,1];
+    mascheraEta();if(uEta.value>0)caricaUsura();var p=k.p||[1,1,1];
     sh.uniforms.uEta=uEta;sh.uniforms.tEta={value:tEta};sh.uniforms.tEtaD=ETAD[k.modo]||{value:tEta};
     sh.uniforms.uEtaTinta={value:new THREE.Vector3(k.t[0],k.t[1],k.t[2])};sh.uniforms.uEtaGrigio={value:k.g};sh.uniforms.uEtaRuv={value:k.r};
-    sh.uniforms.uEtaPatina={value:new THREE.Vector3(p[0],p[1],p[2])};sh.uniforms.uEtaQ={value:Math.min(.8,(k.q||0)*(tetto?1.45:1))};sh.uniforms.uEtaS={value:k.s||1};
-    sh.fragmentShader='uniform float uEta;uniform sampler2D tEta;uniform sampler2D tEtaD;uniform vec3 uEtaTinta;uniform float uEtaGrigio;uniform float uEtaRuv;uniform vec3 uEtaPatina;uniform float uEtaQ;uniform float uEtaS;\n'+sh.fragmentShader
-      .replace('#include <color_fragment>',['#include <color_fragment>',
-        'vec3 kM=texture2D(tEta,vUv*0.6).rgb;',
-        'float kA=clamp(uEta*(0.5+0.8*kM.r),0.0,1.0);',
-        'float kL=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(kL),uEtaGrigio*kA);',
-        'diffuseColor.rgb*=mix(vec3(1.0),uEtaTinta,kA);',
-        'float kPat=0.0;float kCrepa=0.0;',
-        '#if ETA_MODO==1',
-        'vec4 kD=texture2D(tEtaD,vUv);',
-        'diffuseColor.rgb*=1.0+0.12*kA*(kD.g-0.5);',
-        'diffuseColor.rgb*=1.0-0.16*uEta*kD.r;',
-        'float kS=1.0-uEta*0.62;kCrepa=smoothstep(kS,kS+0.14,kD.a)*step(0.03,kD.a);',
-        'diffuseColor.rgb*=1.0-0.6*kCrepa;',
-        '#elif ETA_MODO>=2',
-        'vec4 kD=texture2D(tEtaD,vUv*uEtaS);',
-        'float kS=1.0-uEta*uEtaQ;kPat=smoothstep(kS,kS+0.26,kD.a+(kM.b-0.5)*0.14)*step(0.002,uEta)*0.92;',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,pow(kD.rgb,vec3(2.2))*uEtaPatina,kPat);',
-        '#else',
-        'diffuseColor.rgb*=1.0-0.22*uEta*kM.g;',
-        '#endif'].join('\n'))
-      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,max(roughnessFactor,uEtaRuv),kA);roughnessFactor=mix(roughnessFactor,0.95,max(kPat,kCrepa));')
-      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor*=1.0-kPat;')};
+    sh.uniforms.uEtaPatina={value:new THREE.Vector3(p[0],p[1],p[2])};sh.uniforms.uEtaQ={value:Math.min(.8,(k.q||0)*(tetto?1.25:1))};sh.uniforms.uEtaS={value:k.s||1};sh.uniforms.uEtaSat={value:k.ds==null?1:k.ds};
+    sh.uniforms.tUsuraA=tUsuraA;sh.uniforms.tUsuraB=tUsuraB;sh.uniforms.uEtaSpigolo={value:k.e?new THREE.Vector3(k.e[0],k.e[1],k.e[2]):new THREE.Vector3(-1,0,0)};
+    sh.fragmentShader='uniform float uEta;uniform sampler2D tEta;uniform sampler2D tEtaD;uniform vec3 uEtaTinta;uniform float uEtaGrigio;uniform float uEtaRuv;uniform vec3 uEtaPatina;uniform float uEtaQ;uniform float uEtaS;uniform float uEtaSat;uniform sampler2D tUsuraA;uniform sampler2D tUsuraB;uniform vec3 uEtaSpigolo;\n'+sh.fragmentShader
+      .replace('#include <color_fragment>',ETA_GLSL)
+      .replace('#include <roughnessmap_fragment>',ETA_RUV)
+      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor*=1.0-smoothstep(0.25,0.85,kPat);')
+      .replace('#include <lights_physical_fragment>',ETA_VERNICE)
+      .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale;\n#if ETA_MODO==1\nmapN.x+=kRil*0.35*kS2*(1.0+kS4);\n#endif'))};
   m.needsUpdate=true;return m}
-function impostaEta(){uEta.value=state.eta;var e=$('kdEta');if(e)e.value=Math.round(state.eta*100);$('kdEtaNome').textContent=nomeEta();descrivi()}
+function impostaEta(){uEta.value=state.eta;if(state.eta>0)caricaUsura();var e=$('kdEta');if(e)e.value=Math.round(state.eta*100);$('kdEtaNome').textContent=nomeEta();descrivi()}
 var TEXSZ=(Math.min(screen.width,screen.height)<700||(navigator.deviceMemory&&navigator.deviceMemory<=4))?'_512':'';
 var NOTEX={vermiglio:1,nera:1,porcellana:1,celadon:1,ceramicaNera:1};
 function col(h){return new THREE.Color(h).convertSRGBToLinear()}
@@ -814,7 +961,9 @@ function loadMat(id){
   return matP[id]=manP.then(function(man){
     var k=man[id];if(!k)throw new Error('manifest '+id);
     return Promise.all([loadTex(id+'_c'+TEXSZ+'.webp',true),loadTex(id+'_n'+TEXSZ+'.webp'),loadTex(id+'_r'+TEXSZ+'.webp')]).then(function(t){
-      var rp=k.rep||1;t.forEach(function(x){x.repeat.set(rp,rp)});var ns=k.normalScale==null?1:k.normalScale,m=new THREE.MeshStandardMaterial({map:t[0],normalMap:t[1],normalScale:new THREE.Vector2(ns,ns),roughnessMap:t[2],roughness:k.rough==null?1:k.rough,metalness:k.metal?1:0,vertexColors:true});
+      var rp=k.rep||1;t.forEach(function(x){x.repeat.set(rp,rp)});var ns=k.normalScale==null?1:k.normalScale,op={map:t[0],normalMap:t[1],normalScale:new THREE.Vector2(ns,ns),roughnessMap:t[2],roughness:k.rough==null?1:k.rough,metalness:k.metal?1:0,vertexColors:true};
+      /* lacche e smalti con texture: stessa vernice lucida delle lacche calcolate */
+      var m=MATS[id].k===LQ?new THREE.MeshPhysicalMaterial(Object.assign(op,{clearcoat:1,clearcoatRoughness:.12})):new THREE.MeshStandardMaterial(op);
       if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.5;m.name=id;eta(m,id);matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
   }).catch(function(e){dbg('ripiego procedurale: '+id+' ('+e.message+')');return getMat(id)})}
 function getMat(id){
@@ -881,9 +1030,20 @@ var decP=null,decodificatore={supported:true,
   get ready(){return decP||(decP=new Promise(function(res,rej){if(window.MeshoptDecoder){res();return}var sc=document.createElement('script');sc.src=BASE+'meshopt_decoder.js';
     sc.onload=function(){dbg('decodificatore meshopt caricato');res()};sc.onerror=function(){decP=null;dbg('ERRORE decodificatore meshopt');rej(new Error('decodificatore meshopt'))};document.head.appendChild(sc)}).then(function(){return window.MeshoptDecoder.ready}))},
   decodeGltfBuffer:function(){return window.MeshoptDecoder.decodeGltfBuffer.apply(window.MeshoptDecoder,arguments)}};
+/* maschera d'usura in COLOR_0.a: se l'alfa e uguale su tutto il pezzo (per esempio 1 ovunque) non e una maschera vera,
+   e il pezzo verrebbe trattato tutto come spigolo. In quel caso tengo solo RGB e lo shader usa il valore neutro ETA_W0. */
+function maschera(sc,name){
+  var vere=0,tolte=0;
+  sc.traverse(function(o){if(!o.isMesh||!o.geometry)return;var c=o.geometry.attributes.color;if(!c||c.itemSize!==4)return;
+    var mn=Infinity,mx=-Infinity,i,a;for(i=0;i<c.count;i++){a=c.getW(i);if(a<mn)mn=a;if(a>mx)mx=a}
+    var sc1=c.normalized?(c.array instanceof Uint8Array?255:c.array instanceof Uint16Array?65535:1):1;
+    if((mx-mn)/sc1>.02){vere++;return}
+    var r=new c.array.constructor(c.count*3);for(i=0;i<c.count;i++){r[i*3]=c.getX(i);r[i*3+1]=c.getY(i);r[i*3+2]=c.getZ(i)}
+    o.geometry.setAttribute('color',new THREE.BufferAttribute(r,3,c.normalized));tolte++});
+  if(vere||tolte)dbg('maschera '+name+': '+(vere?vere+' vera':'')+(vere&&tolte?', ':'')+(tolte?tolte+' assente':''))}
 function load(name){
   if(cache[name])return cache[name];
-  return cache[name]=new Promise(function(res,rej){loader.load(BASE+name+'.glb',function(g){caricati[name]=1;res(g.scene)},undefined,function(e){dbg('ERRORE modello '+name);delete cache[name];rej(new Error('modello '+name))})})}
+  return cache[name]=new Promise(function(res,rej){loader.load(BASE+name+'.glb',function(g){caricati[name]=1;maschera(g.scene,name);res(g.scene)},undefined,function(e){dbg('ERRORE modello '+name);delete cache[name];rej(new Error('modello '+name))})})}
 /* caricamento anticipato: a scena pronta e a browser libero scarico, uno alla volta, i modelli che con più probabilità serviranno subito dopo */
 function anticipa(){
   var fs=state.front.s,ss=state.struct.s,v=ss==='slanciata'?'t':ss==='rialzata'?'r':'n',l;
@@ -948,6 +1108,9 @@ function parete(){
     var m=base.clone();['map','normalMap','roughnessMap','bumpMap'].forEach(function(k){if(base[k]){var t=base[k].clone();if(w.rep)t.repeat.set(w.rep,w.rep);t.needsUpdate=true;m[k]=t}});
     m.metalnessMap=null;m.metalness=0;m.envMapIntensity=.35;muri[w.id]=m;if(state.wall===w.id)muro.material=m})}
 function init3D(){
+  /* r128: con COLOR_0 a 4 componenti color_fragment moltiplica anche l'alfa (il canvas diventerebbe trasparente dove la maschera e bassa).
+     Il colore per vertice tinge solo RGB; vColor.a resta disponibile come maschera d'usura. */
+  THREE.ShaderChunk.color_fragment=THREE.ShaderChunk.color_fragment.replace('diffuseColor *= vColor;','diffuseColor.rgb *= vColor.rgb;');
   stageEl=$('kdScena');
   renderer=new THREE.WebGLRenderer({canvas:$('kdCanvas'),antialias:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -991,7 +1154,7 @@ function init3D(){
   rebuild=build;build();
   window.__kami={render:function(){fineAnim();controls.update();renderer.render(scene,camera)},state:state,changed:changed,parete:parete,pronto:function(){return pronti},
     passo:function(ms){var t=anim.length?anim[0].t0+ms:ms;anima(t);tremolio(ms);controls.update();renderer.render(scene,camera);return anim.length},link:codifica,leggi:decodifica,descrivi:descrivi,grafica:function(on){if(on!=null)grafica(on,false);return leggera},
-    scatta:function(w,h){fineAnim();var pr=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/jpeg',.92);renderer.setPixelRatio(pr);resize(false);return u},video:function(){return {ripresa:!!ripresa,url:videoUrl}},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
+    scatta:function(w,h){fineAnim();var pr=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/jpeg',.92);renderer.setPixelRatio(pr);resize(false);return u},video:function(){return {ripresa:!!ripresa,url:videoUrl}},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()},usura:function(){return usuraPronta},scena:function(){return scene}};
   if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);var ora=performance.now();if(ripresa){tremolio(ora);fotogramma(ora);return}misura(ora);anima(ora);tremolio(ora);controls.update();renderer.render(scene,camera)})();
 }
 function placeCamera(){var az=.42,elv=.13;camera.position.set(TARGET.x+fitDist*Math.sin(az)*Math.cos(elv),TARGET.y+fitDist*Math.sin(elv),TARGET.z+fitDist*Math.cos(az)*Math.cos(elv));controls.target.copy(TARGET);controls.update()}
