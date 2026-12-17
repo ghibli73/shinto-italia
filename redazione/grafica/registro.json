@@ -3016,6 +3016,15 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html, versione 4: slot STRAW, ciuffi della copertura di paglia dei modelli dettagliati"
+    },
+    {
+      "file": "media/kamidana/fronte_*.glb, media/kamidana/tetto_*.glb",
+      "tipo": "ai",
+      "origine": "Modelli 3D della versione 4 (dettaglio): 15 facciate, 12 facciate a porte chiuse e 40 tetti generati con Blender dagli script tools/kamidana_modelli_dettaglio.py e tools/kamidana_modelli_dettaglio_tetti.py, poi compressi con tools/kamidana_comprimi.py",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: gioco «Costruisci il tuo kamidana»"
     }
   ]
 }
