@@ -400,7 +400,7 @@
       "slug": "kamidana-3d-v4",
       "titolo": "Costruisci il tuo kamidana — versione 4 (dettaglio)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "redazione/verifiche/kamidana-3d-v4-porte.md",
@@ -420,6 +420,11 @@
           "data": "2026-12-17",
           "stato": "Da approvare",
           "nota": "fatti: zoom ravvicinato, 15 facciate e 40 tetti dettagliati, 12 facciate a porte chiuse, comando Porte con dicitura verificata (verbale kamidana-3d-v4-porte: dicitura approvata, riga d'interfaccia corretta come richiesto), texture di dettaglio, ruvidità dei metalli. Demo vista dal proprietario, che ha chiesto di aprire la pull request. Non provati su telefono reale: fluidità dello zoom, sfarfallio delle grate, realtà aumentata e scaricamenti con i pezzi nuovi."
+        },
+        {
+          "data": "2026-12-18",
+          "stato": "Pubblicato",
+          "nota": "pull request #39 unita dal proprietario, che conferma: tutto bene sul telefono. Unica osservazione: la corda (shimenawa) sembrava sospesa; corretta con due pioli a gancio che escono dalla trave del frontale e la reggono alle estremità (pull request successiva)."
         }
       ]
     }
