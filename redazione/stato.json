@@ -335,12 +335,17 @@
         "redazione/verifiche/kamidana-3d-reel.md"
       ],
       "pagina": "kamidana.html",
-      "uscita_prevista": "",
+      "uscita_prevista": "2026-12-18",
       "storico": [
         {
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "pacchetto scritto dal ruolo Video; verbale del Fact Checker: da correggere (solo caption), correzioni O1–O3 applicate. Montato il video 1080×1920 di 23 s senza audio da riprese del gioco; voce (profilo madrelingua giapponese in italiano) e musica generate con ElevenLabs ma non ancora unite al video. Da fare: unire l'audio, seconda verifica, prova di scaricamento di foto e video su telefono reale (condizione C1), registrazione dei fotogrammi come ai, licenza della musica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "reel montato con voce e musica (versione scelta dal proprietario: scritte colorate, senza nota AI a schermo, senza colpi di zoom, raffica di modelli completi); copertina creata; video e copertina caricati in shinto-italia-social/media. Caption con le correzioni O1–O3 e F3. Metricool: createScheduledPostForReview rifiutato (piano gratuito, nessuna revisione); bozza non creata in attesa di indicazioni del proprietario. Ancora da fare: seconda verifica sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
         }
       ]
     },
