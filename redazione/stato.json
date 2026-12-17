@@ -238,7 +238,7 @@
       "slug": "kamidana-3d",
       "titolo": "Gioco «Costruisci il tuo kamidana»: pagina 3D con modelli Blender (strutture, tetti, frontali, interni, oggetti)",
       "tipo": "pagina",
-      "stato": "Da verificare",
+      "stato": "In lavorazione",
       "responsabile": "sviluppo",
       "file": [
         "kamidana.html",
@@ -246,7 +246,10 @@
         "tools/kamidana_modelli.py",
         "index.html",
         "tools/controlla_sito.py",
-        "sitemap.xml"
+        "sitemap.xml",
+        "redazione/dossier/kamidana-3d.md",
+        "redazione/verifiche/kamidana-3d.md",
+        "redazione/dossier/kamidana-3d-game-design.md"
       ],
       "pagina": "kamidana.html",
       "uscita_prevista": null,
@@ -255,6 +258,11 @@
           "data": "2026-12-17",
           "stato": "Da verificare",
           "nota": "pull request in bozza sul ramo gioco/kamidana-3d; i testi del gioco (nomi, descrizioni, scritte sugli ofuda) non hanno ancora dossier né verbale di verifica"
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "dossier (54 fonti) e verbale del Fact Checker: prima verifica «da correggere», applicate 24 stringhe obbligatorie e 4 facoltative, seconda verifica «approvato». Testi a posto; restano in lavorazione texture e modelli ad alta definizione prima di passare a «Da approvare». Da fare: aggiornare fonti.json e glossario con le voci proposte."
         }
       ]
     }

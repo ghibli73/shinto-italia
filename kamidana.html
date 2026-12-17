@@ -236,7 +236,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <header class="kd-testa">
   <span class="eyebrow">Gioco · 3D</span>
   <h1>Costruisci il tuo kamidana</h1>
-  <p>Il kamidana è la mensola dei kami, il piccolo santuario di casa. Scegli struttura, tetto, frontale, interno e oggetti: ogni pezzo ha la sua forma e i suoi materiali.</p>
+  <p>Il kamidana è la mensola dei kami, l'altare shintoista di casa; il piccolo santuario che ospita gli ofuda si chiama miyagata. Scegli struttura, tetto, frontale, interno e oggetti: ogni pezzo ha la sua forma e i suoi materiali.</p>
 </header>
 
 <section class="kd" aria-label="Costruisci il tuo kamidana">
@@ -265,7 +265,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 
 <section class="kd-info">
   <h2>Che cosa stai guardando</h2>
-  <p>I modelli 3D sono originali di Shinto in Italia: sono stati generati con Blender insieme a un'intelligenza artificiale e sono ricostruzioni stilizzate, non la copia di un kamidana preciso. Forme, nomi e disposizione seguono gli usi più diffusi; nelle case e nei santuari reali le varianti sono molte.</p>
+  <p>I modelli 3D sono originali di Shinto in Italia: sono stati generati con Blender insieme a un'intelligenza artificiale e sono ricostruzioni stilizzate, non la copia di un kamidana preciso. La disposizione degli ofuda e delle offerte di riso, sale e acqua segue le indicazioni di Jinja Honchō e di Ise Jingū; le usanze, però, cambiano da zona a zona e da santuario a santuario. Il resto è in parte gioco: molti materiali (lacche, foglia d'oro, tegole, legno bruciato, celadon e altri) sono scelte estetiche, non usi documentati per un kamidana di casa; komainu, torii e volpi, messaggere di Inari, sono elementi dei santuari portati qui in miniatura; il gohei al posto dell'ofuda, le tende e le forme «slanciata» e «moderna» sono soluzioni di disegno. Anche gli ofuda sono stilizzati: su quelli laterali si leggono 氏神神社 (santuario dell'ujigami) e 崇敬神社 (santuario di devozione), che sono nomi di categoria e non di santuari reali.</p>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -286,17 +286,17 @@ var W='wood',LQ='lacquer';
 var MATS={
   hinoki:{n:'Hinoki chiaro',k:W,a:'#ecd6ae',b:'#c9a26c',rings:5,r:.62},
   hinokiAntico:{n:'Hinoki antico',k:W,a:'#d2a362',b:'#9a6a32',rings:6,r:.58},
-  sugi:{n:'Sugi (cedro)',k:W,a:'#c48a58',b:'#8a4f2c',rings:9,r:.66},
+  sugi:{n:'Sugi (criptomeria)',k:W,a:'#c48a58',b:'#8a4f2c',rings:9,r:.66},
   keyaki:{n:'Keyaki (zelkova)',k:W,a:'#b87a3a',b:'#6a3a16',rings:13,r:.5},
   kiri:{n:'Kiri (paulonia)',k:W,a:'#e2d8c4',b:'#bcae92',rings:4,r:.75},
   noce:{n:'Noce scuro',k:W,a:'#6a4630',b:'#33200f',rings:8,r:.5},
-  yakisugi:{n:'Yakisugi (cedro bruciato)',k:W,a:'#33302d',b:'#0d0c0b',rings:16,r:.85,bump:.012},
-  vermiglio:{n:'Lacca vermiglio',k:LQ,a:'#b3261a'},
+  yakisugi:{n:'Yakisugi (sugi carbonizzato)',k:W,a:'#33302d',b:'#0d0c0b',rings:16,r:.85,bump:.012},
+  vermiglio:{n:'Vermiglio',k:LQ,a:'#b3261a'},
   nera:{n:'Lacca nera',k:LQ,a:'#141416'},
   bianco:{n:'Gofun bianco',k:'washi',a:'#f1ece0',b:'#dcd3c0',r:.9},
-  hiwada:{n:'Corteccia di cipresso (hiwada)',k:'layers',a:'#6a4a32',b:'#3a2619',rows:24,cols:0,r:.9},
-  kaya:{n:'Paglia (kaya)',k:'layers',a:'#c4aa6c',b:'#8c7645',rows:14,cols:0,r:.95,bump:.01},
-  kokera:{n:'Scandole di cedro (kokera)',k:'layers',a:'#b08c5e',b:'#7d5f3c',rows:12,cols:14,r:.8},
+  hiwada:{n:'Corteccia di hinoki (hiwada)',k:'layers',a:'#6a4a32',b:'#3a2619',rows:24,cols:0,r:.9},
+  kaya:{n:'Erbe e canne (kaya)',k:'layers',a:'#c4aa6c',b:'#8c7645',rows:14,cols:0,r:.95,bump:.01},
+  kokera:{n:'Scandole di legno (kokera)',k:'layers',a:'#b08c5e',b:'#7d5f3c',rows:12,cols:14,r:.8},
   kawara:{n:'Tegole kawara',k:'layers',a:'#787d83',b:'#4d5257',rows:9,cols:10,r:.45,metal:.15,bump:.012},
   rame:{n:'Rame nuovo',k:'copper'},
   verderame:{n:'Rame ossidato',k:'patina'},
@@ -305,7 +305,7 @@ var MATS={
   murasaki:{n:'Seta porpora',k:'weave',a:'#5a2d6e',b:'#3a1a4a',r:.55},
   indaco:{n:'Indaco (aizome)',k:'weave',a:'#27466f',b:'#15294a',r:.7},
   kinran:{n:'Broccato kinran',k:'brocade',a:'#8f1d1d',b:'#dcb44e',r:.5,metal:.25},
-  porcellana:{n:'Porcellana bianca',k:LQ,a:'#f4f2ec',cr:.05},
+  porcellana:{n:'Ceramica bianca',k:LQ,a:'#f4f2ec',cr:.05},
   celadon:{n:'Celadon',k:LQ,a:'#a9c9b4'},
   ottone:{n:'Ottone',k:'brass'},
   ceramicaNera:{n:'Ceramica nera',k:LQ,a:'#1b1b1d',rough:.4}
@@ -314,45 +314,45 @@ var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradien
 var MODS={
   struct:{label:'Struttura',
     shapes:[
-      {id:'classica',n:'Classica',d:'Miyagata su mensola (tana-ita): la forma più comune nelle case.'},
+      {id:'classica',n:'Classica',d:'Miyagata su mensola (tana-ita): il piccolo santuario che ospita gli ofuda, posato sulla sua mensola.'},
       {id:'slanciata',n:'Slanciata',d:'Corpo più alto e porte allungate, per un kamidana che cerca la verticalità.'},
-      {id:'rialzata',n:'Su pilastri',d:'Pavimento rialzato su pilastri (takayuka), come gli antichi granai da cui derivano i santuari.'},
-      {id:'cornice',n:'Con cornice',d:'Mensola con tettuccio e fascia frontale (maku-ita) che incorniciano il santuario dall\'alto.'},
-      {id:'teca',n:'In teca',d:'Hakomiya: il santuario chiuso in una teca con vetro, adatto dove c\'è polvere o poco spazio.'}],
+      {id:'rialzata',n:'Su pilastri',d:'Pavimento rialzato su pilastri (takayuka). Si ritiene che lo stile di Ise derivi dagli antichi granai rialzati.'},
+      {id:'cornice',n:'Con cornice',d:'Mensola con tettuccio e fascia frontale che incorniciano il santuario dall\'alto.'},
+      {id:'teca',n:'In teca',d:'Hakomiya: il santuario racchiuso in una cassa, una forma compatta oggi molto diffusa; qui con il fronte in vetro.'}],
     mats:['hinokiAntico','hinoki','sugi','keyaki','kiri','noce','nera']},
   roof:{label:'Tetto',
     shapes:[
       {id:'shinmei',n:'Shinmei',d:'Shinmei-zukuri: due falde diritte, chigi incrociati e katsuogi sul colmo, come a Ise.'},
       {id:'nagare',n:'Nagare',d:'Nagare-zukuri: la falda anteriore si allunga sopra l\'ingresso. È lo stile più diffuso nei santuari.'},
-      {id:'kirizuma',n:'Kirizuma',d:'Kirizuma: due falde semplici e spesse, senza ornamenti sul colmo.'},
-      {id:'kayabuki',n:'Paglia',d:'Kayabuki: tetto spesso di paglia con colmo rinforzato, come nei santuari più antichi e nelle case di campagna.'},
-      {id:'kasuga',n:'Kasuga',d:'Kasuga-zukuri: il timpano guarda in avanti e una tettoia ripara l\'ingresso, come a Nara.'},
+      {id:'kirizuma',n:'Kirizuma',d:'Kirizuma: il tetto a due falde più semplice; qui senza ornamenti sul colmo.'},
+      {id:'kayabuki',n:'Kayabuki',d:'Kayabuki: tetto spesso di erbe e canne (kaya), come quello di Ise Jingū e delle case di campagna.'},
+      {id:'kasuga',n:'Kasuga',d:'Kasuga-zukuri: il timpano guarda in avanti e una tettoia ripara l\'ingresso, come a Kasuga Taisha, a Nara.'},
       {id:'piano',n:'Moderno',d:'Moderno: una lastra sottile appena inclinata, per i kamidana da parete di oggi.'}],
     mats:['hinoki','hiwada','kaya','kokera','kawara','rame','verderame','nera']},
   front:{label:'Frontale',
     shapes:[
       {id:'issha',n:'Una porta',d:'Issha-zukuri: una sola porta. Gli ofuda si dispongono uno dietro l\'altro.'},
       {id:'sansha',n:'Tre porte',d:'Sansha-zukuri: tre porte, una per ciascun ofuda.'},
-      {id:'scala',n:'Con scalinata',d:'Veranda e scalinata, come il padiglione principale (honden) di un santuario in miniatura.'},
+      {id:'scala',n:'Con scalinata',d:'Veranda e scalinata, come in un honden, il santuario principale, in miniatura.'},
       {id:'moderno',n:'Moderno',d:'Moderno: cornice aperta senza porte, con grate di listelli ai lati.'}],
     mats:['hinoki','hinokiAntico','sugi','keyaki','kiri','noce','yakisugi','vermiglio','nera','bianco']},
   inner:{label:'Interno',
     shapes:[
-      {id:'ofuda',n:'Un ofuda',d:'Un solo ofuda: il Jingū taima del santuario di Ise.'},
-      {id:'tre',n:'Tre ofuda',d:'Tre ofuda: al centro Ise, a destra il santuario locale (ujigami), a sinistra un santuario a cui si è devoti.'},
-      {id:'specchio',n:'Specchio',d:'Shinkyō: lo specchio sacro posto davanti all\'ofuda.'},
+      {id:'ofuda',n:'Un ofuda',d:'Un solo ofuda: il Jingū taima di Ise Jingū.'},
+      {id:'tre',n:'Tre ofuda',d:'Tre ofuda: al centro Ise, a destra di chi guarda il santuario locale (ujigami), a sinistra un santuario a cui si è devoti (sūkei jinja).'},
+      {id:'specchio',n:'Specchio',d:'Shinkyō: lo specchio sacro. Di norma si pone davanti al miyagata; qui è nell\'apertura, davanti all\'ofuda.'},
       {id:'misu',n:'Tendina misu',d:'Misu: la tendina di bambù che vela l\'interno.'},
-      {id:'kifuda',n:'Ofuda in legno',d:'Kifuda: l\'ofuda inciso su una tavoletta di legno invece che su carta.'},
-      {id:'inari',n:'Ofuda di Inari',d:'Ofuda di Inari, kami del riso e della prosperità. Si accompagna alle volpi e al torii rosso.'},
-      {id:'gohei',n:'Gohei',d:'Gohei: l\'asta con le strisce di carta a zigzag, segno della presenza del kami.'},
-      {id:'tobari',n:'Tende tobari',d:'Tobari: le tende di seta aperte ai lati, davanti all\'ofuda.'}],
+      {id:'kifuda',n:'Ofuda in legno',d:'Kifuda («tavoletta di legno»): un ofuda di legno invece che di carta, con l\'iscrizione scritta o stampata.'},
+      {id:'inari',n:'Ofuda di Inari',d:'Ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Nei suoi santuari si incontrano le volpi, sue messaggere, e i torii vermigli.'},
+      {id:'gohei',n:'Gohei',d:'Gohei: l\'asta con le strisce di carta a zigzag. Nata come offerta al kami, è usata anche come oggetto in cui il kami risiede e per purificare.'},
+      {id:'tobari',n:'Tende',d:'Tende di stoffa aperte ai lati, davanti all\'ofuda: qui la forma è una scelta del gioco.'}],
     mats:['washi','oro','hinoki','murasaki','vermiglio','indaco','kinran','nera']},
   ext:{label:'Oggetti',multi:true,
     shapes:[
-      {id:'shimenawa',n:'Corda sottile',grp:1},{id:'gobo',n:'Corda gobō-jime',grp:1},{id:'izumo',n:'Corda di Izumo',grp:1},
+      {id:'shimenawa',n:'Corda sottile',grp:1},{id:'gobo',n:'Corda gobō-jime',grp:1},{id:'izumo',n:'Corda spessa al centro',grp:1},
       {id:'sakaki',n:'Sakaki'},{id:'shinsen',n:'Riso, sale, acqua'},{id:'sake',n:'Sake'},{id:'toro',n:'Lanterne'},{id:'candele',n:'Candele'},
       {id:'kitsune',n:'Volpi di Inari'},{id:'komainu',n:'Komainu'},{id:'torii',n:'Torii'},{id:'kumo',n:'Kumo 雲'}],
-    d:'Tocca per aggiungere o togliere; delle tre corde (shimenawa) ne resta una. La gobō-jime è più spessa a destra, quella di Izumo al centro. Il carattere 雲 (nuvola) sopra il kamidana indica che sopra c\'è soltanto il cielo.',
+    d:'Tocca per aggiungere o togliere; delle tre corde (shimenawa) ne resta una. La gobō-jime qui ha un\'estremità più spessa: di norma va a destra di chi guarda, ma l\'uso cambia da zona a zona. La terza corda è spessa al centro. Se sopra il kamidana c\'è un altro piano, a volte si attacca sopra il santuario un foglio con il carattere 雲 (kumo, «nuvola»).',
     mats:['porcellana','celadon','ottone','ceramicaNera']}
 };
 var ORDER=['struct','roof','front','inner','ext'];
