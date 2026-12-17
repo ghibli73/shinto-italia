@@ -1629,6 +1629,20 @@ var LARGH=.75;
 function scalaReale(){var b=new THREE.Box3();kami.updateMatrixWorld(true);if(parti.mensola)b.setFromObject(parti.mensola);var w=b.isEmpty()?2:b.max.x-b.min.x;return LARGH/(w||2)}
 /* ---------- modello 3D (.glb): la composizione senza parete, stanza e luci, in scala reale, texture a 512 px ----------
    L'invecchiamento (onBeforeCompile) e la vernice delle lacche non passano nel file: restano colori, texture, ruvidita e metallo. */
+/* i modelli compressi (meshopt) hanno attributi interi quantizzati e intercalati, che GLTFExporter r128 rifiuta:
+   prima di esportare ogni geometria viene riscritta con attributi Float32 semplici */
+var geoPiane={};
+function geoPiana(g){
+  if(geoPiane[g.uuid])return geoPiane[g.uuid];
+  var n=new THREE.BufferGeometry(),k;
+  for(k in g.attributes){var a=g.attributes[k],c=a.itemSize,N=a.count,f=new Float32Array(N*c),ar=a.isInterleavedBufferAttribute?a.data.array:a.array,d=1;
+    if(a.normalized){if(ar instanceof Int8Array)d=127;else if(ar instanceof Uint8Array)d=255;else if(ar instanceof Int16Array)d=32767;else if(ar instanceof Uint16Array)d=65535}
+    for(var i=0;i<N;i++){f[i*c]=a.getX(i)/d;if(c>1)f[i*c+1]=a.getY(i)/d;if(c>2)f[i*c+2]=a.getZ(i)/d;if(c>3)f[i*c+3]=a.getW(i)/d}
+    if(d>1&&k==='normal')for(i=0;i<N*c;i++)f[i]=Math.max(-1,f[i]);
+    n.setAttribute(k,new THREE.BufferAttribute(f,c))}
+  if(g.index){var ia=g.index.array,M=g.index.count,id=new (N>65535?Uint32Array:Uint16Array)(M);for(i=0;i<M;i++)id[i]=g.index.getX(i);n.setIndex(new THREE.BufferAttribute(id,1))}
+  g.groups.forEach(function(q){n.addGroup(q.start,q.count,q.materialIndex)});
+  return geoPiane[g.uuid]=n}
 function esporta(){
   return esportatore().then(function(){return new Promise(function(res,rej){
     fineAnim();var radice=new THREE.Group(),rgb=[];radice.name='il-mio-kamidana';radice.scale.setScalar(scalaReale());
@@ -1636,7 +1650,7 @@ function esporta(){
       if(c.roughnessMap&&!c.metalnessMap)c.metalnessMap=c.roughnessMap;if(c.metalnessMap&&!c.roughnessMap)c.roughnessMap=c.metalnessMap;
       ['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(function(k){var t=c[k];if(t&&t.format===THREE.RGBAFormat&&rgb.indexOf(t)<0)rgb.push(t)});
       return copie[m.uuid]=c};
-    kami.children.forEach(function(gp){if(gp===parti.stanza||!gp.visible)return;var cl=gp.clone();cl.traverse(function(o){if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(copia):copia(o.material)});radice.add(cl)});
+    kami.children.forEach(function(gp){if(gp===parti.stanza||!gp.visible)return;var cl=gp.clone();cl.traverse(function(o){if(o.isMesh){o.geometry=geoPiana(o.geometry);o.material=Array.isArray(o.material)?o.material.map(copia):copia(o.material)}});radice.add(cl)});
     /* texture senza trasparenza: JPEG invece di PNG, molto piu leggere */
     rgb.forEach(function(t){t.format=THREE.RGBFormat});
     var fine=function(){rgb.forEach(function(t){t.format=THREE.RGBAFormat})};
