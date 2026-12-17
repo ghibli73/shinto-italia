@@ -358,7 +358,7 @@
       "slug": "kamidana-3d-v3",
       "titolo": "Costruisci il tuo kamidana — versione 3",
       "tipo": "sviluppo",
-      "stato": "In lavorazione",
+      "stato": "Da approvare",
       "responsabile": "sviluppo",
       "file": [
         "redazione/dati/kamidana-testi-v3.json",
@@ -378,6 +378,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "fatti e salvati sul ramo gioco/kamidana-v3: blocco 1 (link, sfondo telefono, animazioni, grafica leggera, accessibilità, esempi, usabilità), modelli più dettagliati con maschera d'usura, 29 materiali e usura a stadi, blocco 2 (taccuino, percorso guidato, esempi, fine anno, ora giorno/sera, età per parte, battiti nel percorso), tetti corretti e interno con Inari, blocco 3 (istruzioni accorpate, realtà aumentata WebXR, modello .glb, video con opzioni), stanza rifatta. Testi: verbale kamidana-3d-v3-contenuti approvato (terzo passaggio). Anteprima per il proprietario aggiornata. Da fare: prova su telefono reale (AR, scaricamenti, suono, prestazioni), compressione dei modelli, riallineamento di note e guida, pull request. Versioni in inglese e giapponese del sito: messe in pausa dal proprietario."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Da approvare",
+          "nota": "il proprietario ha visto l'anteprima e ha dato il via: modelli compressi con meshopt (da 40 a 9 MB; gli originali si rigenerano con tools/kamidana_modelli*.py), pull request aperta verso main. Realtà aumentata su iPhone esclusa per scelta del proprietario. Non provati su telefono reale: realtà aumentata, scaricamenti (foto, sfondo, video, modello), suono dei battiti, prestazioni."
         }
       ]
     }
