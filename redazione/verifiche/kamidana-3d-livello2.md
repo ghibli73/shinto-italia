@@ -1,17 +1,20 @@
 ---
 slug: kamidana-3d-livello2
-materiale: redazione/dossier/kamidana-3d-livello2.md (didascalie proposte e fatti) — nuove stringhe previste per kamidana.html (tetti irimoya e taisha, frontale a cinque porte, sei oggetti, stanza, cursore «Età dei materiali», pareti); kamidana.html riletto alle righe 286–475 sul ramo gioco/kamidana-3d
+materiale: redazione/dossier/kamidana-3d-livello2.md (didascalie proposte e fatti) — nuove stringhe di kamidana.html (tetti irimoya e taisha, frontale a cinque porte, sei oggetti, stanza, cursore «Età dei materiali», pareti); kamidana.html riletto sul ramo gioco/kamidana-3d
 data: 2026-12-17
-esito: da correggere
+esito: approvato
+esito_prima_verifica: da correggere
 ---
 
 # Verifica: gioco «Costruisci il tuo kamidana», livello 2
 
-**Sintesi dell'esito.** I fatti centrali del dossier reggono al controllo sulle fonti riaperte (A e B): tre katsuogi e due chigi a Izumo, ingresso nella campata est del lato sud, sanbō con il lato chiuso verso il kami, kagami mochi e kagami biraki, shinkyō davanti al miyagata, masakaki facoltativo sul kamidana, komainu a-un, posizione del kamidana, Shikinen sengū ogni vent'anni, rinnovo annuale di ofuda e shimenawa, rokushō. Nessuna fonte è inventata e nessun contenuto è culturalmente scorretto: **non c'è motivo di bloccare**.
+> **Aggiornamento:** la seconda verifica dello stesso giorno (in fondo al verbale) dà esito **approvato**: le 17 stringhe obbligatorie sono state applicate come da tabella.
 
-L'esito è `da correggere` perché **nove delle undici didascalie proposte vanno modificate** prima dell'uso: il modello non corrisponde in tre punti a ciò che la didascalia affermerebbe (ingresso del tetto taisha, masakaki senza specchio, gioiello e spada, volpi senza chiave), una formulazione non è quella della fonte («con l'architettura buddhista»), e il dossier contiene alcune citazioni e attribuzioni non ritrovate (elenco sotto). I testi della tabella finale «id → testo approvato» sono approvati così come sono scritti: se vengono applicati alla lettera, una seconda verifica del sorgente può dare `approvato`.
+**Sintesi dell'esito (prima verifica).** I fatti centrali del dossier reggono al controllo sulle fonti riaperte (A e B): tre katsuogi e due chigi a Izumo, ingresso nella campata est del lato sud, sanbō con il lato chiuso verso il kami, kagami mochi e kagami biraki, shinkyō davanti al miyagata, masakaki facoltativo sul kamidana, komainu a-un, posizione del kamidana, Shikinen sengū ogni vent'anni, rinnovo annuale di ofuda e shimenawa, rokushō. Nessuna fonte è inventata e nessun contenuto è culturalmente scorretto: **non c'è motivo di bloccare**.
 
-**Metodo e limiti.** Riaperte oggi 26 pagine (elenco in fondo), scelte fra quelle che reggono i fatti centrali indicati nell'incarico. Lo strumento di lettura restituisce estratti, in più casi da copia archiviata (date fra novembre e dicembre 2026), e non la pagina grezza: ho chiesto ogni volta la copia testuale delle frasi giapponesi, e le citazioni fra 「」 qui sotto sono quelle restituite come testuali. Per due voci dell'Encyclopedia of Shinto (Komainu, Shikinensengū) lo strumento ha dato solo una parafrasi. Il modello 3D non è stato eseguito né guardato: per ciò che il modello mostra mi baso sulla descrizione dell'incarico.
+L'esito della prima verifica è `da correggere` perché **nove delle undici didascalie proposte vanno modificate** prima dell'uso: il modello non corrisponde in tre punti a ciò che la didascalia affermerebbe (ingresso del tetto taisha, masakaki senza specchio, gioiello e spada, volpi senza chiave), una formulazione non è quella della fonte («con l'architettura buddhista»), e il dossier contiene alcune citazioni e attribuzioni non ritrovate (elenco sotto). I testi della tabella finale «id → testo approvato» sono approvati così come sono scritti: se vengono applicati alla lettera, una seconda verifica del sorgente può dare `approvato`.
+
+**Metodo e limiti.** Riaperte oggi 28 pagine fra le fonti del dossier (elenco in fondo), scelte fra quelle che reggono i fatti centrali indicati nell'incarico, più 2 pagine nuove trovate in questa verifica. Lo strumento di lettura restituisce estratti, in più casi da copia archiviata (date fra novembre e dicembre 2026), e non la pagina grezza: ho chiesto ogni volta la copia testuale delle frasi giapponesi, e le citazioni fra 「」 qui sotto sono quelle restituite come testuali. Per due voci dell'Encyclopedia of Shinto (Komainu, Shikinensengū) lo strumento ha dato solo una parafrasi. Il modello 3D non è stato eseguito né guardato: per ciò che il modello mostra mi baso sulla descrizione dell'incarico.
 
 ## Tabella di verifica
 
@@ -129,13 +132,13 @@ Non riaperte e quindi non confermate da me: [L13], [L15], [L19], [L22], [L23], [
 - **Regola 2 (etichette)**: usi attuali con «di norma» e «in genere»; il kagami mochi come offerta di Capodanno (uso popolare attestato dai dizionari, senza fonte A per il kamidana); tetto irimoya, stanza, pareti, supporto a nuvole e invecchiamento dichiarati come gioco.
 - **Regola 3 (stereotipi, banalizzazioni)**: la stanza con tatami e shōji è dichiarata ambientazione, non «la casa giapponese». Il cursore dell'età non suggerisce che un kamidana vada lasciato invecchiare: `eta.d` ricorda pulizia e rinnovo. Il gusto per la «patina» non è attribuito allo Shinto.
 - **Regola 8 (immagini AI)**: foto e mini video prodotti dal gioco mostrano modelli generati con AI; se vengono usati dal sito o sui social vanno registrati come `ai`. Il registro non è stato controllato in questa verifica.
-- **Testi d'interfaccia** («Mensola vuota: scegli un frontale», «Svuota», «Casuale», «Come si gioca», «Vai al frontale», voci della guida): nessun problema culturale. Due osservazioni non bloccanti: (a) il materiale «Hinoki antico» e la tappa «Antico» del cursore usano la stessa parola per due cose diverse; (b) il paragrafo sulle texture (riga 373) va aggiornato dallo sviluppo se le nuove texture di invecchiamento hanno origine o licenza diverse: non l'ho verificato.
+- **Testi d'interfaccia** («Mensola vuota: scegli un frontale», «Svuota», «Casuale», «Come si gioca», «Vai al frontale», voci della guida): nessun problema culturale. Due osservazioni non bloccanti: (a) il materiale «Hinoki antico» e la tappa «Antico» del cursore usano la stessa parola per due cose diverse; (b) il paragrafo sulle texture va aggiornato dallo sviluppo se le nuove texture di invecchiamento hanno origine o licenza diverse: non l'ho verificato.
 - **Nomi delle pareti** («Intonaco chiaro», «Intonaco di terra», «Intonaco grigio», «Carta washi», «Perlinato di sugi», «Canne di bambù»): descrittivi, senza affermazioni culturali; approvati. Sono sfondo del gioco e vanno compresi nella dichiarazione di `info.aggiunta`.
 - **Tappe del cursore** («Nuovo», «Vissuto», «Invecchiato», «Antico»): approvate.
 
 ## Per sbloccare
 
-Non applicabile: l'esito è `da correggere`, non `bloccato`. Per passare ad `approvato` basta applicare alla lettera la tabella seguente; una seconda verifica confronterà il sorgente parola per parola.
+Non applicabile: l'esito della prima verifica era `da correggere`, non `bloccato`. Per passare ad `approvato` basta applicare alla lettera la tabella seguente; una seconda verifica confronterà il sorgente parola per parola.
 
 ## Id → testo approvato
 
@@ -198,3 +201,46 @@ Fonti nuove trovate in questa verifica, da valutare per `redazione/fonti.json`:
 - Event21 (ditta di noleggio), *真榊*, https://event21.co.jp/sin_014.htm — D, solo indizio. Colori 緑・黄・赤・白・青; specchio e magatama a destra di chi guarda, spada a sinistra.
 
 Restano da fare, senza effetto sull'esito: inserire le fonti nuove del dossier in `redazione/fonti.json`, aggiornare `redazione/stato.json`, aggiornare il glossario, correggere nel dossier i nove punti della sezione «Citazioni e attribuzioni non ritrovate».
+
+## Seconda verifica (2026-12-17)
+
+**Esito complessivo aggiornato: `approvato`.**
+
+Metodo: riletto `kamidana.html` alle righe 316–381 (pannello, paragrafi `kdAmbNota` e `kd-eta-nota`, riquadro «Che cosa è documentato e che cosa è gioco») e 444–482 (oggetto `MODS`: tetti, frontali, interni, oggetti), più le righe 512–514 (pulsanti della riga «Ambiente»). Ogni stringa è stata confrontata parola per parola con la colonna «Testo approvato». Poi ho cercato nel file i testi da non pubblicare. Non ho eseguito la pagina in un browser né guardato il modello 3D: il controllo riguarda il testo sorgente; per ciò che il modello mostra mi baso sulle note dello sviluppo riportate sotto.
+
+| # | Id | Dove | Esito |
+| --- | --- | --- | --- |
+| 1 | `roof.irimoya.n` | `MODS.roof`, riga 449 | conforme |
+| 2 | `roof.irimoya.d` | riga 449 | conforme |
+| 3 | `roof.taisha.n` | riga 450 | conforme |
+| 4 | `roof.taisha.d` | riga 450 | conforme |
+| 5 | `front.gosha.n` | `MODS.front`, riga 458 | conforme |
+| 6 | `front.gosha.d` | riga 458 | conforme |
+| 7 | `ext.sanbo.n` | `MODS.ext`, riga 478 | conforme |
+| 8 | `ext.kagamimochi.n` | riga 478 | conforme |
+| 9 | `ext.specchio.n` | riga 478 (id interno `specchioG`) | conforme |
+| 10 | `ext.masakaki.n` | riga 478 | conforme |
+| 11 | `ext.komainu.n` | riga 479 | conforme |
+| 12 | `ext.kitsune.n` | riga 479 | conforme |
+| 13 | `ext.d.aggiunta` | in coda a `MODS.ext.d`, riga 480 | conforme |
+| 14 | `room.n` | riga 512 («Stanza», accanto a «Solo la parete») e riga 514 | conforme |
+| 15 | `room.d` | paragrafo `kdAmbNota`, riga 338 | conforme |
+| 16 | `eta.d` | paragrafo `kd-eta-nota`, riga 346 | conforme |
+| 17 | `info.aggiunta` | riga 378 | conforme, con una differenza di collocazione (sotto) |
+
+**Differenze.** Una sola, non di testo: `info.aggiunta` è un paragrafo a sé dentro il riquadro richiudibile, subito dopo il primo, e non una frase in coda al primo paragrafo come indicava la tabella. Le parole sono identiche e il senso non cambia: ammesso.
+
+**Testi da non pubblicare.** Nessuna occorrenza nei testi visibili di: «gosha-zukuri», «nageshi», «saobuchi», «kumogata», «a-gyō», «tokowaka», un elenco dei cinque colori del masakaki, la chiave (o spiga, rotolo) delle volpi, un significato dello specchio («riflette», «specchio del cuore»), «architettura buddhista», «il più puro», la giunzione del sanbō, un intervallo di sostituzione del kamidana. Occorrenze non visibili al lettore, ammesse: l'identificativo interno `gosha` (righe 458 e 878); `CHIAVE`, nome della variabile per il salvataggio locale (righe 486, 517, 539); «muschio» e «ingrigisce» nei commenti del codice e nei nomi dei file delle texture (righe 593, 610, 694). La parola «estremità» compare solo nella frase sulla gobō-jime, già approvata nel primo verbale.
+
+**Apostrofi.** Nelle stringhe JavaScript sono resi con `\'`; nei paragrafi HTML sono apostrofi semplici. Corretto.
+
+**Testi e modello.** Le note dello sviluppo confermano i punti che i testi dichiarano: lato chiuso del sanbō verso il santuario; komainu a bocca aperta a destra di chi guarda; tetto taisha con tre katsuogi, chigi arretrati sul colmo e ingresso al centro; masakaki senza specchio, gioiello e spada; volpi senza nulla in bocca; nel frontale a cinque porte i tre ofuda nelle tre porte centrali. I testi approvati sono coerenti con questo stato del modello. Non l'ho verificato a vista.
+
+**Stringhe non toccate.** Le altre voci di `MODS` rilette (righe 444–482) coincidono con i testi del primo verbale. Le tappe del cursore e i nomi delle pareti restano quelli approvati.
+
+**Restano aperti, senza effetto sull'esito:**
+- l'omonimia fra il materiale «Hinoki antico» e la tappa «Antico» del cursore, rimessa al proprietario;
+- il paragrafo sulle texture (riga 379): da aggiornare se le texture di invecchiamento (`eta_legno`, `eta_ossido`, `eta_muschio`) hanno origine o licenza diverse da quelle dichiarate; non verificato;
+- la voce della guida «Il cursore «Età dei materiali» porta legni, tetti e metalli da nuovi ad antichi» (riga 320): accettabile, perché il paragrafo sotto il cursore lo dichiara effetto visivo;
+- le aggiunte al glossario e a `fonti.json`, l'aggiornamento di `stato.json`, le correzioni al dossier;
+- la registrazione come `ai` di foto e video del gioco, se usati su sito o social, a cura dell'orchestratore.

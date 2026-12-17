@@ -2462,7 +2462,7 @@
     {
       "file": "media/kamidana/",
       "tipo": "ai",
-      "origine": "Modelli 3D originali (55 file .glb) generati con Blender tramite lo script tools/kamidana_modelli.py, scritto con un'AI (Claude). Nessun modello o texture di terzi: le texture sono procedurali, calcolate nel browser.",
+      "origine": "Modelli 3D originali (80 file .glb) generati con Blender tramite lo script tools/kamidana_modelli.py e tools/kamidana_modelli_oggetti.py, scritto con un'AI (Claude). Nessun modello o texture di terzi: le texture sono procedurali, calcolate nel browser.",
       "licenza": "Opera originale di Shinto in Italia",
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
@@ -2701,6 +2701,15 @@
       "autore": "ambientCG (Lennart Demes); Shinto in Italia (elaborazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: cursore «Età dei materiali»"
+    },
+    {
+      "file": "media/kamidana/anteprima.jpg",
+      "tipo": "ai",
+      "origine": "Immagine generata dal gioco «Costruisci il tuo kamidana» (resa 3D dei modelli originali del sito, con texture da scansioni CC0 di Poly Haven e ambientCG)",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "index.html: richiamo al gioco in home; kamidana.html: immagine di anteprima per i social (og:image)"
     }
   ]
 }
