@@ -416,6 +416,40 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   .kd-parti input,.kd-ora input{ height:44px; margin-top:0; }
   .kd-parti-btn{ min-height:44px; }
 }
+/* versione 3, blocco 3: istruzioni accorpate (note brevi con la «i»), realta aumentata, modello 3D, opzioni del video */
+.kd-desc:empty{ display:none; }
+.kd-desc{ min-height:0; font-size:13.5px; color:var(--sumi-soft); }
+.kd-nota-breve{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; font-size:12.5px; line-height:1.45; color:var(--sumi-soft); }
+.kd-nota-breve[hidden]{ display:none; }
+.kd-nota-breve .kd-i{ margin-right:4px; }
+.kd-nota-breve .kd-i[aria-expanded="true"]{ background:var(--torii-deep); border-color:var(--torii-deep); color:#fff8ea; }
+#kdPareteBox .kd-nota-breve{ margin:8px 16px 0; }
+#kdAmbNota{ margin:6px 16px 0; }
+.kd-nota-piena{ margin-top:6px; padding:8px 10px; border-radius:8px; background:#fff; border:1px solid var(--paper-line); }
+.kd-nota-piena[hidden]{ display:none; }
+.kd-nota-piena .kd-eta-nota{ margin-top:0; }
+.kd-nota-piena .kd-eta-nota + .kd-eta-nota{ margin-top:6px; }
+.kd-guida-l{ margin:0; }
+.kd-guida-l dt{ font:11px 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--oro-testo); margin-top:10px; }
+.kd-guida-l dt:first-child{ margin-top:0; }
+.kd-guida-l dd{ margin:2px 0 0; }
+.kd-tac-gioco{ font:11px 'JetBrains Mono',monospace !important; letter-spacing:.1em; text-transform:uppercase; color:var(--oro-testo) !important; margin-top:10px !important; }
+.kd-info{ padding-top:4px; }
+.kd-info details[open] summary{ margin-bottom:4px; }
+.kd-video-opz{ display:flex; flex-direction:column; gap:8px; align-items:center; }
+.kd-video-opz .kd-chip{ min-height:44px; }
+.kd-video-opz .kd-chip:disabled{ opacity:.5; }
+.kd-foto-az .kd-btn:disabled{ opacity:.45; }
+.kd-comp-az [hidden]{ display:none; }
+.kd-ar{ position:fixed; inset:0; z-index:400; display:flex; flex-direction:column; justify-content:space-between; padding:16px 12px calc(16px + env(safe-area-inset-bottom)); background:transparent; touch-action:none; }
+.kd-ar[hidden]{ display:none; }
+.kd-ar-msg{ align-self:center; max-width:340px; text-align:center; font:13px/1.45 'JetBrains Mono',monospace; color:#fff8ea; background:rgba(32,26,20,.82); padding:8px 14px; border-radius:20px; }
+.kd-ar-msg:empty{ visibility:hidden; }
+.kd-ar-az{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.kd-ar .kd-btn{ min-height:48px; padding:0 16px; font-size:13px; }
+.kd-ar .kd-btn.ico{ width:48px; min-height:48px; font:700 22px/1 sans-serif; padding:0; }
+.kd-ar-scala{ display:flex; align-items:center; gap:6px; background:rgba(32,26,20,.6); border-radius:30px; padding:3px; }
+#kdArMis{ min-width:54px; text-align:center; color:#fff8ea; font:12px 'JetBrains Mono',monospace; }
 </style>
 
 <header class="kd-testa">
@@ -447,19 +481,14 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <h2>Come si gioca</h2>
       <label class="kd-leggera" for="kdLeggera"><input type="checkbox" id="kdLeggera" aria-describedby="kdLeggeraNota"> Grafica leggera</label>
       <p class="kd-leggera-nota kd-leggera-su" id="kdLeggeraNota">Meno risoluzione e ombre più semplici, per i dispositivi lenti.</p>
-      <ul>
-        <li>Si parte dalla mensola vuota: scegli un frontale, poi tetto, interno e oggetti. Un puntino verde segna le schede già riempite.</li>
-        <li>Trascina per ruotare il kamidana.</li>
-        <li>Pizzica con due dita, o usa la rotella, per ingrandire.</li>
-        <li>Scegli una scheda e tocca forme e materiali.</li>
-        <li>«Casuale» compone un kamidana a sorpresa, «Svuota» torna alla sola mensola, la freccia annulla l'ultima scelta, il mirino riporta la vista iniziale.</li>
-        <li>Al computer la rotella ingrandisce dopo un clic sul modello, così la pagina continua a scorrere.</li>
-        <li>Il cursore «Età dei materiali» porta legni, tetti e metalli da nuovi ad antichi.</li>
-        <li>La macchina fotografica scatta una foto; la cinepresa gira un mini video verticale di pochi secondi, da scaricare.</li>
-        <li>Nel riquadro della foto puoi scegliere il formato «Sfondo telefono»: un'immagine verticale senza scritte.</li>
-        <li>«Esempi» carica una composizione pronta; «Copia link» crea un indirizzo che riapre la tua composizione.</li>
-        <li>Da tastiera: Tab per spostarti, frecce per cambiare scheda o scelta; sul modello, frecce per ruotare e tasti più e meno per ingrandire.</li>
-      </ul>
+      <dl class="kd-guida-l">
+        <dt>Comporre</dt><dd>Parti da un frontale, poi tetto, interno e oggetti; il puntino verde segna le schede fatte. Trascina per ruotare, pizzica o usa la rotella (dopo un clic) per ingrandire. «Casuale» sorprende, «Svuota» riparte, la freccia annulla, il mirino centra.</dd>
+        <dt>Materiali ed età</dt><dd>Scegli una famiglia, poi il campione. «Età dei materiali» invecchia tutto; «Regola per parte» separa legno, tetto e metalli.</dd>
+        <dt>Ora e luce</dt><dd>Il cursore «Ora» porta dal giorno alla sera; candele e lanterne si accendono da sole.</dd>
+        <dt>Taccuino e percorso</dt><dd>La «i» apre la scheda della scelta; «Taccuino» raccoglie le schede della composizione; «Percorso guidato» spiega i pezzi passo per passo. Le «i» sotto i cursori aprono le note.</dd>
+        <dt>Foto, video e link</dt><dd>La macchina fotografica scatta una foto o uno sfondo per il telefono; la cinepresa gira un video (durata e formato a scelta). «Copia link» riapre la composizione, «Modello 3D (.glb)» la scarica per altri programmi. «Guardalo sulla tua parete» compare solo sui telefoni Android con Chrome e ARCore.</dd>
+        <dt>Tastiera</dt><dd>Tab per spostarti, frecce per schede e scelte; sul modello frecce per ruotare, più e meno per ingrandire; Esc chiude.</dd>
+      </dl>
     </div>
     <div class="kd-avviso" id="kdAvviso" role="status" aria-live="polite"></div>
     <div class="kd-lampo" id="kdLampo"></div>
@@ -485,7 +514,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <div class="kd-riga" id="kdParete" role="radiogroup" aria-labelledby="kdEtiParete"></div>
       <div class="kd-eti"><span id="kdEtiAmb">Ambiente</span><b id="kdNomeAmb"></b></div>
       <div class="kd-riga" id="kdAmb" role="radiogroup" aria-labelledby="kdEtiAmb"></div>
-      <p class="kd-eta-nota" id="kdAmbNota" style="margin:8px 16px 0" hidden>Il kamidana si colloca in un luogo pulito e luminoso, più in alto dello sguardo, di norma con gli ofuda rivolti a sud o a est; se la casa non lo permette, conta di più che il luogo sia adatto. La stanza con tatami e shōji è un'ambientazione del gioco.</p>
+      <p class="kd-nota-breve" id="kdAmbBreve" hidden>La stanza con tatami e shōji è un'ambientazione del gioco.<button class="kd-i" type="button" aria-expanded="false" aria-controls="kdAmbNota" aria-label="Nota completa sull'ambiente">i</button></p>
+      <p class="kd-eta-nota kd-nota-piena" id="kdAmbNota" hidden>Il kamidana si colloca in un luogo pulito e luminoso, più in alto dello sguardo, di norma con gli ofuda rivolti a sud o a est; se la casa non lo permette, conta di più che il luogo sia adatto. La stanza con tatami e shōji è un'ambientazione del gioco.</p>
     </div>
     <p class="kd-desc" id="kdDesc"></p>
     <button class="kd-btn primo kd-vai" id="kdVai" type="button" hidden>Vai al frontale →</button>
@@ -497,6 +527,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <button class="kd-btn" id="kdTacBtn" type="button" aria-haspopup="dialog">Taccuino</button>
         <button class="kd-btn" id="kdPercBtn" type="button" aria-expanded="false" aria-controls="kdPercorso">Percorso guidato</button>
         <button class="kd-btn" id="kdLink" type="button">Copia link</button>
+        <button class="kd-btn" id="kdGlb" type="button">Modello 3D (.glb)</button>
+        <button class="kd-btn primo" id="kdAr" type="button" hidden>Guardalo sulla tua parete</button>
       </div>
       <div class="kd-esempi" id="kdEsempi" role="group" aria-label="Esempi" hidden></div>
     </div>
@@ -506,13 +538,16 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <label for="kdOra"><span>Ora</span><b id="kdOraNome">Giorno</b></label>
       <input type="range" id="kdOra" min="0" max="100" step="1" value="0" aria-describedby="kdOraNota">
       <div class="kd-eta-eti"><span>Giorno</span><span>Sera</span></div>
+      <p class="kd-nota-breve"><span id="kdOraBreve"></span><button class="kd-i" type="button" aria-expanded="false" aria-controls="kdOraNote" aria-label="Note complete sull'ora">i</button></p>
+      <div class="kd-nota-piena" id="kdOraNote" hidden>
       <p class="kd-eta-nota" id="kdOraNota"></p>
       <p class="kd-eta-nota" id="kdOraCandele" hidden></p>
       <p class="kd-eta-nota" id="kdOraInsieme" hidden></p>
+      </div>
     </div>
     <div class="kd-eta">
       <label for="kdEta"><span>Età dei materiali</span><b id="kdEtaNome">Nuovo</b></label>
-      <input type="range" id="kdEta" min="0" max="100" step="1" value="0">
+      <input type="range" id="kdEta" min="0" max="100" step="1" value="0" aria-describedby="kdEtaNota">
       <div class="kd-eta-eti"><span>Nuovo</span><span>Antico</span></div>
       <button class="kd-btn kd-parti-btn" id="kdPartiBtn" type="button" aria-expanded="false" aria-controls="kdParti">Regola per parte</button>
       <div class="kd-parti" id="kdParti" hidden>
@@ -523,7 +558,8 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <label for="kdEtaM"><span>Metalli e oggetti</span><b id="kdEtaMNome">Nuovo</b></label>
         <input type="range" id="kdEtaM" min="0" max="100" step="1" value="0" data-p="2">
       </div>
-      <p class="kd-eta-nota">È un effetto visivo del gioco: mostra come il tempo può segnare legni, metalli e coperture. Nella pratica il kamidana si tiene pulito e di norma ofuda e shimenawa si rinnovano ogni anno; a Ise Jingū i santuari si ricostruiscono ogni vent'anni.</p>
+      <p class="kd-nota-breve">È un effetto visivo del gioco.<button class="kd-i" type="button" aria-expanded="false" aria-controls="kdEtaNota" aria-label="Nota completa sull'età dei materiali">i</button></p>
+      <p class="kd-eta-nota kd-nota-piena" id="kdEtaNota" hidden>È un effetto visivo del gioco: mostra come il tempo può segnare legni, metalli e coperture. Nella pratica il kamidana si tiene pulito e di norma ofuda e shimenawa si rinnovano ogni anno; a Ise Jingū i santuari si ricostruiscono ogni vent'anni.</p>
     </div>
     </div>
     <pre class="kd-dbg" id="kdDbg"></pre>
@@ -545,10 +581,22 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </div>
 
 <div class="kd-foto" id="kdVideoBox" hidden role="dialog" aria-modal="true" aria-label="Il mini video del tuo kamidana">
+  <div class="kd-video-opz" id="kdVideoOpz">
+    <div class="kd-formato" role="radiogroup" aria-label="Durata" id="kdVideoDur">
+      <button class="kd-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="6">6 s</button>
+      <button class="kd-chip" type="button" role="radio" aria-checked="true" data-v="9">9 s</button>
+      <button class="kd-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="15">15 s</button>
+    </div>
+    <div class="kd-formato" role="radiogroup" aria-label="Formato del video" id="kdVideoFor">
+      <button class="kd-chip" type="button" role="radio" aria-checked="true" data-v="v">Verticale 9:16</button>
+      <button class="kd-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="q">Quadrato 1:1</button>
+    </div>
+  </div>
   <div id="kdVideoScena"></div>
   <div class="kd-video-prog" id="kdVideoProg"><i></i></div>
-  <div class="kd-foto-az" id="kdVideoAz" hidden>
-    <a class="kd-btn primo" id="kdVideoScarica">Scarica</a>
+  <div class="kd-foto-az" id="kdVideoAz">
+    <button class="kd-btn primo" id="kdVideoGira" type="button">Gira il video</button>
+    <a class="kd-btn primo" id="kdVideoScarica" hidden>Scarica</a>
     <button class="kd-btn" id="kdVideoCondividi" type="button" hidden>Condividi</button>
     <button class="kd-btn" id="kdVideoChiudi" type="button">Chiudi</button>
   </div>
@@ -562,10 +610,19 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
   </div>
 </div>
 
+<div class="kd-ar" id="kdArUi" hidden>
+  <p class="kd-ar-msg" id="kdArMsg" role="status" aria-live="polite"></p>
+  <div class="kd-ar-az" id="kdArAz">
+    <button class="kd-btn" id="kdArSposta" type="button">Sposta</button>
+    <span class="kd-ar-scala"><button class="kd-btn ico" id="kdArMeno" type="button" aria-label="Più piccolo" title="Più piccolo">−</button><span id="kdArMis" aria-live="polite"></span><button class="kd-btn ico" id="kdArPiu" type="button" aria-label="Più grande" title="Più grande">+</button></span>
+    <button class="kd-btn primo" id="kdArEsci" type="button">Esci</button>
+  </div>
+</div>
+
 <section class="kd-info">
-  <p>Modelli 3D originali di Shinto in Italia, generati con Blender insieme a un'intelligenza artificiale: ricostruzioni stilizzate, in parte documentate e in parte gioco.</p>
-  <details style="margin-top:12px">
-    <summary>Che cosa è documentato e che cosa è gioco</summary>
+  <details>
+    <summary>Note: che cosa è documentato e che cosa è gioco</summary>
+    <p>Modelli 3D originali di Shinto in Italia, generati con Blender insieme a un'intelligenza artificiale: ricostruzioni stilizzate, in parte documentate e in parte gioco.</p>
     <p>La disposizione degli ofuda e delle offerte di riso, sale e acqua segue le indicazioni di Jinja Honchō e di Ise Jingū; le usanze, però, cambiano da zona a zona e da santuario a santuario. Il resto è in parte gioco: molti materiali (lacche, foglia d'oro, tegole, legno bruciato, celadon e altri) sono scelte estetiche, non usi documentati per un kamidana di casa; komainu, torii e volpi, messaggere di Inari, sono elementi dei santuari portati qui in miniatura; il gohei al posto dell'ofuda, le tende e le forme «slanciata» e «moderna» sono soluzioni di disegno. Anche gli ofuda sono stilizzati: su quelli laterali si leggono 氏神神社 (santuario dell'ujigami) e 崇敬神社 (santuario di devozione), che sono nomi di categoria e non di santuari reali.</p>
     <p>Sono aggiunte del gioco anche il tetto irimoya su un kamidana, la stanza e le pareti che fanno da sfondo e il cursore dell'età dei materiali, che è solo un effetto visivo: nella pratica ofuda e shimenawa si rinnovano ogni anno. Nel frontale a cinque porte gli ofuda restano al massimo tre, perché le indicazioni dei santuari non dicono dove vadano un quarto e un quinto; il tetto taisha ha l'ingresso al centro, mentre a Izumo Taisha è spostato di lato; alle aste del masakaki mancano specchio, gioiello e spada; il supporto a nuvole dello specchio grande è una scelta di disegno.</p>
     <p>Legni, coperture, metalli, carta, pietra, intonaco e tessuti usano scansioni fotografiche di materiali reali pubblicate da Poly Haven e ambientCG con licenza CC0, in alcuni casi ricolorate; il broccato è una texture generata.</p>
@@ -768,16 +825,17 @@ function renderUI(){
   var cur=mod.multi?null:mod.shapes.filter(function(s){return s.id===st.s})[0];
   $('kdNomeForma').textContent=mod.multi?(st.on.length+' su '+mod.shapes.length):cur.n;
   $('kdNomeMat').textContent=MATS[st.m].n;
-  $('kdDesc').textContent=mod.multi?mod.d:cur.d;
+  /* la descrizione completa sta nel taccuino (la «i»); qui restano solo le indicazioni brevi */
+  $('kdDesc').textContent=mod.multi?mod.d.split('; ')[0]+'.':cur.id==='nessuno'?cur.d:'';
   if((k==='roof'||k==='inner')&&state.front.s==='nessuno')$('kdDesc').textContent='Prima scegli un frontale: tetto e interno si vedono solo quando il santuario è sulla mensola.';
-  if(k==='ext'&&state.front.s==='nessuno')$('kdDesc').textContent=mod.d+' Le corde compaiono quando c\'è il santuario.';
+  if(k==='ext'&&state.front.s==='nessuno')$('kdDesc').textContent=mod.d.split('; ')[0]+'. Le corde compaiono quando c\'è il santuario.';
   var pw=$('kdPareteBox');pw.hidden=k!=='struct';
   if(k==='struct'){var rp=$('kdParete');rp.textContent='';WALLS.forEach(function(wl){var b=el('button','kd-sw');b.type='button';b.title=wl.n;b.setAttribute('aria-label',wl.n);b.style.background=swatchCss(wl.m);segna(b,state.wall===wl.id);
     b.onclick=function(){ricorda();state.wall=wl.id;renderUI();salva();parete()};rp.appendChild(b)});
     $('kdNomeParete').textContent=WALLS.filter(function(wl){return wl.id===state.wall})[0].n;
     var ra=$('kdAmb');ra.textContent='';[[false,'Solo la parete'],[true,'Stanza']].forEach(function(o){var b=el('button','kd-chip',o[1]);b.type='button';segna(b,!!state.stanza===o[0]);
       b.onclick=function(){ricorda();state.stanza=o[0];changed()};ra.appendChild(b)});
-    $('kdNomeAmb').textContent=state.stanza?'Stanza':'Solo la parete';$('kdAmbNota').hidden=!state.stanza}
+    $('kdNomeAmb').textContent=state.stanza?'Stanza':'Solo la parete';$('kdAmbBreve').hidden=!state.stanza;if(!state.stanza)notaPiena($('kdAmbBreve').querySelector('.kd-i'),false)}
   $('kdVuota').hidden=!senza||k==='front';$('kdVai').hidden=!(senza&&(k==='roof'||k==='inner'));
   rs.scrollLeft=sx[0];rm.scrollLeft=sx[1];
   if(fi>=0){var nf=$(fc).children[fi];if(nf&&!nf.disabled)try{nf.focus({preventScroll:true})}catch(e){nf.focus()}}
@@ -867,7 +925,10 @@ function schedaTac(chiave){
   var t=TESTI.taccuino[chiave],c=el('article','kd-tac-scheda');c.id='kdT_'+chiave.replace('.','_');c.tabIndex=-1;c.setAttribute('data-fonti',(t.fonti||[]).join(', '));
   var h=el('h4');h.appendChild(el('span','',t.titolo));h.appendChild(segno(t.stato));c.appendChild(h);
   if(t.giapponese&&t.giapponese!=='—')c.appendChild(el('p','kd-jp',t.giapponese));
-  c.appendChild(el('p','',t.testo));return c}
+  c.appendChild(el('p','',t.testo));
+  var q=chiave.split('.'),sh=MODS[q[0]]&&MODS[q[0]].shapes.filter(function(x){return x.id===q[1]})[0];
+  if(sh&&sh.d&&sh.d!==t.testo){c.appendChild(el('p','kd-tac-gioco','Descrizione della scelta'));c.appendChild(el('p','',sh.d))}
+  return c}
 function stagione(v){
   var d=el('details'),dl=el('dl');d.setAttribute('data-fonti',(v.fonti||[]).join(', '));d.appendChild(el('summary','',v.titolo));d.appendChild(el('p','',v.testo));
   v.voci.forEach(function(x){dl.appendChild(el('dt','',x.quando));dl.appendChild(el('dd','',x.che_cosa))});d.appendChild(dl);
@@ -876,7 +937,7 @@ function disegnaTaccuino(){
   var c=$('kdTacCorpo'),lg=el('div','kd-legenda'),ult=null;c.textContent='';
   lg.appendChild(el('b','','Legenda'));Object.keys(SEGNI).forEach(function(st){var s=el('span');s.appendChild(segno(st));s.lastChild.setAttribute('aria-hidden','true');s.appendChild(document.createTextNode(st));lg.appendChild(s)});c.appendChild(lg);
   var l=chiaviComposizione();
-  l.forEach(function(q){if(q[0]!==ult){var h=el('h3','kd-tac-parte',MODS[q[0]].label);if(q[0]==='ext')h.id='kdT_ext';c.appendChild(h);ult=q[0]}c.appendChild(schedaTac(q[1]))});
+  l.forEach(function(q){if(q[0]!==ult){var h=el('h3','kd-tac-parte',MODS[q[0]].label);if(q[0]==='ext')h.id='kdT_ext';c.appendChild(h);if(q[0]==='ext'){var od=el('div','kd-tac-scheda');od.appendChild(el('p','kd-tac-gioco','Descrizione della scelta'));od.appendChild(el('p','',MODS.ext.d));c.appendChild(od)}ult=q[0]}c.appendChild(schedaTac(q[1]))});
   var sg=el('div','kd-tac-stag');sg.appendChild(stagione(TESTI.stagioni.fine_anno));sg.appendChild(stagione(TESTI.stagioni.ogni_mese));sg.appendChild(el('p','kd-nota-fondo',TESTI.lutto.frase));c.appendChild(sg)}
 var tacDa=null;
 function apriTaccuino(chiave,da){
@@ -954,6 +1015,9 @@ ETAUI.forEach(function(id){var x=$(id);x.addEventListener('pointerdown',ricorda)
   x.addEventListener('input',function(){state.eta3[+this.getAttribute('data-p')]=this.value/100;impostaEta();salva()})});
 $('kdOra').addEventListener('pointerdown',ricorda);$('kdOra').addEventListener('keydown',function(e){if(/Arrow|Home|End|Page/.test(e.key))ricorda()});
 $('kdOra').addEventListener('input',function(){state.ora=this.value/100;impostaOra();salva()});
+function notaPiena(b,apri){var n=$(b.getAttribute('aria-controls'));n.hidden=!apri;b.setAttribute('aria-expanded',String(apri))}
+[].forEach.call(document.querySelectorAll('.kd-nota-breve .kd-i'),function(b){b.onclick=function(){notaPiena(b,b.getAttribute('aria-expanded')!=='true')}});
+$('kdOraBreve').textContent=TESTI.luce.dicitura_sera.split('. ')[0]+'.';
 $('kdOraNota').textContent=TESTI.luce.dicitura_sera;$('kdOraCandele').textContent=TESTI.luce.dicitura_candele;$('kdOraInsieme').textContent=TESTI.luce.dicitura_insieme;
 $('kdCasuale').onclick=function(){
   ricorda();
@@ -1325,7 +1389,7 @@ function luce(){
   L.sole.color.copy(mixC(G.sole[0],S.sole[0],sm(.1,.9,o)));L.sole.intensity=lerp(G.sole[1],S.sole[1],k);
   L.sole.position.set(lerp(G.sole[2][0],S.sole[2][0],k),lerp(G.sole[2][1],S.sole[2][1],k),lerp(G.sole[2][2],S.sole[2][2],k));
   L.riemp.color.copy(mixC(G.riemp[0],S.riemp[0],k));L.riemp.intensity=lerp(G.riemp[1],S.riemp[1],k);L.sotto.intensity=lerp(G.sotto,S.sotto,k);
-  renderer.toneMappingExposure=lerp(G.esp,S.esp,k);scene.background.copy(mixC(G.fondo,S.fondo,k)).convertSRGBToLinear();
+  renderer.toneMappingExposure=lerp(G.esp,S.esp,k);if(scene.background)scene.background.copy(mixC(G.fondo,S.fondo,k)).convertSRGBToLinear();
   var ek=lerp(G.env,S.env,k);scene.traverse(function(q){if(!q.isMesh)return;var ms=Array.isArray(q.material)?q.material:[q.material];ms.forEach(function(m){if(m.envMapIntensity==null)return;var u=m.userData;if(u.envBase==null)u.envBase=m.envMapIntensity;m.envMapIntensity=u.envBase*ek})});
   var kc=sm(.15,.9,o);glowK=.9+(leggera?2.1:1.1)*kc;if(fixed.glow)fixed.glow.emissiveIntensity=glowK;
   luciK.forEach(function(l){l.userData.base=l.userData.max*kc;l.intensity=l.userData.base});
@@ -1347,7 +1411,7 @@ var graficaScelta=null;try{graficaScelta=localStorage.getItem(CHIAVE_GRAFICA)}ca
 var leggera=graficaScelta?graficaScelta.indexOf('leggera')===0:!!(navigator.deviceMemory&&navigator.deviceMemory<=2);
 $('kdLeggera').checked=leggera;
 function applicaGrafica(){
-  if(!renderer||ripresa)return;
+  if(!renderer||ripresa||AR)return;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,leggera?1.25:2));
   var n=leggera?1024:(TEXSZ==='_512'?2048:4096);
   if(sole.shadow.mapSize.x!==n){sole.shadow.mapSize.set(n,n);if(sole.shadow.map){sole.shadow.map.dispose();sole.shadow.map=null}}
@@ -1411,16 +1475,16 @@ function init3D(){
   resize(true);applicaGrafica();
   if(window.ResizeObserver)new ResizeObserver(function(){resize(false)}).observe(stageEl);else window.addEventListener('resize',function(){resize(false)});
   $('kdCentra').onclick=function(){placeCamera()};
-  $('kdFoto').onclick=foto;$('kdVideo').onclick=video;
+  $('kdFoto').onclick=foto;$('kdVideo').onclick=video;arSupporto();
   rebuild=build;build();
   window.__kami={render:function(){fineAnim();controls.update();renderer.render(scene,camera)},state:state,changed:changed,parete:parete,pronto:function(){return pronti},
     passo:function(ms){var t=anim.length?anim[0].t0+ms:ms;anima(t);tremolio(ms);controls.update();renderer.render(scene,camera);return anim.length},link:codifica,leggi:decodifica,descrivi:descrivi,grafica:function(on){if(on!=null)grafica(on,false);return leggera},
-    scatta:function(w,h){fineAnim();var pr=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/jpeg',.92);renderer.setPixelRatio(pr);resize(false);return u},video:function(){return {ripresa:!!ripresa,url:videoUrl}},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()},usura:function(){return usuraPronta},scena:function(){return scene}};
-  if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);var ora=performance.now();if(ripresa){tremolio(ora);fotogramma(ora);return}misura(ora);anima(ora);tremolio(ora);controls.update();renderer.render(scene,camera)})();
+    scatta:function(w,h){fineAnim();var pr=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);var u=renderer.domElement.toDataURL('image/jpeg',.92);renderer.setPixelRatio(pr);resize(false);return u},video:function(){return {ripresa:!!ripresa,url:videoUrl,w:ripresa?ripresa.W:0,h:ripresa?ripresa.H:0,dur:ripresa?ripresa.dur:0}},ripresaPasso:function(ms){if(ripresa)fotogramma(ripresa.t0+ms);return !!ripresa},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()},usura:function(){return usuraPronta},esporta:esporta,ar:function(){return AR?{posato:AR.posato,modo:AR.modo,scala:AR.scala,pos:AR.g.position.toArray(),rot:AR.g.rotation.y,s:AR.g.scale.x}:null},scena:function(){return scene}};
+  if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);if(AR)return;var ora=performance.now();if(ripresa){tremolio(ora);fotogramma(ora);return}misura(ora);anima(ora);tremolio(ora);controls.update();renderer.render(scene,camera)})();
 }
 function placeCamera(){var az=.42,elv=.13;camera.position.set(TARGET.x+fitDist*Math.sin(az)*Math.cos(elv),TARGET.y+fitDist*Math.sin(elv),TARGET.z+fitDist*Math.cos(az)*Math.cos(elv));controls.target.copy(TARGET);controls.update()}
 function resize(first){
-  if(ripresa)return;
+  if(ripresa||AR)return;
   var w=stageEl.clientWidth||300,h=stageEl.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   var vf=camera.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*camera.aspect),old=fitDist;
   fitDist=Math.max(1.22/Math.tan(hf),.84/Math.tan(vf));controls.minDistance=fitDist*.35;controls.maxDistance=fitDist*1.2;
@@ -1475,39 +1539,55 @@ $('kdFotoCondividi').onclick=function(){if(fotoFile&&navigator.share)navigator.s
 /* ---------- mini video verticale 9:16: tre inquadrature, registrate dal browser ---------- */
 var ripresa=null,videoUrl=null,videoFile=null,misure={W:.62,top:.51,cf:false};
 function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
+var vOpz={dur:9,f:'v'};
+function opzVideo(on){[].forEach.call(document.querySelectorAll('#kdVideoOpz .kd-chip'),function(b){b.disabled=!on})}
+[['kdVideoDur','dur'],['kdVideoFor','f']].forEach(function(q){var g=$(q[0]);g.addEventListener('keydown',frecce);
+  [].forEach.call(g.children,function(b){b.onclick=function(){if(ripresa)return;vOpz[q[1]]=q[1]==='dur'?+b.getAttribute('data-v'):b.getAttribute('data-v');
+    [].forEach.call(g.children,function(x){var on=x===b;x.setAttribute('aria-checked',String(on));x.tabIndex=on?0:-1})}})});
+/* il riquadro si apre sulla scelta di durata e formato; «Gira il video» avvia la ripresa */
 function video(){
   if(ripresa)return;fineAnim();
-  var box=$('kdVideoBox'),sc=$('kdVideoScena'),nota=$('kdVideoNota');
+  var box=$('kdVideoBox');box.hidden=false;$('kdVideoProg').hidden=true;opzVideo(true);
+  if(!$('kdVideoScena').querySelector('video')){$('kdVideoNota').textContent='Scegli durata e formato, poi «Gira il video».';$('kdVideoGira').textContent='Gira il video';$('kdVideoGira').classList.add('primo');$('kdVideoScarica').hidden=true;$('kdVideoCondividi').hidden=true}
+  $('kdVideoGira').hidden=false;$('kdVideoGira').focus()}
+$('kdVideoGira').onclick=gira;
+function gira(){
+  if(ripresa)return;fineAnim();
+  var sc=$('kdVideoScena'),nota=$('kdVideoNota'),old=sc.querySelector('video');if(old)old.pause();
   var tipi=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],tipo=null;
   if(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)for(var i=0;i<tipi.length;i++)if(MediaRecorder.isTypeSupported(tipi[i])){tipo=tipi[i];break}
-  sc.textContent='';$('kdVideoAz').hidden=true;$('kdVideoProg').hidden=false;box.hidden=false;
-  if(!tipo){nota.textContent='Questo browser non riesce a registrare video. Prova con Chrome o Safari aggiornati.';$('kdVideoProg').hidden=true;$('kdVideoAz').hidden=false;$('kdVideoScarica').hidden=true;return}
-  $('kdVideoScarica').hidden=false;nota.textContent='Sto girando il video: dura pochi secondi.';
-  var W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;sc.appendChild(c);
+  if(!tipo){nota.textContent='Questo browser non riesce a registrare video. Prova con Chrome o Safari aggiornati.';$('kdVideoGira').hidden=true;$('kdVideoScarica').hidden=true;$('kdVideoChiudi').focus();return}
+  var q=vOpz.f==='q',W=q?960:720,H=q?960:1280,dur=vOpz.dur*1000,c=document.createElement('canvas');c.width=W;c.height=H;
   var rec,pezzi=[];
-  try{rec=new MediaRecorder(c.captureStream(30),{mimeType:tipo,videoBitsPerSecond:6000000})}catch(e){nota.textContent='Registrazione non riuscita: '+e.message;dbg('ERRORE video: '+e.message);return}
+  try{rec=new MediaRecorder(c.captureStream(30),{mimeType:tipo,videoBitsPerSecond:q?5000000:6000000})}catch(e){nota.textContent='Registrazione non riuscita: '+e.message;dbg('ERRORE video: '+e.message);return}
+  sc.textContent='';sc.appendChild(c);$('kdVideoGira').hidden=true;$('kdVideoScarica').hidden=true;$('kdVideoCondividi').hidden=true;$('kdVideoProg').hidden=false;opzVideo(false);
+  $('kdVideoChiudi').disabled=true;nota.textContent='Sto girando il video: dura '+vOpz.dur+' secondi.';
   rec.ondataavailable=function(e){if(e.data&&e.data.size)pezzi.push(e.data)};
   var prima={pr:renderer.getPixelRatio(),pos:camera.position.clone(),tg:controls.target.clone(),fov:camera.fov};
-  renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.fov=38;camera.aspect=W/H;camera.updateProjectionMatrix();controls.enabled=false;
-  ripresa={t0:performance.now(),dur:9000,c:c,x:c.getContext('2d'),rec:rec,W:W,H:H};
+  renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.fov=q?34:38;camera.aspect=W/H;camera.updateProjectionMatrix();controls.enabled=false;
+  ripresa={t0:performance.now(),dur:dur,c:c,x:c.getContext('2d'),rec:rec,W:W,H:H};
+  var ripristina=function(){ripresa=null;renderer.setPixelRatio(prima.pr);camera.fov=prima.fov;controls.enabled=true;resize(false);camera.position.copy(prima.pos);controls.target.copy(prima.tg);controls.update();$('kdVideoChiudi').disabled=false;opzVideo(true)};
+  rec.onerror=function(e){ripristina();nota.textContent='Registrazione non riuscita.';dbg('ERRORE video: '+(e.error&&e.error.message));$('kdVideoGira').hidden=false;$('kdVideoProg').hidden=true};
   rec.onstop=function(){
     var mp4=tipo.indexOf('mp4')>=0,b=new Blob(pezzi,{type:mp4?'video/mp4':'video/webm'}),nome='il-mio-kamidana.'+(mp4?'mp4':'webm');
-    ripresa=null;renderer.setPixelRatio(prima.pr);camera.fov=prima.fov;controls.enabled=true;resize(false);camera.position.copy(prima.pos);controls.target.copy(prima.tg);controls.update();
+    ripristina();
     if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(b);
     var v=document.createElement('video');v.src=videoUrl;v.controls=true;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;sc.textContent='';sc.appendChild(v);
-    var a=$('kdVideoScarica');a.href=videoUrl;a.setAttribute('download',nome);
+    var a=$('kdVideoScarica');a.href=videoUrl;a.setAttribute('download',nome);a.hidden=false;
     try{videoFile=new File([b],nome,{type:b.type})}catch(e){videoFile=null}
     $('kdVideoCondividi').hidden=!(videoFile&&navigator.canShare&&navigator.canShare({files:[videoFile]}));
-    $('kdVideoProg').hidden=true;$('kdVideoAz').hidden=false;$('kdVideoChiudi').focus();
-    nota.textContent=mp4?'Video verticale pronto, in formato MP4.':'Video verticale pronto, in formato WebM: per i social conviene registrarlo con Chrome o Safari aggiornati, che salvano in MP4.';
-    dbg('video '+tipo+' '+Math.round(b.size/1024)+' KB');
+    $('kdVideoProg').hidden=true;$('kdVideoGira').hidden=false;$('kdVideoGira').textContent='Gira di nuovo';$('kdVideoGira').classList.remove('primo');a.focus();
+    var fn=q?'quadrato':'verticale';
+    nota.textContent=mp4?'Video '+fn+' pronto, in formato MP4.':'Video '+fn+' pronto, in formato WebM: per i social conviene registrarlo con Chrome o Safari aggiornati, che salvano in MP4.';
+    dbg('video '+tipo+' '+W+'×'+H+' '+vOpz.dur+' s '+Math.round(b.size/1024)+' KB');
   };
   rec.start(250);
 }
 function fotogramma(ora){
   var r=ripresa,p=(ora-r.t0)/r.dur;if(p>=1){if(r.rec.state!=='inactive'){r.rec.stop()}return}
   var m=misure,cy=m.cf?m.top*.62:.12,cz=m.cf?-.12:0,hw=(m.cf?m.W/2:.6)+.32,hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect);
-  var d=hw/Math.tan(hf)*.74,az,el,dist,tx=0,ty=cy,tz=cz,k;
+  /* nel quadrato conta anche l'altezza: il kamidana deve entrare in verticale */
+  var d=Math.max(hw/Math.tan(hf)*.74,((m.cf?m.top:.3)*.75+.35)/Math.tan(camera.fov*Math.PI/360)),az,el,dist,tx=0,ty=cy,tz=cz,k;
   if(p<.36){k=ease(p/.36);az=-.95+1.9*k;el=.16;dist=d}                                   /* 1: giro intorno al santuario */
   else if(p<.68){k=ease((p-.36)/.32);az=.35-.7*k;el=.05;dist=d*.42;tx=(-.5+k)*m.W*.55;ty=cy*.8}   /* 2: carrellata ravvicinata */
   else{k=ease((p-.68)/.32);az=-.55+.95*k;el=-.22+.42*k;dist=d*(.6+.5*k);ty=cy*(1.25-.25*k)}          /* 3: dal basso al quadro finale */
@@ -1517,8 +1597,9 @@ function fotogramma(ora){
   var st=[0,.36,.68,1],vel=0;for(var i=0;i<st.length;i++){var q=Math.abs(p-st[i])*r.dur;if(q<220)vel=Math.max(vel,1-q/220)}   /* dissolvenza sugli stacchi */
   if(vel>0){x.globalAlpha=vel;x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.globalAlpha=1}
   var tit=p<.22?ease(p/.05)*(1-ease((p-.17)/.05)):p>.8?ease((p-.8)/.08):0;
-  if(tit>0){x.globalAlpha=tit;x.fillStyle='rgba(243,233,210,.92)';x.fillRect(0,H-210,W,210);x.fillStyle='#9c2e1d';x.textAlign='center';x.textBaseline='middle';
-    x.font='600 54px "Shippori Mincho B1",serif';x.fillText('⛩ Il mio kamidana',W/2,H-128);x.fillStyle='#4a3f31';x.font='26px "JetBrains Mono",monospace';x.fillText('shintoinitalia.it',W/2,H-66);x.globalAlpha=1}
+  var fk=Math.min(W,H)/720*(W===H?.8:1),bh=Math.round(210*fk);
+  if(tit>0){x.globalAlpha=tit;x.fillStyle='rgba(243,233,210,.92)';x.fillRect(0,H-bh,W,bh);x.fillStyle='#9c2e1d';x.textAlign='center';x.textBaseline='middle';
+    x.font='600 '+Math.round(54*fk)+'px "Shippori Mincho B1",serif';x.fillText('⛩ Il mio kamidana',W/2,H-Math.round(128*fk));x.fillStyle='#4a3f31';x.font=Math.round(26*fk)+'px "JetBrains Mono",monospace';x.fillText('shintoinitalia.it',W/2,H-Math.round(66*fk));x.globalAlpha=1}
   var b=$('kdVideoProg').firstElementChild;if(b)b.style.width=Math.round(p*100)+'%';
 }
 function chiudiVideo(){if(ripresa)return;$('kdVideoBox').hidden=true;var v=$('kdVideoScena').querySelector('video');if(v)v.pause();$('kdVideo').focus()}
@@ -1538,6 +1619,124 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('kdVi
   else if(!$('kdEsempi').hidden&&e.target.closest&&e.target.closest('.kd-comp')){esempi(false);$('kdEsempiBtn').focus()}
   else if(!$('kdParti').hidden&&e.target.closest&&e.target.closest('#kdParti,#kdPartiBtn')){$('kdPartiBtn').click();$('kdPartiBtn').focus()}
   else if(inPercorso())percorso(false)}});
+
+/* ---------- librerie a richiesta (solo al primo uso) ---------- */
+function carica(url){return new Promise(function(res,rej){var s=document.createElement('script');s.src=url;s.onload=res;s.onerror=function(){rej(new Error('script non caricato: '+url))};document.head.appendChild(s)})}
+var URL_ESP='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js',espP=null;
+function esportatore(){return espP||(espP=(THREE.GLTFExporter?Promise.resolve():carica(URL_ESP)).then(function(){if(!THREE.GLTFExporter)throw new Error('GLTFExporter assente')}).catch(function(e){espP=null;throw e}))}
+/* scala reale: la mensola larga 75 cm (le unita del gioco diventano metri) */
+var LARGH=.75;
+function scalaReale(){var b=new THREE.Box3();kami.updateMatrixWorld(true);if(parti.mensola)b.setFromObject(parti.mensola);var w=b.isEmpty()?2:b.max.x-b.min.x;return LARGH/(w||2)}
+/* ---------- modello 3D (.glb): la composizione senza parete, stanza e luci, in scala reale, texture a 512 px ----------
+   L'invecchiamento (onBeforeCompile) e la vernice delle lacche non passano nel file: restano colori, texture, ruvidita e metallo. */
+function esporta(){
+  return esportatore().then(function(){return new Promise(function(res,rej){
+    fineAnim();var radice=new THREE.Group(),rgb=[];radice.name='il-mio-kamidana';radice.scale.setScalar(scalaReale());
+    var copie={},copia=function(m){if(!m)return m;if(copie[m.uuid])return copie[m.uuid];var c=m.clone();c.onBeforeCompile=function(){};c.name=m.name||'';
+      if(c.roughnessMap&&!c.metalnessMap)c.metalnessMap=c.roughnessMap;if(c.metalnessMap&&!c.roughnessMap)c.roughnessMap=c.metalnessMap;
+      ['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(function(k){var t=c[k];if(t&&t.format===THREE.RGBAFormat&&rgb.indexOf(t)<0)rgb.push(t)});
+      return copie[m.uuid]=c};
+    kami.children.forEach(function(gp){if(gp===parti.stanza||!gp.visible)return;var cl=gp.clone();cl.traverse(function(o){if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(copia):copia(o.material)});radice.add(cl)});
+    /* texture senza trasparenza: JPEG invece di PNG, molto piu leggere */
+    rgb.forEach(function(t){t.format=THREE.RGBFormat});
+    var fine=function(){rgb.forEach(function(t){t.format=THREE.RGBAFormat})};
+    try{new THREE.GLTFExporter().parse(radice,function(r){fine();res(r)},{binary:true,embedImages:true,maxTextureSize:512,onlyVisible:true})}catch(e){fine();rej(e)}
+  })})}
+var glbUrl=null;
+$('kdGlb').onclick=function(){
+  if(!pronti){avvisa('Un momento: sto ancora caricando i pezzi');return}
+  var b=this;b.disabled=true;avvisa('Preparo il modello 3D…');
+  esporta().then(function(buf){
+    var bl=new Blob([buf],{type:'model/gltf-binary'});if(glbUrl)URL.revokeObjectURL(glbUrl);glbUrl=URL.createObjectURL(bl);
+    var a=el('a');a.href=glbUrl;a.download='il-mio-kamidana.glb';document.body.appendChild(a);a.click();a.remove();
+    avvisa('Modello 3D pronto ('+(bl.size>1048576?(bl.size/1048576).toFixed(1)+' MB':Math.round(bl.size/1024)+' KB')+')');dbg('glb '+Math.round(bl.size/1024)+' KB');
+  }).catch(function(e){dbg('ERRORE glb: '+e.message);avvisa('Il modello 3D non è stato creato: controlla la connessione e riprova')}).then(function(){b.disabled=false})};
+
+/* ---------- realta aumentata: «Guardalo sulla tua parete» (WebXR immersive-ar con hit-test; Android con Chrome e ARCore) ----------
+   Il pulsante compare solo se il browser dichiara il supporto. Il kamidana si posa dove tocchi: su una parete con la schiena
+   contro la superficie, su un piano in piedi e rivolto verso di te. Scala reale: mensola larga 75 cm, regolabile da 37 a 120 cm.
+   In AR niente parete e stanza del gioco, luce del giorno, un'ombra sola su un piano che raccoglie le ombre. All'uscita torna tutto com'era. */
+var AR=null;
+function arSupporto(){try{if(!navigator.xr||!navigator.xr.isSessionSupported||window.isSecureContext===false)return;
+  navigator.xr.isSessionSupported('immersive-ar').then(function(ok){$('kdAr').hidden=!ok;dbg('AR '+(ok?'disponibile':'non disponibile'))},function(){})}catch(e){}}
+function arMsg(t){$('kdArMsg').textContent=t}
+$('kdAr').onclick=function(){
+  if(AR||ripresa||!renderer||!navigator.xr)return;
+  if(!pronti){avvisa('Un momento: sto ancora caricando i pezzi');return}
+  var ui=$('kdArUi');ui.hidden=false;arMsg('Avvio la fotocamera…');
+  try{navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:ui}}).then(arInizio,function(e){ui.hidden=true;dbg('ERRORE AR: '+e.message);avvisa('La realtà aumentata non è partita su questo dispositivo')})}
+  catch(e){ui.hidden=true;dbg('ERRORE AR: '+e.message)}};
+function arInizio(session){
+  fineAnim();var L=LUCI,sc=L.sole.shadow.camera,gl=renderer.getContext(),ga=gl.getContextAttributes;
+  AR={s:session,posato:false,scala:1,hit:null,src:null,tsrc:null,modo:'parete',p:new THREE.Vector3(),n:new THREE.Vector3(0,0,1),
+    prima:{pos:camera.position.clone(),q:camera.quaternion.clone(),sc:camera.scale.clone(),tg:controls.target.clone(),near:camera.near,bg:scene.background,ora:state.ora,
+      fill:L.riemp.castShadow,ms:L.sole.shadow.mapSize.x,cam:[sc.left,sc.right,sc.top,sc.bottom,sc.near,sc.far]}};
+  var a=AR;a.g=new THREE.Group();scene.add(a.g);a.g.add(kami);a.g.add(L.sole);a.g.add(L.sole.target);a.g.visible=false;
+  a.base=scalaReale();
+  muro.visible=false;if(parti.stanza)parti.stanza.visible=false;scene.background=null;L.riemp.castShadow=false;
+  if(L.sole.shadow.mapSize.x!==1024){L.sole.shadow.mapSize.set(1024,1024);if(L.sole.shadow.map){L.sole.shadow.map.dispose();L.sole.shadow.map=null}}
+  state.ora=0;luce();camera.near=.01;camera.updateProjectionMatrix();
+  a.ombra=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:.28}));a.ombra.receiveShadow=true;a.g.add(a.ombra);
+  a.mira=new THREE.Mesh(new THREE.RingGeometry(.06,.08,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xfff8ea}));a.mira.matrixAutoUpdate=false;a.mira.visible=false;scene.add(a.mira);
+  session.addEventListener('end',function(){setTimeout(arFine,0)}); /* dopo la chiusura interna di three.js */session.addEventListener('select',arTocco);
+  renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');
+  /* il livello AR deve avere il canale alfa per lasciar vedere la fotocamera: lo chiedo solo qui (il canvas del gioco resta opaco) */
+  var pr;try{gl.getContextAttributes=function(){var x=ga.call(gl);x.alpha=true;return x};pr=renderer.xr.setSession(session)}finally{gl.getContextAttributes=ga}
+  Promise.resolve(pr).then(function(){
+    if(AR!==a)return;renderer.setAnimationLoop(arFrame);
+    session.requestReferenceSpace('viewer').then(function(vs){return session.requestHitTestSource({space:vs})}).then(function(s){if(AR===a)a.src=s;else s.cancel()}).catch(function(e){dbg('ERRORE hit-test: '+e.message)});
+    if(session.requestHitTestSourceForTransientInput)session.requestHitTestSourceForTransientInput({profile:'generic-touchscreen'}).then(function(s){if(AR===a)a.tsrc=s;else s.cancel()}).catch(function(){});
+    arMsg('Inquadra una parete o un piano, poi tocca per posare il kamidana');arMisura();dbg('AR avviata'+(session.domOverlayState?' con comandi a schermo':' senza comandi a schermo'));
+  }).catch(function(e){dbg('ERRORE AR: '+e.message);try{session.end()}catch(x){arFine()}})}
+function arFrame(t,frame){
+  var a=AR;if(!a||!frame)return;
+  try{if(a.src&&!a.posato){var r=frame.getHitTestResults(a.src),po=r.length?r[0].getPose(renderer.xr.getReferenceSpace()):null;
+    if(po){a.hit=po.transform.matrix;a.mira.matrix.fromArray(a.hit);a.mira.visible=true}else{a.hit=null;a.mira.visible=false}}}catch(e){}
+  tremolio(performance.now());renderer.render(scene,camera)}
+function arTocco(e){
+  var a=AR;if(!a||a.posato||a.pizzico||performance.now()-(a.finePizzico||0)<400)return;
+  var m=null;
+  try{if(a.tsrc&&e.frame){var rr=e.frame.getHitTestResultsForTransientInput(a.tsrc);for(var i=0;i<rr.length&&!m;i++)if(rr[i].results.length){var po=rr[i].results[0].getPose(renderer.xr.getReferenceSpace());if(po)m=po.transform.matrix}}}catch(x){}
+  if(!m)m=a.hit;if(!m){arMsg('Non trovo una superficie: muovi piano il telefono');return}
+  var M=new THREE.Matrix4().fromArray(m),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();M.decompose(p,q,s);
+  var n=new THREE.Vector3(0,1,0).applyQuaternion(q),cam=new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld),v=cam.clone().sub(p);
+  if(n.y<-.5){arMsg('Scegli una parete o un piano, non il soffitto');return}
+  if(Math.abs(n.y)<.5){a.modo='parete';n.y=0;if(n.dot(v)<0)n.negate()}else{a.modo='piano';n.set(v.x,0,v.z);if(n.lengthSq()<1e-6)n.set(0,0,1)}
+  a.p.copy(p);a.n.copy(n.normalize());a.posato=true;a.mira.visible=false;arApplica();
+  arMsg('Fatto. «Sposta» per cambiare posto, + e − per la misura')}
+function arApplica(){
+  var a=AR;if(!a)return;var s=a.base*a.scala,g=a.g,c=LUCI.sole.shadow.camera,k=a.prima.cam;
+  g.scale.setScalar(s);g.rotation.set(0,Math.atan2(a.n.x,a.n.z),0);
+  if(a.modo==='parete'){g.position.copy(a.p).addScaledVector(a.n,.4*s);a.ombra.rotation.set(0,0,0);a.ombra.position.set(0,.6,-.401)}
+  else{var b=new THREE.Box3(),y0=0;g.updateMatrixWorld(true);kami.children.forEach(function(x){if(x!==parti.stanza)b.expandByObject(x)});if(!b.isEmpty())y0=(b.min.y-g.position.y)/s;
+    g.position.copy(a.p);g.position.y-=y0*s;a.ombra.rotation.set(-Math.PI/2,0,0);a.ombra.position.set(0,y0-.001,0)}
+  c.left=k[0]*s;c.right=k[1]*s;c.top=k[2]*s;c.bottom=k[3]*s;c.near=k[4]*s;c.far=k[5]*s;c.updateProjectionMatrix();
+  g.visible=true;arMisura()}
+function arMisura(){if(AR)$('kdArMis').textContent=Math.round(LARGH*AR.scala*100)+' cm'}
+function arScala(f){var a=AR;if(!a)return;a.scala=Math.max(.5,Math.min(1.6,a.scala*f));if(a.posato||a.g.visible)arApplica();else arMisura()}
+$('kdArPiu').onclick=function(){arScala(1.15)};$('kdArMeno').onclick=function(){arScala(1/1.15)};
+$('kdArSposta').onclick=function(){if(!AR)return;AR.posato=false;arMsg('Tocca il nuovo punto in cui posarlo')};
+$('kdArEsci').onclick=function(){if(!AR)return;try{AR.s.end()}catch(e){arFine()}};
+/* i tocchi sui comandi non devono posare il kamidana */
+$('kdArAz').addEventListener('beforexrselect',function(e){e.preventDefault()});
+/* pizzico con due dita: cambia la misura */
+(function(){var d0=0,s0=1,dist=function(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)},ui=$('kdArUi');
+  ui.addEventListener('touchstart',function(e){if(AR&&e.touches.length===2){d0=dist(e.touches);s0=AR.scala;AR.pizzico=true}},{passive:true});
+  ui.addEventListener('touchmove',function(e){if(AR&&AR.pizzico&&e.touches.length===2&&d0>0){AR.scala=s0;arScala(dist(e.touches)/d0)}},{passive:true});
+  ui.addEventListener('touchend',function(e){if(AR&&AR.pizzico&&e.touches.length<2){AR.pizzico=false;AR.finePizzico=performance.now()}},{passive:true})})();
+function arFine(){
+  var a=AR;if(!a)return;AR=null;var L=LUCI,c=L.sole.shadow.camera,k=a.prima.cam;
+  try{renderer.setAnimationLoop(null)}catch(e){}
+  try{if(a.src)a.src.cancel();if(a.tsrc)a.tsrc.cancel()}catch(e){}
+  renderer.xr.enabled=false;
+  scene.add(kami);scene.add(L.sole);a.g.remove(L.sole.target);scene.remove(a.g);scene.remove(a.mira);
+  [a.ombra,a.mira].forEach(function(o){o.geometry.dispose();o.material.dispose()});
+  c.left=k[0];c.right=k[1];c.top=k[2];c.bottom=k[3];c.near=k[4];c.far=k[5];c.updateProjectionMatrix();
+  L.riemp.castShadow=a.prima.fill;muro.visible=true;if(parti.stanza)parti.stanza.visible=true;scene.background=a.prima.bg;state.ora=a.prima.ora;
+  camera.position.copy(a.prima.pos);camera.quaternion.copy(a.prima.q);camera.scale.copy(a.prima.sc);camera.near=a.prima.near;controls.target.copy(a.prima.tg);
+  $('kdArUi').hidden=true;arMsg('');applicaGrafica();resize(false);controls.update();luce();
+  try{renderer.render(scene,camera)}catch(e){}
+  try{$('kdAr').focus()}catch(e){}dbg('AR chiusa')}
 
 /* ---------- misure condivise con i modelli ---------- */
 var D=.36,ZF=-.03,ZC=ZF-D/2,Y0=.05,H=.46,TOP=Y0+H;
