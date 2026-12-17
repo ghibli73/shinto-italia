@@ -361,7 +361,10 @@
       "stato": "In lavorazione",
       "responsabile": "sviluppo",
       "file": [
-        "redazione/dossier/kamidana-3d-versione3.md"
+        "redazione/dati/kamidana-testi-v3.json",
+        "redazione/dossier/kamidana-3d-v3-contenuti.md",
+        "redazione/dossier/kamidana-3d-versione3.md",
+        "redazione/verifiche/kamidana-3d-v3-contenuti.md"
       ],
       "pagina": "kamidana.html",
       "uscita_prevista": "",
@@ -370,6 +373,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "il proprietario chiede di realizzare tutte le proposte dell'elenco. Primo blocco a sviluppo (link della composizione, sfondo per il telefono, animazioni, modalità leggera, accessibilità, meccanismo delle composizioni pronte); in parallelo dossier dei contenuti (composizioni pronte, taccuino, percorso guidato, stagioni) a ricerca."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "fatti e salvati sul ramo gioco/kamidana-v3: blocco 1 (link, sfondo telefono, animazioni, grafica leggera, accessibilità, esempi, usabilità), modelli più dettagliati con maschera d'usura, 29 materiali e usura a stadi, blocco 2 (taccuino, percorso guidato, esempi, fine anno, ora giorno/sera, età per parte, battiti nel percorso), tetti corretti e interno con Inari, blocco 3 (istruzioni accorpate, realtà aumentata WebXR, modello .glb, video con opzioni), stanza rifatta. Testi: verbale kamidana-3d-v3-contenuti approvato (terzo passaggio). Anteprima per il proprietario aggiornata. Da fare: prova su telefono reale (AR, scaricamenti, suono, prestazioni), compressione dei modelli, riallineamento di note e guida, pull request. Versioni in inglese e giapponese del sito: messe in pausa dal proprietario."
         }
       ]
     }
