@@ -198,7 +198,26 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 .kd{ max-width:1180px; margin:0 auto; padding:22px 16px 56px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:22px; align-items:start; }
 .kd-scena{ position:sticky; top:calc(var(--nav,58px) + 10px); height:min(72vh,640px); border-radius:14px; overflow:hidden; border:1px solid var(--paper-line); background:#e9e3d4; box-shadow:var(--shadow); touch-action:none; }
 .kd-scena canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-.kd-nota{ position:absolute; left:10px; top:10px; font:11px 'JetBrains Mono',monospace; color:var(--sumi-soft); background:rgba(255,248,234,.86); padding:4px 10px; border-radius:20px; pointer-events:none; }
+.kd-btn.ico{ width:40px; min-height:40px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; }
+.kd-btn.ico svg{ width:20px; height:20px; }
+.kd-btn:focus-visible{ outline:2px solid var(--torii-deep); outline-offset:2px; }
+.kd-guida{ position:absolute; right:10px; bottom:60px; width:min(300px,calc(100% - 20px)); background:rgba(255,248,234,.97); border:1px solid var(--paper-line); border-radius:12px; box-shadow:var(--shadow); padding:14px 16px 12px; font-size:13.5px; line-height:1.55; color:var(--sumi); z-index:3; }
+.kd-guida[hidden]{ display:none; }
+.kd-guida h2{ font-size:16px; margin-bottom:8px; }
+.kd-guida ul{ list-style:none; display:grid; gap:6px; }
+.kd-guida li{ padding-left:14px; position:relative; }
+.kd-guida li::before{ content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--torii); }
+.kd-lampo{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:2; }
+.kd-lampo.on{ animation:kdLampo .45s ease-out; }
+@keyframes kdLampo{ 0%{opacity:.85} 100%{opacity:0} }
+.kd-foto{ position:fixed; inset:0; z-index:300; background:rgba(23,18,37,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px; }
+.kd-foto[hidden]{ display:none; }
+.kd-foto img{ max-width:min(92vw,720px); max-height:66vh; border-radius:10px; box-shadow:0 20px 50px rgba(0,0,0,.5); background:#e9e3d4; }
+.kd-foto-az{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.kd-foto-az .kd-btn{ min-height:44px; padding:0 20px; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; }
+.kd-foto-az [hidden]{ display:none; }
+.kd-foto p{ color:#f3e9d2; font-size:13px; text-align:center; max-width:340px; line-height:1.5; }
+@media (prefers-reduced-motion:reduce){ .kd-lampo.on{ animation:none; } }
 .kd-carica{ position:absolute; right:10px; top:10px; font:11px 'JetBrains Mono',monospace; color:var(--torii-deep); background:rgba(255,248,234,.92); padding:4px 10px; border-radius:20px; opacity:0; transition:opacity .2s; }
 .kd-carica.on{ opacity:1; }
 .kd-err{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:24px; text-align:center; color:var(--sumi-soft); line-height:1.6; }
@@ -242,13 +261,24 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <section class="kd" aria-label="Costruisci il tuo kamidana">
   <div class="kd-scena" id="kdScena">
     <canvas id="kdCanvas" aria-label="Modello 3D del kamidana: trascina per ruotarlo"></canvas>
-    <div class="kd-nota">Trascina per ruotare · pizzica per ingrandire</div>
     <div class="kd-carica" id="kdCarica">Carico i pezzi…</div>
     <div class="kd-azioni">
       <button class="kd-btn" id="kdCasuale" type="button">Casuale</button>
       <button class="kd-btn" id="kdCentra" type="button">Centra</button>
-      <button class="kd-btn primo" id="kdFoto" type="button">Salva foto</button>
+      <button class="kd-btn ico primo" id="kdFoto" type="button" aria-label="Scatta una foto del kamidana" title="Scatta una foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.500-2.500v-9A2.5 2.5 0 0 0 19.5 6h-2.700L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9m0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg></button>
+      <button class="kd-btn ico" id="kdAiuto" type="button" aria-label="Come si gioca" title="Come si gioca" aria-expanded="false" aria-controls="kdGuida"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 15.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400M12 5.500c2.300 0 4 1.500 4 3.600 0 1.700-1 2.600-1.900 3.300-.800.600-1.100.900-1.100 1.800v.500h-2v-.700c0-1.700.800-2.400 1.700-3.100.800-.600 1.300-1 1.300-1.800 0-.900-.800-1.600-2-1.600s-2 .700-2.100 1.800H7.900c.100-2.300 1.800-3.800 4.100-3.800"/></svg></button>
     </div>
+    <div class="kd-guida" id="kdGuida" hidden>
+      <h2>Come si gioca</h2>
+      <ul>
+        <li>Trascina per ruotare il kamidana.</li>
+        <li>Pizzica con due dita, o usa la rotella, per ingrandire.</li>
+        <li>Scegli una scheda e tocca forme e materiali.</li>
+        <li>«Casuale» compone un kamidana a sorpresa, «Centra» riporta la vista iniziale.</li>
+        <li>La macchina fotografica scatta una foto da salvare o condividere.</li>
+      </ul>
+    </div>
+    <div class="kd-lampo" id="kdLampo"></div>
     <div class="kd-err" id="kdErr">Il 3D non è partito su questo dispositivo. Ricarica la pagina o prova un altro browser.</div>
   </div>
   <div class="kd-pannello">
@@ -262,6 +292,16 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <pre class="kd-dbg" id="kdDbg"></pre>
   </div>
 </section>
+
+<div class="kd-foto" id="kdFotoBox" hidden role="dialog" aria-modal="true" aria-label="La foto del tuo kamidana">
+  <img id="kdFotoImg" alt="Foto del kamidana che hai composto">
+  <div class="kd-foto-az">
+    <a class="kd-btn primo" id="kdFotoScarica" download="il-mio-kamidana.jpg">Scarica</a>
+    <button class="kd-btn" id="kdFotoCondividi" type="button" hidden>Condividi</button>
+    <button class="kd-btn" id="kdFotoChiudi" type="button">Chiudi</button>
+  </div>
+  <p id="kdFotoNota">Sul telefono puoi anche tenere premuto sull'immagine per salvarla.</p>
+</div>
 
 <section class="kd-info">
   <h2>Che cosa stai guardando</h2>
@@ -568,16 +608,37 @@ function resize(first){
   fitDist=Math.max(1.22/Math.tan(hf),.84/Math.tan(vf));controls.minDistance=fitDist*.35;controls.maxDistance=fitDist*1.2;
   if(first)placeCamera();else{var v=camera.position.clone().sub(controls.target);v.multiplyScalar(fitDist/old);camera.position.copy(controls.target).add(v)}
 }
+var fotoUrl=null,fotoFile=null;
 function foto(){
   try{
-    controls.update();renderer.render(scene,camera);
+    /* scatto a risoluzione piu alta dello schermo, poi torno alla resa normale */
+    var pr=renderer.getPixelRatio(),w=stageEl.clientWidth,h=stageEl.clientHeight,k=Math.min(3,Math.max(pr,1500/Math.max(w,h)));
+    renderer.setPixelRatio(k);renderer.setSize(w,h,false);controls.update();renderer.render(scene,camera);
     var src=renderer.domElement,c=document.createElement('canvas'),band=Math.round(src.height*.09);c.width=src.width;c.height=src.height+band;
     var x=c.getContext('2d');x.drawImage(src,0,0);x.fillStyle='#f3e9d2';x.fillRect(0,src.height,c.width,band);
     x.fillStyle='#9c2e1d';x.textBaseline='middle';x.font='600 '+Math.round(band*.4)+'px "Shippori Mincho B1",serif';x.fillText('⛩ Il mio kamidana',band*.4,src.height+band/2);
     x.textAlign='right';x.fillStyle='#4a3f31';x.font=Math.round(band*.3)+'px "JetBrains Mono",monospace';x.fillText('shintoinitalia.it',c.width-band*.4,src.height+band/2);
-    c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='il-mio-kamidana.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png');
+    renderer.setPixelRatio(pr);renderer.setSize(w,h,false);renderer.render(scene,camera);
+    var lampo=$('kdLampo');lampo.classList.remove('on');void lampo.offsetWidth;lampo.classList.add('on');
+    c.toBlob(function(b){
+      if(!b){dbg('ERRORE foto: immagine vuota');return}
+      if(fotoUrl)URL.revokeObjectURL(fotoUrl);fotoUrl=URL.createObjectURL(b);
+      $('kdFotoImg').src=fotoUrl;$('kdFotoScarica').href=fotoUrl;
+      try{fotoFile=new File([b],'il-mio-kamidana.jpg',{type:'image/jpeg'})}catch(e){fotoFile=null}
+      $('kdFotoCondividi').hidden=!(fotoFile&&navigator.canShare&&navigator.canShare({files:[fotoFile]}));
+      $('kdFotoBox').hidden=false;$('kdFotoChiudi').focus();dbg('foto '+c.width+'×'+c.height+' px, '+Math.round(b.size/1024)+' KB');
+    },'image/jpeg',.92);
   }catch(e){dbg('ERRORE foto: '+e.message)}
 }
+function chiudiFoto(){$('kdFotoBox').hidden=true;$('kdFoto').focus()}
+$('kdFotoChiudi').onclick=chiudiFoto;
+$('kdFotoBox').addEventListener('click',function(e){if(e.target===this)chiudiFoto()});
+$('kdFotoCondividi').onclick=function(){if(fotoFile&&navigator.share)navigator.share({files:[fotoFile],title:'Il mio kamidana'}).catch(function(){})};
+/* istruzioni a richiesta */
+function guida(apri){var g=$('kdGuida'),b=$('kdAiuto');g.hidden=!apri;b.setAttribute('aria-expanded',apri?'true':'false')}
+$('kdAiuto').onclick=function(e){e.stopPropagation();guida($('kdGuida').hidden)};
+document.addEventListener('pointerdown',function(e){if(!$('kdGuida').hidden&&!e.target.closest('#kdGuida,#kdAiuto'))guida(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('kdFotoBox').hidden)chiudiFoto();else if(!$('kdGuida').hidden){guida(false);$('kdAiuto').focus()}}});
 
 /* ---------- misure condivise con i modelli ---------- */
 var D=.36,ZF=-.03,ZC=ZF-D/2,Y0=.05,H=.46,TOP=Y0+H;
