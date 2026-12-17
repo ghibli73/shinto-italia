@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costruisci il tuo kamidana — Shinto in Italia</title>
+<meta name="description" content="Costruisci il tuo kamidana in 3D: scegli struttura, tetto, frontale, interno e oggetti dell'altare domestico shintoista e scopri il nome di ogni pezzo.">
+<link rel="canonical" href="https://shintoinitalia.it/kamidana.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shinto in Italia">
+<meta property="og:title" content="Costruisci il tuo kamidana — Shinto in Italia">
+<meta property="og:description" content="Costruisci il tuo kamidana in 3D: scegli struttura, tetto, frontale, interno e oggetti dell'altare domestico shintoista e scopri il nome di ogni pezzo.">
+<meta property="og:url" content="https://shintoinitalia.it/kamidana.html">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shinto in Italia", "item": "https://shintoinitalia.it/"}, {"@type": "ListItem", "position": 2, "name": "Costruisci il tuo kamidana", "item": "https://shintoinitalia.it/kamidana.html"}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#f3e9d2; --washi-2:#ece0c3; --paper:#fff8ea; --sumi:#201a14; --sumi-soft:#4a3f31;
+  --torii:#c8402a; --torii-deep:#9c2e1d; --gold:#bb9138; --gold-soft:#d9bd7e;
+  --paper-line: rgba(32,26,20,.14); --shadow: 0 18px 40px rgba(32,20,10,.14);
+  --oro-testo:#7d5c1a;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{ background:var(--washi); color:var(--sumi); font-family:'Zen Maru Gothic', sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+h1,h2,h3{ font-family:'Shippori Mincho B1', serif; line-height:1.18; font-weight:700; }
+.eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--torii-deep); display:inline-flex; align-items:center; gap:8px; }
+.eyebrow::before{ content:""; width:14px; height:1px; background:var(--torii-deep); display:inline-block; }
+</style>
+<style id="blocco-comune">
+/* ================= BLOCCO COMUNE: menu, piè di pagina, accessibilità =================
+   Identico in tutte le pagine pubblicate. I colori del menu si adattano al tema
+   della pagina tramite le variabili --menu-* (vedi yokai.html, tema notte). */
+.salta{
+  position:absolute; left:12px; top:-60px; z-index:200;
+  padding:10px 16px; border-radius:6px;
+  background:#201a14; color:#fff8ea; text-decoration:none;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  transition:top .2s;
+}
+.salta:focus{ top:10px; }
+:focus-visible{ outline:2px solid var(--menu-focus,#c8402a) !important; outline-offset:2px; }
+footer.pie :focus-visible{ outline-color:#d9bd7e !important; }
+
+/* ---- menu ---- */
+nav.nav-sito{
+  position:sticky; top:0; z-index:50;
+  background:var(--menu-fondo,rgba(243,233,210,.94));
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--menu-bordo,rgba(32,26,20,.12));
+  padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; text-align:left;
+}
+nav.nav-sito .brand{
+  font:500 16px 'Shippori Mincho B1',serif; color:var(--menu-marchio,#9c2e1d);
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.brand .nin, .pie-brand .nin{
+  font-size:.58em; font-style:normal; font-weight:400; letter-spacing:.04em;
+  opacity:.72; margin:0 .12em; vertical-align:.08em;
+}
+nav.nav-sito .nav-links{ display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end; }
+nav.nav-sito .nav-links a{
+  color:var(--menu-testo,#4a3f31); text-decoration:none;
+  font:12px 'JetBrains Mono',monospace; letter-spacing:.04em; text-shadow:none;
+  padding:8px 11px; border-radius:20px;
+  transition:background .3s, color .3s;
+}
+nav.nav-sito .nav-links a:hover{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.09)); }
+nav.nav-sito .nav-links a.active{ color:var(--menu-attivo,#9c2e1d); background:var(--menu-attivo-fondo,rgba(200,64,42,.12)); font-weight:700; }
+nav.nav-sito .nav-links a[href="yokai.html"]::after{
+  content:"NEW"; margin-left:6px; font-size:9px; font-weight:400; letter-spacing:.1em;
+  color:#ff7ad9; background:#241b34; border:1px solid #ff7ad9; border-radius:8px;
+  padding:1px 5px; vertical-align:middle;
+}
+nav.nav-sito .nav-sep{ width:1px; height:18px; background:var(--menu-bordo,rgba(32,26,20,.12)); margin:0 6px; }
+nav.nav-sito .nav-links a.nav-social{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; padding:0; border-radius:50%;
+}
+nav.nav-sito .nav-links a.nav-social svg{ width:16px; height:16px; }
+.nav-burger{ display:none; }
+@media (max-width:1100px){
+  nav.nav-sito{ padding:10px 16px; justify-content:space-between; }
+  .nav-burger{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px;
+    border:1px solid currentColor; background:none; border-radius:22px;
+    color:var(--menu-testo,#4a3f31); font:12px 'JetBrains Mono',monospace; letter-spacing:.06em; cursor:pointer;
+  }
+  .nav-burger i{ width:16px; height:2px; background:currentColor; box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor; display:block; }
+  nav.nav-sito .nav-links{ display:none; width:100%; margin-top:4px; grid-template-columns:1fr 1fr; gap:6px; }
+  nav.nav-sito.open .nav-links{ display:grid; }
+  nav.nav-sito .nav-links a{
+    min-height:44px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--menu-bordo,rgba(32,26,20,.12)); border-radius:10px; font-size:12.5px;
+  }
+  nav.nav-sito .nav-sep{ display:none; }
+  nav.nav-sito .nav-links a.nav-social{ width:auto; height:44px; border-radius:10px; }
+}
+@media (min-width:700px) and (max-width:1100px){
+  nav.nav-sito .nav-links{ grid-template-columns:repeat(4,1fr); }
+}
+
+/* ---- torna su ---- */
+.torna-su{
+  position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:60;
+  width:46px; height:46px; border-radius:50%; border:0;
+  background:#c8402a; color:#fff8ee; font-size:20px; line-height:1; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(156,46,29,.4);
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.torna-su.on{ opacity:1; pointer-events:auto; }
+
+/* ---- piè di pagina comune ---- */
+footer.pie{
+  background:#0e0a1c; color:#c9c2d6; text-align:left;
+  font:14px/1.6 'Zen Maru Gothic',sans-serif; letter-spacing:0;
+  padding:48px 22px calc(84px + env(safe-area-inset-bottom,0px));
+  border-top:3px solid #c8402a;
+}
+footer.pie a{ color:#f3e9d2; text-decoration:none; }
+footer.pie a:hover{ color:#f0b9c4; text-decoration:underline; }
+.pie-in{
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:34px;
+}
+.pie-brand{ font:500 24px 'Shippori Mincho B1',serif; color:#f3e9d2 !important; }
+.pie-missione{ margin-top:10px; max-width:320px; color:#c9c2d6; font-size:14px; }
+.pie-tit{
+  display:block; margin-bottom:12px;
+  font:11.5px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#d9bd7e;
+}
+.pie-sezioni{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
+.pie-sezioni a, .pie-contatti a{ display:inline-flex; align-items:center; gap:8px; min-height:32px; }
+.pie-contatti{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.pie-contatti svg{ width:16px; height:16px; flex:none; }
+.pie-mail{ word-break:break-all; }
+.pie-sostieni{ grid-column:1/-1; padding-top:22px; border-top:1px solid rgba(243,233,210,.14); }
+.pie-sostieni p{ max-width:640px; color:#c9c2d6; }
+.pie-sostieni p a{ text-decoration:underline !important; }
+/* link semplice a PayPal: nessuno script, nessuna immagine esterna */
+a.pie-dona, a.btn-dona{
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px; min-height:44px; padding:0 22px;
+  border-radius:24px; background:#c8402a; color:#fff8ea !important; text-decoration:none !important;
+  font:13px 'JetBrains Mono',monospace; letter-spacing:.04em;
+  box-shadow:0 8px 20px rgba(156,46,29,.35); transition:background .25s, transform .25s;
+}
+a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2px); }
+.pie-note{
+  max-width:1100px; margin:34px auto 0; padding-top:20px;
+  border-top:1px solid rgba(243,233,210,.14);
+  font:11.5px/1.9 'JetBrains Mono',monospace; letter-spacing:.03em; color:#a59cb6; text-align:center;
+}
+.pie-note a{ color:#f0b9c4 !important; }
+@media (max-width:760px){
+  .pie-in{ grid-template-columns:1fr; gap:28px; }
+}
+@media (prefers-reduced-motion:reduce){ .salta, .torna-su{ transition:none; } }
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<nav class="nav-sito" aria-label="Menu principale">
+  <a class="brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+  <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links"><i aria-hidden="true"></i>Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a href="storia.html">Storia</a>
+    <a href="leggende.html">Leggende</a>
+    <a href="templi.html">Templi</a>
+    <a href="kami.html">Kami</a>
+    <a href="rituali.html">Rituali</a>
+    <a href="manga.html">Manga</a>
+    <a href="oltremare.html">Oltremare</a>
+    <a href="viaggio.html">Viaggio</a>
+    <a href="pillole.html">Pillole</a>
+    <a href="yokai.html">Yōkai</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="nav-social" href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg></a>
+    <a class="nav-social" href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener" aria-label="Shinto in Italia su Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg></a>
+    <a class="nav-social nav-dono" href="sostieni.html" aria-label="Sostieni Shinto in Italia" title="Sostieni il progetto" style="color:var(--rosso,#c0392b)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2l-1.4-1.3C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6z"/></svg></a>
+  </div>
+</nav>
+
+<main id="contenuto">
+<style>
+/* ---------- gioco: costruisci il tuo kamidana ---------- */
+.kd-testa{ padding:44px 22px 30px; text-align:center; background:linear-gradient(180deg,#f6ecd6 0%,#efe0bd 100%); border-bottom:1px solid var(--paper-line); position:relative; overflow:hidden; }
+.kd-testa::before{ content:"棚"; position:absolute; top:-40px; left:50%; transform:translateX(-50%); font-family:'Shippori Mincho B1',serif; font-size:260px; color:var(--sumi); opacity:.045; line-height:1; pointer-events:none; }
+.kd-testa > *{ position:relative; }
+.kd-testa h1{ font-size:clamp(30px,7vw,48px); margin-top:12px; text-wrap:balance; }
+.kd-testa p{ max-width:600px; margin:14px auto 0; color:var(--sumi-soft); line-height:1.7; font-size:15.5px; }
+.kd{ max-width:1180px; margin:0 auto; padding:22px 16px 56px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:22px; align-items:start; }
+.kd-scena{ position:sticky; top:calc(var(--nav,58px) + 10px); height:min(72vh,640px); border-radius:14px; overflow:hidden; border:1px solid var(--paper-line); background:#e9e3d4; box-shadow:var(--shadow); touch-action:none; }
+.kd-scena canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.kd-nota{ position:absolute; left:10px; top:10px; font:11px 'JetBrains Mono',monospace; color:var(--sumi-soft); background:rgba(255,248,234,.86); padding:4px 10px; border-radius:20px; pointer-events:none; }
+.kd-carica{ position:absolute; right:10px; top:10px; font:11px 'JetBrains Mono',monospace; color:var(--torii-deep); background:rgba(255,248,234,.92); padding:4px 10px; border-radius:20px; opacity:0; transition:opacity .2s; }
+.kd-carica.on{ opacity:1; }
+.kd-err{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:24px; text-align:center; color:var(--sumi-soft); line-height:1.6; }
+.kd-azioni{ position:absolute; right:10px; bottom:10px; display:flex; gap:6px; }
+.kd-btn{ border:1px solid var(--paper-line); background:rgba(255,248,234,.94); color:var(--sumi); border-radius:20px; min-height:36px; padding:0 14px; font:12px 'JetBrains Mono',monospace; letter-spacing:.03em; cursor:pointer; }
+.kd-btn:hover{ color:var(--torii-deep); border-color:var(--torii); }
+.kd-btn.primo{ background:var(--torii); color:#fff8ea; border-color:var(--torii); }
+.kd-pannello{ background:var(--paper); border:1px solid var(--paper-line); border-radius:14px; padding:0 0 16px; min-width:0; }
+.kd-schede{ display:flex; border-bottom:1px solid var(--paper-line); }
+.kd-schede button{ flex:1; min-width:0; border:0; background:none; padding:13px 2px 11px; font:700 13px 'Zen Maru Gothic',sans-serif; color:var(--sumi-soft); border-bottom:3px solid transparent; cursor:pointer; }
+.kd-schede button[aria-selected="true"]{ color:var(--torii-deep); border-bottom-color:var(--torii); }
+.kd-eti{ font:11px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--oro-testo); padding:14px 16px 6px; display:flex; justify-content:space-between; gap:8px; }
+.kd-eti b{ color:var(--sumi); font:700 13px 'Zen Maru Gothic',sans-serif; letter-spacing:0; text-transform:none; text-align:right; }
+.kd-riga{ display:flex; flex-wrap:wrap; gap:8px; padding:2px 16px 4px; }
+.kd-chip{ border:1.5px solid var(--paper-line); background:#fff; color:var(--sumi); border-radius:10px; padding:8px 12px; font:500 13.5px 'Zen Maru Gothic',sans-serif; cursor:pointer; }
+.kd-chip[aria-pressed="true"]{ border-color:var(--torii-deep); background:var(--torii-deep); color:#fff8ea; }
+.kd-sw{ width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(32,26,20,.2); padding:0; cursor:pointer; }
+.kd-sw[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--torii-deep); }
+.kd-desc{ margin:12px 16px 0; font-size:14px; line-height:1.6; color:var(--sumi); min-height:3.2em; }
+.kd-conta{ margin:6px 16px 0; font:11px 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.kd-info{ max-width:760px; margin:0 auto; padding:0 22px 64px; color:var(--sumi-soft); font-size:14px; line-height:1.75; }
+.kd-info h2{ font-size:22px; color:var(--sumi); margin-bottom:10px; }
+.kd-dbg{ display:none; margin:10px 16px 0; padding:10px; background:#201a14; color:#d9bd7e; font:11px/1.5 'JetBrains Mono',monospace; border-radius:8px; white-space:pre-wrap; word-break:break-all; }
+@media (max-width:900px){
+  .kd{ grid-template-columns:1fr; gap:12px; padding:12px 10px 40px; }
+  .kd-scena{ height:52vh; min-height:290px; top:calc(var(--nav,58px) + 4px); z-index:5; }
+  .kd-riga{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; }
+  .kd-riga::-webkit-scrollbar{ display:none; }
+  .kd-chip,.kd-sw{ flex:none; }
+  .kd-testa{ padding:26px 18px 20px; } .kd-testa p{ font-size:14.5px; }
+}
+@media (prefers-reduced-motion:reduce){ .kd-carica{ transition:none; } }
+</style>
+
+<header class="kd-testa">
+  <span class="eyebrow">Gioco · 3D</span>
+  <h1>Costruisci il tuo kamidana</h1>
+  <p>Il kamidana è la mensola dei kami, il piccolo santuario di casa. Scegli struttura, tetto, frontale, interno e oggetti: ogni pezzo ha la sua forma e i suoi materiali.</p>
+</header>
+
+<section class="kd" aria-label="Costruisci il tuo kamidana">
+  <div class="kd-scena" id="kdScena">
+    <canvas id="kdCanvas" aria-label="Modello 3D del kamidana: trascina per ruotarlo"></canvas>
+    <div class="kd-nota">Trascina per ruotare · pizzica per ingrandire</div>
+    <div class="kd-carica" id="kdCarica">Carico i pezzi…</div>
+    <div class="kd-azioni">
+      <button class="kd-btn" id="kdCasuale" type="button">Casuale</button>
+      <button class="kd-btn" id="kdCentra" type="button">Centra</button>
+      <button class="kd-btn primo" id="kdFoto" type="button">Salva foto</button>
+    </div>
+    <div class="kd-err" id="kdErr">Il 3D non è partito su questo dispositivo. Ricarica la pagina o prova un altro browser.</div>
+  </div>
+  <div class="kd-pannello">
+    <div class="kd-schede" role="tablist" id="kdSchede"></div>
+    <div class="kd-eti"><span id="kdEtiForma">Forma</span><b id="kdNomeForma"></b></div>
+    <div class="kd-riga" id="kdForme"></div>
+    <div class="kd-eti"><span>Materiale</span><b id="kdNomeMat"></b></div>
+    <div class="kd-riga" id="kdMat"></div>
+    <p class="kd-desc" id="kdDesc"></p>
+    <p class="kd-conta" id="kdConta"></p>
+    <pre class="kd-dbg" id="kdDbg"></pre>
+  </div>
+</section>
+
+<section class="kd-info">
+  <h2>Che cosa stai guardando</h2>
+  <p>I modelli 3D sono originali di Shinto in Italia: sono stati generati con Blender insieme a un'intelligenza artificiale e sono ricostruzioni stilizzate, non la copia di un kamidana preciso. Forme, nomi e disposizione seguono gli usi più diffusi; nelle case e nei santuari reali le varianti sono molte.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+/* ---------- Costruisci il tuo kamidana ----------
+   Modelli: media/kamidana/*.glb (generati con tools/kamidana_modelli.py, Blender).
+   I materiali sono texture procedurali calcolate nel browser e assegnate ai modelli per nome di slot.
+   Diagnosi da remoto: kamidana.html?debug=1 */
+(function(){
+'use strict';
+var BASE='media/kamidana/';
+var DEBUG=/[?&]debug=1/.test(location.search), dbgLog=[];
+function dbg(t){ if(!DEBUG) return; dbgLog.push(t); var e=document.getElementById('kdDbg'); e.style.display='block'; e.textContent=dbgLog.slice(-14).join('\n'); }
+/* ---------- catalogo ---------- */
+var W='wood',LQ='lacquer';
+var MATS={
+  hinoki:{n:'Hinoki chiaro',k:W,a:'#ecd6ae',b:'#c9a26c',rings:5,r:.62},
+  hinokiAntico:{n:'Hinoki antico',k:W,a:'#d2a362',b:'#9a6a32',rings:6,r:.58},
+  sugi:{n:'Sugi (cedro)',k:W,a:'#c48a58',b:'#8a4f2c',rings:9,r:.66},
+  keyaki:{n:'Keyaki (zelkova)',k:W,a:'#b87a3a',b:'#6a3a16',rings:13,r:.5},
+  kiri:{n:'Kiri (paulonia)',k:W,a:'#e2d8c4',b:'#bcae92',rings:4,r:.75},
+  noce:{n:'Noce scuro',k:W,a:'#6a4630',b:'#33200f',rings:8,r:.5},
+  yakisugi:{n:'Yakisugi (cedro bruciato)',k:W,a:'#33302d',b:'#0d0c0b',rings:16,r:.85,bump:.012},
+  vermiglio:{n:'Lacca vermiglio',k:LQ,a:'#b3261a'},
+  nera:{n:'Lacca nera',k:LQ,a:'#141416'},
+  bianco:{n:'Gofun bianco',k:'washi',a:'#f1ece0',b:'#dcd3c0',r:.9},
+  hiwada:{n:'Corteccia di cipresso (hiwada)',k:'layers',a:'#6a4a32',b:'#3a2619',rows:24,cols:0,r:.9},
+  kaya:{n:'Paglia (kaya)',k:'layers',a:'#c4aa6c',b:'#8c7645',rows:14,cols:0,r:.95,bump:.01},
+  kokera:{n:'Scandole di cedro (kokera)',k:'layers',a:'#b08c5e',b:'#7d5f3c',rows:12,cols:14,r:.8},
+  kawara:{n:'Tegole kawara',k:'layers',a:'#787d83',b:'#4d5257',rows:9,cols:10,r:.45,metal:.15,bump:.012},
+  rame:{n:'Rame nuovo',k:'copper'},
+  verderame:{n:'Rame ossidato',k:'patina'},
+  washi:{n:'Carta washi',k:'washi',a:'#f6f1e4',b:'#d9cfb8',r:.95},
+  oro:{n:'Foglia d\'oro',k:'gold'},
+  murasaki:{n:'Seta porpora',k:'weave',a:'#5a2d6e',b:'#3a1a4a',r:.55},
+  indaco:{n:'Indaco (aizome)',k:'weave',a:'#27466f',b:'#15294a',r:.7},
+  kinran:{n:'Broccato kinran',k:'brocade',a:'#8f1d1d',b:'#dcb44e',r:.5,metal:.25},
+  porcellana:{n:'Porcellana bianca',k:LQ,a:'#f4f2ec',cr:.05},
+  celadon:{n:'Celadon',k:LQ,a:'#a9c9b4'},
+  ottone:{n:'Ottone',k:'brass'},
+  ceramicaNera:{n:'Ceramica nera',k:LQ,a:'#1b1b1d',rough:.4}
+};
+var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradient(135deg,#7fb3a1,#8a5a3c)',oro:'linear-gradient(135deg,#f4d67a,#b98a22)',ottone:'linear-gradient(135deg,#e8cf86,#a58436)',kinran:'linear-gradient(135deg,#8f1d1d 55%,#dcb44e)'};
+var MODS={
+  struct:{label:'Struttura',
+    shapes:[
+      {id:'classica',n:'Classica',d:'Miyagata su mensola (tana-ita): la forma più comune nelle case.'},
+      {id:'slanciata',n:'Slanciata',d:'Corpo più alto e porte allungate, per un kamidana che cerca la verticalità.'},
+      {id:'rialzata',n:'Su pilastri',d:'Pavimento rialzato su pilastri (takayuka), come gli antichi granai da cui derivano i santuari.'},
+      {id:'cornice',n:'Con cornice',d:'Mensola con tettuccio e fascia frontale (maku-ita) che incorniciano il santuario dall\'alto.'},
+      {id:'teca',n:'In teca',d:'Hakomiya: il santuario chiuso in una teca con vetro, adatto dove c\'è polvere o poco spazio.'}],
+    mats:['hinokiAntico','hinoki','sugi','keyaki','kiri','noce','nera']},
+  roof:{label:'Tetto',
+    shapes:[
+      {id:'shinmei',n:'Shinmei',d:'Shinmei-zukuri: due falde diritte, chigi incrociati e katsuogi sul colmo, come a Ise.'},
+      {id:'nagare',n:'Nagare',d:'Nagare-zukuri: la falda anteriore si allunga sopra l\'ingresso. È lo stile più diffuso nei santuari.'},
+      {id:'kirizuma',n:'Kirizuma',d:'Kirizuma: due falde semplici e spesse, senza ornamenti sul colmo.'},
+      {id:'kayabuki',n:'Paglia',d:'Kayabuki: tetto spesso di paglia con colmo rinforzato, come nei santuari più antichi e nelle case di campagna.'},
+      {id:'kasuga',n:'Kasuga',d:'Kasuga-zukuri: il timpano guarda in avanti e una tettoia ripara l\'ingresso, come a Nara.'},
+      {id:'piano',n:'Moderno',d:'Moderno: una lastra sottile appena inclinata, per i kamidana da parete di oggi.'}],
+    mats:['hinoki','hiwada','kaya','kokera','kawara','rame','verderame','nera']},
+  front:{label:'Frontale',
+    shapes:[
+      {id:'issha',n:'Una porta',d:'Issha-zukuri: una sola porta. Gli ofuda si dispongono uno dietro l\'altro.'},
+      {id:'sansha',n:'Tre porte',d:'Sansha-zukuri: tre porte, una per ciascun ofuda.'},
+      {id:'scala',n:'Con scalinata',d:'Veranda e scalinata, come il padiglione principale (honden) di un santuario in miniatura.'},
+      {id:'moderno',n:'Moderno',d:'Moderno: cornice aperta senza porte, con grate di listelli ai lati.'}],
+    mats:['hinoki','hinokiAntico','sugi','keyaki','kiri','noce','yakisugi','vermiglio','nera','bianco']},
+  inner:{label:'Interno',
+    shapes:[
+      {id:'ofuda',n:'Un ofuda',d:'Un solo ofuda: il Jingū taima del santuario di Ise.'},
+      {id:'tre',n:'Tre ofuda',d:'Tre ofuda: al centro Ise, a destra il santuario locale (ujigami), a sinistra un santuario a cui si è devoti.'},
+      {id:'specchio',n:'Specchio',d:'Shinkyō: lo specchio sacro posto davanti all\'ofuda.'},
+      {id:'misu',n:'Tendina misu',d:'Misu: la tendina di bambù che vela l\'interno.'},
+      {id:'kifuda',n:'Ofuda in legno',d:'Kifuda: l\'ofuda inciso su una tavoletta di legno invece che su carta.'},
+      {id:'inari',n:'Ofuda di Inari',d:'Ofuda di Inari, kami del riso e della prosperità. Si accompagna alle volpi e al torii rosso.'},
+      {id:'gohei',n:'Gohei',d:'Gohei: l\'asta con le strisce di carta a zigzag, segno della presenza del kami.'},
+      {id:'tobari',n:'Tende tobari',d:'Tobari: le tende di seta aperte ai lati, davanti all\'ofuda.'}],
+    mats:['washi','oro','hinoki','murasaki','vermiglio','indaco','kinran','nera']},
+  ext:{label:'Oggetti',multi:true,
+    shapes:[
+      {id:'shimenawa',n:'Corda sottile',grp:1},{id:'gobo',n:'Corda gobō-jime',grp:1},{id:'izumo',n:'Corda di Izumo',grp:1},
+      {id:'sakaki',n:'Sakaki'},{id:'shinsen',n:'Riso, sale, acqua'},{id:'sake',n:'Sake'},{id:'toro',n:'Lanterne'},{id:'candele',n:'Candele'},
+      {id:'kitsune',n:'Volpi di Inari'},{id:'komainu',n:'Komainu'},{id:'torii',n:'Torii'},{id:'kumo',n:'Kumo 雲'}],
+    d:'Tocca per aggiungere o togliere; delle tre corde (shimenawa) ne resta una. La gobō-jime è più spessa a destra, quella di Izumo al centro. Il carattere 雲 (nuvola) sopra il kamidana indica che sopra c\'è soltanto il cielo.',
+    mats:['porcellana','celadon','ottone','ceramicaNera']}
+};
+var ORDER=['struct','roof','front','inner','ext'];
+var state={tab:'struct',struct:{s:'classica',m:'hinokiAntico'},roof:{s:'shinmei',m:'hinoki'},front:{s:'sansha',m:'hinoki'},inner:{s:'tre',m:'washi'},
+  ext:{on:['shimenawa','sakaki','shinsen','sake'],m:'porcellana'}};
+var CHIAVE='kamidana-v1';
+
+/* ---------- interfaccia ---------- */
+var $=function(i){return document.getElementById(i)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function swatchCss(id){var d=MATS[id];return SW[id]||('linear-gradient(135deg,'+d.a+','+(d.b||d.a)+')')}
+function isGrp(id){return MODS.ext.shapes.some(function(s){return s.id===id&&s.grp})}
+function renderUI(){
+  var t=$('kdSchede');t.textContent='';
+  ORDER.forEach(function(q){var b=el('button','',MODS[q].label);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(state.tab===q));b.onclick=function(){state.tab=q;renderUI();salva()};t.appendChild(b)});
+  var k=state.tab,mod=MODS[k],st=state[k],rs=$('kdForme'),rm=$('kdMat');rs.textContent='';rm.textContent='';
+  $('kdEtiForma').textContent=mod.multi?'Oggetti':'Forma';
+  mod.shapes.forEach(function(s){var on=mod.multi?st.on.indexOf(s.id)>=0:st.s===s.id;var b=el('button','kd-chip',s.n);b.type='button';b.setAttribute('aria-pressed',String(on));
+    b.onclick=function(){if(mod.multi){var i=st.on.indexOf(s.id);if(i>=0)st.on.splice(i,1);else{if(s.grp)st.on=st.on.filter(function(q){return !isGrp(q)});st.on.push(s.id)}}else{st.s=s.id;if(k==='roof'&&s.id==='kayabuki')st.m='kaya'}changed()};rs.appendChild(b)});
+  mod.mats.forEach(function(id){var b=el('button','kd-sw');b.type='button';b.title=MATS[id].n;b.setAttribute('aria-label',MATS[id].n);b.style.background=swatchCss(id);b.setAttribute('aria-pressed',String(st.m===id));
+    b.onclick=function(){st.m=id;changed()};rm.appendChild(b)});
+  var cur=mod.multi?null:mod.shapes.filter(function(s){return s.id===st.s})[0];
+  $('kdNomeForma').textContent=mod.multi?(st.on.length+' su '+mod.shapes.length):cur.n;
+  $('kdNomeMat').textContent=MATS[st.m].n;
+  $('kdDesc').textContent=mod.multi?mod.d:cur.d;
+  var n=1;ORDER.forEach(function(q){var m=MODS[q],gr=m.shapes.filter(function(s){return s.grp}).length;n*=(m.multi?Math.pow(2,m.shapes.length-gr)*(gr+1):m.shapes.length)*m.mats.length});
+  $('kdConta').textContent='Combinazioni possibili: '+n.toLocaleString('it-IT');
+}
+function salva(){try{localStorage.setItem(CHIAVE,JSON.stringify(state))}catch(e){}}
+function changed(){renderUI();salva();if(rebuild)rebuild()}
+var rebuild=null;
+$('kdCasuale').onclick=function(){
+  var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+  ['struct','roof','front','inner'].forEach(function(k){state[k].s=pick(MODS[k].shapes).id;state[k].m=pick(MODS[k].mats)});
+  if(state.roof.s==='kayabuki')state.roof.m='kaya';
+  state.ext.m=pick(MODS.ext.mats);var rp=pick(['shimenawa','gobo','izumo','']);
+  state.ext.on=MODS.ext.shapes.filter(function(s){return s.grp?s.id===rp:Math.random()<.5}).map(function(s){return s.id});changed()};
+function valido(s){ /* accetta solo uno stato salvato coerente col catalogo attuale */
+  try{return ORDER.every(function(k){var m=MODS[k],v=s[k];if(!v||m.mats.indexOf(v.m)<0)return false;
+    return m.multi?Array.isArray(v.on)&&v.on.every(function(i){return m.shapes.some(function(x){return x.id===i})}):m.shapes.some(function(x){return x.id===v.s})})}catch(e){return false}}
+function start(saved){
+  var s=saved&&saved.roof?saved:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(CHIAVE)||'null')}catch(e){s=null}}
+  if(s&&valido(s)){ORDER.forEach(function(k){state[k]=s[k]});if(MODS[s.tab])state.tab=s.tab}
+  renderUI();
+  try{init3D()}catch(e){console.error(e);dbg('ERRORE init: '+e.message);$('kdErr').style.display='flex'}
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return state});
+
+/* ---------- texture procedurali ripetibili ---------- */
+var TS=512;
+function hash(x,y){var n=(Math.imul(x,374761393)+Math.imul(y,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296}
+function noise(x,y,px,py){var xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+  var x0=((xi%px)+px)%px,x1=(x0+1)%px,y0=((yi%py)+py)%py,y1=(y0+1)%py;
+  var a=hash(x0,y0),b=hash(x1,y0),c=hash(x0,y1),d=hash(x1,y1);return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}
+function fbm(u,v,fx,fy){return noise(u*fx,v*fy,fx,fy)*.55+noise(u*fx*2,v*fy*2,fx*2,fy*2)*.3+noise(u*fx*4,v*fy*4,fx*4,fy*4)*.15}
+function rgb(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function clamp(t){return t<0?0:t>1?1:t}
+function gen(fn,size){
+  var S=size||TS,c1=document.createElement('canvas'),c2=document.createElement('canvas');c1.width=c1.height=c2.width=c2.height=S;
+  var x1=c1.getContext('2d'),x2=c2.getContext('2d'),i1=x1.createImageData(S,S),i2=x2.createImageData(S,S),o=[0,0,0,0],p=0;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){fn(x/S,1-y/S,o);i1.data[p]=o[0];i1.data[p+1]=o[1];i1.data[p+2]=o[2];i1.data[p+3]=255;
+    var h=clamp(o[3])*255;i2.data[p]=i2.data[p+1]=i2.data[p+2]=h;i2.data[p+3]=255;p+=4}
+  x1.putImageData(i1,0,0);x2.putImageData(i2,0,0);
+  var map=new THREE.CanvasTexture(c1),bump=new THREE.CanvasTexture(c2);map.encoding=THREE.sRGBEncoding;
+  [map,bump].forEach(function(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8});return{map:map,bump:bump}}
+function mixTo(o,a,b,t,k){k=k==null?1:k;o[0]=(a[0]+(b[0]-a[0])*t)*k;o[1]=(a[1]+(b[1]-a[1])*t)*k;o[2]=(a[2]+(b[2]-a[2])*t)*k}
+var FN={
+  wood:function(d){var a=rgb(d.a),b=rgb(d.b),R=d.rings;return function(u,v,o){
+    var w=fbm(u,v,3,1),r=Math.sin((u*R+w*1.6)*6.2832)*.5+.5,f=noise(u*160,v*6,160,6),p=noise(u*512,v*40,512,40);
+    var t=clamp(r*r*.55+f*.33+p*.12);mixTo(o,a,b,t);o[3]=1-t}},
+  layers:function(d){var a=rgb(d.a),b=rgb(d.b),rows=d.rows,cols=d.cols;return function(u,v,o){
+    var rr=v*rows,ri=Math.floor(rr)%rows,fr=rr-Math.floor(rr),sh=fr>.78?1-(fr-.78)*2.9:1,tv=.5,gap=1;
+    if(cols){var cu=u*cols+(ri%2)*.5,ci=((Math.floor(cu)%cols)+cols)%cols,fc=cu-Math.floor(cu);tv=hash(ci,ri);if(fc<.04||fc>.96)gap=.6}
+    var fib=noise(u*220,v*rows*2,220,rows*2),t=clamp(tv*.5+fib*.5);mixTo(o,a,b,t,sh*gap);o[3]=(1-fr)*.8*gap+fib*.2}},
+  washi:function(d){var a=rgb(d.a),b=rgb(d.b);return function(u,v,o){
+    var t=Math.pow(noise(u*260,v*18,260,18),4)*.6+Math.pow(noise(u*18,v*260,18,260),4)*.6+noise(u*30,v*30,30,30)*.12;mixTo(o,a,b,clamp(t));o[3]=clamp(t)}},
+  weave:function(d){var a=rgb(d.a),b=rgb(d.b);return function(u,v,o){
+    var t=(Math.sin(u*603.2)*Math.sin(v*603.2))*.5+.5;t=clamp(t*.6+noise(u*9,v*90,9,90)*.4);mixTo(o,a,b,t);o[3]=t}},
+  brocade:function(d){var a=rgb(d.a),b=rgb(d.b);return function(u,v,o){
+    var p=u*8+v*8,q=u*8-v*8,fp=Math.abs(p-Math.floor(p)-.5),fq=Math.abs(q-Math.floor(q)-.5),g=(fp<.06||fq<.06||(fp>.42&&fq>.42))?1:0;
+    mixTo(o,a,b,g,.85+noise(u*200,v*200,200,200)*.15);o[3]=g}},
+  patina:function(){var a=rgb('#8a5a3c'),b=rgb('#74ab99');return function(u,v,o){
+    var n=fbm(u,v,6,6)*.8+noise(u*90,v*5,90,5)*.25,t=clamp((n-.42)/.22);t=t*t*(3-2*t);mixTo(o,a,b,t,.9+noise(u*200,v*200,200,200)*.1);o[3]=t}},
+  copper:function(){var a=rgb('#d98a5c'),b=rgb('#b46a40');return function(u,v,o){var t=noise(u*300,v*6,300,6)*.7+fbm(u,v,4,4)*.3;mixTo(o,a,b,t);o[3]=t}},
+  gold:function(){var a=rgb('#f0c860'),b=rgb('#c99a32');return function(u,v,o){
+    var cu=u*5,cv=v*5,ci=Math.floor(cu)%5,ri=Math.floor(cv)%5,fc=cu-Math.floor(cu),fr=cv-Math.floor(cv),e=(fc<.02||fr<.02)?.8:1;mixTo(o,a,b,hash(ci,ri)*.7+noise(u*90,v*90,90,90)*.3,e);o[3]=e}},
+  brass:function(){var a=rgb('#e6c877'),b=rgb('#b8953f');return function(u,v,o){mixTo(o,a,b,noise(u*8,v*300,8,300));o[3]=.5}},
+  straw:function(){var a=rgb('#d3b872'),b=rgb('#93793f');return function(u,v,o){var s=u*4+v*6,f=s-Math.floor(s);mixTo(o,a,b,clamp(Math.abs(f-.5)*1.6+noise(u*60,v*200,60,200)*.3));o[3]=1-Math.abs(f-.5)*2}},
+  stone:function(){var a=rgb('#a3a5a0'),b=rgb('#6f716e');return function(u,v,o){mixTo(o,a,b,clamp(fbm(u,v,8,8)*.6+noise(u*300,v*300,300,300)*.5));o[3]=noise(u*120,v*120,120,120)}}
+};
+var matCache={};
+function col(h){return new THREE.Color(h).convertSRGBToLinear()}
+function getMat(id){
+  if(matCache[id])return matCache[id];
+  var d=MATS[id],m,t,t0=performance.now();
+  if(d.k===LQ){m=new THREE.MeshPhysicalMaterial({color:col(d.a),roughness:d.rough||.22,clearcoat:1,clearcoatRoughness:d.cr||.08})}
+  else{t=gen(FN[d.k](d));
+    if(d.k==='copper')m=new THREE.MeshStandardMaterial({map:t.map,metalness:1,roughness:.3});
+    else if(d.k==='patina')m=new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.004,metalness:.55,roughness:.62});
+    else if(d.k==='gold')m=new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.001,metalness:1,roughness:.26});
+    else if(d.k==='brass')m=new THREE.MeshStandardMaterial({map:t.map,metalness:1,roughness:.3});
+    else m=new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:d.k==='brocade'?.001:d.bump||.004,roughness:d.r||.7,metalness:d.metal||0});
+    dbg('texture '+id+' '+Math.round(performance.now()-t0)+' ms')}
+  m.envMapIntensity=d.k===LQ?.45:.85;m.name=id;return matCache[id]=m}
+var fixed={};
+function fx(name,make){return fixed[name]||(fixed[name]=make())}
+function std(name,opt){return fx(name,function(){return new THREE.MeshStandardMaterial(opt)})}
+function txtTex(key,w,h,draw){return fx('t'+key,function(){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t})}
+function paperMat(){return std('paper',{color:0xfbf9f2,roughness:.85,side:THREE.DoubleSide})}
+/* materiale per ogni slot dei modelli */
+function slotMat(slot){
+  switch(slot){
+    case 'MAIN':return getMat(state.front.m);
+    case 'ROOF':return getMat(state.roof.m);
+    case 'INNER':return getMat(state.inner.m);
+    case 'SHELF':return getMat(state.struct.m);
+    case 'VESSEL':return getMat(state.ext.m);
+    case 'BRASS':return getMat('ottone');
+    case 'RED':return getMat('vermiglio');
+    case 'BLACK':return getMat('nera');
+    case 'BARK':return getMat('hiwada');
+    case 'BAMBOO':return getMat('hinoki');
+    case 'STEM':return getMat('noce');
+    case 'PAPER':return paperMat();
+    case 'RICE':return std('rice',{color:0xfdfcf7,roughness:.9});
+    case 'LEAF':return std('leaf',{color:col('#2e5b37'),roughness:.34,side:THREE.DoubleSide});
+    case 'GLOW':return std('glow',{color:0xfff3d6,emissive:col('#ffb85a'),emissiveIntensity:.9,roughness:.9});
+    case 'FLAME':return fx('flame',function(){return new THREE.MeshBasicMaterial({color:0xffc46a})});
+    case 'MIRROR':return std('mir',{color:0xe9eef0,metalness:1,roughness:.04});
+    case 'GLASS':return fx('glass',function(){return new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.02,clearcoat:1,depthWrite:false})});
+    case 'CLOTH':return fx('cloth',function(){var m=getMat('murasaki').clone();m.side=THREE.DoubleSide;return m});
+    case 'ROPE':return fx('rope',function(){var t=gen(FN.straw(),256);return new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.004,roughness:.95})});
+    case 'STONE':return fx('stone',function(){var t=gen(FN.stone(),256);return new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.003,roughness:.92})});
+  }
+  return getMat('hinoki')}
+
+/* ---------- caricamento dei modelli ---------- */
+var loader,cache={};
+function load(name){
+  if(cache[name])return cache[name];
+  return cache[name]=new Promise(function(res,rej){loader.load(BASE+name+'.glb',function(g){res(g.scene)},undefined,function(e){dbg('ERRORE modello '+name);delete cache[name];rej(new Error('modello '+name))})})}
+function put(src,x,y,z,parent){
+  var g=src.clone(true);g.position.set(x||0,y||0,z||0);
+  g.traverse(function(o){if(o.isMesh){var s=o.material.name;o.material=slotMat(s);o.castShadow=!(s==='GLASS'||s==='FLAME'||s==='GLOW');o.receiveShadow=s!=='GLASS';if(s==='GLASS')o.renderOrder=5}});
+  (parent||kami).add(g);return g}
+
+/* ---------- scena ---------- */
+var renderer,scene,camera,controls,kami,stageEl,fitDist=4,TARGET,seq=0;
+function init3D(){
+  stageEl=$('kdScena');
+  renderer=new THREE.WebGLRenderer({canvas:$('kdCanvas'),antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  if(DEBUG){var gl=renderer.getContext(),ex=gl.getExtension('WEBGL_debug_renderer_info');dbg('GPU: '+(ex?gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):'n.d.')+' · dpr '+(window.devicePixelRatio||1))}
+  scene=new THREE.Scene();scene.background=col('#e9e3d4');
+  TARGET=new THREE.Vector3(0,.46,0);
+  camera=new THREE.PerspectiveCamera(32,1,.1,50);
+  loader=new THREE.GLTFLoader();
+  var env=new THREE.Scene(),room=new THREE.Mesh(new THREE.BoxGeometry(20,12,20),new THREE.MeshBasicMaterial({color:'#b9b2a4',side:THREE.BackSide}));env.add(room);
+  [['#ffffff',8,.2,8,0,5.5,0],['#fff4dc',.2,5,7,-9,1,2],['#dfe8f2',6,4,.2,3,1,9],['#3a342c',20,.2,20,0,-5.8,0]].forEach(function(a){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(a[1],a[2],a[3]),new THREE.MeshBasicMaterial({color:a[0]}));m.position.set(a[4],a[5],a[6]);env.add(m)});
+  var pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.03).texture;pm.dispose();
+  scene.add(new THREE.HemisphereLight(0xfff8ea,0x8a7f6c,.35));
+  var sun=new THREE.DirectionalLight(0xfff1d8,1.15);sun.position.set(1.6,2.8,2.6);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-1.7;sc.right=1.7;sc.top=1.9;sc.bottom=-1;sc.near=.5;sc.far=8;sun.shadow.bias=-.0003;sun.shadow.normalBias=.008;sun.shadow.radius=3;scene.add(sun);
+  var fill=new THREE.DirectionalLight(0xdfe8ff,.25);fill.position.set(-2,1,2);scene.add(fill);
+  var wallT=gen(FN.washi({a:'#efe9da',b:'#d8cfbb'}),256);wallT.map.repeat.set(8,5);wallT.bump.repeat.set(8,5);
+  var wall=new THREE.Mesh(new THREE.PlaneGeometry(16,10),new THREE.MeshStandardMaterial({map:wallT.map,bumpMap:wallT.bump,bumpScale:.003,roughness:.95}));
+  wall.position.set(0,.6,-.4);wall.receiveShadow=true;scene.add(wall);
+  kami=new THREE.Group();scene.add(kami);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enablePan=false;controls.enableDamping=true;controls.dampingFactor=.08;controls.rotateSpeed=.6;
+  controls.minAzimuthAngle=-1.15;controls.maxAzimuthAngle=1.15;controls.minPolarAngle=.85;controls.maxPolarAngle=1.78;controls.target.copy(TARGET);
+  resize(true);
+  if(window.ResizeObserver)new ResizeObserver(function(){resize(false)}).observe(stageEl);else window.addEventListener('resize',function(){resize(false)});
+  $('kdCentra').onclick=function(){placeCamera()};
+  $('kdFoto').onclick=foto;
+  rebuild=build;build();
+  window.__kami={render:function(){controls.update();renderer.render(scene,camera)},state:state,changed:changed,pronto:function(){return pronti},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
+  if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
+}
+function placeCamera(){var az=.42,elv=.13;camera.position.set(TARGET.x+fitDist*Math.sin(az)*Math.cos(elv),TARGET.y+fitDist*Math.sin(elv),TARGET.z+fitDist*Math.cos(az)*Math.cos(elv));controls.target.copy(TARGET);controls.update()}
+function resize(first){
+  var w=stageEl.clientWidth||300,h=stageEl.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  var vf=camera.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*camera.aspect),old=fitDist;
+  fitDist=Math.max(1.22/Math.tan(hf),.84/Math.tan(vf));controls.minDistance=fitDist*.35;controls.maxDistance=fitDist*1.2;
+  if(first)placeCamera();else{var v=camera.position.clone().sub(controls.target);v.multiplyScalar(fitDist/old);camera.position.copy(controls.target).add(v)}
+}
+function foto(){
+  try{
+    controls.update();renderer.render(scene,camera);
+    var src=renderer.domElement,c=document.createElement('canvas'),band=Math.round(src.height*.09);c.width=src.width;c.height=src.height+band;
+    var x=c.getContext('2d');x.drawImage(src,0,0);x.fillStyle='#f3e9d2';x.fillRect(0,src.height,c.width,band);
+    x.fillStyle='#9c2e1d';x.textBaseline='middle';x.font='600 '+Math.round(band*.4)+'px "Shippori Mincho B1",serif';x.fillText('⛩ Il mio kamidana',band*.4,src.height+band/2);
+    x.textAlign='right';x.fillStyle='#4a3f31';x.font=Math.round(band*.3)+'px "JetBrains Mono",monospace';x.fillText('shintoinitalia.it',c.width-band*.4,src.height+band/2);
+    c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='il-mio-kamidana.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/png');
+  }catch(e){dbg('ERRORE foto: '+e.message)}
+}
+
+/* ---------- misure condivise con i modelli ---------- */
+var D=.36,ZF=-.03,ZC=ZF-D/2,Y0=.05,H=.46,TOP=Y0+H;
+var FR={issha:{W:.62,ops:[{x:0,w:.3}],yb:.07,oh:.3},sansha:{W:1.1,ops:[{x:-.335,w:.24},{x:0,w:.24},{x:.335,w:.24}],yb:.07,oh:.3},
+  scala:{W:.7,ops:[{x:0,w:.2}],yb:.1,oh:.28},moderno:{W:.84,ops:[{x:0,w:.68}],yb:.04,oh:.36}};
+function M(geo,mat,x,y,z,parent){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;(parent||kami).add(m);return m}
+function B(w,h,d,mat,x,y,z,parent){return M(new THREE.BoxGeometry(w,h,d),mat,x,y,z,parent)}
+
+function ofuda(label,h,x,z,y,wood){
+  var t=txtTex('of'+label+(wood?'w':''),128,512,function(c,w,hh){c.fillStyle=wood?'#e2c08a':'#f8f4e9';c.fillRect(0,0,w,hh);c.fillStyle='#17140f';c.textAlign='center';c.textBaseline='middle';
+    var n=label.length,fs=Math.min(84,(hh-150)/n);c.font='700 '+fs+'px "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
+    for(var i=0;i<n;i++)c.fillText(label[i],w/2,50+fs/2+i*fs);c.fillStyle='#b8382a';c.fillRect(w/2-26,hh-88,52,52)});
+  var mats=fx('ofm'+label+(wood?'w':''),function(){var side=new THREE.MeshStandardMaterial({color:wood?0xcfa76a:0xf3eee0,roughness:.9}),f=new THREE.MeshStandardMaterial({map:t,roughness:.85});return[side,side,side,side,f,side]});
+  var m=M(new THREE.BoxGeometry(.068,h,wood?.016:.008),mats,x,y+h/2+.012,z);m.rotation.x=-.06;
+  B(.085,.012,.03,getMat('hinoki'),x,y+.006,z)}
+
+function buildInner(shape,F,G){
+  var y=Y0+F.yb,zc=ZC-.03,h=F.oh*.78,ops=F.ops,mid=ops[Math.floor(ops.length/2)];
+  var L=['天照皇大神宮','氏神神社','崇敬神社'];
+  if(shape==='tre'){
+    if(ops.length===3){ofuda(L[0],h,ops[1].x,zc,y);ofuda(L[1],h,ops[2].x,zc,y);ofuda(L[2],h,ops[0].x,zc,y)}
+    else if(F.W>.8){ofuda(L[0],h,0,zc,y);ofuda(L[1],h,.14,zc,y);ofuda(L[2],h,-.14,zc,y)}
+    else{var dx=Math.min(.085,mid.w/2-.045);ofuda(L[2],h,mid.x-dx*.5,zc-.05,y);ofuda(L[1],h,mid.x+dx*.5,zc-.025,y);ofuda(L[0],h,mid.x,zc,y)}
+  }else if(shape==='gohei'){var g=put(G.gohei,mid.x,y,zc);g.scale.setScalar(Math.min(1.25,h*.95/.23))}
+  else ofuda(shape==='inari'?'稲荷大神':shape==='kifuda'?'氏神神社':L[0],h,mid.x,zc-(shape==='specchio'?.05:0),y,shape==='kifuda');
+  if(shape==='specchio'){var sp=put(G.specchio,mid.x,y,ZF-.075);sp.scale.setScalar(Math.min(1,(mid.w/2-.025)/.075))}
+  if(shape==='tobari')ops.forEach(function(o){var t=put(G.tobari,o.x,y,ZF-.04);t.scale.set(o.w,F.oh,1)});
+  if(shape==='misu'){
+    var t=txtTex('misu',256,128,function(c,w,hh){c.fillStyle='#c9ad62';c.fillRect(0,0,w,hh);for(var i=0;i<hh;i+=4){c.fillStyle=i%8?'#a88d48':'#d8be78';c.fillRect(0,i,w,2)}
+      c.fillStyle='#5a2d6e';[30,w/2-6,w-42].forEach(function(x){c.fillRect(x,0,12,hh)});c.fillStyle='#b8382a';c.fillRect(0,hh-8,w,8)});
+    var mm=std('misum',{map:t,roughness:.7,side:THREE.DoubleSide});
+    ops.forEach(function(o){M(new THREE.PlaneGeometry(o.w-.01,F.oh*.45),mm,o.x,y+F.oh*.775,ZF-.035);var r=M(new THREE.CylinderGeometry(.009,.009,o.w-.01,12),getMat('vermiglio'),o.x,y+F.oh*.55,ZF-.035);r.rotation.z=Math.PI/2})}
+}
+
+function buildExt(on,F,G){
+  var has=function(k){return on.indexOf(k)>=0};
+  var rope=has('izumo')?'izumo':has('gobo')?'gobo':has('shimenawa')?'thin':null;
+  if(rope){
+    var ws=F.W*.44,ys=TOP-.05,zs=ZF+.05;
+    var rad=function(u){return rope==='thin'?.015:rope==='gobo'?.009+.016*(u+1)/2:.010+.024*(1-u*u)};
+    var sag=function(u){return rope==='thin'?.05*(1-u*u):0};
+    var r=put(G['corda_'+rope],0,ys,zs);r.scale.x=ws*2;
+    if(rope==='izumo')[-.5,0,.5].forEach(function(u){put(G.nappa,u*ws,ys-rad(u)*.8,zs)});
+    var ns=F.W>.65?4:2;for(var j=0;j<ns;j++){var u2=((j+.5)/ns*2-1)*.85,sx=u2*ws+(rope==='izumo'?ws*.12:0);put(G.shide,sx,ys-sag(u2)-rad(u2)*.9,zs+rad(u2)*.7+.004)}
+  }
+  if(has('sakaki'))[-1,1].forEach(function(s){var g=put(G.sakaki,s*Math.min(.83,Math.max(.56,F.W/2+.2)),0,.1);g.rotation.y=s>0?0:2.2});
+  if(has('shinsen'))put(G.shinsen,0,0,0);
+  if(has('sake'))[-1,1].forEach(function(s){put(G.sake,s*.14,0,.25)});
+  if(has('toro'))[-1,1].forEach(function(s){put(G.lanterna,s*.47,0,.27)});
+  if(has('candele'))[-1,1].forEach(function(s){put(G.candela,s*.28,0,.34)});
+  if(has('kitsune'))[-1,1].forEach(function(s){var g=put(G.kitsune,s*.37,0,.18);g.rotation.y=-s*.45});
+  if(has('komainu'))[-1,1].forEach(function(s){var g=put(G.komainu,s*.63,0,.31);g.rotation.y=-s*.6});
+  if(has('torii'))put(G.torii,0,0,.19);
+  if(has('kumo')){
+    var kt=txtTex('kumo',256,256,function(c,w,h){c.fillStyle='#f8f4e9';c.fillRect(0,0,w,h);c.fillStyle='#15120e';c.textAlign='center';c.textBaseline='middle';
+      c.font='800 190px "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';c.fillText('雲',w/2,h/2+8)});
+    var k=M(new THREE.PlaneGeometry(.2,.2),std('kumom',{map:kt,roughness:.9}),0,1.2,-.396);k.castShadow=false}
+}
+
+var pronti=false;
+function build(){
+  var id=++seq,ss=state.struct.s,fs=state.front.s,rs=state.roof.s,is=state.inner.s,on=state.ext.on.slice();
+  var v=ss==='slanciata'?'t':ss==='rialzata'?'r':'n';
+  var need={mensola:'mensola',fronte:'fronte_'+fs+'_'+v,tetto:'tetto_'+rs+'_'+fs};
+  if(ss==='cornice'||ss==='teca')need.extra=ss;
+  ({gohei:1,specchio:1,tobari:1})[is]&&(need[is]=is);
+  var has=function(k){return on.indexOf(k)>=0};
+  if(has('shimenawa'))need.corda_thin='corda_thin';if(has('gobo'))need.corda_gobo='corda_gobo';if(has('izumo')){need.corda_izumo='corda_izumo';need.nappa='nappa'}
+  if(has('shimenawa')||has('gobo')||has('izumo'))need.shide='shide';
+  [['sakaki','sakaki'],['shinsen','shinsen'],['sake','sake'],['toro','lanterna'],['candele','candela'],['kitsune','kitsune'],['komainu','komainu'],['torii','torii']].forEach(function(p){if(has(p[0]))need[p[1]]=p[1]});
+  var keys=Object.keys(need),car=$('kdCarica'),timer=setTimeout(function(){car.classList.add('on')},180);pronti=false;
+  Promise.all(keys.map(function(k){return load(need[k])})).then(function(list){
+    clearTimeout(timer);if(id!==seq)return;car.classList.remove('on');
+    var G={};keys.forEach(function(k,i){G[k]=list[i]});
+    for(var i=kami.children.length-1;i>=0;i--){var c=kami.children[i];c.traverse(function(o){if(o.geometry&&o.geometry.type!=='BufferGeometry')o.geometry.dispose()});kami.remove(c)}
+    H=v==='t'?.6:.46;Y0=v==='r'?.17:.05;TOP=Y0+H;
+    var f=FR[fs],F={W:f.W,ops:f.ops,yb:f.yb,oh:f.oh+H-.46};
+    put(G.mensola);if(G.extra)put(G.extra);put(G.fronte);put(G.tetto,0,TOP,0);
+    if(rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m);B(.022,H*.62,.022,wm,sx*(F.W/2+.06),Y0+H*.31,ZF+.13)});
+    buildInner(is,F,G);buildExt(on,F,G);pronti=true;
+    dbg('ok: '+keys.map(function(k){return need[k]}).join(', '));
+  }).catch(function(e){clearTimeout(timer);car.classList.remove('on');dbg('ERRORE: '+e.message);if(!kami.children.length)$('kdErr').style.display='flex'});
+}
+
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-marchio">
+      <a class="pie-brand" href="index.html">⛩ Shinto <span class="nin">in</span> Italia</a>
+      <p class="pie-missione">Piattaforma culturale indipendente e gratuita che racconta lo Shinto in italiano.</p>
+    </div>
+    <div>
+      <span class="pie-tit">Sezioni</span>
+      <ul class="pie-sezioni">
+        <li><a href="storia.html">Storia</a></li>
+        <li><a href="leggende.html">Leggende</a></li>
+        <li><a href="templi.html">Templi</a></li>
+        <li><a href="kami.html">Kami</a></li>
+        <li><a href="rituali.html">Rituali</a></li>
+        <li><a href="manga.html">Manga</a></li>
+        <li><a href="oltremare.html">Oltremare</a></li>
+        <li><a href="viaggio.html">Viaggio</a></li>
+        <li><a href="pillole.html">Pillole</a></li>
+        <li><a href="yokai.html">Yōkai</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="pie-tit">Contatti</span>
+      <div class="pie-contatti">
+        <a class="pie-mail" href="mailto:shintoinitalia@gmail.com">shintoinitalia@gmail.com</a>
+        <a href="https://www.facebook.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 9h3l.4-3H14V4.6c0-.9.3-1.5 1.6-1.5H17.5V.4C17.2.4 16.1.3 14.8.3 12.1.3 10.3 1.9 10.3 4.9V6H7.5v3h2.8v8H14z"/></svg>Facebook</a>
+        <a href="https://www.instagram.com/shintoinitalia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 6.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2m5.1-6.8a.94.94 0 1 1-1.9 0 .94.94 0 0 1 1.9 0"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="pie-sostieni" id="sostieni">
+      <span class="pie-tit">Sostieni il progetto</span>
+      <p>Shinto in Italia è gratuito, indipendente e senza pubblicità. Se ti è utile puoi offrire un contributo volontario: <a href="sostieni.html">come funziona e come aiutare anche senza soldi</a>.</p>
+      <a class="pie-dona" href="https://paypal.me/Shintoinitalia" target="_blank" rel="noopener">Sostieni con un caffè ☕</a>
+    </div>
+  </div>
+  <div class="pie-note">
+    Shinto in Italia · progetto personale · fatto con cura in Italia<br>
+    Immagini: Wikipedia/Wikimedia Commons · Video: YouTube (caricati solo al clic)<br>
+    Statistiche anonime senza cookie (Cloudflare) · nessun dato personale raccolto<br>
+    <a href="https://github.com/ghibli73/shinto-italia" target="_blank" rel="noopener">github.com/ghibli73/shinto-italia</a>
+  </div>
+</footer>
+<button class="torna-su" id="torna-su" type="button" aria-label="Torna in alto">↑</button>
+<script>
+/* ---------- Blocco comune: menu a scomparsa, altezza del menu, torna su ---------- */
+(function(){
+  var nav = document.querySelector('nav.nav-sito');
+  if(nav){
+    var bb = nav.querySelector('.nav-burger');
+    /* --nav = altezza del menu chiuso: la usano le barre fisse e lo scorrimento alle ancore */
+    var misura = function(){
+      if(!nav.classList.contains('open')) document.documentElement.style.setProperty('--nav', nav.offsetHeight + 'px');
+    };
+    var apri = function(o){
+      nav.classList.toggle('open', o);
+      bb.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
+    bb.addEventListener('click', function(){ apri(!nav.classList.contains('open')); });
+    nav.querySelector('.nav-links').addEventListener('click', function(e){
+      if(e.target.closest('a') && nav.classList.contains('open')) apri(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && nav.classList.contains('open')){ apri(false); bb.focus(); }
+    });
+    window.addEventListener('resize', misura);
+    misura();
+  }
+  /* "torna su" solo sulle pagine lunghe, dopo quasi due schermate */
+  var su = document.getElementById('torna-su');
+  if(su){
+    var aggiorna = function(){
+      var lunga = document.documentElement.scrollHeight > innerHeight * 3;
+      su.classList.toggle('on', lunga && scrollY > innerHeight * 1.6);
+    };
+    addEventListener('scroll', aggiorna, { passive:true });
+    su.addEventListener('click', function(){
+      var piano = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top:0, behavior: piano ? 'auto' : 'smooth' });
+    });
+  }
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22016cb5c00c41e98bd7780d317aa837"}'></script>
+</body>
+</html>

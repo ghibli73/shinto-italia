@@ -233,6 +233,30 @@
           "nota": "pull request sul ramo manga/revisione-compendio; verbale con esito «approvato con riserve dichiarate»"
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d",
+      "titolo": "Gioco «Costruisci il tuo kamidana»: pagina 3D con modelli Blender (strutture, tetti, frontali, interni, oggetti)",
+      "tipo": "pagina",
+      "stato": "Da verificare",
+      "responsabile": "sviluppo",
+      "file": [
+        "kamidana.html",
+        "media/kamidana/",
+        "tools/kamidana_modelli.py",
+        "index.html",
+        "tools/controlla_sito.py",
+        "sitemap.xml"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": null,
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "Da verificare",
+          "nota": "pull request in bozza sul ramo gioco/kamidana-3d; i testi del gioco (nomi, descrizioni, scritte sugli ofuda) non hanno ancora dossier né verbale di verifica"
+        }
+      ]
     }
   ]
 }

@@ -2458,6 +2458,15 @@
       "autore": "Tsukioka Yoshitoshi",
       "data": "2026-12-14",
       "uso": "manga.html: radice «tanuki» — La teiera-tanuki del tempio Morin-ji: stampa di Tsukioka Yoshitoshi"
+    },
+    {
+      "file": "media/kamidana/",
+      "tipo": "ai",
+      "origine": "Modelli 3D originali (55 file .glb) generati con Blender tramite lo script tools/kamidana_modelli.py, scritto con un'AI (Claude). Nessun modello o texture di terzi: le texture sono procedurali, calcolate nel browser.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: pezzi del gioco «Costruisci il tuo kamidana». Dichiarati nella pagina come ricostruzioni stilizzate generate con un'AI."
     }
   ]
 }
