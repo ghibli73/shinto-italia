@@ -343,6 +343,25 @@
           "nota": "pacchetto scritto dal ruolo Video; verbale del Fact Checker: da correggere (solo caption), correzioni O1–O3 applicate. Montato il video 1080×1920 di 23 s senza audio da riprese del gioco; voce (profilo madrelingua giapponese in italiano) e musica generate con ElevenLabs ma non ancora unite al video. Da fare: unire l'audio, seconda verifica, prova di scaricamento di foto e video su telefono reale (condizione C1), registrazione dei fotogrammi come ai, licenza della musica."
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d-v3",
+      "titolo": "Costruisci il tuo kamidana — versione 3",
+      "tipo": "sviluppo",
+      "stato": "In lavorazione",
+      "responsabile": "sviluppo",
+      "file": [
+        "redazione/dossier/kamidana-3d-versione3.md"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "il proprietario chiede di realizzare tutte le proposte dell'elenco. Primo blocco a sviluppo (link della composizione, sfondo per il telefono, animazioni, modalità leggera, accessibilità, meccanismo delle composizioni pronte); in parallelo dossier dei contenuti (composizioni pronte, taccuino, percorso guidato, stagioni) a ricerca."
+        }
+      ]
     }
   ]
 }
