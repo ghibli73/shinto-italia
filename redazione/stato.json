@@ -323,6 +323,68 @@
           "nota": "prova su telefono del proprietario (Samsung Galaxy S23 Ultra): esito positivo. Verbali kamidana-3d e kamidana-3d-livello2 con esito approvato; controlla_sito.py senza errori. Pull request #35 tolta dalla bozza, in attesa di unione da parte del proprietario. Non provati su telefono reale: scaricamento e condivisione di foto e video (disattivati nell'anteprima), iPhone."
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d-reel",
+      "titolo": "Reel di lancio: Costruisci il tuo kamidana",
+      "tipo": "reel",
+      "stato": "Approvato",
+      "responsabile": "video",
+      "file": [
+        "redazione/video/kamidana-3d-reel.md",
+        "redazione/verifiche/kamidana-3d-reel.md"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "2026-12-18",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "pacchetto scritto dal ruolo Video; verbale del Fact Checker: da correggere (solo caption), correzioni O1–O3 applicate. Montato il video 1080×1920 di 23 s senza audio da riprese del gioco; voce (profilo madrelingua giapponese in italiano) e musica generate con ElevenLabs ma non ancora unite al video. Da fare: unire l'audio, seconda verifica, prova di scaricamento di foto e video su telefono reale (condizione C1), registrazione dei fotogrammi come ai, licenza della musica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "reel montato con voce e musica (versione scelta dal proprietario: scritte colorate, senza nota AI a schermo, senza colpi di zoom, raffica di modelli completi); copertina creata; video e copertina caricati in shinto-italia-social/media. Caption con le correzioni O1–O3 e F3. Metricool: createScheduledPostForReview rifiutato (piano gratuito, nessuna revisione); bozza non creata in attesa di indicazioni del proprietario. Ancora da fare: seconda verifica sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Approvato",
+          "nota": "il proprietario ha chiesto di programmare la pubblicazione: reel programmato su Metricool (id 472859678) per venerdì 18 dicembre 2026 alle 18:00, Instagram e Facebook, flag AI attivo. Restano non fatti: seconda verifica del Fact Checker sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
+        }
+      ]
+    },
+    {
+      "slug": "kamidana-3d-v3",
+      "titolo": "Costruisci il tuo kamidana — versione 3",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "redazione/dati/kamidana-testi-v3.json",
+        "redazione/dossier/kamidana-3d-v3-contenuti.md",
+        "redazione/dossier/kamidana-3d-versione3.md",
+        "redazione/verifiche/kamidana-3d-v3-contenuti.md"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "il proprietario chiede di realizzare tutte le proposte dell'elenco. Primo blocco a sviluppo (link della composizione, sfondo per il telefono, animazioni, modalità leggera, accessibilità, meccanismo delle composizioni pronte); in parallelo dossier dei contenuti (composizioni pronte, taccuino, percorso guidato, stagioni) a ricerca."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "fatti e salvati sul ramo gioco/kamidana-v3: blocco 1 (link, sfondo telefono, animazioni, grafica leggera, accessibilità, esempi, usabilità), modelli più dettagliati con maschera d'usura, 29 materiali e usura a stadi, blocco 2 (taccuino, percorso guidato, esempi, fine anno, ora giorno/sera, età per parte, battiti nel percorso), tetti corretti e interno con Inari, blocco 3 (istruzioni accorpate, realtà aumentata WebXR, modello .glb, video con opzioni), stanza rifatta. Testi: verbale kamidana-3d-v3-contenuti approvato (terzo passaggio). Anteprima per il proprietario aggiornata. Da fare: prova su telefono reale (AR, scaricamenti, suono, prestazioni), compressione dei modelli, riallineamento di note e guida, pull request. Versioni in inglese e giapponese del sito: messe in pausa dal proprietario."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Da approvare",
+          "nota": "il proprietario ha visto l'anteprima e ha dato il via: modelli compressi con meshopt (da 40 a 9 MB; gli originali si rigenerano con tools/kamidana_modelli*.py), pull request aperta verso main. Realtà aumentata su iPhone esclusa per scelta del proprietario. Non provati su telefono reale: realtà aumentata, scaricamenti (foto, sfondo, video, modello), suono dei battiti, prestazioni."
+        }
+      ]
     }
   ]
 }

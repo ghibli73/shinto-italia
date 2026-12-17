@@ -198,5 +198,242 @@
   "avg": "#7e664f",
   "rep": 0.45,
   "fonte": "Poly Haven: bamboo_wall"
+ },
+ "ciliegio": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#c07c54",
+  "rep": 0.5,
+  "fonte": "Poly Haven: cherry_veneer"
+ },
+ "rosato": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#d0a180",
+  "rep": 0.5,
+  "fonte": "Poly Haven: okoume_veneer"
+ },
+ "mogano": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#723b28",
+  "rep": 0.5,
+  "fonte": "Poly Haven: sapele_veneer_02"
+ },
+ "frassino": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#ac947d",
+  "rep": 0.5,
+  "fonte": "Poly Haven: ash_veneer"
+ },
+ "sbiancato": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#b4b0aa",
+  "rep": 0.5,
+  "fonte": "Poly Haven: washed_grey_oak_veneer"
+ },
+ "sugiScuro": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#4f301d",
+  "rep": 0.55,
+  "fonte": "Poly Haven: japanese_cedar_planks"
+ },
+ "venato": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#605044",
+  "rep": 0.5,
+  "fonte": "Poly Haven: smoke_speckled_veneer"
+ },
+ "laccaNera": {
+  "normalScale": 0.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#191513",
+  "rep": 0.5,
+  "fonte": "Poly Haven: cherry_veneer"
+ },
+ "laccaRossa": {
+  "normalScale": 0.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#9c2417",
+  "rep": 0.5,
+  "fonte": "Poly Haven: cherry_veneer"
+ },
+ "bambuScuro": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#615133",
+  "rep": 0.45,
+  "fonte": "ambientCG: Bamboo001C"
+ },
+ "rameScuro": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#6d5142",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal047B"
+ },
+ "cortecciaChiara": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#6a5240",
+  "rep": 0.45,
+  "fonte": "Poly Haven: metasequoia_bark"
+ },
+ "kawaraScuro": {
+  "normalScale": 1.4,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#303133",
+  "rep": 1.0,
+  "fonte": "Poly Haven: roof_tiles_14"
+ },
+ "ardesia": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#5c5c5c",
+  "rep": 1.0,
+  "fonte": "Poly Haven: grey_roof_tiles_02"
+ },
+ "ottoneBrunito": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#825422",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal007"
+ },
+ "bronzo": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#7a694e",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal015"
+ },
+ "ferro": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#3d3d3e",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal046A"
+ },
+ "peltro": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#a3a5a7",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal055A"
+ },
+ "argento": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#f0f0ee",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal049A"
+ },
+ "smaltoCeladon": {
+  "normalScale": 0.5,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#aaccb6",
+  "rep": 0.5,
+  "fonte": "ambientCG: Porcelain001"
+ },
+ "smaltoBlu": {
+  "normalScale": 0.5,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#264487",
+  "rep": 0.5,
+  "fonte": "ambientCG: Porcelain001"
+ },
+ "smaltoNero": {
+  "normalScale": 0.5,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#0c0c0c",
+  "rep": 0.5,
+  "fonte": "ambientCG: Porcelain003"
+ },
+ "terracotta": {
+  "normalScale": 0.8,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#95593c",
+  "rep": 0.5,
+  "fonte": "ambientCG: Clay001"
+ },
+ "avorio": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#dcd2bc",
+  "rep": 1.5,
+  "fonte": "ambientCG: Fabric036"
+ },
+ "rosso": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#9e2037",
+  "rep": 1.2,
+  "fonte": "Poly Haven: velour_velvet"
+ },
+ "verde": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#284633",
+  "rep": 1.5,
+  "fonte": "ambientCG: Fabric039"
+ },
+ "sabbia": {
+  "normalScale": 0.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#c8ad87",
+  "rep": 0.2,
+  "fonte": "Poly Haven: beige_wall_001"
+ },
+ "doghe": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#3f302a",
+  "rep": 0.5,
+  "fonte": "Poly Haven: wood_plank_wall"
+ },
+ "cartaFibre": {
+  "normalScale": 0.8,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#dcd3c0",
+  "rep": 0.6,
+  "fonte": "ambientCG: Paper006"
+ },
+ "usura_legno": {
+  "canali_a": "R rilievo venatura (128=piano), G crepe (soglia), B graffi (soglia); file usura_legno_a.webp 1024 e _512, si legge con vUv",
+  "canali_b": "R macchie, G polvere, B lucidatura/aloni (soglie uniformi); file usura_legno_b.webp 512 e _256, si legge con vUv*0.37",
+  "fonte": "Poly Haven: red_oak_veneer, weathered_planks; ambientCG: Scratches002/003/005, SurfaceImperfections001/002/008/015, Fingerprints001"
  }
 }

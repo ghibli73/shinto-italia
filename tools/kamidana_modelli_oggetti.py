@@ -26,6 +26,96 @@ def newbm():
     tb = bmesh.new(); tb.loops.layers.uv.new('UVMap'); return tb
 def want(name): return (not ONLY) or any(k in name for k in ONLY.split(','))
 
+# ---- v3: usura geometrica e maschera di esposizione all'usura (COLOR_0.a) ----
+# Rumore deterministico (nessun uso di random: la sequenza delle tinte per tavola resta quella di prima).
+def _hh(i, j, k, sd):
+    n = math.sin(i * 127.1 + j * 311.7 + k * 74.7 + sd * 19.19) * 43758.5453
+    return n - math.floor(n)
+def vnoise(x, y=0., z=0., sd=0.):
+    # rumore a valori 0..1, liscio, periodo ~1
+    i, j, k = math.floor(x), math.floor(y), math.floor(z); fx, fy, fz = x - i, y - j, z - k
+    ux, uy, uz = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy), fz * fz * (3 - 2 * fz)
+    def L(a, b, t): return a + (b - a) * t
+    c = [[[_hh(i + a, j + b, k + c, sd) for c in (0, 1)] for b in (0, 1)] for a in (0, 1)]
+    return L(L(L(c[0][0][0], c[0][0][1], uz), L(c[0][1][0], c[0][1][1], uz), uy), L(L(c[1][0][0], c[1][0][1], uz), L(c[1][1][0], c[1][1][1], uz), uy), ux)
+
+def chip_box(tb, dims, bev, g, sd, amp=None):
+    # spigoli non vivi: i vertici vicini ad almeno due facce della scatola rientrano di poco (sempre verso l'interno,
+    # quindi l'ingombro non cresce); in qualche tratto la rientranza e' piu' forte = piccole sbrecciature.
+    amp = min(.0015, bev * .5) if amp is None else amp
+    if amp < 1.2e-4: return
+    tol = [dims[a] / 2 - bev * 1.08 for a in range(3)]
+    for v in tb.verts:
+        near = [a for a in range(3) if abs(v.co[a]) > tol[a]]
+        if len(near) < 2: continue
+        key = sum((1 + (v.co[a] > 0)) * (3 ** a) for a in near)
+        t = v.co[g]; n = vnoise(t * 21 + key * 3.1, key * .37, 0, sd); m = max(0., (n - .52) / .48)
+        k = amp * (.22 + .78 * m * m * (3 - 2 * m)) * (1.35 if len(near) == 3 else 1.)
+        for a in near:
+            f = min(1., (abs(v.co[a]) - tol[a]) / max(bev * 1.08, 1e-6))
+            v.co[a] -= math.copysign(k * (.45 + .55 * f), v.co[a])
+
+_DIRS = []
+def _dirs(n=14):
+    if not _DIRS:
+        for i in range(n):
+            y = 1 - (i + .5) / n; r = math.sqrt(max(0., 1 - y * y)); a = i * 2.39996
+            _DIRS.append(Vector((r * math.cos(a), r * math.sin(a), y)))   # emisfero attorno a +z
+    return _DIRS
+
+MASK_SLOTS = {'MAIN', 'SHELF', 'ROOMWOOD', 'ROOF', 'BRASS', 'BAMBOO', 'BARK', 'STONE', 'VESSEL', 'RED', 'BLACK', 'MIRROR'}   # legno, metallo, pietra, ceramica, lacca
+def wear_mask(bm, col_layer, dist=.06, K0=320., organic=False, slots=None, K1=90.):
+    """Scrive in COLOR_0.a (0..1) l'esposizione all'usura: alta su spigoli convessi e bordi, media sulle facce in alto
+    (appoggio, mani, polvere che si toglie), bassa nelle cavita' e nelle parti riparate (poco cielo visibile)."""
+    from mathutils.bvhtree import BVHTree
+    bm.normal_update(); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table(); nv = len(bm.verts)
+    if not nv: return
+    # curvatura media per faccia: somma degli angoli diedri (con segno: + convesso, - concavo) per lunghezza dello spigolo, / area
+    fc = [f.calc_center_median() for f in bm.faces]; kf = [0.] * len(bm.faces)
+    for e in bm.edges:
+        if len(e.link_faces) != 2: continue
+        f1, f2 = e.link_faces; an = f1.normal.angle(f2.normal, 0.)
+        if an < 1e-4: continue
+        sg = -1. if (fc[f2.index] - fc[f1.index]).dot(f1.normal) > 0 else 1.
+        q = .5 * sg * an * e.calc_length(); kf[f1.index] += q; kf[f2.index] += q
+    for f in bm.faces: kf[f.index] /= max(f.calc_area(), 1e-9)
+    bvh = BVHTree.FromBMesh(bm); D = _dirs(); kv = None
+    if organic:
+        # sculture (volpi, komainu): media pesata sulle facce e qualche passata di levigatura, per non avere macchie
+        # dovute ai triangoli irregolari della decimazione
+        kv = [0.] * nv
+        for v in bm.verts:
+            ar = [f.calc_area() for f in v.link_faces]; kv[v.index] = sum(kf[f.index] * a for f, a in zip(v.link_faces, ar)) / max(sum(ar), 1e-12)
+        for it in range(5):
+            k2 = kv[:]
+            for v in bm.verts:
+                nb = [e.other_vert(v).index for e in v.link_edges]
+                if nb: kv[v.index] = .5 * k2[v.index] + .5 * sum(k2[i] for i in nb) / len(nb)
+    for v in bm.verts:
+        ks = [kf[f.index] for f in v.link_faces]
+        if not ks: continue
+        if kv is not None: k = kv[v.index]
+        else: k = min(ks) if min(ks) > 0 else min(ks) if max(ks) <= 0 else 0.   # minimo sulle facce: niente sbavature sulle facce piane grandi
+        cvx = min(1., max(0., k - K1) / (K0 - K1)) ** .7; cav = min(1., max(0., -k - K1) / (K0 - K1))   # curvature dolci (colonne, vasi, corpi) = neutre
+        n = v.normal
+        if n.length < .5: op = .5
+        else:
+            t1 = n.orthogonal().normalized(); t2 = n.cross(t1); o = v.co + n * .0006; occ = 0.; tot = 0.
+            for d0 in D:
+                d = t1 * d0.x + t2 * d0.y + n * d0.z; w = d0.z; tot += w; h = bvh.ray_cast(o, d, dist)
+                if h[0] is not None: occ += w * (1 - h[3] / dist) ** .5
+            op = max(0., 1 - occ / tot)
+        top = max(0., min(1., (n.y - .55) / .4))
+        # convenzione dello shader: 0.5 = neutro; sopra ~0.72 spigoli convessi e zone d'appoggio; sotto ~0.35 cavita' e parti riparate
+        ex = min(1., .95 * cvx + .25 * top * op) * op ** .5
+        sh = min(1., max(0., (1 - op) - .25) / .6 + .8 * cav)   # la sola vicinanza di altre parti resta neutra: basso solo dove e' davvero riparato
+        a = max(0., min(1., .5 + .48 * ex - .46 * sh * (1 - .5 * ex)))
+        for l in v.link_loops:
+            q = l[col_layer]
+            aa = a if (slots is None or slots[l.face.material_index] in MASK_SLOTS) else .5   # vetro, carta, stoffa, foglie...: neutro
+            l[col_layer] = (q[0], q[1], q[2], aa)
+
+
 def boxuv(tb, sc, g):
     L = tb.loops.layers.uv.verify(); ou, ov = rnd(), rnd()
     for f in tb.faces:
@@ -59,7 +149,8 @@ def frame(o, ydir, zhint):
 class Piece:
     def __init__(s, name, wn=True):
         s.name = name; s.bm = newbm(); s.slots = []; s.bm.loops.layers.float_color.new('Col'); s.wn = wn
-        random.seed('k85' + name)
+        random.seed('k85' + name); s.nb = sum(ord(c) * (i + 1) for i, c in enumerate(name)) % 997 * .731   # seme fisso per l'usura
+        s.org = name.startswith(('kitsune', 'komainu')); s.wdist = .028 if s.org else .06   # raggio entro cui si cerca riparo (maschera d'usura)
     def si(s, n):
         if n not in s.slots: s.slots.append(n)
         return s.slots.index(n)
@@ -75,10 +166,20 @@ class Piece:
     def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True):
         tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
         for v in tb.verts: v.co.x *= w; v.co.y *= h; v.co.z *= d
+        dims = (w, h, d); g = grain if grain is not None else dims.index(max(dims)); wood = slot in WOOD; bevd = 0.
+        if wood and bev: bev = max(bev, min(.0032, min(dims) * .16))   # v3: spigolo del legno mai vivo
         if bev and min(w, h, d) > bev * 2.6:
-            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=seg or (2 if bev >= .003 else 1), affect='EDGES', profile=.5)
-        tb.normal_update(); dims = (w, h, d)
-        boxuv(tb, uvs(slot), grain if grain is not None else dims.index(max(dims)))
+            sg = seg or (2 if bev >= .003 else 1)
+            if wood: sg = max(sg, 2)
+            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=sg, affect='EDGES', profile=.5); bevd = bev
+        if wood and bevd and dims[g] > .12:   # v3: tagli trasversali per le sbrecciature lungo gli spigoli
+            nc = min(12, int(dims[g] / .075)); no = [0, 0, 0]; no[g] = 1
+            for i in range(1, nc + 1):
+                co = [0, 0, 0]; co[g] = -dims[g] / 2 + dims[g] * i / (nc + 1)
+                bmesh.ops.bisect_plane(tb, geom=tb.verts[:] + tb.edges[:] + tb.faces[:], dist=1e-6, plane_co=co, plane_no=no)
+        tb.normal_update()
+        boxuv(tb, uvs(slot), g)
+        if wood and bevd: chip_box(tb, dims, bevd, g, s.nb + x * 7.3 + y * 3.1 + z * 5.7)
         m = T(x, y, z) @ (rot if rot is not None else I4)
         s.merge(tb, slot, (M @ m) if M is not None else m, smooth=smooth)
     def planks(s, w, h, d, x, y, z, slot='MAIN', L=0, A=2, n=None, pw=.055, gap=.0008, bev=.0015, seg=None, M=None, rot=None):
@@ -218,6 +319,7 @@ class Piece:
         s.merge(tb, slot, M)
         return s
     def export(s):
+        if WEAR: wear_mask(s.bm, s.bm.loops.layers.float_color['Col'], dist=s.wdist, K0=520. if s.org else 320., K1=150. if s.org else 90., organic=s.org, slots=s.slots)
         bmesh.ops.transform(s.bm, matrix=R(PI / 2, 'X'), verts=s.bm.verts)
         me = bpy.data.meshes.new(s.name); s.bm.to_mesh(me); s.bm.free()
         for n in s.slots: me.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
@@ -252,7 +354,8 @@ KB = 1.0 / _calib()
 from mathutils import Euler
 from mathutils.bvhtree import BVHTree
 SLOT_OK = {'MAIN', 'BRASS', 'PAPER', 'VESSEL', 'LEAF', 'STEM', 'STONE', 'RED', 'BLACK', 'ROPE', 'RICE', 'MIRROR', 'CLOTH', 'EYE', 'GOLD', 'ORANGE'}
-ATTESI = ('kitsune', 'komainu', 'komainu_un', 'sanbo', 'kagamimochi', 'specchio_grande', 'masakaki')
+ATTESI = ('kitsune', 'komainu', 'komainu_un', 'sanbo', 'kagamimochi', 'specchio_grande', 'masakaki', 'tre_inari')
+WEAR = True        # v3: maschera di esposizione all'usura in COLOR_0.a (False = alfa 1 come prima)
 AO = True          # ombra di contatto/cavita' cotta in COLOR_0 sui due animali (False = COLOR_0 bianco)
 ZAX = Vector((0, 0, 1)); XAX = Vector((1, 0, 0)); YAX = Vector((0, 1, 0))
 def lin(a, b, n): return [a + (b - a) * i / (n - 1) for i in range(n)]
@@ -366,7 +469,7 @@ def bake_ao(p, dist=.028, lo=.42, n=40, gain=1.25):
             if h[0] is not None: occ += c * (1 - h[3] / dist) ** .6
         val = lo + (1 - lo) * max(0., 1 - gain * occ / max(tot, 1e-6))
         for l in v.link_loops:
-            q = l[C]; l[C] = (q[0] * val, q[1] * val, q[2] * val, 1.0)
+            q = l[C]; l[C] = (q[0] * val, q[1] * val, q[2] * val, q[3])
 
 def paint(tb, c, rad, col):
     C = tb.loops.layers.float_color.get('Col') or tb.loops.layers.float_color.new('Col'); c = Vector(c)
@@ -502,7 +605,7 @@ def kitsune():
             if h[0] is not None: gr.append(h[0])
         if len(gr) > 3: S.cap(gr, [.0023 * math.sin(PI * (i + .5) / len(gr)) ** .5 for i in range(len(gr))], cut=True, seg=6, k=2)
     S.stage(.0008, 4)
-    tb = S.done(15000); bvh = bvh_of(tb); setcol(tb); paint(tb, (0, .1499, .0702), .0033, (.06, .05, .05, 1))
+    tb = S.done(18500); bvh = bvh_of(tb); setcol(tb); paint(tb, (0, .1499, .0702), .0033, (.06, .05, .05, 1))
     white(p, tb, 'VESSEL')
     for sx in (-1, 1):   # occhi allungati e obliqui
         on_surface(p, bvh, (sx * .034, .166, .075), (sx * .0098, .1615, .042), (.0047, .0017, .0011), 'EYE', sink=.3, roll=sx * .38, sub=3)
@@ -569,7 +672,7 @@ def komainu(un=False):
     else:
         S.ell((0, .1335, .047), (.0172, .0062, .0165), cut=True)                                                                # bocca aperta
     S.stage(.0008, 4)
-    tb = S.done(8600); bvh = bvh_of(tb); setcol(tb); white(p, tb, 'STONE')
+    tb = S.done(10800); bvh = bvh_of(tb); setcol(tb); white(p, tb, 'STONE')
     for (loc, n, Rr, hd) in sites: spiral(p, sframe(loc - n * Rr * .08, n), Rr, 'STONE', hand=hd, ph=rnd() * 6, seg=8, per=9)
     for sx in (-1, 1): on_surface(p, bvh, (sx * .016, .151, .09), (sx * .0125, .153, .04), (.0037, .0037, .0032), 'EYE', sink=.5, sub=3)
     if not un:
@@ -628,14 +731,15 @@ def sanbo():
     p = Piece('sanbo'); sanbo_build(p, .16, .11, .105, .028); p.export()
 
 # ================= FOGLIE E RAMI =================
+LOD = {}   # v4: risoluzione ridotta di foglie, rami e drappi (solo masakaki); vuoto = come prima
 def foglia(p, o, d, nrm, Lf, wk=.2, bend=.2, pet=.16):
-    M = frame(o, d, nrm); w = Lf * (wk + rnd() * .04); lp = Lf * pet
+    M = frame(o, d, nrm); w = Lf * (wk + rnd() * .04); lp = Lf * pet; nu, nv, nn, sn, sp = LOD.get('foglia', (6, 10, 7, 4, 5))
     def lf(u, v):
         prof = math.sin(PI * min(1, v * 1.03) ** .8) ** .7; x = (u - .5) * 2 * w * prof
         return (x, lp + v * Lf, abs(x) * .4 - bend * Lf * v * v + .0014 * math.sin(v * 11) * abs(u - .5) * 2)
-    p.grid(lf, 6, 10, 'LEAF', M=M, su=2 * w, sv=Lf)
-    p.tube([(0, lp + v * Lf, -bend * Lf * v * v + w * .03) for v in lin(0, .93, 7)], lambda t: w * .075 * (1 - .8 * t), 'LEAF', seg=4, M=M)   # nervatura
-    p.tube([(0, -.001, 0), (0, lp * .5, w * .01), (0, lp * 1.1, w * .03)], w * .07, 'STEM', seg=5, M=M)                                      # picciolo
+    p.grid(lf, nu, nv, 'LEAF', M=M, su=2 * w, sv=Lf)
+    p.tube([(0, lp + v * Lf, -bend * Lf * v * v + w * .03) for v in lin(0, .93, nn)], lambda t: w * .075 * (1 - .8 * t), 'LEAF', seg=sn, M=M)   # nervatura
+    p.tube([(0, -.001, 0), (0, lp * .5, w * .01), (0, lp * 1.1, w * .03)], w * .07, 'STEM', seg=sp, M=M)                                      # picciolo
 
 def ramo(p, o, d, ln, r0, nl, up=.25, plane=None, lf=.05):
     o = Vector(o); d = Vector(d).normalized(); n = 9; side = d.cross(YAX)
@@ -644,7 +748,7 @@ def ramo(p, o, d, ln, r0, nl, up=.25, plane=None, lf=.05):
     if plane is not None: nrm = Vector(plane).normalized(); side = d.cross(nrm).normalized()
     wob = (rnd() - .5) * .25
     pts = [o + d * ln * t + YAX * up * ln * t * t + side * wob * ln * math.sin(t * PI) for t in lin(0, 1, n)]
-    p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=8)
+    p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=LOD.get('ramo', 8))
     for i in range(nl):
         t = .2 + .8 * i / (nl - 1); k = min(int(t * (n - 1)), n - 2); f = t * (n - 1) - k
         q = pts[k].lerp(pts[k + 1], f); tg = (pts[k + 1] - pts[k]).normalized(); sg = 1 if i % 2 else -1
@@ -706,9 +810,12 @@ def specchio_grande():
 # ================= MASAKAKI =================
 SETA = (('blu', (.12, .27, .62)), ('giallo', (.95, .78, .16)), ('rosso', (.80, .12, .12)), ('bianco', (.96, .95, .92)), ('viola', (.42, .18, .56)))
 def masakaki():
+    # v4: da ~20.500 a meno di 9.000 triangoli: drappi 4x24 riquadri (erano 8x48), foglie 4x6 con nervatura a 3 lati,
+    # rami a 6 lati, asta a 32 lati. Posizioni, sagome e sequenza casuale invariate.
+    global LOD; LOD = {'foglia': (4, 6, 5, 3, 4), 'ramo': 6}
     p = Piece('masakaki')
     p.box(.085, .02, .085, 0, .01, 0, bev=.003, seg=3, grain=0); p.box(.056, .014, .056, 0, .027, 0, bev=.0025, seg=3, grain=0)
-    p.lathe([(.0095, 0), (.0095, .004), (.0075, .007), (.0062, .012), (.0058, .03), (.0054, .32), (.0054, .333), (.004, .336), (.0001, .3365)], 0, .034, 0, 'MAIN', seg=64)
+    p.lathe([(.0095, 0), (.0095, .004), (.0075, .007), (.0062, .012), (.0058, .03), (.0054, .32), (.0054, .333), (.004, .336), (.0001, .3365)], 0, .034, 0, 'MAIN', seg=32)
     yb = .334; zb = .0092
     p.lathe([(.0001, -.066), (.0028, -.0655), (.0036, -.064), (.0036, .064), (.0028, .0655), (.0001, .066)], 0, 0, 0, 'MAIN', seg=24, M=T(0, yb, zb) @ R(PI / 2, 'Z'))   # traversa
     for i, (nome, c) in enumerate(SETA):
@@ -718,24 +825,89 @@ def masakaki():
             z = zb + .0042 + .0032 * min(1, v * 4) * math.sin((u * 1.3 + .2) * PI + f2) * (.4 + .6 * v) + .0045 * v * math.sin(v * 5 + f1) + .004 * v * v * math.sin(f2)
             if v < .06: z = zb + .0042 * math.sin(v / .06 * PI / 2); return (x, yb + .0038 * math.cos(v / .06 * PI / 2), z)
             return (x, yb - (v - .06) / .94 * ln, z)
-        rows = [[pt(u, v) for u in lin(0, 1, 9)] for v in lin(0, 1, 49)]
+        rows = [[pt(u, v) for u in lin(0, 1, 5)] for v in lin(0, 1, 25)]
         sheet(p, rows, 'CLOTH', col=srgb(*c), flip_to=(0, 0, 1), two=True)
     main = ramo(p, (0, .366, 0), (.02, 1, .02), .05, .0042, 8, up=0, plane=(0, 0, 1), lf=.027)
     for (t, ya, pa, ln, nl) in ((.05, .4, 1.0, .05, 7), (.12, 2.6, 1.0, .048, 7), (.2, 4.5, .9, .046, 7), (.35, 1.5, .8, .042, 6), (.5, 5.6, .7, .038, 6), (.65, 3.5, .6, .033, 5), (.8, .9, .5, .029, 5)):
         q = main[0].lerp(main[-1], t); d = Vector((math.sin(pa) * math.cos(ya), math.cos(pa), math.sin(pa) * math.sin(ya)))
         ramo(p, q, d, ln, .0026, nl, up=.3, lf=.027)
+    p.export(); LOD = {}
+
+# ================= TRE OFUDA CON INARI =================
+# v4: i tre ofuda dell'interno «tre» del gioco (che li disegna nel browser: tavoletta 0,068 x h x 0,008 inclinata di -0,06 rad,
+# zoccolo 0,085 x 0,012 x 0,03, scritta su tela 128 x 512 px in Shippori Mincho B1 / Noto Serif CJK JP grassetto, sigillo rosso),
+# con 稲荷大神 nel posto di sinistra (di chi guarda) al posto di 崇敬神社. Disposizione del frontale «issha» (una porta, h = 0,3 x 0,78):
+# centro 天照皇大神宮 davanti, destra 氏神神社 2,5 cm dietro, sinistra 稲荷大神 5 cm dietro, a +-0,0425 dal centro.
+# Origine = base dello zoccolo dell'ofuda centrale (dove il gioco chiama ofuda(L[0], h, mid.x, zc, y)). Scritte e sigillo sono
+# geometria (niente texture nel GLB): faccine sopra la carta, colore nel COLOR_0 dello slot PAPER.
+FONT_CJK = [f for f in ('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', 'C:/Windows/Fonts/NotoSerifCJKjp-Bold.otf',
+                        'C:/Windows/Fonts/YuMincho.ttc') if os.path.exists(f)]
+OFUDA_H = .3 * .78
+def lin_c(h): return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
+def _sopra_carta(hexcol):   # colore lineare voluto / colore del materiale carta del gioco (0xfbf9f2)
+    c = lin_c(hexcol); k = (0xfb / 255, 0xf9 / 255, 0xf2 / 255); return (c[0] / k[0], c[1] / k[1], c[2] / k[2], 1.0)
+_GLIFI = {}
+def _em():
+    # larghezza dell'em in unita' Blender (i caratteri CJK sono a passo pieno: avanzamento = 1 em)
+    if 'em' not in _GLIFI:
+        a = glifo('一', raw=True); b = glifo('一一', raw=True)
+        _GLIFI['em'] = max(v.co.x for v in b.vertices) - max(v.co.x for v in a.vertices)
+    return _GLIFI['em']
+def glifo(ch, raw=False):
+    # contorno pieno del carattere (dimensione 1 em), linea di base a y = 0
+    if ch in _GLIFI: return _GLIFI[ch]
+    if not FONT_CJK: raise SystemExit('Manca un carattere giapponese (Noto Serif CJK JP Bold): impossibile generare tre_inari')
+    cu = bpy.data.curves.new('g', 'FONT'); cu.body = ch; cu.font = bpy.data.fonts.load(FONT_CJK[0], check_existing=True)
+    cu.size = 1.; cu.resolution_u = 2; cu.fill_mode = 'BOTH'
+    ob = bpy.data.objects.new('g', cu); bpy.context.collection.objects.link(ob); dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); bpy.data.objects.remove(ob); bpy.data.curves.remove(cu)
+    if raw: return me
+    em = _em()
+    for v in me.vertices: v.co /= em      # 1 em = 1 unita', linea di base a y = 0
+    _GLIFI[ch] = me; return me
+def ofuda_glb(p, label, x, z, h):
+    M = T(x, .012 + h / 2, z) @ R(-.06, 'X')          # come m.position / m.rotation.x nel gioco
+    tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
+    for v in tb.verts: v.co.x *= .068; v.co.y *= h; v.co.z *= .008
+    tb.normal_update(); boxuv(tb, uvs('PAPER'), 1); p.merge(tb, 'PAPER', M, smooth=False, col=_sopra_carta('f3eee0'))
+    def quad(x0, x1, y0, y1, zz, col):
+        tb = newbm(); L = tb.loops.layers.uv.verify(); vs = [tb.verts.new((a, b, zz)) for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        f = tb.faces.new(vs)
+        for l in f.loops: l[L].uv = (l.vert.co.x * 2, l.vert.co.y * 2)
+        p.merge(tb, 'PAPER', M, smooth=False, col=col)
+    W, Hp = 128., 512.; ku, kv = .068 / W, h / Hp      # da pixel della tela a unita' (la tela e' stirata come nel gioco)
+    def px(cx, cy): return ((cx - W / 2) * ku, (Hp / 2 - cy) * kv)
+    quad(-.034, .034, -h / 2, h / 2, .004 + .0002, _sopra_carta('f8f4e9'))   # faccia davanti color carta della tela
+    n = len(label); fs = min(84, (Hp - 150) / n)
+    for i, ch in enumerate(label):
+        cx, cy = px(W / 2, 50 + fs / 2 + i * fs); me = glifo(ch)
+        tb = newbm(); tb.from_mesh(me); L = tb.loops.layers.uv.verify()
+        # textBaseline 'middle' = centro del quadrato em; per Noto CJK l'em va da -0,12 a 0,88 sopra la linea di base
+        for v in tb.verts: v.co.x = cx + (v.co.x - .5) * fs * ku; v.co.y = cy + (v.co.y - .38) * fs * kv; v.co.z = .004 + .0008
+        bmesh.ops.triangulate(tb, faces=tb.faces[:])
+        for f in tb.faces:
+            for l in f.loops: l[L].uv = (l.vert.co.x * 2, l.vert.co.y * 2)
+        p.merge(tb, 'PAPER', M, smooth=False, col=_sopra_carta('17140f'))
+    x0, y0 = px(W / 2 - 26, Hp - 88); x1, y1 = px(W / 2 + 26, Hp - 36)
+    quad(x0, x1, y1, y0, .004 + .0006, _sopra_carta('b8382a'))                   # sigillo
+    p.box(.085, .012, .03, x, .006, z, 'MAIN', bev=.002, grain=0)                  # zoccolo (nel gioco: hinoki)
+def tre_inari():
+    p = Piece('tre_inari'); h = OFUDA_H; dx = .085
+    ofuda_glb(p, '稲荷大神', -dx * .5, -.05, h)        # sinistra di chi guarda (nel gioco era 崇敬神社)
+    ofuda_glb(p, '氏神神社', dx * .5, -.025, h)        # destra
+    ofuda_glb(p, '天照皇大神宮', 0, 0, h)               # centro, davanti
     p.export()
 
 # ================= MAIN =================
 GEN = {'kitsune': kitsune, 'komainu': lambda: komainu(False), 'komainu_un': lambda: komainu(True), 'sanbo': sanbo, 'kagamimochi': kagamimochi,
-       'specchio_grande': specchio_grande, 'masakaki': masakaki}
+       'specchio_grande': specchio_grande, 'masakaki': masakaki, 'tre_inari': tre_inari}
 for k, f in GEN.items():
     if (not ONLY) or k in ONLY.split(','): f()
 fl = [f for f in os.listdir(OUT) if f.endswith('.glb')]
 
 def controlla(cartella):
     import json, struct
-    bad = []; nprim = 0
+    bad = []; nprim = 0; ALFA = {}; global PERC; PERC = {}
     for nome in ATTESI:
         if nome + '.glb' not in fl: bad.append((nome, 'file mancante'))
     for f in sorted(fl):
@@ -753,6 +925,23 @@ def controlla(cartella):
             pa = j['accessors'][at['POSITION']]; tri += j['accessors'][pr['indices']]['count'] // 3
             for i in range(3): lo[i] = min(lo[i], pa['min'][i]); hi[i] = max(hi[i], pa['max'][i])
             if 'COLOR_0' not in at: bad.append((f, mn + ': manca COLOR_0'))
+            else:   # v3: COLOR_0 deve essere RGBA (alfa = maschera d'usura 0..1)
+                ac = j['accessors'][at['COLOR_0']]
+                if ac['type'] != 'VEC4': bad.append((f, mn + ': COLOR_0 senza alfa'))
+                elif WEAR:
+                    cf = {5126: 'f', 5123: 'H', 5121: 'B'}[ac['componentType']]; cs = {5126: 1., 5123: 65535., 5121: 255.}[ac['componentType']]
+                    bc = j['bufferViews'][ac['bufferView']]; st = bc.get('byteStride', struct.calcsize(cf) * 4); o0 = bin0 + bc.get('byteOffset', 0) + ac.get('byteOffset', 0)
+                    al = [struct.unpack_from('<' + cf, b, o0 + i * st + 3 * struct.calcsize(cf))[0] / cs for i in range(ac['count'])]
+                    # peso di ogni vertice = un terzo dell'area dei triangoli che lo usano (la distribuzione si giudica sulla superficie)
+                    pa_ = j['accessors'][at['POSITION']]; bp = j['bufferViews'][pa_['bufferView']]; op_ = bin0 + bp.get('byteOffset', 0) + pa_.get('byteOffset', 0); sp_ = bp.get('byteStride', 12)
+                    P_ = [struct.unpack_from('<3f', b, op_ + i * sp_) for i in range(pa_['count'])]
+                    ia = j['accessors'][pr['indices']]; bi = j['bufferViews'][ia['bufferView']]; fi = {5123: 'H', 5125: 'I', 5121: 'B'}[ia['componentType']]
+                    I_ = struct.unpack_from('<%d%s' % (ia['count'], fi), b, bin0 + bi.get('byteOffset', 0) + ia.get('byteOffset', 0)); w_ = [0.] * len(al)
+                    for t in range(0, len(I_), 3):
+                        A_, B_, C_ = P_[I_[t]], P_[I_[t + 1]], P_[I_[t + 2]]; u_ = [B_[q] - A_[q] for q in range(3)]; v_ = [C_[q] - A_[q] for q in range(3)]
+                        ar = .5 * math.sqrt((u_[1] * v_[2] - u_[2] * v_[1]) ** 2 + (u_[2] * v_[0] - u_[0] * v_[2]) ** 2 + (u_[0] * v_[1] - u_[1] * v_[0]) ** 2) / 3
+                        for q in I_[t:t + 3]: w_[q] += ar
+                    ALFA.setdefault(f, []).extend(zip(al, w_))
             if 'TEXCOORD_1' in at: bad.append((f, mn + ': secondo set UV inatteso'))
             if 'TEXCOORD_0' not in at: bad.append((f, mn + ': manca TEXCOORD_0')); continue
             a = j['accessors'][at['TEXCOORD_0']]; bv = j['bufferViews'][a['bufferView']]
@@ -761,6 +950,19 @@ def controlla(cartella):
             if max(u) - min(u) < 1e-4 or max(v) - min(v) < 1e-4: bad.append((f, mn + ': UV degeneri'))
             elif len(set(zip(u, v))) < max(3, a['count'] // 20): bad.append((f, mn + ': UV quasi tutte uguali'))
         print('  %-18s %6d tri %6.1f KB  x %.3f..%.3f  y %.3f..%.3f  z %.3f..%.3f  %s' % (f[:-4], tri, sz / 1024, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], ','.join(slots)))
+    for f, al in sorted(ALFA.items()):
+        sa = sorted(al); W_ = sum(q[1] for q in sa) or 1.; acc = 0.; pc = {}
+        for (q, w) in sa:
+            acc += w / W_
+            for P in (.1, .5, .9):
+                if P not in pc and acc >= P: pc[P] = q
+        med = pc.get(.5, .5); neutro = max(abs(q[0] - .5) for q in sa) < .01; al = [q[0] for q in sa]
+        PERC[f] = (pc.get(.1, 0), med, pc.get(.9, 1), min(al), max(al))
+        if min(al) < 0 or max(al) > 1: bad.append((f, 'maschera d\'usura (COLOR_0.a) fuori 0..1'))
+        elif not neutro and (max(al) - min(al) < .2 or (not .3 <= med <= .7 and f not in ('sanbo.glb',))):   # sanbo: cassa chiusa, l'interno (nascosto) e' riparato e quindi basso
+            bad.append((f, 'maschera d\'usura non centrata su 0.5 (mediana %.2f)' % med))
+    for f in ('mensola.glb', 'fronte_sansha_n.glb', 'tetto_shinmei_sansha.glb', 'kitsune.glb', 'sakaki.glb'):
+        if f in PERC: print('  maschera d\'usura %-24s p10 %.2f  mediana %.2f  p90 %.2f  (min %.2f max %.2f, pesata sull\'area)' % ((f,) + PERC[f]))
     print('CONTROLLO UV/COLORE: %d file, %d primitive, %d problemi' % (len(fl), nprim, len(bad)))
     for x in bad: print('  NON PASSA: %s -> %s' % x)
 controlla(OUT)
