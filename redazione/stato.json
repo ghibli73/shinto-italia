@@ -427,6 +427,26 @@
           "nota": "pull request #39 unita dal proprietario, che conferma: tutto bene sul telefono. Unica osservazione: la corda (shimenawa) sembrava sospesa; corretta con due pioli a gancio che escono dalla trave del frontale e la reggono alle estremità (pull request successiva)."
         }
       ]
+    },
+    {
+      "slug": "menu-kamidana-icona",
+      "titolo": "Kamidana nel menu e icona del sito (torii rosso)",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "favicon.svg",
+        "favicon.ico",
+        "apple-touch-icon.png"
+      ],
+      "pagina": "tutte",
+      "storico": [
+        {
+          "data": "2026-12-18",
+          "stato": "Da approvare",
+          "nota": "richiesta del proprietario: voce Kamidana nel menu e nel piè di pagina di tutte le pagine pubblicate; icona del sito come file veri (prima era un'emoji incorporata, non leggibile da Google); soglia del menu a tendina portata da 1100 a 1240 px perché undici voci restino su una riga. La comparsa dell'icona su Google dipende da Google e non è garantita."
+        }
+      ]
     }
   ]
 }

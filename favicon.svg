@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Torii rosso">
+<g fill="#c8402a">
+<path d="M3 15 Q48 27 93 15 L90 28 Q48 37 6 28 Z"/>
+<rect x="11" y="45" width="74" height="9" rx="1"/>
+<rect x="43.5" y="31" width="9" height="16"/>
+<path d="M24 31 H35 L33 92 H19 Z"/>
+<path d="M61 31 H72 L77 92 H63 Z"/>
+</g>
+</svg>

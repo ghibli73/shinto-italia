@@ -21,7 +21,7 @@ PAGINE = ["index.html", "storia.html", "leggende.html", "templi.html", "kami.htm
           "kamidana.html"]
 VECCHIE = ["index_old.html", "leggende-2.html"]
 MENU = ["storia.html", "leggende.html", "templi.html", "kami.html", "rituali.html",
-        "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html"]
+        "manga.html", "oltremare.html", "viaggio.html", "pillole.html", "yokai.html", "kamidana.html"]
 STATI = {"Da iniziare", "In lavorazione", "Da verificare", "Da approvare", "Approvato", "Pubblicato", "Da correggere"}
 LIMITE_MB = 10
 
