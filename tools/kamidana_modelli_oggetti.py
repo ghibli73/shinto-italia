@@ -26,6 +26,96 @@ def newbm():
     tb = bmesh.new(); tb.loops.layers.uv.new('UVMap'); return tb
 def want(name): return (not ONLY) or any(k in name for k in ONLY.split(','))
 
+# ---- v3: usura geometrica e maschera di esposizione all'usura (COLOR_0.a) ----
+# Rumore deterministico (nessun uso di random: la sequenza delle tinte per tavola resta quella di prima).
+def _hh(i, j, k, sd):
+    n = math.sin(i * 127.1 + j * 311.7 + k * 74.7 + sd * 19.19) * 43758.5453
+    return n - math.floor(n)
+def vnoise(x, y=0., z=0., sd=0.):
+    # rumore a valori 0..1, liscio, periodo ~1
+    i, j, k = math.floor(x), math.floor(y), math.floor(z); fx, fy, fz = x - i, y - j, z - k
+    ux, uy, uz = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy), fz * fz * (3 - 2 * fz)
+    def L(a, b, t): return a + (b - a) * t
+    c = [[[_hh(i + a, j + b, k + c, sd) for c in (0, 1)] for b in (0, 1)] for a in (0, 1)]
+    return L(L(L(c[0][0][0], c[0][0][1], uz), L(c[0][1][0], c[0][1][1], uz), uy), L(L(c[1][0][0], c[1][0][1], uz), L(c[1][1][0], c[1][1][1], uz), uy), ux)
+
+def chip_box(tb, dims, bev, g, sd, amp=None):
+    # spigoli non vivi: i vertici vicini ad almeno due facce della scatola rientrano di poco (sempre verso l'interno,
+    # quindi l'ingombro non cresce); in qualche tratto la rientranza e' piu' forte = piccole sbrecciature.
+    amp = min(.0015, bev * .5) if amp is None else amp
+    if amp < 1.2e-4: return
+    tol = [dims[a] / 2 - bev * 1.08 for a in range(3)]
+    for v in tb.verts:
+        near = [a for a in range(3) if abs(v.co[a]) > tol[a]]
+        if len(near) < 2: continue
+        key = sum((1 + (v.co[a] > 0)) * (3 ** a) for a in near)
+        t = v.co[g]; n = vnoise(t * 21 + key * 3.1, key * .37, 0, sd); m = max(0., (n - .52) / .48)
+        k = amp * (.22 + .78 * m * m * (3 - 2 * m)) * (1.35 if len(near) == 3 else 1.)
+        for a in near:
+            f = min(1., (abs(v.co[a]) - tol[a]) / max(bev * 1.08, 1e-6))
+            v.co[a] -= math.copysign(k * (.45 + .55 * f), v.co[a])
+
+_DIRS = []
+def _dirs(n=14):
+    if not _DIRS:
+        for i in range(n):
+            y = 1 - (i + .5) / n; r = math.sqrt(max(0., 1 - y * y)); a = i * 2.39996
+            _DIRS.append(Vector((r * math.cos(a), r * math.sin(a), y)))   # emisfero attorno a +z
+    return _DIRS
+
+MASK_SLOTS = {'MAIN', 'SHELF', 'ROOMWOOD', 'ROOF', 'BRASS', 'BAMBOO', 'BARK', 'STONE', 'VESSEL', 'RED', 'BLACK', 'MIRROR'}   # legno, metallo, pietra, ceramica, lacca
+def wear_mask(bm, col_layer, dist=.06, K0=320., organic=False, slots=None, K1=90.):
+    """Scrive in COLOR_0.a (0..1) l'esposizione all'usura: alta su spigoli convessi e bordi, media sulle facce in alto
+    (appoggio, mani, polvere che si toglie), bassa nelle cavita' e nelle parti riparate (poco cielo visibile)."""
+    from mathutils.bvhtree import BVHTree
+    bm.normal_update(); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table(); nv = len(bm.verts)
+    if not nv: return
+    # curvatura media per faccia: somma degli angoli diedri (con segno: + convesso, - concavo) per lunghezza dello spigolo, / area
+    fc = [f.calc_center_median() for f in bm.faces]; kf = [0.] * len(bm.faces)
+    for e in bm.edges:
+        if len(e.link_faces) != 2: continue
+        f1, f2 = e.link_faces; an = f1.normal.angle(f2.normal, 0.)
+        if an < 1e-4: continue
+        sg = -1. if (fc[f2.index] - fc[f1.index]).dot(f1.normal) > 0 else 1.
+        q = .5 * sg * an * e.calc_length(); kf[f1.index] += q; kf[f2.index] += q
+    for f in bm.faces: kf[f.index] /= max(f.calc_area(), 1e-9)
+    bvh = BVHTree.FromBMesh(bm); D = _dirs(); kv = None
+    if organic:
+        # sculture (volpi, komainu): media pesata sulle facce e qualche passata di levigatura, per non avere macchie
+        # dovute ai triangoli irregolari della decimazione
+        kv = [0.] * nv
+        for v in bm.verts:
+            ar = [f.calc_area() for f in v.link_faces]; kv[v.index] = sum(kf[f.index] * a for f, a in zip(v.link_faces, ar)) / max(sum(ar), 1e-12)
+        for it in range(5):
+            k2 = kv[:]
+            for v in bm.verts:
+                nb = [e.other_vert(v).index for e in v.link_edges]
+                if nb: kv[v.index] = .5 * k2[v.index] + .5 * sum(k2[i] for i in nb) / len(nb)
+    for v in bm.verts:
+        ks = [kf[f.index] for f in v.link_faces]
+        if not ks: continue
+        if kv is not None: k = kv[v.index]
+        else: k = min(ks) if min(ks) > 0 else min(ks) if max(ks) <= 0 else 0.   # minimo sulle facce: niente sbavature sulle facce piane grandi
+        cvx = min(1., max(0., k - K1) / (K0 - K1)) ** .7; cav = min(1., max(0., -k - K1) / (K0 - K1))   # curvature dolci (colonne, vasi, corpi) = neutre
+        n = v.normal
+        if n.length < .5: op = .5
+        else:
+            t1 = n.orthogonal().normalized(); t2 = n.cross(t1); o = v.co + n * .0006; occ = 0.; tot = 0.
+            for d0 in D:
+                d = t1 * d0.x + t2 * d0.y + n * d0.z; w = d0.z; tot += w; h = bvh.ray_cast(o, d, dist)
+                if h[0] is not None: occ += w * (1 - h[3] / dist) ** .5
+            op = max(0., 1 - occ / tot)
+        top = max(0., min(1., (n.y - .55) / .4))
+        # convenzione dello shader: 0.5 = neutro; sopra ~0.72 spigoli convessi e zone d'appoggio; sotto ~0.35 cavita' e parti riparate
+        ex = min(1., .95 * cvx + .25 * top * op) * op ** .5
+        sh = min(1., max(0., (1 - op) - .25) / .6 + .8 * cav)   # la sola vicinanza di altre parti resta neutra: basso solo dove e' davvero riparato
+        a = max(0., min(1., .5 + .48 * ex - .46 * sh * (1 - .5 * ex)))
+        for l in v.link_loops:
+            q = l[col_layer]
+            aa = a if (slots is None or slots[l.face.material_index] in MASK_SLOTS) else .5   # vetro, carta, stoffa, foglie...: neutro
+            l[col_layer] = (q[0], q[1], q[2], aa)
+
+
 def boxuv(tb, sc, g):
     L = tb.loops.layers.uv.verify(); ou, ov = rnd(), rnd()
     for f in tb.faces:
@@ -59,7 +149,8 @@ def frame(o, ydir, zhint):
 class Piece:
     def __init__(s, name, wn=True):
         s.name = name; s.bm = newbm(); s.slots = []; s.bm.loops.layers.float_color.new('Col'); s.wn = wn
-        random.seed('k85' + name)
+        random.seed('k85' + name); s.nb = sum(ord(c) * (i + 1) for i, c in enumerate(name)) % 997 * .731   # seme fisso per l'usura
+        s.org = name.startswith(('kitsune', 'komainu')); s.wdist = .028 if s.org else .06   # raggio entro cui si cerca riparo (maschera d'usura)
     def si(s, n):
         if n not in s.slots: s.slots.append(n)
         return s.slots.index(n)
@@ -75,10 +166,20 @@ class Piece:
     def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True):
         tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
         for v in tb.verts: v.co.x *= w; v.co.y *= h; v.co.z *= d
+        dims = (w, h, d); g = grain if grain is not None else dims.index(max(dims)); wood = slot in WOOD; bevd = 0.
+        if wood and bev: bev = max(bev, min(.0032, min(dims) * .16))   # v3: spigolo del legno mai vivo
         if bev and min(w, h, d) > bev * 2.6:
-            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=seg or (2 if bev >= .003 else 1), affect='EDGES', profile=.5)
-        tb.normal_update(); dims = (w, h, d)
-        boxuv(tb, uvs(slot), grain if grain is not None else dims.index(max(dims)))
+            sg = seg or (2 if bev >= .003 else 1)
+            if wood: sg = max(sg, 2)
+            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=sg, affect='EDGES', profile=.5); bevd = bev
+        if wood and bevd and dims[g] > .12:   # v3: tagli trasversali per le sbrecciature lungo gli spigoli
+            nc = min(12, int(dims[g] / .075)); no = [0, 0, 0]; no[g] = 1
+            for i in range(1, nc + 1):
+                co = [0, 0, 0]; co[g] = -dims[g] / 2 + dims[g] * i / (nc + 1)
+                bmesh.ops.bisect_plane(tb, geom=tb.verts[:] + tb.edges[:] + tb.faces[:], dist=1e-6, plane_co=co, plane_no=no)
+        tb.normal_update()
+        boxuv(tb, uvs(slot), g)
+        if wood and bevd: chip_box(tb, dims, bevd, g, s.nb + x * 7.3 + y * 3.1 + z * 5.7)
         m = T(x, y, z) @ (rot if rot is not None else I4)
         s.merge(tb, slot, (M @ m) if M is not None else m, smooth=smooth)
     def planks(s, w, h, d, x, y, z, slot='MAIN', L=0, A=2, n=None, pw=.055, gap=.0008, bev=.0015, seg=None, M=None, rot=None):
@@ -218,6 +319,7 @@ class Piece:
         s.merge(tb, slot, M)
         return s
     def export(s):
+        if WEAR: wear_mask(s.bm, s.bm.loops.layers.float_color['Col'], dist=s.wdist, K0=520. if s.org else 320., K1=150. if s.org else 90., organic=s.org, slots=s.slots)
         bmesh.ops.transform(s.bm, matrix=R(PI / 2, 'X'), verts=s.bm.verts)
         me = bpy.data.meshes.new(s.name); s.bm.to_mesh(me); s.bm.free()
         for n in s.slots: me.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
@@ -253,6 +355,7 @@ from mathutils import Euler
 from mathutils.bvhtree import BVHTree
 SLOT_OK = {'MAIN', 'BRASS', 'PAPER', 'VESSEL', 'LEAF', 'STEM', 'STONE', 'RED', 'BLACK', 'ROPE', 'RICE', 'MIRROR', 'CLOTH', 'EYE', 'GOLD', 'ORANGE'}
 ATTESI = ('kitsune', 'komainu', 'komainu_un', 'sanbo', 'kagamimochi', 'specchio_grande', 'masakaki')
+WEAR = True        # v3: maschera di esposizione all'usura in COLOR_0.a (False = alfa 1 come prima)
 AO = True          # ombra di contatto/cavita' cotta in COLOR_0 sui due animali (False = COLOR_0 bianco)
 ZAX = Vector((0, 0, 1)); XAX = Vector((1, 0, 0)); YAX = Vector((0, 1, 0))
 def lin(a, b, n): return [a + (b - a) * i / (n - 1) for i in range(n)]
@@ -366,7 +469,7 @@ def bake_ao(p, dist=.028, lo=.42, n=40, gain=1.25):
             if h[0] is not None: occ += c * (1 - h[3] / dist) ** .6
         val = lo + (1 - lo) * max(0., 1 - gain * occ / max(tot, 1e-6))
         for l in v.link_loops:
-            q = l[C]; l[C] = (q[0] * val, q[1] * val, q[2] * val, 1.0)
+            q = l[C]; l[C] = (q[0] * val, q[1] * val, q[2] * val, q[3])
 
 def paint(tb, c, rad, col):
     C = tb.loops.layers.float_color.get('Col') or tb.loops.layers.float_color.new('Col'); c = Vector(c)
@@ -502,7 +605,7 @@ def kitsune():
             if h[0] is not None: gr.append(h[0])
         if len(gr) > 3: S.cap(gr, [.0023 * math.sin(PI * (i + .5) / len(gr)) ** .5 for i in range(len(gr))], cut=True, seg=6, k=2)
     S.stage(.0008, 4)
-    tb = S.done(15000); bvh = bvh_of(tb); setcol(tb); paint(tb, (0, .1499, .0702), .0033, (.06, .05, .05, 1))
+    tb = S.done(18500); bvh = bvh_of(tb); setcol(tb); paint(tb, (0, .1499, .0702), .0033, (.06, .05, .05, 1))
     white(p, tb, 'VESSEL')
     for sx in (-1, 1):   # occhi allungati e obliqui
         on_surface(p, bvh, (sx * .034, .166, .075), (sx * .0098, .1615, .042), (.0047, .0017, .0011), 'EYE', sink=.3, roll=sx * .38, sub=3)
@@ -569,7 +672,7 @@ def komainu(un=False):
     else:
         S.ell((0, .1335, .047), (.0172, .0062, .0165), cut=True)                                                                # bocca aperta
     S.stage(.0008, 4)
-    tb = S.done(8600); bvh = bvh_of(tb); setcol(tb); white(p, tb, 'STONE')
+    tb = S.done(10800); bvh = bvh_of(tb); setcol(tb); white(p, tb, 'STONE')
     for (loc, n, Rr, hd) in sites: spiral(p, sframe(loc - n * Rr * .08, n), Rr, 'STONE', hand=hd, ph=rnd() * 6, seg=8, per=9)
     for sx in (-1, 1): on_surface(p, bvh, (sx * .016, .151, .09), (sx * .0125, .153, .04), (.0037, .0037, .0032), 'EYE', sink=.5, sub=3)
     if not un:
@@ -735,7 +838,7 @@ fl = [f for f in os.listdir(OUT) if f.endswith('.glb')]
 
 def controlla(cartella):
     import json, struct
-    bad = []; nprim = 0
+    bad = []; nprim = 0; ALFA = {}; global PERC; PERC = {}
     for nome in ATTESI:
         if nome + '.glb' not in fl: bad.append((nome, 'file mancante'))
     for f in sorted(fl):
@@ -753,6 +856,23 @@ def controlla(cartella):
             pa = j['accessors'][at['POSITION']]; tri += j['accessors'][pr['indices']]['count'] // 3
             for i in range(3): lo[i] = min(lo[i], pa['min'][i]); hi[i] = max(hi[i], pa['max'][i])
             if 'COLOR_0' not in at: bad.append((f, mn + ': manca COLOR_0'))
+            else:   # v3: COLOR_0 deve essere RGBA (alfa = maschera d'usura 0..1)
+                ac = j['accessors'][at['COLOR_0']]
+                if ac['type'] != 'VEC4': bad.append((f, mn + ': COLOR_0 senza alfa'))
+                elif WEAR:
+                    cf = {5126: 'f', 5123: 'H', 5121: 'B'}[ac['componentType']]; cs = {5126: 1., 5123: 65535., 5121: 255.}[ac['componentType']]
+                    bc = j['bufferViews'][ac['bufferView']]; st = bc.get('byteStride', struct.calcsize(cf) * 4); o0 = bin0 + bc.get('byteOffset', 0) + ac.get('byteOffset', 0)
+                    al = [struct.unpack_from('<' + cf, b, o0 + i * st + 3 * struct.calcsize(cf))[0] / cs for i in range(ac['count'])]
+                    # peso di ogni vertice = un terzo dell'area dei triangoli che lo usano (la distribuzione si giudica sulla superficie)
+                    pa_ = j['accessors'][at['POSITION']]; bp = j['bufferViews'][pa_['bufferView']]; op_ = bin0 + bp.get('byteOffset', 0) + pa_.get('byteOffset', 0); sp_ = bp.get('byteStride', 12)
+                    P_ = [struct.unpack_from('<3f', b, op_ + i * sp_) for i in range(pa_['count'])]
+                    ia = j['accessors'][pr['indices']]; bi = j['bufferViews'][ia['bufferView']]; fi = {5123: 'H', 5125: 'I', 5121: 'B'}[ia['componentType']]
+                    I_ = struct.unpack_from('<%d%s' % (ia['count'], fi), b, bin0 + bi.get('byteOffset', 0) + ia.get('byteOffset', 0)); w_ = [0.] * len(al)
+                    for t in range(0, len(I_), 3):
+                        A_, B_, C_ = P_[I_[t]], P_[I_[t + 1]], P_[I_[t + 2]]; u_ = [B_[q] - A_[q] for q in range(3)]; v_ = [C_[q] - A_[q] for q in range(3)]
+                        ar = .5 * math.sqrt((u_[1] * v_[2] - u_[2] * v_[1]) ** 2 + (u_[2] * v_[0] - u_[0] * v_[2]) ** 2 + (u_[0] * v_[1] - u_[1] * v_[0]) ** 2) / 3
+                        for q in I_[t:t + 3]: w_[q] += ar
+                    ALFA.setdefault(f, []).extend(zip(al, w_))
             if 'TEXCOORD_1' in at: bad.append((f, mn + ': secondo set UV inatteso'))
             if 'TEXCOORD_0' not in at: bad.append((f, mn + ': manca TEXCOORD_0')); continue
             a = j['accessors'][at['TEXCOORD_0']]; bv = j['bufferViews'][a['bufferView']]
@@ -761,6 +881,19 @@ def controlla(cartella):
             if max(u) - min(u) < 1e-4 or max(v) - min(v) < 1e-4: bad.append((f, mn + ': UV degeneri'))
             elif len(set(zip(u, v))) < max(3, a['count'] // 20): bad.append((f, mn + ': UV quasi tutte uguali'))
         print('  %-18s %6d tri %6.1f KB  x %.3f..%.3f  y %.3f..%.3f  z %.3f..%.3f  %s' % (f[:-4], tri, sz / 1024, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], ','.join(slots)))
+    for f, al in sorted(ALFA.items()):
+        sa = sorted(al); W_ = sum(q[1] for q in sa) or 1.; acc = 0.; pc = {}
+        for (q, w) in sa:
+            acc += w / W_
+            for P in (.1, .5, .9):
+                if P not in pc and acc >= P: pc[P] = q
+        med = pc.get(.5, .5); neutro = max(abs(q[0] - .5) for q in sa) < .01; al = [q[0] for q in sa]
+        PERC[f] = (pc.get(.1, 0), med, pc.get(.9, 1), min(al), max(al))
+        if min(al) < 0 or max(al) > 1: bad.append((f, 'maschera d\'usura (COLOR_0.a) fuori 0..1'))
+        elif not neutro and (max(al) - min(al) < .2 or (not .3 <= med <= .7 and f not in ('sanbo.glb',))):   # sanbo: cassa chiusa, l'interno (nascosto) e' riparato e quindi basso
+            bad.append((f, 'maschera d\'usura non centrata su 0.5 (mediana %.2f)' % med))
+    for f in ('mensola.glb', 'fronte_sansha_n.glb', 'tetto_shinmei_sansha.glb', 'kitsune.glb', 'sakaki.glb'):
+        if f in PERC: print('  maschera d\'usura %-24s p10 %.2f  mediana %.2f  p90 %.2f  (min %.2f max %.2f, pesata sull\'area)' % ((f,) + PERC[f]))
     print('CONTROLLO UV/COLORE: %d file, %d primitive, %d problemi' % (len(fl), nprim, len(bad)))
     for x in bad: print('  NON PASSA: %s -> %s' % x)
 controlla(OUT)

@@ -26,6 +26,96 @@ def newbm():
     tb = bmesh.new(); tb.loops.layers.uv.new('UVMap'); return tb
 def want(name): return (not ONLY) or any(k in name for k in ONLY.split(','))
 
+# ---- v3: usura geometrica e maschera di esposizione all'usura (COLOR_0.a) ----
+# Rumore deterministico (nessun uso di random: la sequenza delle tinte per tavola resta quella di prima).
+def _hh(i, j, k, sd):
+    n = math.sin(i * 127.1 + j * 311.7 + k * 74.7 + sd * 19.19) * 43758.5453
+    return n - math.floor(n)
+def vnoise(x, y=0., z=0., sd=0.):
+    # rumore a valori 0..1, liscio, periodo ~1
+    i, j, k = math.floor(x), math.floor(y), math.floor(z); fx, fy, fz = x - i, y - j, z - k
+    ux, uy, uz = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy), fz * fz * (3 - 2 * fz)
+    def L(a, b, t): return a + (b - a) * t
+    c = [[[_hh(i + a, j + b, k + c, sd) for c in (0, 1)] for b in (0, 1)] for a in (0, 1)]
+    return L(L(L(c[0][0][0], c[0][0][1], uz), L(c[0][1][0], c[0][1][1], uz), uy), L(L(c[1][0][0], c[1][0][1], uz), L(c[1][1][0], c[1][1][1], uz), uy), ux)
+
+def chip_box(tb, dims, bev, g, sd, amp=None):
+    # spigoli non vivi: i vertici vicini ad almeno due facce della scatola rientrano di poco (sempre verso l'interno,
+    # quindi l'ingombro non cresce); in qualche tratto la rientranza e' piu' forte = piccole sbrecciature.
+    amp = min(.0015, bev * .5) if amp is None else amp
+    if amp < 1.2e-4: return
+    tol = [dims[a] / 2 - bev * 1.08 for a in range(3)]
+    for v in tb.verts:
+        near = [a for a in range(3) if abs(v.co[a]) > tol[a]]
+        if len(near) < 2: continue
+        key = sum((1 + (v.co[a] > 0)) * (3 ** a) for a in near)
+        t = v.co[g]; n = vnoise(t * 21 + key * 3.1, key * .37, 0, sd); m = max(0., (n - .52) / .48)
+        k = amp * (.22 + .78 * m * m * (3 - 2 * m)) * (1.35 if len(near) == 3 else 1.)
+        for a in near:
+            f = min(1., (abs(v.co[a]) - tol[a]) / max(bev * 1.08, 1e-6))
+            v.co[a] -= math.copysign(k * (.45 + .55 * f), v.co[a])
+
+_DIRS = []
+def _dirs(n=14):
+    if not _DIRS:
+        for i in range(n):
+            y = 1 - (i + .5) / n; r = math.sqrt(max(0., 1 - y * y)); a = i * 2.39996
+            _DIRS.append(Vector((r * math.cos(a), r * math.sin(a), y)))   # emisfero attorno a +z
+    return _DIRS
+
+MASK_SLOTS = {'MAIN', 'SHELF', 'ROOMWOOD', 'ROOF', 'BRASS', 'BAMBOO', 'BARK', 'STONE', 'VESSEL', 'RED', 'BLACK', 'MIRROR'}   # legno, metallo, pietra, ceramica, lacca
+def wear_mask(bm, col_layer, dist=.06, K0=320., organic=False, slots=None, K1=90.):
+    """Scrive in COLOR_0.a (0..1) l'esposizione all'usura: alta su spigoli convessi e bordi, media sulle facce in alto
+    (appoggio, mani, polvere che si toglie), bassa nelle cavita' e nelle parti riparate (poco cielo visibile)."""
+    from mathutils.bvhtree import BVHTree
+    bm.normal_update(); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table(); nv = len(bm.verts)
+    if not nv: return
+    # curvatura media per faccia: somma degli angoli diedri (con segno: + convesso, - concavo) per lunghezza dello spigolo, / area
+    fc = [f.calc_center_median() for f in bm.faces]; kf = [0.] * len(bm.faces)
+    for e in bm.edges:
+        if len(e.link_faces) != 2: continue
+        f1, f2 = e.link_faces; an = f1.normal.angle(f2.normal, 0.)
+        if an < 1e-4: continue
+        sg = -1. if (fc[f2.index] - fc[f1.index]).dot(f1.normal) > 0 else 1.
+        q = .5 * sg * an * e.calc_length(); kf[f1.index] += q; kf[f2.index] += q
+    for f in bm.faces: kf[f.index] /= max(f.calc_area(), 1e-9)
+    bvh = BVHTree.FromBMesh(bm); D = _dirs(); kv = None
+    if organic:
+        # sculture (volpi, komainu): media pesata sulle facce e qualche passata di levigatura, per non avere macchie
+        # dovute ai triangoli irregolari della decimazione
+        kv = [0.] * nv
+        for v in bm.verts:
+            ar = [f.calc_area() for f in v.link_faces]; kv[v.index] = sum(kf[f.index] * a for f, a in zip(v.link_faces, ar)) / max(sum(ar), 1e-12)
+        for it in range(5):
+            k2 = kv[:]
+            for v in bm.verts:
+                nb = [e.other_vert(v).index for e in v.link_edges]
+                if nb: kv[v.index] = .5 * k2[v.index] + .5 * sum(k2[i] for i in nb) / len(nb)
+    for v in bm.verts:
+        ks = [kf[f.index] for f in v.link_faces]
+        if not ks: continue
+        if kv is not None: k = kv[v.index]
+        else: k = min(ks) if min(ks) > 0 else min(ks) if max(ks) <= 0 else 0.   # minimo sulle facce: niente sbavature sulle facce piane grandi
+        cvx = min(1., max(0., k - K1) / (K0 - K1)) ** .7; cav = min(1., max(0., -k - K1) / (K0 - K1))   # curvature dolci (colonne, vasi, corpi) = neutre
+        n = v.normal
+        if n.length < .5: op = .5
+        else:
+            t1 = n.orthogonal().normalized(); t2 = n.cross(t1); o = v.co + n * .0006; occ = 0.; tot = 0.
+            for d0 in D:
+                d = t1 * d0.x + t2 * d0.y + n * d0.z; w = d0.z; tot += w; h = bvh.ray_cast(o, d, dist)
+                if h[0] is not None: occ += w * (1 - h[3] / dist) ** .5
+            op = max(0., 1 - occ / tot)
+        top = max(0., min(1., (n.y - .55) / .4))
+        # convenzione dello shader: 0.5 = neutro; sopra ~0.72 spigoli convessi e zone d'appoggio; sotto ~0.35 cavita' e parti riparate
+        ex = min(1., .95 * cvx + .25 * top * op) * op ** .5
+        sh = min(1., max(0., (1 - op) - .25) / .6 + .8 * cav)   # la sola vicinanza di altre parti resta neutra: basso solo dove e' davvero riparato
+        a = max(0., min(1., .5 + .48 * ex - .46 * sh * (1 - .5 * ex)))
+        for l in v.link_loops:
+            q = l[col_layer]
+            aa = a if (slots is None or slots[l.face.material_index] in MASK_SLOTS) else .5   # vetro, carta, stoffa, foglie...: neutro
+            l[col_layer] = (q[0], q[1], q[2], aa)
+
+
 def boxuv(tb, sc, g):
     L = tb.loops.layers.uv.verify(); ou, ov = rnd(), rnd()
     for f in tb.faces:
@@ -56,6 +146,13 @@ def frame(o, ydir, zhint):
     for i in range(3): M[i][0] = x[i]; M[i][1] = y[i]; M[i][2] = z[i]; M[i][3] = o[i]
     return M
 
+WEAR = True   # v3: maschera di esposizione all'usura in COLOR_0.a (False = alfa 1 come prima)
+CUT = .075   # v3: passo dei tagli trasversali sulle tavole (per le sbrecciature)
+SEGE = {'BRASS': .0042, 'VESSEL': .0028, 'RICE': .0032, 'FLAME': .003, 'MIRROR': .003, 'RED': .0026, 'BLACK': .0026, 'BAMBOO': .0034}
+def nseg(r, slot, lo=8, hi=64):
+    # numero di lati di un tornito: lato di circa 2,6 mm (legno) o piu' lungo sui pezzi piccoli in ottone
+    n = int(math.ceil(2 * PI * r / SEGE.get(slot, .0026) / 4)) * 4; return max(lo, min(hi, n))
+
 def rich(prof):
     # profilo piu' ricco: nei tratti curvi inserisce un punto intermedio sulla spline che passa per i punti dati
     n = len(prof); out = [prof[0]]
@@ -74,7 +171,8 @@ def rich(prof):
 class Piece:
     def __init__(s, name, wn=True):
         s.name = name; s.bm = newbm(); s.slots = []; s.bm.loops.layers.float_color.new('Col'); s.wn = wn; s.hi = name not in ('kitsune', 'komainu')   # hi: versione ad alta definizione (non per i pezzi del collega)
-        random.seed('k85' + name)
+        random.seed('k85' + name); s.nb = sum(ord(c) * (i + 1) for i, c in enumerate(name)) % 997 * .731   # seme fisso per l'usura
+        s.cmax = 32; s.wdist = .06   # raggio entro cui si cerca riparo per la maschera d'usura
     def si(s, n):
         if n not in s.slots: s.slots.append(n)
         return s.slots.index(n)
@@ -87,25 +185,38 @@ class Piece:
             for l in f.loops: l[C] = c
         if M is not None: bmesh.ops.transform(tb, matrix=M, verts=tb.verts)
         me = bpy.data.meshes.new('tmp'); tb.to_mesh(me); tb.free(); s.bm.from_mesh(me); bpy.data.meshes.remove(me)
-    def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True, warp=False):
+    def box(s, w, h, d, x, y, z, slot='MAIN', rot=None, bev=.003, grain=None, M=None, seg=None, smooth=True, warp=False, cuts=True):
         tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
         for v in tb.verts: v.co.x *= w; v.co.y *= h; v.co.z *= d
+        wood = s.hi and slot in WOOD; dims = (w, h, d); g = grain if grain is not None else dims.index(max(dims))
+        if wood and bev:   # v3: legno con spigolo sempre un po' arrotondato, mai vivo
+            bev = max(bev, min(.0032, min(dims) * .16))
+        bevd = 0.
         if bev and min(w, h, d) > bev * 2.6:
             sg = seg or (2 if bev >= .003 else 1)
             if s.hi: sg = max(sg, 3 if bev >= .004 else 2 if bev >= .002 else 1)   # smussi: 3 segmenti sui pezzi grandi, 2 sui medi
-            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=sg, affect='EDGES', profile=.5)
-        dims = (w, h, d); g = grain if grain is not None else dims.index(max(dims)); wp = None
-        if warp and s.hi and dims[g] > .1:
-            # tavola vera: suddivisa lungo la fibra, con un filo di imbarcamento e spigoli appena ondulati (sotto 0,8 mm)
-            nc = min(6, int(dims[g] / .1)); no = [0, 0, 0]; no[g] = 1
+            if wood: sg = 1 if min(dims) < .008 else max(sg, 3 if (bev >= .0018 and min(dims) >= .02) else 2)
+            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=bev, segments=sg, affect='EDGES', profile=.5); bevd = bev
+        wp = None
+        if wood and bevd and cuts and dims[g] > .12:
+            # v3: tagli trasversali fitti (circa ogni 3 cm) perche' gli spigoli possano avere sbrecciature lungo la tavola
+            nc = min(s.cmax, int(dims[g] / CUT)); no = [0, 0, 0]; no[g] = 1
             for i in range(1, nc + 1):
                 co = [0, 0, 0]; co[g] = -dims[g] / 2 + dims[g] * i / (nc + 1)
                 bmesh.ops.bisect_plane(tb, geom=tb.verts[:] + tb.edges[:] + tb.faces[:], dist=1e-6, plane_co=co, plane_no=no)
+        if warp and s.hi and dims[g] > .1:
+            # tavola vera: suddivisa lungo la fibra, con un filo di imbarcamento e spigoli appena ondulati (sotto 0,8 mm)
+            nc = min(6, int(dims[g] / .1)); no = [0, 0, 0]; no[g] = 1
+            if not (wood and bevd):
+                for i in range(1, nc + 1):
+                    co = [0, 0, 0]; co[g] = -dims[g] / 2 + dims[g] * i / (nc + 1)
+                    bmesh.ops.bisect_plane(tb, geom=tb.verts[:] + tb.edges[:] + tb.faces[:], dist=1e-6, plane_co=co, plane_no=no)
             th = dims.index(min(dims)); wa = [i for i in range(3) if i not in (g, th)]
             if wa and dims[th] < .05:
                 wp = (th, wa[0], (.0003 + .0004 * rnd()) * (1 if rnd() > .5 else -1), .5 + rnd(), rnd() * PI, (rnd() - .5) * .0006, .00012 + .0002 * rnd(), 1 + 2 * rnd(), rnd() * 6)
         tb.normal_update()
         boxuv(tb, uvs(slot), g)
+        if wood and bevd: chip_box(tb, dims, bevd, g, s.nb + x * 7.3 + y * 3.1 + z * 5.7)
         if wp:
             th, wa, bow, kk, ph, cup, ew, ff, ph2 = wp
             for v in tb.verts:
@@ -124,18 +235,23 @@ class Piece:
             s.box(dd[0], dd[1], dd[2], c[0], c[1], c[2], slot, bev=bev, grain=L, M=base, seg=seg, warp=True); pos += ww
     def cyl(s, r1, r2, h, x, y, z, slot='MAIN', rot=None, seg=None, M=None):
         r = max(r1, r2)
-        if s.hi: seg = max(seg or 0, 48 if r >= .0095 else 24 if r >= .006 else 16)
+        if s.hi and slot in WOOD and r1 == r2 and h > .012 and r >= .005:
+            # v3: colonna/perno di legno con le teste arrotondate (niente spigolo vivo), lati in base al raggio
+            c = min(.0022, r * .2, h * .12); pr = [(.0001, 0), (r - c, 0), (r, c), (r, h - c), (r - c, h), (.0001, h)]
+            m = T(x, y, z) @ (rot if rot is not None else I4) @ T(0, -h / 2, 0)
+            return s.lathe(pr, 0, 0, 0, slot, seg=nseg(r, slot), M=(M @ m) if M is not None else m, raw=True)
+        if s.hi: seg = nseg(r, slot)
         else: seg = seg or (32 if r >= .0095 else 16)
         tb = newbm(); bmesh.ops.create_cone(tb, cap_ends=True, cap_tris=False, segments=seg, radius1=r1, radius2=r2, depth=h)
         bmesh.ops.transform(tb, matrix=R(-PI / 2, 'X'), verts=tb.verts); tb.normal_update(); cyluv(tb, uvs(slot), max(r1, r2))
         m = T(x, y, z) @ (rot if rot is not None else I4)
         s.merge(tb, slot, (M @ m) if M is not None else m)
-    def lathe(s, prof, x, y, z, slot='VESSEL', seg=48, M=None, rip=None, hs=None):
+    def lathe(s, prof, x, y, z, slot='VESSEL', seg=48, M=None, rip=None, hs=None, raw=False):
         # prof: punti (raggio, y). rip=(n, ampiezza): scanalature radiali. hs: numero di lati imposto nella versione hi
-        if s.hi and seg > 8:
+        if s.hi and seg > 8 and not raw:
             r0 = max(q[0] for q in prof)
-            if r0 >= .008: prof = rich(prof)
-            seg = hs or max(seg, 64 if r0 >= .03 else 48 if r0 >= .014 else 32 if r0 >= .008 else 20)
+            if r0 >= .012 and slot != 'BRASS': prof = rich(prof)
+            seg = hs or nseg(r0, slot, hi=64 if r0 >= .05 else 40)   # v3: lati in base al raggio (errore di corda costante)
         tb = newbm(); L = tb.loops.layers.uv.verify(); rings = []; cl = [0]
         for i in range(1, len(prof)): cl.append(cl[-1] + math.hypot(prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]))
         rm = max(p[0] for p in prof); sc = uvs(slot); ou, ov = rnd(), rnd()
@@ -257,6 +373,7 @@ class Piece:
         s.merge(tb, slot, M)
         return s
     def export(s):
+        if WEAR: wear_mask(s.bm, s.bm.loops.layers.float_color['Col'], dist=s.wdist, slots=s.slots)
         bmesh.ops.transform(s.bm, matrix=R(PI / 2, 'X'), verts=s.bm.verts)
         me = bpy.data.meshes.new(s.name); s.bm.to_mesh(me); s.bm.free()
         for n in s.slots: me.materials.append(bpy.data.materials.get(n) or bpy.data.materials.new(n))
@@ -289,7 +406,7 @@ def shelf():
     if not want('mensola'): return
     p = Piece('mensola'); p.planks(1.9, .035, .8, 0, -.0175, 0, 'SHELF', L=0, A=2, n=4, bev=.003, seg=2)
     p.box(1.9, .02, .022, 0, -.046, .384, 'SHELF', grain=0)
-    for z in (-.25, .1): p.box(1.86, .016, .05, 0, -.043, z, 'SHELF', grain=0, bev=.002)
+    for z in (-.25, .1): p.box(1.86, .016, .05, 0, -.043, z, 'SHELF', grain=0, bev=.002, cuts=False)   # sotto la mensola: niente tagli
     br = [(-.4, -.035), (.16, -.035), (.16, -.062), (.148, -.074)]
     for i in range(15):
         t = i / 14; br.append((.135 - .445 * t, -.082 - .258 * t ** 1.55 + .012 * math.sin(2 * PI * t)))
@@ -301,7 +418,7 @@ def shelf():
 
 def cornice():
     if not want('cornice'): return
-    p = Piece('cornice'); ty = 1.04
+    p = Piece('cornice'); p.cmax = 12; ty = 1.04
     p.planks(1.94, .03, .82, 0, ty + .015, 0, 'SHELF', L=0, A=2, n=4, bev=.003, seg=2)
     for sx in (-1, 1):
         p.box(.035, ty, .035, sx * .95, ty / 2, -.38, 'SHELF', bev=.004); p.box(.028, ty, .028, sx * .95, ty / 2, .38, 'SHELF', bev=.004)
@@ -315,7 +432,7 @@ def cornice():
 
 def teca():
     if not want('teca'): return
-    p = Piece('teca'); ty = 1.04
+    p = Piece('teca'); p.cmax = 10; ty = 1.04
     p.planks(1.94, .03, .82, 0, ty + .015, 0, 'SHELF', L=0, A=2, n=4, bev=.003, seg=2)
     for sx in (-1, 1):
         p.planks(.02, ty, .82, sx * .96, ty / 2, 0, 'SHELF', L=1, A=2, n=5); p.box(.04, ty, .03, sx * .95, ty / 2, .4, 'SHELF', bev=.004)
@@ -339,11 +456,19 @@ def leaf(p, hx, yc, lw, oh, d, ang=1.83):
     for sy in (-hh / 2 + .007, 0, hh / 2 - .007): p.box(lw - .028, .014, .012, k * lw / 2, sy, 0, M=M, grain=0, bev=.002)
     p.planks(lw - .026, hh - .026, .005, k * lw / 2, 0, 0, M=M, L=1, A=0, n=2 if lw > .07 else 1, bev=.001, gap=.0006)
     for sy in (-hh * .32, hh * .32):
-        p.box(.03, .012, .015, k * .014, sy, 0, 'BRASS', M=M, bev=.001); p.cyl(.004, .004, .018, 0, sy, .0, 'BRASS', M=M, seg=12)
+        p.box(.03, .012, .015, k * .014, sy, 0, 'BRASS', M=M, bev=.001)
+        # v3: cerniera a tre nocche con il perno che spunta, e chiodini sulla bandella (davanti e dietro);
+        # lo stato del generatore casuale e' salvato e ripristinato, cosi' le tinte delle tavole restano quelle di prima
+        rs = random.getstate()
+        for q in (-1, 0, 1): p.cyl(.004, .004, .0052, 0, sy + q * .006, .0, 'BRASS', M=M)
+        p.cyl(.0016, .0016, .0215, 0, sy, .0, 'BRASS', M=M, seg=8)
+        for sg in (-1, 1):
+            for nx in (.019, .026): p.lathe(STUD, 0, 0, 0, 'BRASS', seg=6, M=M @ T(k * nx, sy, sg * .0075) @ R(sg * PI / 2, 'X') @ Matrix.Diagonal((.55, .55, .55, 1)))
+        random.setstate(rs); rnd(); rnd()   # come il vecchio perno unico (2 estrazioni per le UV)
     for sg in (-1, 1):
         p.lathe(KNOB, 0, 0, 0, 'BRASS', seg=16, M=M @ T(k * (lw - .014), 0, sg * .006) @ R(sg * PI / 2, 'X'))
         for sx in (.007, lw - .007):    # borchie agli angoli del telaio
-            for sy in (-hh / 2 + .007, hh / 2 - .007): p.lathe(STUD, 0, 0, 0, 'BRASS', seg=8, M=M @ T(k * sx, sy, sg * .006) @ R(sg * PI / 2, 'X'))
+            for sy in (-hh / 2 + .007, hh / 2 - .007): p.lathe(STUD, 0, 0, 0, 'BRASS', seg=6, M=M @ T(k * sx, sy, sg * .006) @ R(sg * PI / 2, 'X'))
 
 def front(shape, var):
     name = 'fronte_%s_%s' % (shape, var)
@@ -434,17 +559,20 @@ def thatch(p, a, L, t, c, RW, Mk):
             b0, b1 = bd[k], bd[k + 1]
             P += [pt(b0, dl + e), pt(b0 * .6 + b1 * .4, dl + e * .5), pt(b1 + (.003 if k < nc - 1 else 0), dl)]
             if k < nc - 1: P.append(pt(b1 + .004, dl + e * .5))
-        P += [pt(L - .008, dl + te * .36), pt(L - .013, dl + te * .39), pt(L - .02, t - .014), pt(L - .032, t)]
+        # v3: faccia di taglio a fasci (tre gradini irregolari) invece di un piano unico
+        jj = [.0025 * vnoise(cx[0] * 23 + q * 3.7, q, 0, p.nb) for q in range(3)]
+        P += [pt(L - .008, dl + te * .36), pt(L - .011 - jj[0], dl + te * .38), pt(L - .009 - jj[1], dl + te * .55), pt(L - .013 - jj[1], dl + te * .58),
+              pt(L - .012 - jj[2], dl + te * .74), pt(L - .02, t - .014), pt(L - .032, t)]
         P += [pt(L * .66, t), pt(L * .33, t), pt(t * ta, t)]
         return P, bd
-    xs = []; secs = []; bds = []; hw = RW / 2 - r; ni = max(8, int(round(2 * hw / .036)))
+    xs = []; secs = []; bds = []; hw = RW / 2 - r; ni = max(8, int(round(2 * hw / .036))); cx = [0.]
     js = [0.0] * nc; dw = [.003]
     def step():
         for k in range(nc): js[k] = max(-.005, min(.005, js[k] + (rnd() - .5) * .005))
     for q in (90, 60, 30):
         an = math.radians(q); step(); xs.append(-hw - r * math.sin(an)); s_, b_ = sec(r * (1 - math.cos(an)), js); secs.append(s_); bds.append(b_)
     for i in range(ni + 1):
-        step(); dw[0] = max(0, min(.007, dw[0] + (rnd() - .5) * .005)); xs.append(-hw + 2 * hw * i / ni); s_, b_ = sec(dw[0], js); secs.append(s_); bds.append(b_)
+        step(); dw[0] = max(0, min(.007, dw[0] + (rnd() - .5) * .005)); xs.append(-hw + 2 * hw * i / ni); cx[0] = xs[-1]; s_, b_ = sec(dw[0], js); secs.append(s_); bds.append(b_)
     for q in (30, 60, 90):
         an = math.radians(q); step(); xs.append(hw + r * math.sin(an)); s_, b_ = sec(r * (1 - math.cos(an)), js); secs.append(s_); bds.append(b_)
     p.loft(secs, xs, 'ROOF', M=Mk, gdir=(ca, -sa))
@@ -496,11 +624,21 @@ def roof(shape, fshape):
         pt = mkpt(a, Lk, cc); n = 18 if cc else 6; st = .018
         poly = [pt(s) for s in lin(0, Lk, n + 1)] + [pt(Lk, t * .5), pt(Lk - st, t * .5)] + [pt(s, t) for s in lin(Lk - st, t * sa / ca, n + 1)]
         if p.hi:   # falda suddivisa, con un filo di irregolarita' in superficie e la linea di gronda non perfettamente dritta
-            n2 = 18 if cc else 10; xs = lin(-RW / 2, RW / 2, max(6, int(RW / .07) + 1)); f1, f2, f3 = 5 + 4 * rnd(), 9 + 6 * rnd(), 8 + 6 * rnd(); q1, q2, q3 = rnd() * 6, rnd() * 6, rnd() * 6
+            n2 = 18 if cc else 10; xs = lin(-RW / 2, RW / 2, max(6, int(RW / .04) + 1)); f1, f2, f3 = 5 + 4 * rnd(), 9 + 6 * rnd(), 8 + 6 * rnd(); q1, q2, q3 = rnd() * 6, rnd() * 6, rnd() * 6
+            def eave(x, le0):
+                # v3: gronda a strati (come le scandole sovrapposte): tre lamine con una piccola fuga, la seconda e la terza
+                # rientrano di poco e in modo irregolare lungo il colmo
+                q = []; nl = 3; sd = p.nb + k * 13.7
+                for i in range(nl):
+                    y0 = t * .5 * i / nl; y1 = t * .5 * (i + 1) / nl
+                    le = le0 - (0 if i == 0 else .001 + .0026 * vnoise(x * 17 + i * 5.3, i * 1.7, 0, sd))
+                    if i: q.append(pt(le, y0 + .0003))
+                    q += [pt(le, y1 - .0006), pt(le - .0016, y1)]
+                return q
             def sec(x):
                 wn = 1 - (2 * x / RW) ** 6; e = .0008 * wn * (math.sin(x * f3 + q3) + .5 * math.sin(x * f3 * 2.7 + q1)) / 1.5
                 def o(s): return -.0006 * wn * math.sin(x * f1 + q1 + s * 7) * math.sin(x * f2 + q2 - s * 4)
-                return [pt(s, o(s)) for s in lin(0, Lk + e, n2 + 1)] + [pt(Lk + e, t * .5), pt(Lk + e - st, t * .5)] + [pt(s, t) for s in lin(Lk + e - st, t * sa / ca, n2 + 1)]
+                return [pt(s, o(s)) for s in lin(0, Lk + e, n2 + 1)] + eave(x, Lk + e) + [pt(Lk + e - st, t * .5)] + [pt(s, t) for s in lin(Lk + e - st, t * sa / ca, n2 + 1)]
             p.loft([sec(x) for x in xs], xs, 'ROOF', M=Mk)
         else: p.prism(poly, -RW / 2, RW / 2, 'ROOF', M=Mk)
         p.box(RW - .03, .01, .014, 0, -t * .5 - .005, Lk - st * .5 + .001, 'MAIN', M=Mk @ R(a, 'X'), grain=0, bev=.0015)
@@ -672,7 +810,7 @@ def irimoya(p, Wd):
 # ================= STANZA =================
 def stanza():
     if not want('stanza'): return
-    p = Piece('stanza'); RWD = 'ROOMWOOD'; X0, X1, Z0, Z1 = -2.6, 2.6, -.4, 1.6; YC = 1.45; YF = -2.0; zc = (Z0 + Z1) / 2; dz = Z1 - Z0
+    p = Piece('stanza'); p.cmax = 4; RWD = 'ROOMWOOD'; X0, X1, Z0, Z1 = -2.6, 2.6, -.4, 1.6; YC = 1.45; YF = -2.0; zc = (Z0 + Z1) / 2; dz = Z1 - Z0
     # soffitto a listelli (saobuchi tenjo): tavole lungo x, listelli lungo z
     p.planks(X1 - X0, .012, dz, 0, YC + .006, zc, RWD, L=0, A=2, n=6, bev=.002, gap=.002)
     for i in range(13): p.box(.03, .028, dz - .04, -2.4 + i * .4, YC - .014, zc + .02, RWD, grain=2, bev=.003)
@@ -727,7 +865,8 @@ def rope(kind):
             u = i / N * 2 - 1; Rr = max(rad(u), .0006); ph = turns * 2 * PI * i / N + 2 * PI * k / ns
             y0 = -.05 * (1 - u * u) if kind == 'thin' else 0
             cy = y0 + Rr * co * math.cos(ph); cz = Rr * co * math.sin(ph); rs = Rr * cr
-            rings.append([tb.verts.new((u * .5, cy + rs * math.cos(2 * PI * j / seg), cz + rs * math.sin(2 * PI * j / seg))) for j in range(seg)])
+            fb = [1 - .06 * (.5 + .5 * math.cos(4 * 2 * PI * j / seg - 3 * ph)) for j in range(seg)]   # v3: fibre ritorte sul trefolo
+            rings.append([tb.verts.new((u * .5, cy + rs * fb[j] * math.cos(2 * PI * j / seg), cz + rs * fb[j] * math.sin(2 * PI * j / seg))) for j in range(seg)])
         for i in range(N):
             for j in range(seg):
                 f = tb.faces.new((rings[i][j], rings[i + 1][j], rings[i + 1][(j + 1) % seg], rings[i][(j + 1) % seg]))
@@ -852,8 +991,9 @@ def sakaki():
         M = frame(o + d * .007, d, nrm); w = Lf * (.19 + rnd() * .04); bend = .1 + rnd() * .25
         def lf(u, v):
             prof = math.sin(PI * min(1, v * 1.04) ** .85) ** .75; x = (u - .5) * 2 * w * prof
-            return (x, v * Lf, abs(x) * .42 - bend * Lf * v * v + .0015 * math.sin(v * 9) * (1 if u in (0, 1) else 0))
-        p.grid(lf, 6, 7, 'LEAF', M=M, su=2 * w, sv=Lf)
+            cu = (2 * u - 1) ** 2   # v3: bordo arricciato verso il basso, punta che si piega
+            return (x, v * Lf, abs(x) * .42 - .035 * Lf * cu * prof - bend * Lf * v * v - .02 * Lf * max(0, v - .75) ** 2 * 16 + .0015 * math.sin(v * 9) * (1 if u in (0, 1) else 0))
+        p.grid(lf, 6, 8, 'LEAF', M=M, su=2 * w, sv=Lf)
     def branch(o, d, ln, r0, nl, up=.25, plane=None):
         o = Vector(o); d = Vector(d).normalized(); n = 9
         side = d.cross(Vector((0, 1, 0)))
@@ -862,7 +1002,7 @@ def sakaki():
         if plane is not None: nrm = Vector(plane).normalized(); side = d.cross(nrm).normalized()
         wob = (rnd() - .5) * .25
         pts = [o + d * ln * t + Vector((0, 1, 0)) * up * ln * t * t + side * wob * ln * math.sin(t * PI) for t in lin(0, 1, n)]
-        p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=10)
+        p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=8)
         for i in range(nl):
             t = .22 + .78 * i / (nl - 1); k = min(int(t * (n - 1)), n - 2); f = t * (n - 1) - k
             q = pts[k].lerp(pts[k + 1], f); tg = (pts[k + 1] - pts[k]).normalized(); sg = 1 if i % 2 else -1
@@ -947,14 +1087,14 @@ ATTESI = (['mensola', 'cornice', 'teca', 'stanza'] + ['fronte_%s_%s' % (sh, v) f
           + ['corda_thin', 'corda_gobo', 'corda_izumo', 'nappa', 'shide', 'sakaki', 'shinsen', 'sake', 'lanterna', 'candela', 'torii', 'specchio', 'gohei', 'tobari', 'kitsune', 'komainu'])
 def controlla(cartella):
     import json, struct
-    bad = []; nprim = 0; nomi = set(f[:-4] for f in fl)
+    bad = []; nprim = 0; ALFA = {}; global PERC; PERC = {}; nomi = set(f[:-4] for f in fl)
     if not ONLY:
         for n in ATTESI:
             if n not in nomi: bad.append((n + '.glb', 'file atteso mancante'))
     altri = sorted(nomi - set(ATTESI))
     if altri: print('File non in elenco (di altri script, controllati lo stesso): ' + ', '.join(altri))
     for f in sorted(fl):
-        if os.path.getsize(os.path.join(cartella, f)) > 1200 * 1000: bad.append((f, 'oltre 1,2 MB'))
+        if os.path.getsize(os.path.join(cartella, f)) > 1900 * 1000: bad.append((f, 'oltre 1,9 MB'))   # v3: limite alzato da 1,2 MB per il dettaglio in piu' (va compresso per il sito)
         b = open(os.path.join(cartella, f), 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin0 = 20 + n + 8
         if len(j['meshes']) != 1 or len(j['nodes']) != 1: bad.append((f, 'piu\' di una mesh/nodo'))
         if j.get('images') or j.get('textures'): bad.append((f, 'texture nel GLB'))
@@ -962,6 +1102,23 @@ def controlla(cartella):
             nprim += 1; at = pr['attributes']; mn = j['materials'][pr['material']]['name']
             if mn not in SLOT and not (mn in SLOT_STANZA and f == 'stanza.glb'): bad.append((f, mn + ': slot non ammesso'))
             if 'COLOR_0' not in at: bad.append((f, mn + ': manca COLOR_0'))
+            else:   # v3: COLOR_0 deve essere RGBA (alfa = maschera d'usura 0..1)
+                ac = j['accessors'][at['COLOR_0']]
+                if ac['type'] != 'VEC4': bad.append((f, mn + ': COLOR_0 senza alfa'))
+                elif WEAR:
+                    cf = {5126: 'f', 5123: 'H', 5121: 'B'}[ac['componentType']]; cs = {5126: 1., 5123: 65535., 5121: 255.}[ac['componentType']]
+                    bc = j['bufferViews'][ac['bufferView']]; st = bc.get('byteStride', struct.calcsize(cf) * 4); o0 = bin0 + bc.get('byteOffset', 0) + ac.get('byteOffset', 0)
+                    al = [struct.unpack_from('<' + cf, b, o0 + i * st + 3 * struct.calcsize(cf))[0] / cs for i in range(ac['count'])]
+                    # peso di ogni vertice = un terzo dell'area dei triangoli che lo usano (la distribuzione si giudica sulla superficie)
+                    pa_ = j['accessors'][at['POSITION']]; bp = j['bufferViews'][pa_['bufferView']]; op_ = bin0 + bp.get('byteOffset', 0) + pa_.get('byteOffset', 0); sp_ = bp.get('byteStride', 12)
+                    P_ = [struct.unpack_from('<3f', b, op_ + i * sp_) for i in range(pa_['count'])]
+                    ia = j['accessors'][pr['indices']]; bi = j['bufferViews'][ia['bufferView']]; fi = {5123: 'H', 5125: 'I', 5121: 'B'}[ia['componentType']]
+                    I_ = struct.unpack_from('<%d%s' % (ia['count'], fi), b, bin0 + bi.get('byteOffset', 0) + ia.get('byteOffset', 0)); w_ = [0.] * len(al)
+                    for t in range(0, len(I_), 3):
+                        A_, B_, C_ = P_[I_[t]], P_[I_[t + 1]], P_[I_[t + 2]]; u_ = [B_[q] - A_[q] for q in range(3)]; v_ = [C_[q] - A_[q] for q in range(3)]
+                        ar = .5 * math.sqrt((u_[1] * v_[2] - u_[2] * v_[1]) ** 2 + (u_[2] * v_[0] - u_[0] * v_[2]) ** 2 + (u_[0] * v_[1] - u_[1] * v_[0]) ** 2) / 3
+                        for q in I_[t:t + 3]: w_[q] += ar
+                    ALFA.setdefault(f, []).extend(zip(al, w_))
             if 'TEXCOORD_1' in at: bad.append((f, mn + ': secondo set UV inatteso'))
             if 'TEXCOORD_0' not in at: bad.append((f, mn + ': manca TEXCOORD_0')); continue
             a = j['accessors'][at['TEXCOORD_0']]; bv = j['bufferViews'][a['bufferView']]
@@ -969,6 +1126,18 @@ def controlla(cartella):
             u = d[0::2]; v = d[1::2]
             if max(u) - min(u) < 1e-4 or max(v) - min(v) < 1e-4: bad.append((f, mn + ': UV degeneri'))
             elif len(set(zip(u, v))) < max(3, a['count'] // 20): bad.append((f, mn + ': UV quasi tutte uguali'))
+    for f, al in sorted(ALFA.items()):
+        sa = sorted(al); W_ = sum(q[1] for q in sa) or 1.; acc = 0.; pc = {}
+        for (q, w) in sa:
+            acc += w / W_
+            for P in (.1, .5, .9):
+                if P not in pc and acc >= P: pc[P] = q
+        med = pc.get(.5, .5); neutro = max(abs(q[0] - .5) for q in sa) < .01; al = [q[0] for q in sa]
+        PERC[f] = (pc.get(.1, 0), med, pc.get(.9, 1), min(al), max(al))
+        if min(al) < 0 or max(al) > 1: bad.append((f, 'maschera d\'usura (COLOR_0.a) fuori 0..1'))
+        elif not neutro and (max(al) - min(al) < .2 or not .3 <= med <= .7): bad.append((f, 'maschera d\'usura non centrata su 0.5 (mediana %.2f)' % med))
+    for f in ('mensola.glb', 'fronte_sansha_n.glb', 'tetto_shinmei_sansha.glb', 'kitsune.glb', 'sakaki.glb'):
+        if f in PERC: print('  maschera d\'usura %-24s p10 %.2f  mediana %.2f  p90 %.2f  (min %.2f max %.2f, pesata sull\'area)' % ((f,) + PERC[f]))
     print('CONTROLLO UV/COLORE: %d file, %d primitive, %d problemi' % (len(fl), nprim, len(bad)))
     for x in bad: print('  NON PASSA: %s -> %s' % x)
 controlla(OUT)
