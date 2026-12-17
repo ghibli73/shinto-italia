@@ -2980,6 +2980,42 @@
       "autore": "Jenelle van Heerden; Dario Barresi, Dimitrios Savva (Poly Haven); ambientCG (Lennart Demes); elaborazione Shinto in Italia (assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: cursore «Età dei materiali», usura del legno a stadi (versione 3, da integrare)"
+    },
+    {
+      "file": "media/kamidana/tex/testa_c.webp, testa_c_512.webp, testa_n.webp, testa_n_512.webp",
+      "tipo": "ai",
+      "origine": "Texture procedurale generata con tools/kamidana_texture_dettaglio.py, scritto con un'AI (Claude): venatura del legno vista di testa (anelli, raggi, due fessure da ritiro) e relative normali. Nessuna immagine di terzi.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html, versione 4: slot ENDGRAIN, legno visto di testa dei modelli dettagliati"
+    },
+    {
+      "file": "media/kamidana/tex/punzone_c.webp, punzone_c_512.webp, punzone_n.webp, punzone_n_512.webp, punzone_r.webp, punzone_r_512.webp",
+      "tipo": "ai",
+      "origine": "Texture procedurale generata con tools/kamidana_texture_dettaglio.py, scritto con un'AI (Claude): punzonatura a puntini su fondo di ottone (colore, normali, ruvidità). Nessuna immagine di terzi.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html, versione 4: slot BRASSP, fondo punzonato della ferramenta dei modelli dettagliati"
+    },
+    {
+      "file": "media/kamidana/tex/canne_c.webp, canne_c_512.webp, canne_n.webp, canne_n_512.webp",
+      "tipo": "ai",
+      "origine": "Texture procedurale generata con tools/kamidana_texture_dettaglio.py, scritto con un'AI (Claude): canne viste di testa, fitte come in un fascio, e relative normali. Nessuna immagine di terzi.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html, versione 4: slot KAYATESTA, taglio della gronda del tetto kayabuki dei modelli dettagliati"
+    },
+    {
+      "file": "media/kamidana/tex/paglia_a.webp, paglia_a_512.webp",
+      "tipo": "ai",
+      "origine": "Texture procedurale generata con tools/kamidana_texture_dettaglio.py, scritto con un'AI (Claude): steli di paglia su fondo trasparente (quattro varianti affiancate). Nessuna immagine di terzi.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html, versione 4: slot STRAW, ciuffi della copertura di paglia dei modelli dettagliati"
     }
   ]
 }
