@@ -2,14 +2,17 @@
 slug: kamidana-3d-v3-contenuti
 materiale: redazione/dossier/kamidana-3d-v3-contenuti.md (sezioni A–E, interpretazioni divergenti, termini, fonti); seconda verifica anche redazione/dati/kamidana-testi-v3.json
 data: 2026-12-17
-esito: da correggere
+esito: approvato
+esito_terzo_passaggio: testi del gioco (kamidana-testi-v3.json) approvati · sette correzioni C1–C7 conformi · composizione inari-devozione resta in_attesa (variante del modello)
 esito_seconda_verifica: dossier approvato · testi del gioco (kamidana-testi-v3.json) da correggere (7 correzioni puntuali, nessun blocco)
 esiti_per_sezione_prima_verifica: A da correggere · B da correggere · C da correggere · D da correggere · E da correggere (nessun punto nei testi del gioco)
 ---
 
 # Verifica: gioco «Costruisci il tuo kamidana», versione 3 — contenuti culturali
 
-> Aggiornamento del 2026-12-17: dopo la seconda verifica (sezione in fondo) il **dossier è `approvato`**; il **file dei testi del gioco è `da correggere`** per sette punti puntuali. La prima verifica resta qui sotto invariata.
+> Aggiornamento del 2026-12-17 (terzo passaggio, in fondo): le sette correzioni obbligatorie ai testi sono applicate alla lettera; **dossier e file dei testi del gioco sono `approvato`**. Resta `in_attesa` la sola composizione `inari-devozione` finché il modello non ha la variante con 稲荷大神 a sinistra.
+>
+> Aggiornamento precedente: dopo la seconda verifica il **dossier è `approvato`**; il **file dei testi del gioco era `da correggere`** per sette punti puntuali. La prima verifica resta qui sotto invariata.
 
 **Sintesi.** I fatti centrali reggono: schema dei tre ofuda e della sovrapposizione, offerte di base e loro ordine, giorni 1 e 15, saluto a due inchini, due battiti, un inchino, luce del kami accesa al mattino, fine anno (13 dicembre, ofuda e shimenawa nuovi, ichiya-kazari, rogo fino a circa il 15 gennaio, kagami biraki l'11), lutto di cinquanta giorni. Nessuna fonte è inventata, nessun contenuto è culturalmente scorretto: **non c'è motivo di bloccare**. I sette dati «da ricontrollare» sono stati controllati sull'originale (righe 1–7): tutti confermati, due con una precisazione di formulazione (ottobre «circa»; porte del miyagata che «si possono» aprire).
 
@@ -279,3 +282,35 @@ Applicate queste sette, il file è approvabile senza una terza verifica completa
 ### S9. Per sbloccare
 
 Non applicabile: esito `da correggere`. Applicate C1–C7, il file dei testi passa ad `approvato` con un controllo di conformità delle sette chiavi; C6 (`inari-devozione`) resta comunque `in_attesa` finché manca la variante del modello.
+
+---
+
+## Terzo passaggio (2026-12-17)
+
+**Materiale**: `redazione/dati/kamidana-testi-v3.json`, letto per intero (1045 righe). Controllo di conformità delle sette chiavi del § S3; nessuna fonte riaperta.
+
+**Esito**: testi del gioco **`approvato`**. Con il dossier già `approvato` (seconda verifica), l'esito del verbale è `approvato`.
+
+| # | Chiave | Esito |
+| --- | --- | --- |
+| C1 | `taccuino.inner.inari.testo` | conforme: «…le fonti consultate non lo dicono.» |
+| C2 | `taccuino.ext.sake.testo` | conforme: «per Jinja Honchō, nella pagina sul kamidana, si aggiunge «se possibile»»; Osaka e Hokkaidō invariati |
+| C3 | `taccuino.ext.kitsune.testo` | conforme: la frase sulla volpe ingannatrice non c'è più; il resto della voce (seguito, non il kami; in coppia; aggiunta del gioco) è coerente con il dossier |
+| C4 | `percorso[n=3].testo` | conforme, lettera per lettera |
+| C5 | `percorso[n=9].testo` | conforme: «oppure nei giorni 1 e 15 e nelle ricorrenze»; ora coerente con il passo 11 e con `ext.sake` |
+| C6 | `esempi[id=capodanno].nota` | conforme, lettera per lettera |
+| C7 | `stagioni.fine_anno.voci[4].che_cosa` | conforme: la frase richiesta segue l'apertura «Mochi sovrapposti per il kami dell'anno (toshigami).», rimasta com'era e corretta |
+
+**Resto del file.** Nessuna modifica anomala visibile: chiavi e struttura come nella seconda verifica (42 voci di taccuino, 15 passi, 7 esempi, `fine_anno` con 8 voci, `ogni_mese`, luce, suoni, lutto, note). Le diciture di luce, suoni e lutto restano identiche a quelle ammesse. `inari-devozione` conserva `in_attesa: true`. Le facoltative F1–F10 non sono state applicate: restano facoltative e non condizionano l'esito.
+
+**Limiti.** In questo passaggio non avevo una shell: non ho potuto eseguire `git diff` né un parser JSON. La conformità delle sette chiavi l'ho controllata leggendo il testo; la validità sintattica l'ho controllata solo a vista (parentesi, virgole e virgolette coerenti, nessun errore visibile). Prima dell'uso va eseguito `python3 -m json.tool redazione/dati/kamidana-testi-v3.json` (o `tools/controlla_sito.py`), insieme a un `git diff` per escludere modifiche fuori dalle sette chiavi.
+
+**Note per l'orchestratore.**
+- `_info.stato` nel JSON è ancora «Da verificare»: va aggiornato in `redazione/stato.json` e nel file.
+- Nelle `note_redazione` le «Richieste al Fact Checker» (punti 4 e 5) citano ancora le formulazioni vecchie: sono note di lavoro e non testi del gioco, ma conviene segnarle come risolte o toglierle prima di pubblicare.
+- Resta da fare in `kamidana.html` la sostituzione del testo di `inner.inari` (§ S7), con la versione C1.
+- `inari-devozione` resta non mostrabile finché il modello non ha la variante con 稲荷大神 a sinistra.
+
+### Per sbloccare
+
+Non applicabile: esito `approvato`.
