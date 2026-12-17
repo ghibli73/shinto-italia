@@ -1,0 +1,1045 @@
+{
+ "_info": {
+  "pagina": "kamidana.html",
+  "versione": 3,
+  "dossier": "redazione/dossier/kamidana-3d-v3-contenuti.md",
+  "verbale": "redazione/verifiche/kamidana-3d-v3-contenuti.md",
+  "stato": "Da verificare",
+  "sigle": "Le sigle V, F, L sono quelle del dossier e dei due dossier precedenti (kamidana-3d.md, kamidana-3d-livello2.md)."
+ },
+ "taccuino": {
+  "struct.classica": {
+   "titolo": "Classica",
+   "giapponese": "宮形 · miyagata; 棚板 · tana-ita; 神棚 · kamidana",
+   "testo": "Il miyagata è il piccolo santuario che ospita gli ofuda, posato sulla sua mensola (tana-ita). In senso stretto «kamidana» è la mensola, ma la parola indica di solito l'insieme. Secondo l'Encyclopedia of Shinto l'uso si diffonde nelle case dalla metà del periodo Edo, con il culto di Ise.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "V23",
+    "F1",
+    "F6",
+    "F7"
+   ]
+  },
+  "struct.slanciata": {
+   "titolo": "Slanciata",
+   "giapponese": "—",
+   "testo": "Una variante di proporzioni disegnata per il gioco: corpo più alto e porte allungate. Nessuna fonte descrive questa forma.",
+   "stato": "scelta del gioco",
+   "fonti": []
+  },
+  "struct.rialzata": {
+   "titolo": "Su pilastri",
+   "giapponese": "高床 · takayuka",
+   "testo": "Il pavimento poggia su pilastri, rialzato da terra. Si ritiene che lo stile di Ise derivi dagli antichi granai rialzati: è un'ipotesi, riferita a quello stile e non ai santuari in generale.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F3",
+    "F14"
+   ]
+  },
+  "struct.cornice": {
+   "titolo": "Con cornice",
+   "giapponese": "—",
+   "testo": "Una mensola con tettuccio e fascia frontale che incorniciano il santuario dall'alto. È una forma dei kamidana in commercio; il suo nome giapponese non è documentato.",
+   "stato": "uso commerciale",
+   "fonti": [
+    "verbale kamidana-3d, riga 6"
+   ]
+  },
+  "struct.teca": {
+   "titolo": "In teca",
+   "giapponese": "箱宮 · hakomiya",
+   "testo": "Il santuario racchiuso in una cassa. Secondo il Jinjachō di Hokkaidō, l'associazione dei santuari della regione, è una forma compatta oggi molto diffusa. Il fronte in vetro è del modello: non è documentato.",
+   "stato": "documentato",
+   "fonti": [
+    "V7",
+    "F6"
+   ]
+  },
+  "front.issha": {
+   "titolo": "Una porta",
+   "giapponese": "一社造り · issha-zukuri",
+   "testo": "Un miyagata con una sola porta. Gli ofuda si sovrappongono: davanti il Jingū taima, l'ofuda di Ise Jingū; dietro quello dell'ujigami, il kami tutelare del luogo; poi quello del santuario a cui si è devoti.",
+   "stato": "documentato",
+   "fonti": [
+    "V2",
+    "V3",
+    "V6",
+    "V14",
+    "V15"
+   ]
+  },
+  "front.sansha": {
+   "titolo": "Tre porte",
+   "giapponese": "三社造り · sansha-zukuri",
+   "testo": "Un miyagata con tre porte. Al centro il Jingū taima, a destra di chi guarda l'ofuda dell'ujigami, a sinistra quello del santuario di devozione. Jinja Honchō spiega l'ordine con il rango dei posti: prima il centro, poi la destra, poi la sinistra di chi guarda.",
+   "stato": "documentato",
+   "fonti": [
+    "V2",
+    "V3",
+    "V6",
+    "V14",
+    "V15"
+   ]
+  },
+  "front.gosha": {
+   "titolo": "Cinque porte",
+   "giapponese": "五社造 · gosha-zukuri (nome solo commerciale)",
+   "testo": "Le indicazioni dei santuari danno una regola per tre ofuda e parlano di «tre o più porte»; per un quarto e un quinto posto non c'è regola. Il nome gosha-zukuri compare solo in una fonte commerciale.",
+   "stato": "uso commerciale",
+   "fonti": [
+    "V6",
+    "V14",
+    "L45"
+   ]
+  },
+  "front.scala": {
+   "titolo": "Con scalinata",
+   "giapponese": "—",
+   "testo": "Veranda e scalinata, come in un honden, l'edificio principale del santuario, in miniatura. Questa forma è documentata nei santuari; sul kamidana è una soluzione di disegno.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F15",
+    "F17b"
+   ]
+  },
+  "front.moderno": {
+   "titolo": "Moderno",
+   "giapponese": "—",
+   "testo": "Una cornice aperta, senza porte. Jinja Honchō osserva che oggi esistono molti kamidana e miyagata disegnati per le stanze all'occidentale, ma non ne descrive le forme: questa è una scelta del gioco.",
+   "stato": "scelta del gioco",
+   "fonti": [
+    "V1"
+   ]
+  },
+  "roof.shinmei": {
+   "titolo": "Shinmei",
+   "giapponese": "神明造 · shinmei-zukuri",
+   "testo": "Lo stile di Ise Jingū: due falde diritte, chigi (le assi incrociate alle estremità) e katsuogi (i tronchetti sul colmo), legno di hinoki al naturale.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F3",
+    "F8",
+    "F15"
+   ]
+  },
+  "roof.nagare": {
+   "titolo": "Nagare",
+   "giapponese": "流造 · nagare-zukuri",
+   "testo": "La falda anteriore si allunga sopra l'ingresso. Per l'Encyclopedia of Shinto è lo stile più comune fra i santuari.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F8",
+    "F16"
+   ]
+  },
+  "roof.kirizuma": {
+   "titolo": "Kirizuma",
+   "giapponese": "切妻造 · kirizuma-zukuri",
+   "testo": "Il tetto a due falde più semplice. Anche i tetti shinmei e taisha sono a due falde: qui manca ogni ornamento sul colmo, per scelta del modello.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F18",
+    "F15"
+   ]
+  },
+  "roof.kayabuki": {
+   "titolo": "Kayabuki",
+   "giapponese": "茅葺 · kayabuki (Ise Jingū scrive 萱葺)",
+   "testo": "Una copertura spessa di erbe e canne (kaya), come quella di Ise Jingū e delle case di campagna. Dura al massimo una trentina d'anni, poi si rifà.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F19",
+    "F3",
+    "L41"
+   ]
+  },
+  "roof.kasuga": {
+   "titolo": "Kasuga",
+   "giapponese": "春日造 · kasuga-zukuri",
+   "testo": "Il timpano guarda in avanti e una tettoia ripara l'ingresso, come a Kasuga Taisha, a Nara.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F8",
+    "F17b"
+   ]
+  },
+  "roof.irimoya": {
+   "titolo": "Irimoya",
+   "giapponese": "入母屋造 · irimoya-zukuri",
+   "testo": "Un tetto a padiglione con timpani, arrivato dalla Cina insieme al buddhismo e usato anche per santuari come Kitano Tenmangū, a Kyoto. Su un kamidana è un'aggiunta del gioco.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "L9",
+    "L10"
+   ]
+  },
+  "roof.taisha": {
+   "titolo": "Taisha",
+   "giapponese": "大社造 · taisha-zukuri",
+   "testo": "Lo stile di Izumo Taisha: timpano in avanti, due chigi e tre katsuogi sul colmo; nel santuario l'ingresso è spostato di lato, qui è al centro. I kamidana in questo stile sono un mestiere tradizionale riconosciuto dalla Prefettura di Shimane.",
+   "stato": "documentato",
+   "fonti": [
+    "L11",
+    "L12",
+    "L14"
+   ]
+  },
+  "roof.piano": {
+   "titolo": "Moderno (piano)",
+   "giapponese": "—",
+   "testo": "Una lastra sottile, appena inclinata. È una forma dei kamidana in commercio oggi: le fonti istituzionali non la descrivono.",
+   "stato": "uso commerciale",
+   "fonti": []
+  },
+  "inner.ofuda": {
+   "titolo": "Un ofuda",
+   "giapponese": "神宮大麻 · Jingū taima; お神札 · ofuda",
+   "testo": "L'ofuda è il talismano del santuario da tenere in casa. Il Jingū taima è quello di Ise Jingū, distribuito in tutto il Giappone dai santuari locali prima di Capodanno. Ise Jingū ne indica tre misure, di pari valore, da scegliere secondo lo spazio.",
+   "stato": "documentato",
+   "fonti": [
+    "V4",
+    "V22",
+    "F11"
+   ]
+  },
+  "inner.tre": {
+   "titolo": "Tre ofuda",
+   "giapponese": "氏神 · ujigami; 崇敬神社 · sūkei jinja",
+   "testo": "Al centro Ise, a destra di chi guarda il santuario locale (ujigami), a sinistra un santuario a cui si è devoti (sūkei jinja). Gli ofuda ricevuti in altre visite si mettono dietro quello di devozione; quelli troppo grandi, accanto al miyagata.",
+   "stato": "documentato",
+   "fonti": [
+    "V2",
+    "V3",
+    "V6",
+    "V16"
+   ]
+  },
+  "inner.specchio": {
+   "titolo": "Specchio",
+   "giapponese": "神鏡 · shinkyō (御神鏡 · goshinkyō)",
+   "testo": "Lo specchio sacro. Di norma si pone davanti al miyagata; qui è nell'apertura. Le fonti sul kamidana non ne spiegano il significato; nei santuari gli specchi sono venerati come oggetti di culto.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "L20"
+   ]
+  },
+  "inner.misu": {
+   "titolo": "Tendina misu",
+   "giapponese": "御簾 · misu",
+   "testo": "Una stuoia fine di bambù con il bordo di stoffa. Il Jinjachō di Hokkaidō la elenca fra gli elementi che si aggiungono «secondo necessità».",
+   "stato": "documentato",
+   "fonti": [
+    "V7",
+    "F24"
+   ]
+  },
+  "inner.kifuda": {
+   "titolo": "Ofuda in legno",
+   "giapponese": "木札 · kifuda",
+   "testo": "«Tavoletta di legno»: un ofuda di legno invece che di carta, con l'iscrizione scritta o stampata. Il termine, in questo senso, è d'uso corrente ma non è definito da una fonte istituzionale.",
+   "stato": "documentato",
+   "fonti": [
+    "F13",
+    "F25"
+   ]
+  },
+  "inner.inari": {
+   "titolo": "Ofuda di Inari",
+   "giapponese": "稲荷大神 · Inari Ōkami",
+   "testo": "L'ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Fushimi Inari Taisha ricorda che alla fine del periodo Edo il suo culto era diffuso in tutto il Giappone e il suo spirito diviso si poteva venerare ovunque. Come si allestisca un kamidana a lui dedicato, le fonti non lo dicono.",
+   "stato": "documentato",
+   "fonti": [
+    "V25",
+    "V26",
+    "F27"
+   ]
+  },
+  "inner.gohei": {
+   "titolo": "Gohei",
+   "giapponese": "御幣 · gohei",
+   "testo": "Un'asta con strisce di carta a zigzag. Nata come offerta al kami, è usata anche come oggetto in cui il kami risiede e per purificare. Al posto dell'ofuda nel miyagata è una soluzione di disegno: non è documentato.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F29"
+   ]
+  },
+  "inner.tobari": {
+   "titolo": "Tende",
+   "giapponese": "幕 · maku (termine generico)",
+   "testo": "Tende di stoffa aperte ai lati: la forma è una scelta del gioco. Il Jinjachō di Hokkaidō cita la tenda (maku) fra gli elementi facoltativi del kamidana, senza descriverla.",
+   "stato": "scelta del gioco",
+   "fonti": [
+    "V7"
+   ]
+  },
+  "ext.shimenawa": {
+   "titolo": "Corda sottile (shimenawa)",
+   "giapponese": "注連縄 · shimenawa; 紙垂 · shide",
+   "testo": "Una corda di paglia con strisce di carta (shide) che segna uno spazio puro. Sul kamidana resta tutto l'anno e a fine anno si cambia con una nuova, ancora verde. Per Jinja Honchō è bene averla anche in casa «se possibile»: non la indica come obbligatoria.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V11",
+    "F30"
+   ]
+  },
+  "ext.gobo": {
+   "titolo": "Corda gobō-jime",
+   "giapponese": "牛蒡注連 · gobō-jime",
+   "testo": "Qui ha un'estremità più spessa: di norma va a destra di chi guarda («nel Kantō e a nord», precisa il Jinjachō di Hokkaidō), ma l'uso cambia da zona a zona. La stessa fonte nomina anche la daikon-jime (大根注連), senza descrivere le due forme.",
+   "stato": "documentato",
+   "fonti": [
+    "V11",
+    "F30",
+    "Kotobank 牛蒡注連"
+   ]
+  },
+  "ext.izumo": {
+   "titolo": "Corda spessa al centro",
+   "giapponese": "—",
+   "testo": "La terza corda del gioco. Il suo nome giapponese e un legame con un santuario preciso non sono documentati. A Izumo Ōyashiro è documentato solo il verso della corda, opposto all'uso comune.",
+   "stato": "scelta del gioco",
+   "fonti": [
+    "F32"
+   ]
+  },
+  "ext.sakaki": {
+   "titolo": "Sakaki",
+   "giapponese": "榊 · sakaki; 榊立 · sakaki-tate",
+   "testo": "Un sempreverde offerto ai due lati del kamidana, nei suoi vasetti (sakaki-tate). L'acqua si cambia ogni giorno, perché resti fresco.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "V8",
+    "F36"
+   ]
+  },
+  "ext.shinsen": {
+   "titolo": "Riso, sale, acqua",
+   "giapponese": "神饌 · shinsen; 平瓮 · hiraka; 水器 · suiki",
+   "testo": "Le offerte di base (shinsen), in recipienti di ceramica bianca: piattini (hiraka) per riso e sale, un vasetto (suiki) per l'acqua. Si offrono al mattino, prima del saluto; poi riso e sale si usano in cucina.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V3",
+    "V8",
+    "V20"
+   ]
+  },
+  "ext.sake": {
+   "titolo": "Sake (omiki)",
+   "giapponese": "御神酒 · omiki (anche 神酒 · miki); 瓶子 · heishi",
+   "testo": "Il sake offerto al kami, in due bottigliette di ceramica bianca (heishi). Le fonti divergono: per Jinja Honchō si aggiunge «se possibile», per il Jinjachō di Osaka è un'offerta di ogni giorno, per quello di Hokkaidō dei giorni 1 e 15 e delle ricorrenze.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "V8",
+    "V15",
+    "Kotobank 神酒"
+   ]
+  },
+  "ext.toro": {
+   "titolo": "Lanterne",
+   "giapponese": "燈籠 · tōrō; 神燈 / 神灯 · «luce del kami»",
+   "testo": "La luce offerta al kami. Il Jinjachō di Hokkaidō elenca la lanterna, anche elettrica, come alternativa al portacandele e ne descrive l'accensione al mattino, con le offerte. I tōrō sono nati nei templi buddhisti e sono stati poi adottati dai santuari.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "V8",
+    "F37"
+   ]
+  },
+  "ext.candele": {
+   "titolo": "Candele",
+   "giapponese": "ローソク · rōsoku; 結燈台 · musubi tōdai",
+   "testo": "Candele su un piccolo portacandele (musubi tōdai), che il Jinjachō di Hokkaidō mette fra gli oggetti del kamidana. Si accendono al mattino, quando si portano le offerte.",
+   "stato": "documentato",
+   "fonti": [
+    "V7",
+    "V8"
+   ]
+  },
+  "ext.sanbo": {
+   "titolo": "Sanbō",
+   "giapponese": "三方 · sanbō; 折敷 · oshiki",
+   "testo": "Il supporto per le offerte: un vassoio su una base con aperture su tre lati; il lato senza apertura si rivolge al kami. Per il Jinjachō di Hokkaidō posarvi le offerte è la forma «formale»; se manca lo spazio, si offrono sulla mensola.",
+   "stato": "documentato",
+   "fonti": [
+    "V7",
+    "V8",
+    "L16"
+   ]
+  },
+  "ext.kagamimochi": {
+   "titolo": "Kagami mochi",
+   "giapponese": "鏡餅 · kagami mochi",
+   "testo": "Due mochi (panetti di riso pestato) rotondi sovrapposti, offerta di Capodanno al kami dell'anno (toshigami). Di solito l'11 gennaio si tolgono, si spezzano senza lama e si mangiano in famiglia: è il kagami biraki.",
+   "stato": "documentato",
+   "fonti": [
+    "V12",
+    "V13",
+    "L17",
+    "L18"
+   ]
+  },
+  "ext.specchioG": {
+   "titolo": "Specchio grande",
+   "giapponese": "神鏡 · shinkyō",
+   "testo": "Lo specchio sacro davanti al miyagata, qui su un supporto a forma di nuvole. Lo specchio è documentato sul kamidana; il supporto è una scelta di disegno e il suo nome giapponese non è documentato.",
+   "stato": "documentato",
+   "fonti": [
+    "V1",
+    "V7",
+    "L23"
+   ]
+  },
+  "ext.masakaki": {
+   "titolo": "Masakaki",
+   "giapponese": "真榊 · masakaki",
+   "testo": "Due aste con rami di sakaki e sete di cinque colori, facoltative sul kamidana. Di norma quella a destra di chi guarda porta uno specchio e un gioiello, quella a sinistra una spada: qui mancano. Quali siano i cinque colori, le fonti non concordano.",
+   "stato": "documentato",
+   "fonti": [
+    "V7",
+    "L24"
+   ]
+  },
+  "ext.kitsune": {
+   "titolo": "Volpi di Inari",
+   "giapponese": "狐 · kitsune; 眷族 · kenzoku",
+   "testo": "Il seguito (kenzoku) di Inari Ōkami, non il kami: Fushimi Inari Taisha lo dice in modo esplicito. Non vanno confuse con la volpe ingannatrice dei racconti popolari: è un altro registro. Davanti ai santuari di Inari stanno di norma in coppia; su un kamidana sono un'aggiunta del gioco.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "V25",
+    "V26",
+    "L32"
+   ]
+  },
+  "ext.komainu": {
+   "titolo": "Komainu",
+   "giapponese": "狛犬 · komainu; 阿吽 · a-un",
+   "testo": "La coppia di guardiani dei santuari: di norma uno ha la bocca aperta e l'altro chiusa (a-un); in genere quello a bocca aperta sta a destra di chi guarda. Su un kamidana sono un'aggiunta del gioco.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "L27",
+    "L28"
+   ]
+  },
+  "ext.torii": {
+   "titolo": "Torii",
+   "giapponese": "鳥居 · torii",
+   "testo": "Il portale che segna l'ingresso allo spazio sacro di un santuario. Sul kamidana non è documentato da fonti istituzionali: qui è un elemento del santuario portato in miniatura.",
+   "stato": "solo nei santuari",
+   "fonti": [
+    "F39"
+   ]
+  },
+  "ext.kumo": {
+   "titolo": "Kumo 雲",
+   "giapponese": "雲 · kumo, «nuvola» (anche 天, 空)",
+   "testo": "Se sopra il kamidana c'è un altro piano, a volte si attacca sopra il miyagata un foglio con il carattere 雲 scritto a inchiostro (oppure 天 o 空). La fonte attesta l'uso, non ne spiega il significato; in un condominio conta solo la propria abitazione.",
+   "stato": "documentato",
+   "fonti": [
+    "V5"
+   ]
+  }
+ },
+ "percorso": [
+  {
+   "n": 1,
+   "titolo": "Il luogo",
+   "testo": "Di norma si sceglie un luogo pulito e luminoso, più in alto dello sguardo, dove la famiglia si ritrova. Il Jinjachō di Hokkaidō aggiunge «tranquillo»; quello di Osaka, se l'ideale non è possibile, il posto migliore disponibile. Oggi esistono anche kamidana per le stanze all'occidentale.",
+   "azione": {
+    "tab": "struct",
+    "scegli": "classica"
+   },
+   "fonti": [
+    "V1",
+    "V3",
+    "V5",
+    "V15",
+    "V23"
+   ]
+  },
+  {
+   "n": 2,
+   "titolo": "L'orientamento",
+   "testo": "Di norma gli ofuda guardano a sud o a est. Le fonti non sono rigide: per Ise Jingū, se il luogo è adatto la direzione non conta; il Jinjachō di Hokkaidō ammette anche sud-est e precisa che nord e ovest non sono di cattivo augurio.",
+   "azione": null,
+   "fonti": [
+    "V1",
+    "V3",
+    "V5",
+    "V14",
+    "V16"
+   ]
+  },
+  {
+   "n": 3,
+   "titolo": "Sotto un altro piano",
+   "testo": "Il Jinjachō di Hokkaidō evita le scale, i passaggi e i punti sotto cucina, bagno o corridoio del piano di sopra. Se il piano di sopra preoccupa, a volte si attacca sopra il miyagata un foglio con il carattere 雲, «nuvola». Le altre fonti non ne parlano.",
+   "azione": {
+    "tab": "ext",
+    "scegli": "kumo"
+   },
+   "fonti": [
+    "V5"
+   ]
+  },
+  {
+   "n": 4,
+   "titolo": "Anche senza kamidana",
+   "testo": "Gli ofuda si possono tenere anche senza kamidana, in un luogo pulito: sopra una libreria (Ise Jingū), su un supporto da tavolo (Jinja Honchō), su un supporto semplice o da parete (Osaka). Per Jinja Honchō si può cominciare anche solo con l'ofuda.",
+   "azione": {
+    "tab": "inner",
+    "scegli": "ofuda"
+   },
+   "fonti": [
+    "V1",
+    "V2",
+    "V3",
+    "V16"
+   ]
+  },
+  {
+   "n": 5,
+   "titolo": "Mensola, miyagata, purificazione",
+   "testo": "Secondo il Jinjachō di Osaka si fissa la mensola, si posa il miyagata, un sacerdote lo purifica e solo dopo si mettono gli ofuda. La purificazione è un rito del sacerdote: qui è solo descritta. Jinja Honchō la indica anche quando si sostituisce il kamidana.",
+   "azione": {
+    "tab": "front",
+    "scegli": "sansha"
+   },
+   "fonti": [
+    "V1",
+    "V6",
+    "V14",
+    "V15"
+   ]
+  },
+  {
+   "n": 6,
+   "titolo": "Gli ofuda con tre porte",
+   "testo": "Al centro il Jingū taima, l'ofuda di Ise Jingū; a destra di chi guarda quello dell'ujigami, il santuario locale; a sinistra quello di un santuario a cui si è devoti. Gli altri ofuda vanno dietro quest'ultimo. Oltre il terzo posto nessuna fonte dà una regola.",
+   "azione": {
+    "tab": "inner",
+    "scegli": "tre"
+   },
+   "fonti": [
+    "V2",
+    "V3",
+    "V6",
+    "V14",
+    "V15",
+    "V16"
+   ]
+  },
+  {
+   "n": 7,
+   "titolo": "Gli ofuda con una porta",
+   "testo": "Con una sola porta gli ofuda si sovrappongono: davanti il Jingū taima, poi l'ujigami, poi il santuario di devozione, poi gli altri. Quelli che non entrano stanno accanto al miyagata. Il Jinjachō di Osaka aggiunge che gli ofuda dei templi buddhisti si tengono a parte.",
+   "azione": null,
+   "fonti": [
+    "V2",
+    "V3",
+    "V6",
+    "V14",
+    "V16"
+   ]
+  },
+  {
+   "n": 8,
+   "titolo": "Corda, sakaki, specchio, luce",
+   "testo": "Si usano la shimenawa con le shide (per Jinja Honchō «se possibile»), il sakaki ai due lati, lo specchio davanti al miyagata e una luce che rischiara lo spazio davanti al kami. Il Jinjachō di Hokkaidō include specchio e luce fra gli oggetti di base.",
+   "azione": {
+    "tab": "ext",
+    "scegli": "shimenawa"
+   },
+   "fonti": [
+    "V1",
+    "V7",
+    "V11"
+   ]
+  },
+  {
+   "n": 9,
+   "titolo": "Le offerte",
+   "testo": "La base sono riso, sale e acqua, in ceramica bianca. Sul sake le fonti divergono: ogni giorno, «se possibile», oppure solo il 1 e il 15. Posarle su un sanbō è, per il Jinjachō di Hokkaidō, la forma «formale».",
+   "azione": {
+    "tab": "ext",
+    "scegli": "shinsen"
+   },
+   "fonti": [
+    "V1",
+    "V8",
+    "V15",
+    "V20"
+   ]
+  },
+  {
+   "n": 10,
+   "titolo": "La disposizione",
+   "testo": "Il riso sta al centro, perché il centro è il posto d'onore; poi sake, sale, acqua. Ise Jingū dà uno schema a file: sale a destra di chi guarda, acqua a sinistra, sake in seconda fila. Per Jinja Honchō la disposizione dipende dallo spazio.",
+   "azione": null,
+   "fonti": [
+    "V1",
+    "V3",
+    "V8"
+   ]
+  },
+  {
+   "n": 11,
+   "titolo": "Quando",
+   "testo": "Le offerte si portano ogni mattina, prima del saluto. Il 1 e il 15 del mese, nelle ricorrenze di famiglia e a Capodanno si aggiungono sake, verdure, frutta. Il Jinjachō di Osaka ricorda un saluto anche la sera, quando le offerte si ritirano.",
+   "azione": {
+    "tab": "ext",
+    "scegli": "sake"
+   },
+   "fonti": [
+    "V1",
+    "V8",
+    "V15"
+   ]
+  },
+  {
+   "n": 12,
+   "titolo": "Dopo l'offerta",
+   "testo": "Ciò che è stato offerto si mangia in famiglia: lo dicono i Jinjachō di Osaka e di Hokkaidō per la casa, Jinja Honchō per i riti dei santuari.",
+   "azione": null,
+   "fonti": [
+    "V8",
+    "V15",
+    "V20"
+   ]
+  },
+  {
+   "n": 13,
+   "titolo": "Il saluto",
+   "testo": "Dopo essersi sciacquati viso e bocca, il saluto più diffuso è: due inchini profondi, due battiti di mani, un inchino. Il Jinjachō di Hokkaidō ricorda che in passato le forme erano molte. Esiste anche una formula (kamidana haishi), che qui non si recita.",
+   "azione": null,
+   "fonti": [
+    "V3",
+    "V9",
+    "V10",
+    "V15"
+   ]
+  },
+  {
+   "n": 14,
+   "titolo": "Il rinnovo",
+   "testo": "A fine anno il kamidana si pulisce e riceve ofuda nuovi; i vecchi tornano al santuario per il rogo rituale. Anche la shimenawa si cambia. Per il kamidana stesso nessuna fonte istituzionale indica ogni quanto rinnovarlo.",
+   "azione": null,
+   "fonti": [
+    "V2",
+    "V11",
+    "V13",
+    "V16",
+    "V17",
+    "V22",
+    "L1"
+   ]
+  },
+  {
+   "n": 15,
+   "titolo": "Usanze diverse",
+   "testo": "Le usanze cambiano secondo il santuario e la zona: per i dubbi le fonti rimandano al santuario locale, quello dell'ujigami. Per Jinja Honchō ciò che conta è venerare il kami con rispetto e sincerità.",
+   "azione": null,
+   "fonti": [
+    "V1",
+    "V5",
+    "V6",
+    "V9",
+    "V10"
+   ]
+  }
+ ],
+ "esempi": [
+  {
+   "id": "tre-porte",
+   "nome": "Tre porte, schema dei santuari",
+   "nota": "Documentati: Ise al centro, ujigami a destra di chi guarda, devozione a sinistra; riso al centro, sale a destra, acqua a sinistra (Ise Jingū). Scelte del gioco: il tetto shinmei e il tipo di corda.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "sansha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "shinmei",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "tre",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "shimenawa",
+      "sakaki",
+      "shinsen"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V1",
+    "V2",
+    "V3"
+   ]
+  },
+  {
+   "id": "una-porta",
+   "nome": "Una porta, ofuda sovrapposti",
+   "nota": "Documentato: con una porta i tre ofuda stanno uno dietro l'altro, Ise davanti. Qui si vede solo quello davanti; il tetto è una scelta del gioco.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "issha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "nagare",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "tre",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "sakaki",
+      "shinsen"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V2",
+    "V3",
+    "V6"
+   ]
+  },
+  {
+   "id": "essenziale-teca",
+   "nome": "Essenziale, in teca",
+   "nota": "Documentati: l'hakomiya compatto, l'ofuda da solo, le tre offerte di base, il foglio 雲. Scelte del gioco: vetro, tetto e porta. Sakaki e shimenawa mancano, ma le fonti li consigliano.",
+   "stato": {
+    "struct": {
+     "s": "teca",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "issha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "piano",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "ofuda",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "shinsen",
+      "kumo"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V1",
+    "V3",
+    "V5",
+    "V7"
+   ]
+  },
+  {
+   "id": "essenziale-moderno",
+   "nome": "Essenziale, per una casa di oggi",
+   "nota": "Documentati: kamidana per stanze all'occidentale, l'ofuda da solo, le tre offerte di base, il foglio 雲. Le forme «Moderno» sono del gioco; sakaki e shimenawa mancano, ma le fonti li consigliano.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "moderno",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "piano",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "ofuda",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "shinsen",
+      "kumo"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V1",
+    "V3",
+    "V5",
+    "V7"
+   ]
+  },
+  {
+   "id": "completo",
+   "nome": "Allestimento completo",
+   "nota": "Ogni oggetto è nell'elenco del Jinjachō di Hokkaidō, facoltativi compresi; la fonte dà candele o lanterne in alternativa. Al masakaki del modello mancano specchio, gioiello e spada.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "sansha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "shinmei",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "tre",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "shimenawa",
+      "sakaki",
+      "sanbo",
+      "shinsen",
+      "sake",
+      "candele",
+      "specchioG",
+      "masakaki"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V7",
+    "V8",
+    "L24"
+   ]
+  },
+  {
+   "id": "capodanno",
+   "nome": "Capodanno",
+   "nota": "Documentati: ofuda e shimenawa nuovi a fine anno, sake e mochi per il kami dell'anno. Il kagami mochi sul kamidana è in due enciclopedie; il Jinjachō di Hokkaidō parla del tokonoma. Il tetto è libero.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "sansha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "nagare",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "tre",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "shimenawa",
+      "sakaki",
+      "shinsen",
+      "sake",
+      "sanbo",
+      "kagamimochi"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V8",
+    "V11",
+    "V12",
+    "V13",
+    "V18",
+    "L17"
+   ]
+  },
+  {
+   "id": "inari-devozione",
+   "nome": "Tre porte, con Inari come santuario di devozione",
+   "nota": "Lo schema dei santuari mette al centro il Jingū taima: qui a sinistra c'è l'ofuda di Inari Ōkami, come santuario di devozione. Volpi e torii, se aggiunti, sono un'aggiunta del gioco; le volpi sono il seguito del kami, non il kami.",
+   "stato": {
+    "struct": {
+     "s": "classica",
+     "m": "hinoki"
+    },
+    "front": {
+     "s": "sansha",
+     "m": "hinoki"
+    },
+    "roof": {
+     "s": "nagare",
+     "m": "hinoki"
+    },
+    "inner": {
+     "s": "tre",
+     "m": "washi"
+    },
+    "ext": {
+     "on": [
+      "sakaki",
+      "shinsen",
+      "sake"
+     ],
+     "m": "porcellana"
+    }
+   },
+   "fonti": [
+    "V2",
+    "V3",
+    "V23",
+    "V25",
+    "V26",
+    "F27"
+   ],
+   "in_attesa": true,
+   "attesa_motivo": "Oggi l'interno «tre» mostra 崇敬神社 nel posto di sinistra: serve una variante del modello con 稲荷大神 a sinistra (Jingū taima al centro, ujigami a destra). Finché manca, la composizione non va mostrata. Volpi e torii vanno offerti come opzione a parte, spenti di default."
+  }
+ ],
+ "stagioni": {
+  "fine_anno": {
+   "titolo": "Fine anno e Capodanno",
+   "testo": "È il solo momento dell'anno ben documentato per il kamidana: si pulisce, riceve ofuda e shimenawa nuovi e a Capodanno le offerte si arricchiscono. Date e nomi cambiano da zona a zona e da santuario a santuario.",
+   "voci": [
+    {
+     "quando": "Da ottobre circa",
+     "che_cosa": "Il Jingū taima del nuovo anno arriva ai santuari locali, da cui si riceve prima di Capodanno."
+    },
+    {
+     "quando": "13 dicembre, in molte zone",
+     "che_cosa": "Comincia la pulizia di fine anno (susuharai), a partire dal kamidana: è intesa come preparazione ad accogliere il kami dell'anno."
+    },
+    {
+     "quando": "Fine anno",
+     "che_cosa": "Dopo la pulizia si mettono gli ofuda nuovi. Non c'è una data fissa: un giorno propizio di fine anno per Hokkaidō, l'inizio dell'anno per Shimane."
+    },
+    {
+     "quando": "Entro la fine dell'anno",
+     "che_cosa": "Una shimenawa nuova, ancora verde, con quattro shide, prende il posto della vecchia. Il Jinjachō di Hokkaidō sconsiglia di allestirla l'ultima notte (ichiya-kazari)."
+    },
+    {
+     "quando": "Fine anno e Capodanno",
+     "che_cosa": "Mochi sovrapposti per il kami dell'anno (toshigami). Tradizionalmente avevano una mensola propria o stavano nel tokonoma; due enciclopedie citano anche il kamidana."
+    },
+    {
+     "quando": "Capodanno",
+     "che_cosa": "Offerte più ricche: sake, verdure, frutta, dolci. Per il Jinjachō di Osaka le porte del miyagata, di norma chiuse, a Capodanno si possono aprire."
+    },
+    {
+     "quando": "Di solito l'11 gennaio",
+     "che_cosa": "Kagami biraki: i mochi offerti si tolgono e si mangiano in famiglia, prima che ammuffiscano. Non vanno nel rogo. In alcune zone la data è diversa."
+    },
+    {
+     "quando": "Fino a circa il 15 gennaio",
+     "che_cosa": "Gli ofuda vecchi tornano al santuario e bruciano con le decorazioni di Capodanno (dondoyaki, sagichō). La data la fissa ogni santuario."
+    }
+   ],
+   "fonti": [
+    "V2",
+    "V4",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V16",
+    "V17",
+    "V18",
+    "V22",
+    "V24",
+    "L17",
+    "L18"
+   ]
+  },
+  "ogni_mese": {
+   "titolo": "Ogni giorno, e il 1 e il 15 del mese",
+   "testo": "Ogni mese, nei giorni 1 e 15, alle offerte di base si aggiungono sake, verdure e frutta secondo il Jinjachō di Hokkaidō; verdure, frutta e dolci secondo quello di Osaka.",
+   "voci": [
+    {
+     "quando": "Ogni mattina",
+     "che_cosa": "Offerte, acqua nuova al sakaki, luce accesa, saluto."
+    },
+    {
+     "quando": "Giorni 1 e 15",
+     "che_cosa": "Offerte più ricche."
+    }
+   ],
+   "fonti": [
+    "V1",
+    "V8",
+    "V15"
+   ]
+  }
+ },
+ "luce": {
+  "dicitura_candele": "Secondo il Jinjachō di Hokkaidō la luce del kami, candela o lanterna anche elettrica, si accende al mattino insieme alle offerte.",
+  "dicitura_insieme": "Candele e lanterne accese insieme: scelta del gioco. La fonte le indica in alternativa.",
+  "dicitura_sera": "Il passaggio dal giorno alla sera è un effetto del gioco. Le fonti descrivono l'accensione della luce al mattino; il Jinjachō di Osaka ricorda un saluto anche la sera, quando si ritirano le offerte. Quando la luce si spenga non è documentato.",
+  "fonti": [
+   "V1",
+   "V7",
+   "V8",
+   "V15"
+  ]
+ },
+ "suoni": {
+  "dicitura_battiti": "Il saluto più diffuso oggi: due inchini, due battiti di mani, un inchino. Le forme cambiano: in passato erano molte, e in alcuni santuari, come Izumo Taisha, si battono quattro volte.",
+  "fonti": [
+   "V3",
+   "V9",
+   "V15",
+   "redazione/dati/santuari.json (Izumo Ōyashiro, domande frequenti)"
+  ]
+ },
+ "lutto": {
+  "frase": "In caso di lutto in famiglia il culto del kamidana si sospende, di norma per cinquanta giorni, coprendolo con carta bianca (Jinja Honchō); gli usi locali variano."
+ },
+ "note_redazione": [
+  "Id: tutti gli identificatori indicati dall'orchestratore coincidono con il catalogo MODS di /home/claude/kgen/game.html e di kamidana.html (stessi id, stesse etichette). Differenze di nome da segnalare: il tetto «piano» ha etichetta «Moderno», identica al frontale «moderno»: qui la voce si intitola «Moderno (piano)» e si propone di rinominare l'etichetta del tetto in «Piano» o «Lastra»; l'interno «nessuno» si chiama «Vuoto»; struttura «cornice» = «Con cornice», «teca» = «In teca»; frontale «scala» = «Con scalinata»; oggetto «toro» = «Lanterne», «izumo» = «Corda spessa al centro».",
+  "Materiali degli esempi: tutti «hinoki» (legni e tetti), «washi» (interno), «porcellana» (oggetti). Attenzione: «yakisugi» è ammesso solo nei frontali; nelle strutture la funzione valido() scarterebbe uno stato con struct.m = yakisugi.",
+  "Composizione C6 (inari-devozione): «in_attesa»: true. Il modello oggi non può mostrare 稲荷大神 nel posto di sinistra dell'interno «tre». Lo stato registrato usa l'interno «tre» attuale come segnaposto e non va mostrato finché non c'è la variante. Volpi e torii non sono nello stato: vanno offerti come opzione a parte, spenti di default, con la dicitura «aggiunta del gioco». La vecchia variante «una porta con il solo ofuda di Inari» non è stata inserita.",
+  "Composizione C3 divisa in due esempi («essenziale-teca» ed «essenziale-moderno»), come le due alternative del dossier. Per la teca ho scelto frontale «issha» e tetto «piano»: sono scelte del gioco, dichiarate nella nota. Lo sviluppo controlli che la teca si veda bene con quel frontale e quel tetto.",
+  "C4 (completo): ho acceso solo le candele, non le lanterne, perché la fonte le dà in alternativa. Così non serve la dicitura «scelta del gioco» per le due luci insieme (che resta comunque in luce.dicitura_insieme).",
+  "C5 (capodanno): ofuda e shimenawa «nuovi» non si possono mostrare nello stato. Proposta allo sviluppo: se gli esempi accettano il campo facoltativo «eta», impostarlo a 0 per questa composizione. Non l'ho scritto nello stato perché la struttura richiesta non lo prevede.",
+  "Percorso: ogni passo ha al più un'azione, come chiede lo schema. Il passo 8 (corda, sakaki, specchio, luce) e il 9 (offerte e sanbō) ne meriterebbero più d'una: se lo sviluppo accetta un elenco di azioni, propongo per il passo 8 shimenawa, sakaki, specchioG, candele e per il 9 shinsen, sanbo. Le azioni dei passi 5 e 6 portano a tre porte con tre ofuda; il passo 7 (una porta) non ha azione, per non disfare la scelta precedente.",
+  "Percorso: nessun punteggio, nessun «rito completato», nessun messaggio di errore. La purificazione del passo 5 è descritta come rito del sacerdote, non simulata. La formula kamidana haishi è solo nominata al passo 13, non recitata né riprodotta. B4 e B15 sono i passi 4 e 15, dentro il percorso. I due battiti di mani vanno legati al passo 13 solo se il giocatore li avvia, con la dicitura di «suoni».",
+  "Stagioni: oltre a «fine_anno» ho aggiunto la chiave «ogni_mese» (D1 e D2). Se il gioco non la usa si può ignorare. Non sono documentati, e non ci sono: primavera, estate, autunno, setsubun, feste dei bambini, O-bon (Jinja Honchō nomina per O-bon una mensola provvisoria distinta dal kamidana), hatsuuma (documentato a Fushimi Inari Taisha, ma non sul kamidana). Ho escluso anche la mensola del toshigami «sotto il kamidana» (passo ambiguo in Hokkaidō Q9) e il divieto del 29 dicembre (solo fonte C).",
+  "Luce: ho aggiunto il campo «dicitura_insieme» per il caso candele e lanterne accese insieme. Il cursore giorno / sera non deve accendere le luci da solo la sera. Esclusi perché non documentati: accensione serale, durata, spegnimento, numero delle candele. La fonte C [V27] non è usata nei testi.",
+  "Suoni: esclusi campanelli, gong, musica rituale, voce che recita formule (non documentati, o testo liturgico). La frase di Hokkaidō sui battiti di mani «solo in Giappone» è esclusa, come chiede il verbale. Il glossario scrive kashiwade 柏手; Hokkaidō scrive 拍手 (stessa lettura).",
+  "Lutto: solo la frase del verbale, da mostrare come informazione nel taccuino o nella guida. Non è una modalità, una composizione né un pulsante.",
+  "Testi del gioco da aggiornare in kamidana.html (non toccato da me): la descrizione attuale dell'interno «inari» («Nei suoi santuari si incontrano le volpi, sue messaggere, e i torii vermigli») va sostituita con la voce inner.inari del taccuino (correzione obbligatoria n. 1 del verbale). La nota generale della pagina chiama le volpi «messaggere di Inari»: il dossier preferisce «seguito (kenzoku)». L'etichetta «Sake» può diventare «Sake (omiki)» (facoltativo).",
+  "Richieste al Fact Checker. (1) Ho spiegato tre termini con glosse brevi non scritte nel dossier: Jinjachō = «associazione dei santuari della regione» (struct.teca), ujigami = «kami tutelare del luogo» (dal glossario), mochi = «panetti di riso pestato», chigi e katsuogi = «assi incrociate alle estremità» e «tronchetti sul colmo». Controllare che reggano. (2) inner.ofuda apre con la definizione del glossario («talismano del santuario da tenere in casa»). (3) ext.sake: ho unito la divergenza fra Jinja Honchō (pagina sul kamidana: «se possibile»), Osaka (ogni giorno) e Hokkaidō (1 e 15); la pagina di Jinja Honchō sulle offerte [V20] mette però il sake nella base quotidiana: forse va detto «Jinja Honchō, nella pagina sul kamidana». (4) ext.kitsune: la frase sulla volpe ingannatrice del folklore viene dal verbale (§ 4 a), non da una fonte del dossier: confermare che si può tenere. (5) Percorso, passo 3: riassumo i luoghi evitati come «le scale, i passaggi e i punti sotto cucina, bagno o corridoio del piano di sopra». (6) La fonte delle date del 13 dicembre è [V18] con [V24]; della restituzione fino al 15 gennaio [V13] e [V2]. (7) Hepburn: «Osaka» senza macron, come nel glossario; «Ōkami», «Jingū», «Hokkaidō», «Kantō» con macron.",
+  "Non ho aggiornato redazione/stato.json, perché l'incarico chiede di scrivere solo questo file: va portato a «Da verificare» dall'orchestratore. Nessun commit. Nessuna modifica a kamidana.html."
+ ]
+}

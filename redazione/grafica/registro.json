@@ -2710,6 +2710,276 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "index.html: richiamo al gioco in home; kamidana.html: immagine di anteprima per i social (og:image)"
+    },
+    {
+      "file": "media/kamidana/tex/ciliegio_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Cherry Veneer»: https://polyhaven.com/a/cherry_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «ciliegio» del gioco (Ciliegio), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/rosato_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Okoume Veneer»: https://polyhaven.com/a/okoume_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «rosato» del gioco (Legno chiaro rosato), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/mogano_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Sapele Veneer 02»: https://polyhaven.com/a/sapele_veneer_02 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «mogano» del gioco (Legno tono mogano), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/frassino_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Ash Veneer»: https://polyhaven.com/a/ash_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «frassino» del gioco (Frassino), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/sbiancato_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Washed Grey Oak Veneer»: https://polyhaven.com/a/washed_grey_oak_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «sbiancato» del gioco (Legno sbiancato grigio argento), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/sugiScuro_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Japanese Cedar Planks»: https://polyhaven.com/a/japanese_cedar_planks (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Charlotte Baglioni, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «sugiScuro» del gioco (Sugi tinto scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/venato_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Smoke Speckled Veneer»: https://polyhaven.com/a/smoke_speckled_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «venato» del gioco (Legno scuro venato), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/laccaNera_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Cherry Veneer»: https://polyhaven.com/a/cherry_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py; colore ricavato dalla venatura del ciliegio: non è la fotografia di un oggetto laccato)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «laccaNera» del gioco (Laccato nero, venatura visibile), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/laccaRossa_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Cherry Veneer»: https://polyhaven.com/a/cherry_veneer (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py; colore ricavato dalla venatura del ciliegio: non è la fotografia di un oggetto laccato)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «laccaRossa» del gioco (Laccato rosso, venatura visibile), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/bambuScuro_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Bamboo001C»: https://ambientcg.com/view?id=Bamboo001C (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «bambuScuro» del gioco (Canne di bambù scure), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/rameScuro_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal047B»: https://ambientcg.com/view?id=Metal047B (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «rameScuro» del gioco (Rame brunito), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/cortecciaChiara_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Metasequoia Bark»: https://polyhaven.com/a/metasequoia_bark (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Charlotte Baglioni",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «cortecciaChiara» del gioco (Corteccia chiara), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/kawaraScuro_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Roof Tiles 14»: https://polyhaven.com/a/roof_tiles_14 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Rob Tuytel",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «kawaraScuro» del gioco (Tegole grigio scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/ardesia_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Grey Roof Tiles 02»: https://polyhaven.com/a/grey_roof_tiles_02 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Rob Tuytel",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «ardesia» del gioco (Ardesia), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/ottoneBrunito_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal007»: https://ambientcg.com/view?id=Metal007 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «ottoneBrunito» del gioco (Ottone brunito), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/bronzo_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal015»: https://ambientcg.com/view?id=Metal015 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «bronzo» del gioco (Bronzo scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/ferro_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal046A»: https://ambientcg.com/view?id=Metal046A (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «ferro» del gioco (Ferro scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/peltro_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal055A»: https://ambientcg.com/view?id=Metal055A (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «peltro» del gioco (Peltro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/argento_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal049A»: https://ambientcg.com/view?id=Metal049A (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «argento» del gioco (Argento), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/smaltoCeladon_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Porcelain001»: https://ambientcg.com/view?id=Porcelain001 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py; superficie di porcellana bianca ricolorata in tinta unita)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «smaltoCeladon» del gioco (Smalto celadon), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/smaltoBlu_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Porcelain001»: https://ambientcg.com/view?id=Porcelain001 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py; superficie di porcellana bianca ricolorata in tinta unita)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «smaltoBlu» del gioco (Smalto blu), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/smaltoNero_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Porcelain003»: https://ambientcg.com/view?id=Porcelain003 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «smaltoNero» del gioco (Ceramica nera lucida), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/terracotta_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Clay001»: https://ambientcg.com/view?id=Clay001 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «terracotta» del gioco (Terracotta non smaltata), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/avorio_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Fabric036»: https://ambientcg.com/view?id=Fabric036 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «avorio» del gioco (Tessuto avorio), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/rosso_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Velour Velvet»: https://polyhaven.com/a/velour_velvet (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "colormass, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «rosso» del gioco (Velluto rosso), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/verde_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Fabric039»: https://ambientcg.com/view?id=Fabric039 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «verde» del gioco (Tessuto verde scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/sabbia_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Beige Wall 001»: https://polyhaven.com/a/beige_wall_001 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Dimitrios Savva, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «sabbia» del gioco (Intonaco color sabbia), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/doghe_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Wood Plank Wall»: https://polyhaven.com/a/wood_plank_wall (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "Dimitrios Savva",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «doghe» del gioco (Doghe di legno scuro), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/cartaFibre_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Paper006»: https://ambientcg.com/view?id=Paper006 (mappe colore, normali e ruvidità/metallo a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate, ricolorate o uniformate con tools/kamidana_texture_v3.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «cartaFibre» del gioco (Carta con fibre), proposto per la versione 3"
+    },
+    {
+      "file": "media/kamidana/tex/usura_legno_a*.webp, usura_legno_b*.webp",
+      "tipo": "documento",
+      "origine": "Texture di dati (non immagini da mostrare) per l'usura del legno, ricavate con tools/kamidana_texture_usura.py da scansioni CC0: Poly Haven «Red Oak Veneer» (https://polyhaven.com/a/red_oak_veneer, rilievo della venatura) e «Weathered Planks» (https://polyhaven.com/a/weathered_planks, crepe: solchi scuri estratti con filtri morfologici, giunte e chiodi tolti, densità resa uniforme per zone); ambientCG «Scratches002», «Scratches003», «Scratches005» (graffi), «SurfaceImperfections001», «SurfaceImperfections002», «Fingerprints001» (macchie), «SurfaceImperfections015» (polvere), «SurfaceImperfections008» (lucidatura e aloni), https://ambientcg.com/view?id=<ID>. Nessun disegno sintetico.",
+      "licenza": "CC0 (scansioni); elaborazione di Shinto in Italia",
+      "autore": "Jenelle van Heerden; Dario Barresi, Dimitrios Savva (Poly Haven); ambientCG (Lennart Demes); elaborazione Shinto in Italia (assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: cursore «Età dei materiali», usura del legno a stadi (versione 3, da integrare)"
     }
   ]
 }
