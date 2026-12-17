@@ -328,7 +328,7 @@
       "slug": "kamidana-3d-reel",
       "titolo": "Reel di lancio: Costruisci il tuo kamidana",
       "tipo": "reel",
-      "stato": "In lavorazione",
+      "stato": "Approvato",
       "responsabile": "video",
       "file": [
         "redazione/video/kamidana-3d-reel.md",
@@ -346,6 +346,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "reel montato con voce e musica (versione scelta dal proprietario: scritte colorate, senza nota AI a schermo, senza colpi di zoom, raffica di modelli completi); copertina creata; video e copertina caricati in shinto-italia-social/media. Caption con le correzioni O1–O3 e F3. Metricool: createScheduledPostForReview rifiutato (piano gratuito, nessuna revisione); bozza non creata in attesa di indicazioni del proprietario. Ancora da fare: seconda verifica sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Approvato",
+          "nota": "il proprietario ha chiesto di programmare la pubblicazione: reel programmato su Metricool (id 472859678) per venerdì 18 dicembre 2026 alle 18:00, Instagram e Facebook, flag AI attivo. Restano non fatti: seconda verifica del Fact Checker sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
         }
       ]
     },
