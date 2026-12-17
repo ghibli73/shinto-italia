@@ -390,6 +390,23 @@
           "nota": "pull request #37 unita dal proprietario. Prova del proprietario su Samsung Galaxy S23 Ultra: tutto bene, realtà aumentata compresa; unico difetto il modello 3D (.glb) che non si creava con i modelli compressi, corretto nella pull request #38."
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d-v4",
+      "titolo": "Costruisci il tuo kamidana — versione 4 (dettaglio)",
+      "tipo": "sviluppo",
+      "stato": "In lavorazione",
+      "responsabile": "sviluppo",
+      "file": [],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "dopo due prototipi visti dal proprietario (cartelle di lavoro proto e proto2), via libera al piano: zoom più ravvicinato; ferramenta, metalli e dettagli del legno su tutte le facciate e i tetti; paglia rifatta in versione mista; opzione porte chiuse. Livello di costo «medio» (entro 1,5 volte i triangoli attuali)."
+        }
+      ]
     }
   ]
 }
