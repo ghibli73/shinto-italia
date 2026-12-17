@@ -328,14 +328,14 @@
       "slug": "kamidana-3d-reel",
       "titolo": "Reel di lancio: Costruisci il tuo kamidana",
       "tipo": "reel",
-      "stato": "Approvato",
+      "stato": "In lavorazione",
       "responsabile": "video",
       "file": [
         "redazione/video/kamidana-3d-reel.md",
         "redazione/verifiche/kamidana-3d-reel.md"
       ],
       "pagina": "kamidana.html",
-      "uscita_prevista": "2026-12-18",
+      "uscita_prevista": "",
       "storico": [
         {
           "data": "2026-12-17",
@@ -351,6 +351,11 @@
           "data": "2026-12-17",
           "stato": "Approvato",
           "nota": "il proprietario ha chiesto di programmare la pubblicazione: reel programmato su Metricool (id 472859678) per venerdì 18 dicembre 2026 alle 18:00, Instagram e Facebook, flag AI attivo. Restano non fatti: seconda verifica del Fact Checker sul montato, prova di scaricamento su telefono (C1), registrazione nel registro immagini, licenza della musica."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "su richiesta del proprietario il reel programmato per il 18 dicembre è stato tolto dalla pubblicazione (trasformato in bozza su Metricool, da qui non si può cancellare): verrà rifatto quando la versione 4 è online."
         }
       ]
     },
@@ -358,7 +363,7 @@
       "slug": "kamidana-3d-v3",
       "titolo": "Costruisci il tuo kamidana — versione 3",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "redazione/dati/kamidana-testi-v3.json",
@@ -383,6 +388,38 @@
           "data": "2026-12-17",
           "stato": "Da approvare",
           "nota": "il proprietario ha visto l'anteprima e ha dato il via: modelli compressi con meshopt (da 40 a 9 MB; gli originali si rigenerano con tools/kamidana_modelli*.py), pull request aperta verso main. Realtà aumentata su iPhone esclusa per scelta del proprietario. Non provati su telefono reale: realtà aumentata, scaricamenti (foto, sfondo, video, modello), suono dei battiti, prestazioni."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Pubblicato",
+          "nota": "pull request #37 unita dal proprietario. Prova del proprietario su Samsung Galaxy S23 Ultra: tutto bene, realtà aumentata compresa; unico difetto il modello 3D (.glb) che non si creava con i modelli compressi, corretto nella pull request #38."
+        }
+      ]
+    },
+    {
+      "slug": "kamidana-3d-v4",
+      "titolo": "Costruisci il tuo kamidana — versione 4 (dettaglio)",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "redazione/verifiche/kamidana-3d-v4-porte.md",
+        "tools/kamidana_modelli_dettaglio.py",
+        "tools/kamidana_modelli_dettaglio_tetti.py",
+        "tools/kamidana_texture_dettaglio.py"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": "",
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "dopo due prototipi visti dal proprietario (cartelle di lavoro proto e proto2), via libera al piano: zoom più ravvicinato; ferramenta, metalli e dettagli del legno su tutte le facciate e i tetti; paglia rifatta in versione mista; opzione porte chiuse. Livello di costo «medio» (entro 1,5 volte i triangoli attuali)."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Da approvare",
+          "nota": "fatti: zoom ravvicinato, 15 facciate e 40 tetti dettagliati, 12 facciate a porte chiuse, comando Porte con dicitura verificata (verbale kamidana-3d-v4-porte: dicitura approvata, riga d'interfaccia corretta come richiesto), texture di dettaglio, ruvidità dei metalli. Demo vista dal proprietario, che ha chiesto di aprire la pull request. Non provati su telefono reale: fluidità dello zoom, sfarfallio delle grate, realtà aumentata e scaricamenti con i pezzi nuovi."
         }
       ]
     }

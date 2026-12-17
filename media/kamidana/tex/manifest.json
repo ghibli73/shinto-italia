@@ -435,5 +435,25 @@
   "canali_a": "R rilievo venatura (128=piano), G crepe (soglia), B graffi (soglia); file usura_legno_a.webp 1024 e _512, si legge con vUv",
   "canali_b": "R macchie, G polvere, B lucidatura/aloni (soglie uniformi); file usura_legno_b.webp 512 e _256, si legge con vUv*0.37",
   "fonte": "Poly Haven: red_oak_veneer, weathered_planks; ambientCG: Scratches002/003/005, SurfaceImperfections001/002/008/015, Fingerprints001"
+ },
+ "testa": {
+  "file": "testa_c.webp, testa_n.webp (1024 px) e _512",
+  "uso": "slot ENDGRAIN dei modelli dettagliati: legno visto di testa. Colore grigio, il gioco lo tinge con «avg» del legno del frontale",
+  "fonte": "procedurale: tools/kamidana_texture_dettaglio.py (nessuna fonte esterna)"
+ },
+ "punzone": {
+  "file": "punzone_c.webp, punzone_n.webp, punzone_r.webp (256 px) e _512",
+  "uso": "slot BRASSP: fondo punzonato della ferramenta, ripetuto 13 volte. punzone_c e color ottone, punzone_r ha la ruvidita in G",
+  "fonte": "procedurale: tools/kamidana_texture_dettaglio.py (nessuna fonte esterna)"
+ },
+ "canne": {
+  "file": "canne_c.webp, canne_n.webp (512 px) e _512",
+  "uso": "slot KAYATESTA: canne viste di testa sul taglio della gronda kayabuki, ripetute 6 volte. Colore grigio, tinto con «avg» del tetto",
+  "fonte": "procedurale: tools/kamidana_texture_dettaglio.py (nessuna fonte esterna)"
+ },
+ "paglia": {
+  "file": "paglia_a.webp (1024 x 256, RGBA) e _512",
+  "uso": "slot STRAW: carte di paglia con alfa (alphaTest 0.5, doppia faccia, senza ombra). Colore grigio, tinto con «avg» del tetto",
+  "fonte": "procedurale: tools/kamidana_texture_dettaglio.py (nessuna fonte esterna)"
  }
 }
