@@ -238,7 +238,7 @@
       "slug": "kamidana-3d",
       "titolo": "Gioco «Costruisci il tuo kamidana»: pagina 3D con modelli Blender (strutture, tetti, frontali, interni, oggetti)",
       "tipo": "pagina",
-      "stato": "In lavorazione",
+      "stato": "Da approvare",
       "responsabile": "sviluppo",
       "file": [
         "kamidana.html",
@@ -316,6 +316,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "home: richiamo in evidenza al gioco (riquadro con immagine tra «Cos'è» e i sentieri) al posto del pulsante piccolo; kamidana.html: immagine di anteprima per i social. Testo del richiamo scritto con la formula già verificata («l'altare shintoista di casa»); la formula proposta dal proprietario («santuario domestico giapponese») non è passata dal Fact Checker."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Da approvare",
+          "nota": "prova su telefono del proprietario (Samsung Galaxy S23 Ultra): esito positivo. Verbali kamidana-3d e kamidana-3d-livello2 con esito approvato; controlla_sito.py senza errori. Pull request #35 tolta dalla bozza, in attesa di unione da parte del proprietario. Non provati su telefono reale: scaricamento e condivisione di foto e video (disattivati nell'anteprima), iPhone."
         }
       ]
     }
