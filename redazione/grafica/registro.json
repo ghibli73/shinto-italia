@@ -2665,6 +2665,33 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: broccato kinran del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/terra_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Clay Plaster»: https://polyhaven.com/a/clay_plaster (mappe a 1K ridimensionate e convertite in WebP con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: parete «terra» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/grigio_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Plastered Wall»: https://polyhaven.com/a/plastered_wall (mappe a 1K ridimensionate e convertite in WebP con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: parete «grigio» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/bambu_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Bamboo Wall»: https://polyhaven.com/a/bamboo_wall (mappe a 1K ridimensionate e convertite in WebP con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: parete «bambu» del gioco"
     }
   ]
 }

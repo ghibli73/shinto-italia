@@ -174,5 +174,29 @@
   "avg": "#d6cec2",
   "rep": 0.25,
   "fonte": "Poly Haven: white_stucco"
+ },
+ "terra": {
+  "normalScale": 0.9,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#a78457",
+  "rep": 0.3,
+  "fonte": "Poly Haven: clay_plaster"
+ },
+ "grigio": {
+  "normalScale": 0.9,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#b0a89c",
+  "rep": 0.3,
+  "fonte": "Poly Haven: plastered_wall"
+ },
+ "bambu": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#7e664f",
+  "rep": 0.45,
+  "fonte": "Poly Haven: bamboo_wall"
  }
 }

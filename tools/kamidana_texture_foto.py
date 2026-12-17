@@ -54,6 +54,9 @@ save('bianco',tint(c,mul=(1.06,1.05,1.02),gamma=.8),n,orm(arm),rep=.5,src='white
 c,n,arm=load('rock_surface'); save('pietra',tint(c,sat=.12,mul=(1.25,1.27,1.27),gamma=.8),n,orm(arm),rep=.6,src='rock_surface',ns=1.2)
 c,n,arm=load('crepe_satin'); save('murasaki',recolor(c,(52,22,66),(128,74,150),3.0),n,orm(arm),rep=1.5,src='crepe_satin',ns=1.0)
 c,n,arm=load('rough_linen'); save('indaco',recolor(c,(18,34,66),(58,92,140),2.2),n,orm(arm),rep=1.5,src='rough_linen',ns=1.2)
+c,n,arm=load('clay_plaster'); save('terra',tint(c,mul=(1.25,1.2,1.1),gamma=.8),n,orm(arm),rep=.3,src='clay_plaster',ns=.9)
+c,n,arm=load('plastered_wall'); save('grigio',c,n,orm(arm),rep=.3,src='plastered_wall',ns=.9)
+c,n,arm=load('bamboo_wall'); c=bake_ao(c,arm,.5); save('bambu',c,n,orm(arm),rep=.45,src='bamboo_wall',ns=1.3)
 json.dump(man,open(OUT+'manifest_photo.json','w'),indent=1)
 ids=list(man); T=256; sh=np.zeros((2*T*2,T*2*((len(ids)+1)//2),3),np.uint8)
 for k,i in enumerate(ids):

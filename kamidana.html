@@ -237,7 +237,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 .kd-sw{ width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(32,26,20,.2); padding:0; cursor:pointer; }
 .kd-sw[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--torii-deep); }
 .kd-desc{ margin:12px 16px 0; font-size:14px; line-height:1.6; color:var(--sumi); min-height:3.2em; }
-.kd-conta{ margin:6px 16px 0; font:11px 'JetBrains Mono',monospace; color:var(--sumi-soft); }
+.kd-vuota{ position:absolute; left:10px; top:10px; font:12px 'JetBrains Mono',monospace; color:var(--torii-deep); background:rgba(255,248,234,.92); padding:6px 12px; border-radius:20px; pointer-events:none; }
+.kd-vuota[hidden]{ display:none; }
+.kd-info details{ border:1px solid var(--paper-line); border-radius:10px; background:var(--paper); padding:12px 16px; }
+.kd-info summary{ cursor:pointer; font-weight:700; color:var(--sumi); }
+.kd-info details p{ margin-top:10px; }
 .kd-info{ max-width:760px; margin:0 auto; padding:0 22px 64px; color:var(--sumi-soft); font-size:14px; line-height:1.75; }
 .kd-info h2{ font-size:22px; color:var(--sumi); margin-bottom:10px; }
 .kd-dbg{ display:none; margin:10px 16px 0; padding:10px; background:#201a14; color:#d9bd7e; font:11px/1.5 'JetBrains Mono',monospace; border-radius:8px; white-space:pre-wrap; word-break:break-all; }
@@ -261,8 +265,10 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <section class="kd" aria-label="Costruisci il tuo kamidana">
   <div class="kd-scena" id="kdScena">
     <canvas id="kdCanvas" aria-label="Modello 3D del kamidana: trascina per ruotarlo"></canvas>
+    <div class="kd-vuota" id="kdVuota" hidden>Mensola vuota: scegli un frontale</div>
     <div class="kd-carica" id="kdCarica">Carico i pezzi…</div>
     <div class="kd-azioni">
+      <button class="kd-btn" id="kdSvuota" type="button">Svuota</button>
       <button class="kd-btn" id="kdCasuale" type="button">Casuale</button>
       <button class="kd-btn" id="kdCentra" type="button">Centra</button>
       <button class="kd-btn ico primo" id="kdFoto" type="button" aria-label="Scatta una foto del kamidana" title="Scatta una foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.500-2.500v-9A2.5 2.5 0 0 0 19.5 6h-2.700L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9m0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg></button>
@@ -271,10 +277,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <div class="kd-guida" id="kdGuida" hidden>
       <h2>Come si gioca</h2>
       <ul>
+        <li>Si parte dalla mensola vuota: scegli un frontale, poi tetto, interno e oggetti.</li>
         <li>Trascina per ruotare il kamidana.</li>
         <li>Pizzica con due dita, o usa la rotella, per ingrandire.</li>
         <li>Scegli una scheda e tocca forme e materiali.</li>
-        <li>«Casuale» compone un kamidana a sorpresa, «Centra» riporta la vista iniziale.</li>
+        <li>«Casuale» compone un kamidana a sorpresa, «Svuota» torna alla sola mensola, «Centra» riporta la vista iniziale.</li>
         <li>La macchina fotografica scatta una foto da salvare o condividere.</li>
       </ul>
     </div>
@@ -287,8 +294,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <div class="kd-riga" id="kdForme"></div>
     <div class="kd-eti"><span>Materiale</span><b id="kdNomeMat"></b></div>
     <div class="kd-riga" id="kdMat"></div>
+    <div id="kdPareteBox" hidden>
+      <div class="kd-eti"><span>Parete</span><b id="kdNomeParete"></b></div>
+      <div class="kd-riga" id="kdParete"></div>
+    </div>
     <p class="kd-desc" id="kdDesc"></p>
-    <p class="kd-conta" id="kdConta"></p>
     <pre class="kd-dbg" id="kdDbg"></pre>
   </div>
 </section>
@@ -304,9 +314,12 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 </div>
 
 <section class="kd-info">
-  <h2>Che cosa stai guardando</h2>
-  <p>I modelli 3D sono originali di Shinto in Italia: sono stati generati con Blender insieme a un'intelligenza artificiale e sono ricostruzioni stilizzate, non la copia di un kamidana preciso. La disposizione degli ofuda e delle offerte di riso, sale e acqua segue le indicazioni di Jinja Honchō e di Ise Jingū; le usanze, però, cambiano da zona a zona e da santuario a santuario. Il resto è in parte gioco: molti materiali (lacche, foglia d'oro, tegole, legno bruciato, celadon e altri) sono scelte estetiche, non usi documentati per un kamidana di casa; komainu, torii e volpi, messaggere di Inari, sono elementi dei santuari portati qui in miniatura; il gohei al posto dell'ofuda, le tende e le forme «slanciata» e «moderna» sono soluzioni di disegno. Anche gli ofuda sono stilizzati: su quelli laterali si leggono 氏神神社 (santuario dell'ujigami) e 崇敬神社 (santuario di devozione), che sono nomi di categoria e non di santuari reali.</p>
-  <p style="margin-top:12px">Legni, coperture, metalli, carta, pietra, intonaco e tessuti usano scansioni fotografiche di materiali reali pubblicate da Poly Haven e ambientCG con licenza CC0, in alcuni casi ricolorate; il broccato è una texture generata.</p>
+  <p>Modelli 3D originali di Shinto in Italia, generati con Blender insieme a un'intelligenza artificiale: ricostruzioni stilizzate, in parte documentate e in parte gioco.</p>
+  <details style="margin-top:12px">
+    <summary>Che cosa è documentato e che cosa è gioco</summary>
+    <p>La disposizione degli ofuda e delle offerte di riso, sale e acqua segue le indicazioni di Jinja Honchō e di Ise Jingū; le usanze, però, cambiano da zona a zona e da santuario a santuario. Il resto è in parte gioco: molti materiali (lacche, foglia d'oro, tegole, legno bruciato, celadon e altri) sono scelte estetiche, non usi documentati per un kamidana di casa; komainu, torii e volpi, messaggere di Inari, sono elementi dei santuari portati qui in miniatura; il gohei al posto dell'ofuda, le tende e le forme «slanciata» e «moderna» sono soluzioni di disegno. Anche gli ofuda sono stilizzati: su quelli laterali si leggono 氏神神社 (santuario dell'ujigami) e 崇敬神社 (santuario di devozione), che sono nomi di categoria e non di santuari reali.</p>
+    <p>Legni, coperture, metalli, carta, pietra, intonaco e tessuti usano scansioni fotografiche di materiali reali pubblicate da Poly Haven e ambientCG con licenza CC0, in alcuni casi ricolorate; il broccato è una texture generata.</p>
+  </details>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -351,8 +364,12 @@ var MATS={
   ottone:{n:'Ottone',k:'brass'},
   ceramicaNera:{n:'Ceramica nera',k:LQ,a:'#1b1b1d',rough:.4},
   pietra:{n:'Pietra',k:'stone'},
-  parete:{n:'Parete',k:'washi',a:'#efe9da',b:'#d8cfbb',r:.95}
+  parete:{n:'Intonaco chiaro',k:'washi',a:'#efe9da',b:'#d8cfbb',r:.95},
+  terra:{n:'Intonaco di terra',k:'washi',a:'#c9a777',b:'#b08e5e',r:.95},
+  grigio:{n:'Intonaco grigio',k:'washi',a:'#b9b5ab',b:'#a39f95',r:.95},
+  bambu:{n:'Canne di bambù',k:'wood',a:'#9a7a58',b:'#6a4f36',rings:30,r:.7}
 };
+var WALLS=[{id:'parete',n:'Intonaco chiaro',m:'parete'},{id:'terra',n:'Intonaco di terra',m:'terra'},{id:'grigio',n:'Intonaco grigio',m:'grigio'},{id:'washi',n:'Carta washi',m:'washi',rep:1.1},{id:'legno',n:'Perlinato di sugi',m:'sugi',rep:.5},{id:'bambu',n:'Canne di bambù',m:'bambu'}];
 var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradient(135deg,#7fb3a1,#8a5a3c)',oro:'linear-gradient(135deg,#f4d67a,#b98a22)',ottone:'linear-gradient(135deg,#e8cf86,#a58436)',kinran:'linear-gradient(135deg,#8f1d1d 55%,#dcb44e)'};
 var MODS={
   struct:{label:'Struttura',
@@ -365,6 +382,7 @@ var MODS={
     mats:['hinokiAntico','hinoki','sugi','keyaki','kiri','noce','nera']},
   roof:{label:'Tetto',
     shapes:[
+      {id:'nessuno',n:'Nessuno',d:'Nessun tetto: scegli una forma per coprire il santuario.'},
       {id:'shinmei',n:'Shinmei',d:'Shinmei-zukuri: due falde diritte, chigi incrociati e katsuogi sul colmo, come a Ise.'},
       {id:'nagare',n:'Nagare',d:'Nagare-zukuri: la falda anteriore si allunga sopra l\'ingresso. È lo stile più diffuso nei santuari.'},
       {id:'kirizuma',n:'Kirizuma',d:'Kirizuma: il tetto a due falde più semplice; qui senza ornamenti sul colmo.'},
@@ -374,6 +392,7 @@ var MODS={
     mats:['hinoki','hiwada','kaya','kokera','kawara','rame','verderame','nera']},
   front:{label:'Frontale',
     shapes:[
+      {id:'nessuno',n:'Nessuno',d:'La mensola è vuota: scegli un frontale per posare il santuario.'},
       {id:'issha',n:'Una porta',d:'Issha-zukuri: una sola porta. Gli ofuda si dispongono uno dietro l\'altro.'},
       {id:'sansha',n:'Tre porte',d:'Sansha-zukuri: tre porte, una per ciascun ofuda.'},
       {id:'scala',n:'Con scalinata',d:'Veranda e scalinata, come in un honden, il santuario principale, in miniatura.'},
@@ -381,6 +400,7 @@ var MODS={
     mats:['hinoki','hinokiAntico','sugi','keyaki','kiri','noce','yakisugi','vermiglio','nera','bianco']},
   inner:{label:'Interno',
     shapes:[
+      {id:'nessuno',n:'Vuoto',d:'Interno vuoto: scegli che cosa custodisce il santuario.'},
       {id:'ofuda',n:'Un ofuda',d:'Un solo ofuda: il Jingū taima di Ise Jingū.'},
       {id:'tre',n:'Tre ofuda',d:'Tre ofuda: al centro Ise, a destra di chi guarda il santuario locale (ujigami), a sinistra un santuario a cui si è devoti (sūkei jinja).'},
       {id:'specchio',n:'Specchio',d:'Shinkyō: lo specchio sacro. Di norma si pone davanti al miyagata; qui è nell\'apertura, davanti all\'ofuda.'},
@@ -399,9 +419,9 @@ var MODS={
     mats:['porcellana','celadon','ottone','ceramicaNera']}
 };
 var ORDER=['struct','roof','front','inner','ext'];
-var state={tab:'struct',struct:{s:'classica',m:'hinokiAntico'},roof:{s:'shinmei',m:'hinoki'},front:{s:'sansha',m:'hinoki'},inner:{s:'tre',m:'washi'},
-  ext:{on:['shimenawa','sakaki','shinsen','sake'],m:'porcellana'}};
-var CHIAVE='kamidana-v1';
+function vuoto(){return {tab:'struct',wall:'parete',struct:{s:'classica',m:'hinokiAntico'},roof:{s:'nessuno',m:'hinoki'},front:{s:'nessuno',m:'hinoki'},inner:{s:'nessuno',m:'washi'},ext:{on:[],m:'porcellana'}}}
+var state=vuoto();
+var CHIAVE='kamidana-v2';
 
 /* ---------- interfaccia ---------- */
 var $=function(i){return document.getElementById(i)};
@@ -421,25 +441,31 @@ function renderUI(){
   $('kdNomeForma').textContent=mod.multi?(st.on.length+' su '+mod.shapes.length):cur.n;
   $('kdNomeMat').textContent=MATS[st.m].n;
   $('kdDesc').textContent=mod.multi?mod.d:cur.d;
-  var n=1;ORDER.forEach(function(q){var m=MODS[q],gr=m.shapes.filter(function(s){return s.grp}).length;n*=(m.multi?Math.pow(2,m.shapes.length-gr)*(gr+1):m.shapes.length)*m.mats.length});
-  $('kdConta').textContent='Combinazioni possibili: '+n.toLocaleString('it-IT');
+  if((k==='roof'||k==='inner')&&state.front.s==='nessuno')$('kdDesc').textContent='Prima scegli un frontale: tetto e interno si vedono solo quando il santuario è sulla mensola.';
+  if(k==='ext'&&state.front.s==='nessuno')$('kdDesc').textContent=mod.d+' Le corde compaiono quando c\'è il santuario.';
+  var pw=$('kdPareteBox');pw.hidden=k!=='struct';
+  if(k==='struct'){var rp=$('kdParete');rp.textContent='';WALLS.forEach(function(wl){var b=el('button','kd-sw');b.type='button';b.title=wl.n;b.setAttribute('aria-label',wl.n);b.style.background=swatchCss(wl.m);b.setAttribute('aria-pressed',String(state.wall===wl.id));
+    b.onclick=function(){state.wall=wl.id;renderUI();salva();parete()};rp.appendChild(b)});
+    $('kdNomeParete').textContent=WALLS.filter(function(wl){return wl.id===state.wall})[0].n}
+  $('kdVuota').hidden=state.front.s!=='nessuno';
 }
 function salva(){try{localStorage.setItem(CHIAVE,JSON.stringify(state))}catch(e){}}
 function changed(){renderUI();salva();if(rebuild)rebuild()}
 var rebuild=null;
 $('kdCasuale').onclick=function(){
   var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
-  ['struct','roof','front','inner'].forEach(function(k){state[k].s=pick(MODS[k].shapes).id;state[k].m=pick(MODS[k].mats)});
+  ['struct','roof','front','inner'].forEach(function(k){state[k].s=pick(MODS[k].shapes.filter(function(x){return x.id!=='nessuno'})).id;state[k].m=pick(MODS[k].mats)});
   if(state.roof.s==='kayabuki')state.roof.m='kaya';
   state.ext.m=pick(MODS.ext.mats);var rp=pick(['shimenawa','gobo','izumo','']);
   state.ext.on=MODS.ext.shapes.filter(function(s){return s.grp?s.id===rp:Math.random()<.5}).map(function(s){return s.id});changed()};
+$('kdSvuota').onclick=function(){var t=state.tab,w=state.wall,v=vuoto();ORDER.forEach(function(k){state[k]=v[k]});state.tab=t;state.wall=w;changed()};
 function valido(s){ /* accetta solo uno stato salvato coerente col catalogo attuale */
   try{return ORDER.every(function(k){var m=MODS[k],v=s[k];if(!v||m.mats.indexOf(v.m)<0)return false;
     return m.multi?Array.isArray(v.on)&&v.on.every(function(i){return m.shapes.some(function(x){return x.id===i})}):m.shapes.some(function(x){return x.id===v.s})})}catch(e){return false}}
 function start(saved){
   var s=saved&&saved.roof?saved:null;
   if(!s){try{s=JSON.parse(localStorage.getItem(CHIAVE)||'null')}catch(e){s=null}}
-  if(s&&valido(s)){ORDER.forEach(function(k){state[k]=s[k]});if(MODS[s.tab])state.tab=s.tab}
+  if(s&&valido(s)){ORDER.forEach(function(k){state[k]=s[k]});if(MODS[s.tab])state.tab=s.tab;if(WALLS.some(function(w){return w.id===s.wall}))state.wall=s.wall}
   renderUI();
   try{init3D()}catch(e){console.error(e);dbg('ERRORE init: '+e.message);$('kdErr').style.display='flex'}
 }
@@ -502,7 +528,7 @@ function loadMat(id){
     var k=man[id];if(!k)throw new Error('manifest '+id);
     return Promise.all([loadTex(id+'_c'+TEXSZ+'.webp',true),loadTex(id+'_n'+TEXSZ+'.webp'),loadTex(id+'_r'+TEXSZ+'.webp')]).then(function(t){
       var rp=k.rep||1;t.forEach(function(x){x.repeat.set(rp,rp)});var ns=k.normalScale==null?1:k.normalScale,m=new THREE.MeshStandardMaterial({map:t[0],normalMap:t[1],normalScale:new THREE.Vector2(ns,ns),roughnessMap:t[2],roughness:k.rough==null?1:k.rough,metalness:k.metal?1:0,vertexColors:true});
-      if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.8;m.name=id;matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
+      if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.5;m.name=id;matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
   }).catch(function(e){dbg('ripiego procedurale: '+id+' ('+e.message+')');return getMat(id)})}
 function getMat(id){
   if(matCache[id])return matCache[id];
@@ -566,12 +592,19 @@ function put(src,x,y,z,parent){
   (parent||kami).add(g);return g}
 
 /* ---------- scena ---------- */
-var renderer,scene,camera,controls,kami,stageEl,fitDist=4,TARGET,seq=0;
+var renderer,scene,camera,controls,kami,stageEl,fitDist=4,TARGET,seq=0,muro=null,muri={};
+/* la parete usa una copia del materiale con una scala propria, cosi non cambia la venatura dei pezzi */
+function parete(){
+  var w=WALLS.filter(function(x){return x.id===state.wall})[0]||WALLS[0];if(!muro)return;
+  if(muri[w.id]){muro.material=muri[w.id];return}
+  loadMat(w.m).then(function(base){
+    var m=base.clone();['map','normalMap','roughnessMap','bumpMap'].forEach(function(k){if(base[k]){var t=base[k].clone();if(w.rep)t.repeat.set(w.rep,w.rep);t.needsUpdate=true;m[k]=t}});
+    m.metalnessMap=null;m.metalness=0;m.envMapIntensity=.35;muri[w.id]=m;if(state.wall===w.id)muro.material=m})}
 function init3D(){
   stageEl=$('kdScena');
   renderer=new THREE.WebGLRenderer({canvas:$('kdCanvas'),antialias:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   if(DEBUG){var gl=renderer.getContext(),ex=gl.getExtension('WEBGL_debug_renderer_info');dbg('GPU: '+(ex?gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):'n.d.')+' · dpr '+(window.devicePixelRatio||1))}
   scene=new THREE.Scene();scene.background=col('#e9e3d4');
@@ -582,13 +615,17 @@ function init3D(){
   [['#ffffff',8,.2,8,0,5.5,0],['#fff4dc',.2,5,7,-9,1,2],['#dfe8f2',6,4,.2,3,1,9],['#3a342c',20,.2,20,0,-5.8,0]].forEach(function(a){
     var m=new THREE.Mesh(new THREE.BoxGeometry(a[1],a[2],a[3]),new THREE.MeshBasicMaterial({color:a[0]}));m.position.set(a[4],a[5],a[6]);env.add(m)});
   var pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.03).texture;pm.dispose();
-  scene.add(new THREE.HemisphereLight(0xfff8ea,0x8a7f6c,.35));
-  var sun=new THREE.DirectionalLight(0xfff1d8,1.15);sun.position.set(1.6,2.8,2.6);sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-1.7;sc.right=1.7;sc.top=1.9;sc.bottom=-1;sc.near=.5;sc.far=8;sun.shadow.bias=-.0003;sun.shadow.normalBias=.008;sun.shadow.radius=3;scene.add(sun);
-  var fill=new THREE.DirectionalLight(0xdfe8ff,.25);fill.position.set(-2,1,2);scene.add(fill);
+  /* luce chiave con ombra nitida, luce di riempimento con ombra morbida, poca luce ambiente: cosi le ombre hanno corpo */
+  var piccolo=TEXSZ==='_512';
+  scene.add(new THREE.HemisphereLight(0xfff8ea,0x8a7f6c,.2));
+  var sun=new THREE.DirectionalLight(0xfff0d6,1.5);sun.position.set(1.7,2.9,2.5);sun.castShadow=true;
+  sun.shadow.mapSize.set(piccolo?2048:4096,piccolo?2048:4096);var sc=sun.shadow.camera;sc.left=-1.55;sc.right=1.55;sc.top=1.75;sc.bottom=-.95;sc.near=1;sc.far=7;sun.shadow.bias=-.00025;sun.shadow.normalBias=.006;sun.shadow.radius=piccolo?2.5:3.5;scene.add(sun);
+  var fill=new THREE.DirectionalLight(0xdfe8ff,.32);fill.position.set(-2.4,1.3,2.2);fill.castShadow=true;
+  fill.shadow.mapSize.set(1024,1024);var fc=fill.shadow.camera;fc.left=-1.6;fc.right=1.6;fc.top=1.8;fc.bottom=-1;fc.near=1;fc.far=7;fill.shadow.bias=-.0004;fill.shadow.normalBias=.01;fill.shadow.radius=8;scene.add(fill);
+  var sotto=new THREE.DirectionalLight(0xffe9c8,.12);sotto.position.set(.4,-1,2);scene.add(sotto);
   var wg=new THREE.PlaneGeometry(16,10),wuv=wg.attributes.uv;for(var wi=0;wi<wuv.count;wi++)wuv.setXY(wi,wuv.getX(wi)*20,wuv.getY(wi)*12.5);
   var wall=new THREE.Mesh(bianco(wg),new THREE.MeshStandardMaterial({color:col('#efe9da'),roughness:.95}));
-  wall.position.set(0,.6,-.4);wall.receiveShadow=true;scene.add(wall);loadMat('parete').then(function(m){wall.material=m});
+  wall.position.set(0,.6,-.4);wall.receiveShadow=true;scene.add(wall);muro=wall;parete();
   kami=new THREE.Group();scene.add(kami);
   controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.enablePan=false;controls.enableDamping=true;controls.dampingFactor=.08;controls.rotateSpeed=.6;
@@ -598,7 +635,7 @@ function init3D(){
   $('kdCentra').onclick=function(){placeCamera()};
   $('kdFoto').onclick=foto;
   rebuild=build;build();
-  window.__kami={render:function(){controls.update();renderer.render(scene,camera)},state:state,changed:changed,pronto:function(){return pronti},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
+  window.__kami={render:function(){controls.update();renderer.render(scene,camera)},state:state,changed:changed,parete:parete,pronto:function(){return pronti},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
   if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
 }
 function placeCamera(){var az=.42,elv=.13;camera.position.set(TARGET.x+fitDist*Math.sin(az)*Math.cos(elv),TARGET.y+fitDist*Math.sin(elv),TARGET.z+fitDist*Math.cos(az)*Math.cos(elv));controls.target.copy(TARGET);controls.update()}
@@ -702,10 +739,12 @@ var pronti=false;
 function build(){
   var id=++seq,ss=state.struct.s,fs=state.front.s,rs=state.roof.s,is=state.inner.s,on=state.ext.on.slice();
   var v=ss==='slanciata'?'t':ss==='rialzata'?'r':'n';
-  var need={mensola:'mensola',fronte:'fronte_'+fs+'_'+v,tetto:'tetto_'+rs+'_'+fs};
+  var cf=fs!=='nessuno',ct=cf&&rs!=='nessuno';if(!cf)is='nessuno';
+  var need={mensola:'mensola'};if(cf)need.fronte='fronte_'+fs+'_'+v;if(ct)need.tetto='tetto_'+rs+'_'+fs;
   if(ss==='cornice'||ss==='teca')need.extra=ss;
   ({gohei:1,specchio:1,tobari:1})[is]&&(need[is]=is);
   var has=function(k){return on.indexOf(k)>=0};
+  if(!cf)on=on.filter(function(q){return !isGrp(q)});
   if(has('shimenawa'))need.corda_thin='corda_thin';if(has('gobo'))need.corda_gobo='corda_gobo';if(has('izumo')){need.corda_izumo='corda_izumo';need.nappa='nappa'}
   if(has('shimenawa')||has('gobo')||has('izumo'))need.shide='shide';
   [['sakaki','sakaki'],['shinsen','shinsen'],['sake','sake'],['toro','lanterna'],['candele','candela'],['kitsune','kitsune'],['komainu','komainu'],['torii','torii']].forEach(function(p){if(has(p[0]))need[p[1]]=p[1]});
@@ -721,10 +760,10 @@ function build(){
     var G={};keys.forEach(function(k,i){G[k]=list[i]});
     for(var i=kami.children.length-1;i>=0;i--){var c=kami.children[i];c.traverse(function(o){if(o.geometry&&o.geometry.type!=='BufferGeometry')o.geometry.dispose()});kami.remove(c)}
     H=v==='t'?.6:.46;Y0=v==='r'?.17:.05;TOP=Y0+H;
-    var f=FR[fs],F={W:f.W,ops:f.ops,yb:f.yb,oh:f.oh+H-.46};
-    put(G.mensola);if(G.extra)put(G.extra);put(G.fronte);put(G.tetto,0,TOP,0);
-    if(rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m);B(.022,H*.62,.022,wm,sx*(F.W/2+.06),Y0+H*.31,ZF+.13)});
-    buildInner(is,F,G);buildExt(on,F,G);pronti=true;
+    var f=FR[cf?fs:'issha'],F={W:f.W,ops:f.ops,yb:f.yb,oh:f.oh+H-.46};
+    put(G.mensola);if(G.extra)put(G.extra);if(cf)put(G.fronte);if(ct)put(G.tetto,0,TOP,0);
+    if(ct&&rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m);B(.022,H*.62,.022,wm,sx*(F.W/2+.06),Y0+H*.31,ZF+.13)});
+    if(is!=='nessuno')buildInner(is,F,G);buildExt(on,F,G);pronti=true;
     dbg('ok: '+keys.map(function(k){return need[k]}).join(', '));
   }).catch(function(e){clearTimeout(timer);car.classList.remove('on');dbg('ERRORE: '+e.message);if(!kami.children.length)$('kdErr').style.display='flex'});
 }
