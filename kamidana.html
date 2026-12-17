@@ -1886,6 +1886,11 @@ function buildExt(on,F,G){
     var sag=function(u){return rope==='thin'?.05*(1-u*u):0};
     var r=put(G['corda_'+rope],0,ys,zs);r.scale.x=ws*2;
     if(rope==='izumo')[-.5,0,.5].forEach(function(u){put(G.nappa,u*ws,ys-rad(u)*.8,zs)});
+    /* la corda non resta sospesa: due pioli a gancio escono dalla trave del frontale e la reggono alle estremita */
+    if(state.front.s!=='nessuno'){var mp=gm(state.front.m);[-1,1].forEach(function(sx){var rr=rad(sx*.97),z0=ZF-.012,z1=zs+rr+.012,yp=ys-rr-.0055,xp=sx*ws*.97;
+      var c=M(new THREE.CylinderGeometry(.0058,.0058,z1-z0,10),mp,xp,yp,(z0+z1)/2);c.rotation.x=Math.PI/2;
+      M(new THREE.CylinderGeometry(.0052,.0058,rr*1.25+.006,10),mp,xp,yp+(rr*1.25+.006)/2-.004,z1-.0058);
+      M(new THREE.CylinderGeometry(.0085,.0085,.004,12),mp,xp,yp,ZF+.0005).rotation.x=Math.PI/2})}
     var ns=F.W>.65?4:2;for(var j=0;j<ns;j++){var u2=((j+.5)/ns*2-1)*.85,sx=u2*ws+(rope==='izumo'?ws*.12:0);put(G.shide,sx,ys-sag(u2)-rad(u2)*.9,zs+rad(u2)*.7+.004)}
   }
   if(has('sakaki')){pezzo('sakaki');[-1,1].forEach(function(s){var g=put(G.sakaki,s*Math.min(.83,Math.max(.56,F.W/2+.2)),0,.1);g.rotation.y=s>0?0:2.2})}
