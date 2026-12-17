@@ -358,7 +358,7 @@
       "slug": "kamidana-3d-v3",
       "titolo": "Costruisci il tuo kamidana — versione 3",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "redazione/dati/kamidana-testi-v3.json",
@@ -383,6 +383,11 @@
           "data": "2026-12-17",
           "stato": "Da approvare",
           "nota": "il proprietario ha visto l'anteprima e ha dato il via: modelli compressi con meshopt (da 40 a 9 MB; gli originali si rigenerano con tools/kamidana_modelli*.py), pull request aperta verso main. Realtà aumentata su iPhone esclusa per scelta del proprietario. Non provati su telefono reale: realtà aumentata, scaricamenti (foto, sfondo, video, modello), suono dei battiti, prestazioni."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "Pubblicato",
+          "nota": "pull request #37 unita dal proprietario. Prova del proprietario su Samsung Galaxy S23 Ultra: tutto bene, realtà aumentata compresa; unico difetto il modello 3D (.glb) che non si creava con i modelli compressi, corretto nella pull request #38."
         }
       ]
     }
