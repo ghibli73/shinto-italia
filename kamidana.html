@@ -803,7 +803,7 @@ TESTI.taccuino['inner.treInari']=TESTI.taccuino['inner.inari'];
 /* versione 4: porte aperte o chiuse. Con «Chiuse» il gioco carica fronte_<forma>_<variante>_c.glb. Il comando compare solo per i modelli
    elencati qui («forma_variante»; variante n classica e con cornice o teca, t slanciata, r su pilastri): quando arrivano altri file _c si aggiungono all'elenco.
    TESTI.porte e la dicitura culturale accanto al comando: la scrive la redazione (redazione/dati/kamidana-testi-v3.json, chiave «porte»); vuota, non si mostra. */
-var PORTE_CHIUSE=['sansha_n'];
+var PORTE_CHIUSE=['issha_n','issha_t','issha_r','sansha_n','sansha_t','sansha_r','gosha_n','gosha_t','gosha_r','scala_n','scala_t','scala_r'];
 if(TESTI.porte==null)TESTI.porte='';
 function varianteF(){var ss=state.struct.s;return ss==='slanciata'?'t':ss==='rialzata'?'r':'n'}
 function porteDisponibili(){return state.front.s!=='nessuno'&&PORTE_CHIUSE.indexOf(state.front.s+'_'+varianteF())>=0}
@@ -856,7 +856,7 @@ function renderUI(){
       b.onclick=function(){if(state.porte===o[0])return;ricorda();state.porte=o[0];changed()};rp2.appendChild(b)});
     $('kdNomePorte').textContent=state.porte==='chiuse'?'Chiuse':'Aperte';$('kdPorteInterno').hidden=state.porte!=='chiuse';
     $('kdPorteTesto').textContent=TESTI.porte;$('kdPorteTesto').hidden=!TESTI.porte}
-  if(k==='inner'&&porteChiuse())$('kdDesc').textContent=($('kdDesc').textContent?$('kdDesc').textContent+' ':'')+'Con le porte chiuse l\'interno non si vede.';
+  if(k==='inner'&&porteChiuse())$('kdDesc').textContent=($('kdDesc').textContent?$('kdDesc').textContent+' ':'')+'Con le porte chiuse l\'interno si intravede appena dalla grata.';
   $('kdVuota').hidden=!senza||k==='front';$('kdVai').hidden=!(senza&&(k==='roof'||k==='inner'));
   rs.scrollLeft=sx[0];rm.scrollLeft=sx[1];
   if(fi>=0){var nf=$(fc).children[fi];if(nf&&!nf.disabled)try{nf.focus({preventScroll:true})}catch(e){nf.focus()}}
