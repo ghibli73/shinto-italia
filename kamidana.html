@@ -237,6 +237,14 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 .kd-sw{ width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(32,26,20,.2); padding:0; cursor:pointer; }
 .kd-sw[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--paper),0 0 0 4.5px var(--torii-deep); }
 .kd-desc{ margin:12px 16px 0; font-size:14px; line-height:1.6; color:var(--sumi); min-height:3.2em; }
+.kd-eta{ margin:14px 16px 0; padding-top:12px; border-top:1px solid var(--paper-line); }
+.kd-eta label{ display:flex; justify-content:space-between; font:11px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--oro-testo); }
+.kd-eta label b{ color:var(--sumi); font:700 13px 'Zen Maru Gothic',sans-serif; letter-spacing:0; text-transform:none; }
+.kd-eta input{ width:100%; margin-top:8px; accent-color:var(--torii-deep); height:28px; }
+.kd-eta-eti{ display:flex; justify-content:space-between; font-size:12px; color:var(--sumi-soft); }
+.kd-video-prog{ width:min(80vw,300px); height:6px; border-radius:3px; background:rgba(243,233,210,.25); overflow:hidden; }
+.kd-video-prog i{ display:block; height:100%; width:0; background:#f0b9c4; }
+.kd-foto canvas, .kd-foto video{ max-width:min(80vw,340px); max-height:62vh; border-radius:10px; box-shadow:0 20px 50px rgba(0,0,0,.5); background:#e9e3d4; }
 .kd-vuota{ position:absolute; left:10px; top:10px; font:12px 'JetBrains Mono',monospace; color:var(--torii-deep); background:rgba(255,248,234,.92); padding:6px 12px; border-radius:20px; pointer-events:none; }
 .kd-vuota[hidden]{ display:none; }
 .kd-info details{ border:1px solid var(--paper-line); border-radius:10px; background:var(--paper); padding:12px 16px; }
@@ -270,8 +278,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <div class="kd-azioni">
       <button class="kd-btn" id="kdSvuota" type="button">Svuota</button>
       <button class="kd-btn" id="kdCasuale" type="button">Casuale</button>
-      <button class="kd-btn" id="kdCentra" type="button">Centra</button>
+      <button class="kd-btn ico" id="kdCentra" type="button" aria-label="Centra la vista" title="Centra la vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></button>
       <button class="kd-btn ico primo" id="kdFoto" type="button" aria-label="Scatta una foto del kamidana" title="Scatta una foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4.5A2.5 2.5 0 0 0 2 8.5v9A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.500-2.500v-9A2.5 2.5 0 0 0 19.5 6h-2.700L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9m0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg></button>
+      <button class="kd-btn ico primo" id="kdVideo" type="button" aria-label="Gira un mini video del kamidana" title="Gira un mini video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 6h9a2 2 0 0 1 2 2v1.6l3.6-2.300a.9.9 0 0 1 1.400.760v7.880a.9.9 0 0 1-1.400.760L16 14.400V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"/></svg></button>
       <button class="kd-btn ico" id="kdAiuto" type="button" aria-label="Come si gioca" title="Come si gioca" aria-expanded="false" aria-controls="kdGuida"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 15.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400M12 5.500c2.300 0 4 1.500 4 3.600 0 1.700-1 2.600-1.900 3.300-.800.600-1.100.900-1.100 1.800v.500h-2v-.700c0-1.700.800-2.400 1.700-3.100.800-.600 1.300-1 1.300-1.800 0-.900-.800-1.600-2-1.600s-2 .700-2.100 1.800H7.900c.100-2.300 1.800-3.800 4.100-3.800"/></svg></button>
     </div>
     <div class="kd-guida" id="kdGuida" hidden>
@@ -281,8 +290,9 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
         <li>Trascina per ruotare il kamidana.</li>
         <li>Pizzica con due dita, o usa la rotella, per ingrandire.</li>
         <li>Scegli una scheda e tocca forme e materiali.</li>
-        <li>«Casuale» compone un kamidana a sorpresa, «Svuota» torna alla sola mensola, «Centra» riporta la vista iniziale.</li>
-        <li>La macchina fotografica scatta una foto da salvare o condividere.</li>
+        <li>«Casuale» compone un kamidana a sorpresa, «Svuota» torna alla sola mensola, il mirino riporta la vista iniziale.</li>
+        <li>Il cursore «Età dei materiali» porta legni, tetti e metalli da nuovi ad antichi.</li>
+        <li>La macchina fotografica scatta una foto; la cinepresa gira un mini video verticale di pochi secondi, da scaricare.</li>
       </ul>
     </div>
     <div class="kd-lampo" id="kdLampo"></div>
@@ -299,6 +309,11 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
       <div class="kd-riga" id="kdParete"></div>
     </div>
     <p class="kd-desc" id="kdDesc"></p>
+    <div class="kd-eta">
+      <label for="kdEta"><span>Età dei materiali</span><b id="kdEtaNome">Nuovo</b></label>
+      <input type="range" id="kdEta" min="0" max="100" step="1" value="0">
+      <div class="kd-eta-eti"><span>Nuovo</span><span>Antico</span></div>
+    </div>
     <pre class="kd-dbg" id="kdDbg"></pre>
   </div>
 </section>
@@ -311,6 +326,17 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
     <button class="kd-btn" id="kdFotoChiudi" type="button">Chiudi</button>
   </div>
   <p id="kdFotoNota">Sul telefono puoi anche tenere premuto sull'immagine per salvarla.</p>
+</div>
+
+<div class="kd-foto" id="kdVideoBox" hidden role="dialog" aria-modal="true" aria-label="Il mini video del tuo kamidana">
+  <div id="kdVideoScena"></div>
+  <div class="kd-video-prog" id="kdVideoProg"><i></i></div>
+  <div class="kd-foto-az" id="kdVideoAz" hidden>
+    <a class="kd-btn primo" id="kdVideoScarica">Scarica</a>
+    <button class="kd-btn" id="kdVideoCondividi" type="button" hidden>Condividi</button>
+    <button class="kd-btn" id="kdVideoChiudi" type="button">Chiudi</button>
+  </div>
+  <p id="kdVideoNota">Sto girando il video: dura pochi secondi.</p>
 </div>
 
 <section class="kd-info">
@@ -419,7 +445,7 @@ var MODS={
     mats:['porcellana','celadon','ottone','ceramicaNera']}
 };
 var ORDER=['struct','roof','front','inner','ext'];
-function vuoto(){return {tab:'struct',wall:'parete',struct:{s:'classica',m:'hinokiAntico'},roof:{s:'nessuno',m:'hinoki'},front:{s:'nessuno',m:'hinoki'},inner:{s:'nessuno',m:'washi'},ext:{on:[],m:'porcellana'}}}
+function vuoto(){return {tab:'struct',wall:'parete',eta:0,struct:{s:'classica',m:'hinokiAntico'},roof:{s:'nessuno',m:'hinoki'},front:{s:'nessuno',m:'hinoki'},inner:{s:'nessuno',m:'washi'},ext:{on:[],m:'porcellana'}}}
 var state=vuoto();
 var CHIAVE='kamidana-v2';
 
@@ -452,21 +478,22 @@ function renderUI(){
 function salva(){try{localStorage.setItem(CHIAVE,JSON.stringify(state))}catch(e){}}
 function changed(){renderUI();salva();if(rebuild)rebuild()}
 var rebuild=null;
+$('kdEta').addEventListener('input',function(){state.eta=this.value/100;impostaEta();salva()});
 $('kdCasuale').onclick=function(){
   var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
   ['struct','roof','front','inner'].forEach(function(k){state[k].s=pick(MODS[k].shapes.filter(function(x){return x.id!=='nessuno'})).id;state[k].m=pick(MODS[k].mats)});
   if(state.roof.s==='kayabuki')state.roof.m='kaya';
   state.ext.m=pick(MODS.ext.mats);var rp=pick(['shimenawa','gobo','izumo','']);
   state.ext.on=MODS.ext.shapes.filter(function(s){return s.grp?s.id===rp:Math.random()<.5}).map(function(s){return s.id});changed()};
-$('kdSvuota').onclick=function(){var t=state.tab,w=state.wall,v=vuoto();ORDER.forEach(function(k){state[k]=v[k]});state.tab=t;state.wall=w;changed()};
+$('kdSvuota').onclick=function(){var t=state.tab,w=state.wall,v=vuoto();state.eta=0;impostaEta();ORDER.forEach(function(k){state[k]=v[k]});state.tab=t;state.wall=w;changed()};
 function valido(s){ /* accetta solo uno stato salvato coerente col catalogo attuale */
   try{return ORDER.every(function(k){var m=MODS[k],v=s[k];if(!v||m.mats.indexOf(v.m)<0)return false;
     return m.multi?Array.isArray(v.on)&&v.on.every(function(i){return m.shapes.some(function(x){return x.id===i})}):m.shapes.some(function(x){return x.id===v.s})})}catch(e){return false}}
 function start(saved){
   var s=saved&&saved.roof?saved:null;
   if(!s){try{s=JSON.parse(localStorage.getItem(CHIAVE)||'null')}catch(e){s=null}}
-  if(s&&valido(s)){ORDER.forEach(function(k){state[k]=s[k]});if(MODS[s.tab])state.tab=s.tab;if(WALLS.some(function(w){return w.id===s.wall}))state.wall=s.wall}
-  renderUI();
+  if(s&&valido(s)){ORDER.forEach(function(k){state[k]=s[k]});if(MODS[s.tab])state.tab=s.tab;if(WALLS.some(function(w){return w.id===s.wall}))state.wall=s.wall;if(s.eta>=0&&s.eta<=1)state.eta=+s.eta}
+  renderUI();impostaEta();
   try{init3D()}catch(e){console.error(e);dbg('ERRORE init: '+e.message);$('kdErr').style.display='flex'}
 }
 var hot=window.claude&&window.claude.hot;
@@ -515,6 +542,50 @@ var FN={
   stone:function(){var a=rgb('#a3a5a0'),b=rgb('#6f716e');return function(u,v,o){mixTo(o,a,b,clamp(fbm(u,v,8,8)*.6+noise(u*300,v*300,300,300)*.5));o[3]=noise(u*120,v*120,120,120)}}
 };
 var matCache={},matP={},manifest=null,manP=null,texLoader=null;
+/* ---------- invecchiamento: un solo valore (0 nuovo, 1 antico) letto da tutti i materiali ---------- */
+var uEta={value:0},tEta=null;
+function L3(h){var c=new THREE.Color(h).convertSRGBToLinear();return new THREE.Vector3(c.r,c.g,c.b)}
+var ETA={ /* tinta (moltiplica), grigio (desatura), ruv (ruvidita minima), patina (colore) e quanta, colature */
+  chiaro:{t:[.6,.58,.54],g:.75,r:.9,p:'#55683a',q:.12,c:1},
+  caldo:{t:[.55,.5,.46],g:.4,r:.85,p:'#55683a',q:.1,c:1},
+  bruciato:{t:[.85,.85,.85],g:.6,r:.95,p:'#8a8a84',q:.25,c:.5},
+  copertura:{t:[.58,.55,.5],g:.6,r:1,p:'#4c6230',q:.55,c:.6},
+  tegole:{t:[.8,.8,.77],g:.2,r:.8,p:'#7a8450',q:.4,c:.8},
+  rame:{t:[.55,.45,.4],g:.1,r:.6,p:'#5fae94',q:.95,c:.7},
+  verderame:{t:[.85,.92,.86],g:.1,r:.75,p:'#6fb59c',q:.5,c:.6},
+  ottone:{t:[.5,.45,.36],g:.2,r:.55,p:'#3f4a3a',q:.2,c:.6},
+  oro:{t:[.8,.74,.62],g:.15,r:.4,p:'#6a4a2a',q:.12,c:.3},
+  carta:{t:[.9,.8,.6],g:.1,r:1,p:'#8a6a3a',q:.2,c:.5},
+  stoffa:{t:[1.08,1.03,.98],g:.55,r:1,p:'#b8a88a',q:.15,c:.3},
+  lacca:{t:[.74,.72,.7],g:.15,r:.55,p:'#6a5a48',q:.12,c:.5},
+  pietra:{t:[.8,.8,.76],g:.1,r:1,p:'#566a34',q:.45,c:.7}};
+var ETAID={hinoki:'chiaro',kiri:'chiaro',bianco:'carta',hinokiAntico:'caldo',sugi:'caldo',keyaki:'caldo',noce:'caldo',yakisugi:'bruciato',kaya:'copertura',hiwada:'copertura',kokera:'copertura',kawara:'tegole',
+  rame:'rame',verderame:'verderame',ottone:'ottone',oro:'oro',washi:'carta',murasaki:'stoffa',indaco:'stoffa',kinran:'stoffa',vermiglio:'lacca',nera:'lacca',porcellana:'lacca',celadon:'lacca',ceramicaNera:'lacca',pietra:'pietra',bambu:'caldo'};
+function mascheraEta(){
+  if(tEta)return tEta;var S=256,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),im=x.createImageData(S,S),p=0;
+  for(var yy=0;yy<S;yy++)for(var xx=0;xx<S;xx++){var u=xx/S,v=yy/S,a=clamp((fbm(u,v,3,3)-.3)*2.2),b=Math.pow(noise(u*22,v*2,22,2),2.2),g=noise(u*48,v*48,48,48);
+    im.data[p]=a*255;im.data[p+1]=b*255;im.data[p+2]=g*255;im.data[p+3]=255;p+=4}
+  x.putImageData(im,0,0);tEta=new THREE.CanvasTexture(c);tEta.wrapS=tEta.wrapT=THREE.RepeatWrapping;return tEta}
+function eta(m,id,tetto){
+  var k=ETA[ETAID[id]];if(!k)return m;
+  m.defines=m.defines||{};m.defines.USE_UV='';
+  m.onBeforeCompile=function(sh){
+    sh.uniforms.uEta=uEta;sh.uniforms.tEta={value:mascheraEta()};sh.uniforms.uEtaTinta={value:new THREE.Vector3(k.t[0],k.t[1],k.t[2])};
+    sh.uniforms.uEtaGrigio={value:k.g};sh.uniforms.uEtaRuv={value:k.r};sh.uniforms.uEtaPatina={value:L3(k.p)};sh.uniforms.uEtaPatinaQ={value:Math.min(1,k.q*(tetto?1.6:1))};sh.uniforms.uEtaCol={value:k.c};
+    sh.fragmentShader='uniform float uEta;uniform sampler2D tEta;uniform vec3 uEtaTinta;uniform float uEtaGrigio;uniform float uEtaRuv;uniform vec3 uEtaPatina;uniform float uEtaPatinaQ;uniform float uEtaCol;\n'+sh.fragmentShader
+      .replace('#include <color_fragment>',['#include <color_fragment>',
+        'vec3 kM=texture2D(tEta,vUv*0.6).rgb;',
+        'float kA=clamp(uEta*(0.55+0.9*kM.r),0.0,1.0);',
+        'float kL=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));',
+        'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(kL),uEtaGrigio*kA);',
+        'diffuseColor.rgb*=mix(vec3(1.0),uEtaTinta,kA);',
+        'diffuseColor.rgb*=1.0-0.4*uEta*kM.g*uEtaCol;',
+        'float kPat=uEtaPatinaQ*smoothstep(0.38,0.82,uEta*(0.35+1.15*kM.r)+(kM.b-0.5)*0.3);',
+        'diffuseColor.rgb=mix(diffuseColor.rgb,uEtaPatina*(0.7+0.6*kM.b),kPat);'].join('\n'))
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,max(roughnessFactor,uEtaRuv),kA);')
+      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor*=1.0-kPat;')};
+  m.needsUpdate=true;return m}
+function impostaEta(){uEta.value=state.eta;var e=$('kdEta');if(e)e.value=Math.round(state.eta*100);var n=state.eta<.08?'Nuovo':state.eta<.4?'Vissuto':state.eta<.75?'Invecchiato':'Antico';$('kdEtaNome').textContent=n}
 var TEXSZ=(Math.min(screen.width,screen.height)<700||(navigator.deviceMemory&&navigator.deviceMemory<=4))?'_512':'';
 var NOTEX={vermiglio:1,nera:1,porcellana:1,celadon:1,ceramicaNera:1};
 function col(h){return new THREE.Color(h).convertSRGBToLinear()}
@@ -528,7 +599,7 @@ function loadMat(id){
     var k=man[id];if(!k)throw new Error('manifest '+id);
     return Promise.all([loadTex(id+'_c'+TEXSZ+'.webp',true),loadTex(id+'_n'+TEXSZ+'.webp'),loadTex(id+'_r'+TEXSZ+'.webp')]).then(function(t){
       var rp=k.rep||1;t.forEach(function(x){x.repeat.set(rp,rp)});var ns=k.normalScale==null?1:k.normalScale,m=new THREE.MeshStandardMaterial({map:t[0],normalMap:t[1],normalScale:new THREE.Vector2(ns,ns),roughnessMap:t[2],roughness:k.rough==null?1:k.rough,metalness:k.metal?1:0,vertexColors:true});
-      if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.5;m.name=id;matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
+      if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.5;m.name=id;eta(m,id);matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
   }).catch(function(e){dbg('ripiego procedurale: '+id+' ('+e.message+')');return getMat(id)})}
 function getMat(id){
   if(matCache[id])return matCache[id];
@@ -541,12 +612,12 @@ function getMat(id){
     else if(d.k==='brass')m=new THREE.MeshStandardMaterial({map:t.map,metalness:1,roughness:.3});
     else m=new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:d.k==='brocade'?.001:d.bump||.004,roughness:d.r||.7,metalness:d.metal||0});
     dbg('texture '+id+' '+Math.round(performance.now()-t0)+' ms')}
-  m.envMapIntensity=d.k===LQ?.45:.85;m.vertexColors=true;m.name=id;return matCache[id]=m}
+  m.envMapIntensity=d.k===LQ?.45:.85;m.vertexColors=true;m.name=id;eta(m,id);return matCache[id]=m}
 var fixed={};
 function fx(name,make){return fixed[name]||(fixed[name]=make())}
 function std(name,opt){return fx(name,function(){return new THREE.MeshStandardMaterial(opt)})}
 function txtTex(key,w,h,draw){return fx('t'+key,function(){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t})}
-function paperMat(){return std('paper',{color:0xfbf9f2,roughness:.85,side:THREE.DoubleSide})}
+function paperMat(){return fx('paper',function(){return eta(new THREE.MeshStandardMaterial({color:0xfbf9f2,roughness:.85,side:THREE.DoubleSide,vertexColors:true}),'washi')})}
 /* materiale per ogni slot dei modelli */
 function slotId(slot){
   switch(slot){
@@ -557,7 +628,7 @@ function slotId(slot){
 function slotMat(slot){
   switch(slot){
     case 'MAIN':return getMat(state.front.m);
-    case 'ROOF':return fx('tetto2_'+state.roof.m,function(){var m=getMat(state.roof.m).clone();m.side=THREE.DoubleSide;return m}); /* doppia faccia per la frangia di steli */
+    case 'ROOF':return fx('tetto2_'+state.roof.m,function(){var m=getMat(state.roof.m).clone();m.side=THREE.DoubleSide;return eta(m,state.roof.m,true)}); /* doppia faccia per la frangia di steli; sul tetto cresce piu muschio */
     case 'INNER':return getMat(state.inner.m);
     case 'SHELF':return getMat(state.struct.m);
     case 'VESSEL':return getMat(state.ext.m);
@@ -574,7 +645,7 @@ function slotMat(slot){
     case 'FLAME':return fx('flame',function(){return new THREE.MeshBasicMaterial({color:0xffc46a})});
     case 'MIRROR':return std('mir',{color:0xe9eef0,metalness:1,roughness:.04});
     case 'GLASS':return fx('glass',function(){return new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.02,clearcoat:1,depthWrite:false})});
-    case 'CLOTH':return fx('cloth',function(){var m=getMat('murasaki').clone();m.side=THREE.DoubleSide;return m});
+    case 'CLOTH':return fx('cloth',function(){var m=getMat('murasaki').clone();m.side=THREE.DoubleSide;return eta(m,'murasaki')});
     case 'ROPE':return getMat('kaya');
     case 'STONE':return getMat('pietra');
   }
@@ -633,13 +704,14 @@ function init3D(){
   resize(true);
   if(window.ResizeObserver)new ResizeObserver(function(){resize(false)}).observe(stageEl);else window.addEventListener('resize',function(){resize(false)});
   $('kdCentra').onclick=function(){placeCamera()};
-  $('kdFoto').onclick=foto;
+  $('kdFoto').onclick=foto;$('kdVideo').onclick=video;
   rebuild=build;build();
-  window.__kami={render:function(){controls.update();renderer.render(scene,camera)},state:state,changed:changed,parete:parete,pronto:function(){return pronti},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
-  if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
+  window.__kami={render:function(){controls.update();renderer.render(scene,camera)},state:state,changed:changed,parete:parete,pronto:function(){return pronti},video:function(){return {ripresa:!!ripresa,url:videoUrl}},cam:function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);controls.target.set(tx,ty,tz);controls.update()}};
+  if(!window.__noLoop)(function loop(){requestAnimationFrame(loop);if(ripresa){fotogramma(performance.now());return}controls.update();renderer.render(scene,camera)})();
 }
 function placeCamera(){var az=.42,elv=.13;camera.position.set(TARGET.x+fitDist*Math.sin(az)*Math.cos(elv),TARGET.y+fitDist*Math.sin(elv),TARGET.z+fitDist*Math.cos(az)*Math.cos(elv));controls.target.copy(TARGET);controls.update()}
 function resize(first){
+  if(ripresa)return;
   var w=stageEl.clientWidth||300,h=stageEl.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   var vf=camera.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*camera.aspect),old=fitDist;
   fitDist=Math.max(1.22/Math.tan(hf),.84/Math.tan(vf));controls.minDistance=fitDist*.35;controls.maxDistance=fitDist*1.2;
@@ -671,11 +743,63 @@ function chiudiFoto(){$('kdFotoBox').hidden=true;$('kdFoto').focus()}
 $('kdFotoChiudi').onclick=chiudiFoto;
 $('kdFotoBox').addEventListener('click',function(e){if(e.target===this)chiudiFoto()});
 $('kdFotoCondividi').onclick=function(){if(fotoFile&&navigator.share)navigator.share({files:[fotoFile],title:'Il mio kamidana'}).catch(function(){})};
+/* ---------- mini video verticale 9:16: tre inquadrature, registrate dal browser ---------- */
+var ripresa=null,videoUrl=null,videoFile=null,misure={W:.62,top:.51,cf:false};
+function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
+function video(){
+  if(ripresa)return;
+  var box=$('kdVideoBox'),sc=$('kdVideoScena'),nota=$('kdVideoNota');
+  var tipi=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'],tipo=null;
+  if(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)for(var i=0;i<tipi.length;i++)if(MediaRecorder.isTypeSupported(tipi[i])){tipo=tipi[i];break}
+  sc.textContent='';$('kdVideoAz').hidden=true;$('kdVideoProg').hidden=false;box.hidden=false;
+  if(!tipo){nota.textContent='Questo browser non riesce a registrare video. Prova con Chrome o Safari aggiornati.';$('kdVideoProg').hidden=true;$('kdVideoAz').hidden=false;$('kdVideoScarica').hidden=true;return}
+  $('kdVideoScarica').hidden=false;nota.textContent='Sto girando il video: dura pochi secondi.';
+  var W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;sc.appendChild(c);
+  var rec,pezzi=[];
+  try{rec=new MediaRecorder(c.captureStream(30),{mimeType:tipo,videoBitsPerSecond:6000000})}catch(e){nota.textContent='Registrazione non riuscita: '+e.message;dbg('ERRORE video: '+e.message);return}
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)pezzi.push(e.data)};
+  var prima={pr:renderer.getPixelRatio(),pos:camera.position.clone(),tg:controls.target.clone(),fov:camera.fov};
+  renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.fov=38;camera.aspect=W/H;camera.updateProjectionMatrix();controls.enabled=false;
+  ripresa={t0:performance.now(),dur:9000,c:c,x:c.getContext('2d'),rec:rec,W:W,H:H};
+  rec.onstop=function(){
+    var mp4=tipo.indexOf('mp4')>=0,b=new Blob(pezzi,{type:mp4?'video/mp4':'video/webm'}),nome='il-mio-kamidana.'+(mp4?'mp4':'webm');
+    ripresa=null;renderer.setPixelRatio(prima.pr);camera.fov=prima.fov;controls.enabled=true;resize(false);camera.position.copy(prima.pos);controls.target.copy(prima.tg);controls.update();
+    if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(b);
+    var v=document.createElement('video');v.src=videoUrl;v.controls=true;v.loop=true;v.muted=true;v.playsInline=true;v.autoplay=true;sc.textContent='';sc.appendChild(v);
+    var a=$('kdVideoScarica');a.href=videoUrl;a.setAttribute('download',nome);
+    try{videoFile=new File([b],nome,{type:b.type})}catch(e){videoFile=null}
+    $('kdVideoCondividi').hidden=!(videoFile&&navigator.canShare&&navigator.canShare({files:[videoFile]}));
+    $('kdVideoProg').hidden=true;$('kdVideoAz').hidden=false;$('kdVideoChiudi').focus();
+    nota.textContent=mp4?'Video verticale pronto, in formato MP4.':'Video verticale pronto, in formato WebM: per i social conviene registrarlo con Chrome o Safari aggiornati, che salvano in MP4.';
+    dbg('video '+tipo+' '+Math.round(b.size/1024)+' KB');
+  };
+  rec.start(250);
+}
+function fotogramma(ora){
+  var r=ripresa,p=(ora-r.t0)/r.dur;if(p>=1){if(r.rec.state!=='inactive'){r.rec.stop()}return}
+  var m=misure,cy=m.cf?m.top*.62:.12,cz=m.cf?-.12:0,hw=(m.cf?m.W/2:.6)+.32,hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect);
+  var d=hw/Math.tan(hf)*.74,az,el,dist,tx=0,ty=cy,tz=cz,k;
+  if(p<.36){k=ease(p/.36);az=-.95+1.9*k;el=.16;dist=d}                                   /* 1: giro intorno al santuario */
+  else if(p<.68){k=ease((p-.36)/.32);az=.35-.7*k;el=.05;dist=d*.42;tx=(-.5+k)*m.W*.55;ty=cy*.8}   /* 2: carrellata ravvicinata */
+  else{k=ease((p-.68)/.32);az=-.55+.95*k;el=-.22+.42*k;dist=d*(.6+.5*k);ty=cy*(1.25-.25*k)}          /* 3: dal basso al quadro finale */
+  camera.position.set(tx+dist*Math.sin(az)*Math.cos(el),ty+dist*Math.sin(el),tz+dist*Math.cos(az)*Math.cos(el));camera.lookAt(tx,ty,tz);
+  renderer.render(scene,camera);
+  var x=r.x,W=r.W,H=r.H;x.globalAlpha=1;x.drawImage(renderer.domElement,0,0,W,H);
+  var st=[0,.36,.68,1],vel=0;for(var i=0;i<st.length;i++){var q=Math.abs(p-st[i])*r.dur;if(q<220)vel=Math.max(vel,1-q/220)}   /* dissolvenza sugli stacchi */
+  if(vel>0){x.globalAlpha=vel;x.fillStyle='#f3e9d2';x.fillRect(0,0,W,H);x.globalAlpha=1}
+  var tit=p<.22?ease(p/.05)*(1-ease((p-.17)/.05)):p>.8?ease((p-.8)/.08):0;
+  if(tit>0){x.globalAlpha=tit;x.fillStyle='rgba(243,233,210,.92)';x.fillRect(0,H-210,W,210);x.fillStyle='#9c2e1d';x.textAlign='center';x.textBaseline='middle';
+    x.font='600 54px "Shippori Mincho B1",serif';x.fillText('⛩ Il mio kamidana',W/2,H-128);x.fillStyle='#4a3f31';x.font='26px "JetBrains Mono",monospace';x.fillText('shintoinitalia.it',W/2,H-66);x.globalAlpha=1}
+  var b=$('kdVideoProg').firstElementChild;if(b)b.style.width=Math.round(p*100)+'%';
+}
+function chiudiVideo(){if(ripresa)return;$('kdVideoBox').hidden=true;var v=$('kdVideoScena').querySelector('video');if(v)v.pause();$('kdVideo').focus()}
+$('kdVideoChiudi').onclick=chiudiVideo;
+$('kdVideoCondividi').onclick=function(){if(videoFile&&navigator.share)navigator.share({files:[videoFile],title:'Il mio kamidana'}).catch(function(){})};
 /* istruzioni a richiesta */
 function guida(apri){var g=$('kdGuida'),b=$('kdAiuto');g.hidden=!apri;b.setAttribute('aria-expanded',apri?'true':'false')}
 $('kdAiuto').onclick=function(e){e.stopPropagation();guida($('kdGuida').hidden)};
 document.addEventListener('pointerdown',function(e){if(!$('kdGuida').hidden&&!e.target.closest('#kdGuida,#kdAiuto'))guida(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('kdFotoBox').hidden)chiudiFoto();else if(!$('kdGuida').hidden){guida(false);$('kdAiuto').focus()}}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('kdVideoBox').hidden)chiudiVideo();else if(!$('kdFotoBox').hidden)chiudiFoto();else if(!$('kdGuida').hidden){guida(false);$('kdAiuto').focus()}}});
 
 /* ---------- misure condivise con i modelli ---------- */
 var D=.36,ZF=-.03,ZC=ZF-D/2,Y0=.05,H=.46,TOP=Y0+H;
@@ -763,7 +887,7 @@ function build(){
     var f=FR[cf?fs:'issha'],F={W:f.W,ops:f.ops,yb:f.yb,oh:f.oh+H-.46};
     put(G.mensola);if(G.extra)put(G.extra);if(cf)put(G.fronte);if(ct)put(G.tetto,0,TOP,0);
     if(ct&&rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m);B(.022,H*.62,.022,wm,sx*(F.W/2+.06),Y0+H*.31,ZF+.13)});
-    if(is!=='nessuno')buildInner(is,F,G);buildExt(on,F,G);pronti=true;
+    if(is!=='nessuno')buildInner(is,F,G);buildExt(on,F,G);pronti=true;misure={W:F.W,top:TOP+(ct?.25:0),cf:cf};
     dbg('ok: '+keys.map(function(k){return need[k]}).join(', '));
   }).catch(function(e){clearTimeout(timer);car.classList.remove('on');dbg('ERRORE: '+e.message);if(!kami.children.length)$('kdErr').style.display='flex'});
 }
