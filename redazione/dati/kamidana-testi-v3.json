@@ -251,7 +251,7 @@
   "inner.inari": {
    "titolo": "Ofuda di Inari",
    "giapponese": "稲荷大神 · Inari Ōkami",
-   "testo": "L'ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Fushimi Inari Taisha ricorda che alla fine del periodo Edo il suo culto era diffuso in tutto il Giappone e il suo spirito diviso si poteva venerare ovunque. Come si allestisca un kamidana a lui dedicato, le fonti non lo dicono.",
+   "testo": "L'ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Fushimi Inari Taisha ricorda che alla fine del periodo Edo il suo culto era diffuso in tutto il Giappone e il suo spirito diviso si poteva venerare ovunque. Come si allestisca un kamidana a lui dedicato, le fonti consultate non lo dicono.",
    "stato": "documentato",
    "fonti": [
     "V25",
@@ -335,7 +335,7 @@
   "ext.sake": {
    "titolo": "Sake (omiki)",
    "giapponese": "御神酒 · omiki (anche 神酒 · miki); 瓶子 · heishi",
-   "testo": "Il sake offerto al kami, in due bottigliette di ceramica bianca (heishi). Le fonti divergono: per Jinja Honchō si aggiunge «se possibile», per il Jinjachō di Osaka è un'offerta di ogni giorno, per quello di Hokkaidō dei giorni 1 e 15 e delle ricorrenze.",
+   "testo": "Il sake offerto al kami, in due bottigliette di ceramica bianca (heishi). Le fonti divergono: per Jinja Honchō, nella pagina sul kamidana, si aggiunge «se possibile», per il Jinjachō di Osaka è un'offerta di ogni giorno, per quello di Hokkaidō dei giorni 1 e 15 e delle ricorrenze.",
    "stato": "documentato",
    "fonti": [
     "V1",
@@ -414,7 +414,7 @@
   "ext.kitsune": {
    "titolo": "Volpi di Inari",
    "giapponese": "狐 · kitsune; 眷族 · kenzoku",
-   "testo": "Il seguito (kenzoku) di Inari Ōkami, non il kami: Fushimi Inari Taisha lo dice in modo esplicito. Non vanno confuse con la volpe ingannatrice dei racconti popolari: è un altro registro. Davanti ai santuari di Inari stanno di norma in coppia; su un kamidana sono un'aggiunta del gioco.",
+   "testo": "Il seguito (kenzoku) di Inari Ōkami, non il kami: Fushimi Inari Taisha lo dice in modo esplicito. Davanti ai santuari di Inari stanno di norma in coppia; su un kamidana sono un'aggiunta del gioco.",
    "stato": "solo nei santuari",
    "fonti": [
     "V25",
@@ -484,7 +484,7 @@
   {
    "n": 3,
    "titolo": "Sotto un altro piano",
-   "testo": "Il Jinjachō di Hokkaidō evita le scale, i passaggi e i punti sotto cucina, bagno o corridoio del piano di sopra. Se il piano di sopra preoccupa, a volte si attacca sopra il miyagata un foglio con il carattere 雲, «nuvola». Le altre fonti non ne parlano.",
+   "testo": "Il Jinjachō di Hokkaidō sconsiglia i punti sotto le scale, sopra le porte dove si passa e sotto cucina, bagno o corridoio del piano di sopra. Se il piano di sopra preoccupa, a volte si attacca sopra il miyagata un foglio con il carattere 雲, «nuvola». Le altre fonti non ne parlano.",
    "azione": {
     "tab": "ext",
     "scegli": "kumo"
@@ -570,7 +570,7 @@
   {
    "n": 9,
    "titolo": "Le offerte",
-   "testo": "La base sono riso, sale e acqua, in ceramica bianca. Sul sake le fonti divergono: ogni giorno, «se possibile», oppure solo il 1 e il 15. Posarle su un sanbō è, per il Jinjachō di Hokkaidō, la forma «formale».",
+   "testo": "La base sono riso, sale e acqua, in ceramica bianca. Sul sake le fonti divergono: ogni giorno, «se possibile», oppure nei giorni 1 e 15 e nelle ricorrenze. Posarle su un sanbō è, per il Jinjachō di Hokkaidō, la forma «formale».",
    "azione": {
     "tab": "ext",
     "scegli": "shinsen"
@@ -847,7 +847,7 @@
   {
    "id": "capodanno",
    "nome": "Capodanno",
-   "nota": "Documentati: ofuda e shimenawa nuovi a fine anno, sake e mochi per il kami dell'anno. Il kagami mochi sul kamidana è in due enciclopedie; il Jinjachō di Hokkaidō parla del tokonoma. Il tetto è libero.",
+   "nota": "Documentati: ofuda e shimenawa nuovi a fine anno; a Capodanno il sake fra le offerte e i mochi per il kami dell'anno. Il kagami mochi sul kamidana è in due enciclopedie; il Jinjachō di Hokkaidō parla del tokonoma. Il tetto è libero.",
    "stato": {
     "struct": {
      "s": "classica",
@@ -951,7 +951,7 @@
     },
     {
      "quando": "Fine anno e Capodanno",
-     "che_cosa": "Mochi sovrapposti per il kami dell'anno (toshigami). Tradizionalmente avevano una mensola propria o stavano nel tokonoma; due enciclopedie citano anche il kamidana."
+     "che_cosa": "Mochi sovrapposti per il kami dell'anno (toshigami). Il Jinjachō di Hokkaidō li indica nel tokonoma e, piccoli, in ogni stanza; tradizionalmente le offerte al kami dell'anno avevano anche una mensola propria. Due enciclopedie citano anche il kamidana."
     },
     {
      "quando": "Capodanno",

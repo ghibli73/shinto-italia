@@ -1,12 +1,15 @@
 ---
 slug: kamidana-3d-v3-contenuti
-materiale: redazione/dossier/kamidana-3d-v3-contenuti.md (sezioni A–E, interpretazioni divergenti, termini, fonti)
+materiale: redazione/dossier/kamidana-3d-v3-contenuti.md (sezioni A–E, interpretazioni divergenti, termini, fonti); seconda verifica anche redazione/dati/kamidana-testi-v3.json
 data: 2026-12-17
 esito: da correggere
-esiti_per_sezione: A da correggere · B da correggere · C da correggere · D da correggere · E da correggere (nessun punto nei testi del gioco)
+esito_seconda_verifica: dossier approvato · testi del gioco (kamidana-testi-v3.json) da correggere (7 correzioni puntuali, nessun blocco)
+esiti_per_sezione_prima_verifica: A da correggere · B da correggere · C da correggere · D da correggere · E da correggere (nessun punto nei testi del gioco)
 ---
 
 # Verifica: gioco «Costruisci il tuo kamidana», versione 3 — contenuti culturali
+
+> Aggiornamento del 2026-12-17: dopo la seconda verifica (sezione in fondo) il **dossier è `approvato`**; il **file dei testi del gioco è `da correggere`** per sette punti puntuali. La prima verifica resta qui sotto invariata.
 
 **Sintesi.** I fatti centrali reggono: schema dei tre ofuda e della sovrapposizione, offerte di base e loro ordine, giorni 1 e 15, saluto a due inchini, due battiti, un inchino, luce del kami accesa al mattino, fine anno (13 dicembre, ofuda e shimenawa nuovi, ichiya-kazari, rogo fino a circa il 15 gennaio, kagami biraki l'11), lutto di cinquanta giorni. Nessuna fonte è inventata, nessun contenuto è culturalmente scorretto: **non c'è motivo di bloccare**. I sette dati «da ricontrollare» sono stati controllati sull'originale (righe 1–7): tutti confermati, due con una precisazione di formulazione (ottobre «circa»; porte del miyagata che «si possono» aprire).
 
@@ -177,3 +180,102 @@ I fatti per il gioco reggono (E1–E3, E5–E7, E9, E10). Da correggere solo nel
 ## Per sbloccare
 
 Non applicabile: esito `da correggere`. Applicate le cinque correzioni obbligatorie, le sezioni possono andare in bozza; una seconda verifica confronterà i testi del gioco con questo verbale.
+
+---
+
+## Seconda verifica (2026-12-17)
+
+**Materiale**: `redazione/dossier/kamidana-3d-v3-contenuti.md` (versione corretta); `redazione/dati/kamidana-testi-v3.json` (taccuino 42 voci, percorso 15 passi, 7 esempi, stagioni, luce, suoni, lutto, note_redazione). Controllato anche, solo in lettura, il testo pubblicato di `inner.inari` in `kamidana.html` (riga 544) e la nota generale (riga 450).
+
+**Esiti**: dossier **`approvato`** · testi del gioco **`da correggere`** (sette correzioni puntuali, § S3). Nessun motivo di blocco: nessuna fonte inventata, nessun contenuto culturalmente scorretto.
+
+**Metodo e limiti.** Ho confrontato il JSON frase per frase con il dossier corretto e con le citazioni testuali della prima verifica (righe 1–52), che non ho riaperto. Riaperte o aperte oggi solo per i punti nuovi: Encyclopedia of Shinto, *Kamidana* [V23] (frase su kamidana di mestieri e prosperità, colonna «Certo» di C6); JAANUS, *chigi* e *katsuogi* (glosse del redattore); Wikipedia, *Association of Shinto Shrines* (glossa di Jinjachō, fonte D, solo come orientamento). Il gioco non è stato eseguito: le frasi che descrivono il modello («qui è al centro», «corpo più alto») non sono verificabili da me.
+
+### S1. Il dossier: correzioni del verbale controllate nel testo
+
+| Correzione | Dove | Esito |
+| --- | --- | --- |
+| Obbl. 1 (A4.6) | riga A4.6 | applicata alla lettera |
+| Obbl. 2 (C6, «Certo» + tre condizioni di § 4 a) | riga C6 e paragrafo successivo | applicata; la composizione principale è ora l'alternativa prudente. La frase aggiunta «kamidana dedicati a kami del mestiere e della prosperità (Encyclopedia of Shinto)» è confermata: [V23] «may also be dedicated to tutelaries of craftsmen…, or to other tutelaries of specific trades»; «Other kamidana are devoted to success in business and good fortune» (Inari non è nominato: la frase resta generica, va bene così) |
+| Obbl. 3 (B1) | riga B1 | applicata alla lettera |
+| Obbl. 4 (D3) | riga D3 | applicata alla lettera |
+| Obbl. 5 (D8, div. 9, «famiglia saluta insieme») | D8, divergenza 9, punto aperto 18 | applicata alla lettera; la frase non ritrovata è tolta |
+| Facoltative 6–16 | A1.1, C1, A5.6, B5, B6, D7, D10, E4, E8, termini, div. 3–4 | tutte applicate |
+| § 4 c (condizioni del percorso) | testa della sezione B; B4, B5, B13, B15 | applicate |
+| § 4 d (diciture luce, cursore, battiti) e § 4 e (lutto) | sezione E; dopo la tabella D | testi identici a quelli del verbale |
+| Riga 18, riga 33, riga 39 | A5.13, B4, B15 | applicate |
+
+Conteggio del taccuino nella Sintesi (23 K, 12 S, 7 G/C = 42): ricontato sulle tabelle, esatto.
+
+### S2. I testi del gioco: controllo per blocco
+
+**Taccuino (42 voci).** 42 chiavi presenti (5 strutture, 5 frontali, 8 tetti, 8 interni, 16 oggetti). Il campo `stato` corrisponde alla colonna «Stato» del dossier per tutte le voci (K → documentato; S → solo nei santuari; G → scelta del gioco; C → uso commerciale). Le tre voci miste:
+- `inner.kifuda` → «documentato»: **giusto**. L'oggetto è documentato; il testo dichiara che il termine non è definito da una fonte istituzionale.
+- `inner.inari` → «documentato»: **giusto**. L'ofuda è documentato; il testo dichiara che l'allestimento non lo è (ma vedi correzione C1).
+- `ext.specchioG` → «documentato»: **giusto**. Lo specchio è documentato; il testo dichiara che il supporto è una scelta di disegno.
+
+I testi riprendono le schede del dossier; le aggiunte del redattore sono glosse (vedi S4) o descrizioni del modello. Errori in `inner.inari`, `ext.sake`, `ext.kitsune` (§ S3).
+
+**Percorso (15 passi).** Condizioni del § 4 c rispettate: nessun punteggio, nessun messaggio di errore, nessun «rito completato» (lo schema non ha campi di valutazione); purificazione «solo descritta» (passo 5); formula nominata e «qui non si recita» (passo 13); B4 e B15 sono i passi 4 e 15, dentro il percorso; forma descrittiva («di norma», «secondo»), senza imperativi. Errori nei passi 3 e 9 (§ S3).
+
+**Esempi (7).** Corrispondono alle composizioni ammesse: `tre-porte` = C1, `una-porta` = C2, `essenziale-teca` ed `essenziale-moderno` = le due alternative di C3 (divisione ammessa: la nota di ciascuna dichiara le scelte del gioco e l'assenza di sakaki e shimenawa), `completo` = C4 (solo candele: corretto, la fonte le dà in alternativa alle lanterne), `capodanno` = C5, `inari-devozione` = C6 nella forma prudente, con le tre condizioni di § 4 a nella nota, volpi e torii fuori dallo stato, `in_attesa: true`. **Confermo**: C6 non va mostrata finché il modello non mette 稲荷大神 nel posto di sinistra; oggi lo stato mostrerebbe 崇敬神社 e la nota sarebbe falsa rispetto all'immagine. Errore nella nota di `capodanno` (§ S3).
+
+**Stagioni.** `fine_anno` corrisponde a D3–D10; date e nomi corretti. Errore nella quinta voce (mochi, § S3).
+
+**Luce, suoni, lutto.** `luce.dicitura_candele`, `luce.dicitura_sera`, `suoni.dicitura_battiti` e `lutto.frase` sono **identiche lettera per lettera** alle diciture ammesse (§ 4 d, § 4 e). Quattro battiti a Izumo: confermati in `redazione/dati/santuari.json` (Izumo Ōyashiro, domande frequenti).
+
+### S3. Correzioni obbligatorie ai testi
+
+| # | Chiave JSON | Testo attuale | Testo corretto | Motivo e fonte |
+| --- | --- | --- | --- | --- |
+| C1 | `taccuino.inner.inari.testo` | «Come si allestisca un kamidana a lui dedicato, le fonti non lo dicono.» | «Come si allestisca un kamidana a lui dedicato, le fonti consultate non lo dicono.» | Regola 1. Il dossier dice «le fonti aperte» (A4.6, punto aperto 2): sappiamo che le fonti aperte tacciono, non che nessuna fonte ne parli (esistono kamidana di Inari in commercio). |
+| C2 | `taccuino.ext.sake.testo` | «per Jinja Honchō si aggiunge «se possibile»» | «per Jinja Honchō, nella pagina sul kamidana, si aggiunge «se possibile»» | La pagina di Jinja Honchō sulle offerte [V20] mette il sake nella base (「お米、お酒、お塩、お水を基本として」, riga 26; divergenza 1 del dossier). Attribuire il «se possibile» a Jinja Honchō senza precisare è un'attribuzione parziale. «Ogni giorno» a Osaka [V15] e «1 e 15 e ricorrenze» a Hokkaidō [V8] sono corretti. |
+| C3 | `taccuino.ext.kitsune.testo` | «Non vanno confuse con la volpe ingannatrice dei racconti popolari: è un altro registro.» | togliere la frase | Viene da una mia indicazione all'autore (§ 4 a), non da una fonte: non c'è nel dossier né in archivio una fonte verificata sulla volpe ingannatrice. Inoltre, scritta così, separa in modo netto ciò che la regola 5 chiede di presentare come sovrapposizione: l'Encyclopedia of Shinto registra a Fushimi un santuario dove si venerano spiriti volpe (vedi facoltativa F1). |
+| C4 | `percorso[n=3].testo` | «Il Jinjachō di Hokkaidō evita le scale, i passaggi e i punti sotto cucina, bagno o corridoio del piano di sopra.» | «Il Jinjachō di Hokkaidō sconsiglia i punti sotto le scale, sopra le porte dove si passa e sotto cucina, bagno o corridoio del piano di sopra.» | [V5] 「階段の下や、部屋の出入り口(人が下を通るところ)」: «sotto le scale» e «gli ingressi delle stanze, dove si passa sotto», non «le scale» e «i passaggi». «Evita» attribuisce l'azione all'ente: è un consiglio. Il resto (cucina, bagno, corridoio) è in B3, già ammesso. |
+| C5 | `percorso[n=9].testo` | «ogni giorno, «se possibile», oppure solo il 1 e il 15.» | «ogni giorno, «se possibile», oppure nei giorni 1 e 15 e nelle ricorrenze.» | [V8] (riga 26): Hokkaidō indica il sake per 1 e 15 **e** per le ricorrenze; «solo» contraddice anche il passo 11. |
+| C6 | `esempi[id=capodanno].nota` | «Documentati: ofuda e shimenawa nuovi a fine anno, sake e mochi per il kami dell'anno.» | «Documentati: ofuda e shimenawa nuovi a fine anno; a Capodanno il sake fra le offerte e i mochi per il kami dell'anno.» | Nessuna fonte dice che il sake sia offerto al toshigami: nel dossier (C5, «Certo») il sake è fra le offerte di Capodanno [V8] [V15], i mochi sono per il toshigami [V12] [L17]. |
+| C7 | `stagioni.fine_anno.voci[4].che_cosa` (voce «Fine anno e Capodanno») | «Tradizionalmente avevano una mensola propria o stavano nel tokonoma; due enciclopedie citano anche il kamidana.» | «Il Jinjachō di Hokkaidō li indica nel tokonoma e, piccoli, in ogni stanza; tradizionalmente le offerte al kami dell'anno avevano anche una mensola propria. Due enciclopedie citano anche il kamidana.» | Regola 2 (etichetta temporale). [V11] presenta mochi nel tokonoma e piccoli mochi in ogni stanza come uso **attuale** (「現在でも多くの家庭で行われています」, riga 41); solo la mensola del toshigami è al passato [V12] e riguarda le offerte in genere, non i mochi in particolare. Fonti: [V11] [V12] [L17]. |
+
+Applicate queste sette, il file è approvabile senza una terza verifica completa: basta un controllo di conformità delle sette chiavi.
+
+### S4. Facoltative (stile e precisione)
+
+- **F1** `ext.kitsune.testo`: al posto della frase tolta (C3), se si vuole segnalare la sovrapposizione: «A Fushimi c'è anche un piccolo santuario, chiamato Myōbusha o Byakkosha, dove si venerano spiriti volpe (Encyclopedia of Shinto).» Testo già verificato (`redazione/verifiche/kami-base.md`, `kami-fase3.md`); aggiungere in `fonti` la sigla usata lì (EOS *Inari shinkō*).
+- **F2** `taccuino.struct.teca.testo`: «l'associazione dei santuari della regione» → «l'associazione dei santuari di Hokkaidō». I Jinjachō sono uno per prefettura (Wikipedia, *Association of Shinto Shrines*: «Each prefecture has a shrine office», fonte D, solo orientamento); Hokkaidō è sia regione sia prefettura, quindi «della regione» non è errato, ma la forma proposta non aggiunge un'affermazione da documentare.
+- **F3** `taccuino.front.issha.testo`: «il kami tutelare del luogo» → «il kami tutelare della comunità locale» (dizione del glossario).
+- **F4** `percorso[n=6].testo`: «quello dell'ujigami, il santuario locale» → «quello del santuario dell'ujigami, il kami tutelare locale» (l'ujigami è il kami, non il santuario).
+- **F5** `percorso[n=2].testo`: «Le fonti non sono rigide» → «Alcune fonti non sono rigide» (Shimane dà solo «sud o est», [V14]).
+- **F6** `percorso[n=13].testo`: «Esiste anche una formula (kamidana haishi), che qui non si recita.» → «Il Jinjachō di Hokkaidō riporta anche, come esempio, una formula (kamidana haishi), che qui non si recita.» ([V10] 一例).
+- **F7** `stagioni.fine_anno.voci[3].che_cosa`: «con quattro shide» → «di solito con quattro shide» ([V11] 「一般的には四枚」).
+- **F8** `stagioni.ogni_mese.voci[0].che_cosa`: «luce accesa» → «luce accesa (Jinjachō di Hokkaidō)» (la sola fonte che ne parla, [V8]).
+- **F9** `luce.dicitura_insieme`: «La fonte le indica in alternativa.» → «Il Jinjachō di Hokkaidō le indica in alternativa.»
+- **F10** `esempi[id=essenziale-moderno].nota`: «Le forme «Moderno» sono del gioco» → «Il frontale «Moderno» è del gioco, il tetto piano è una forma commerciale» (coerente con `front.moderno` e `roof.piano`). Concordo con la proposta di rinominare l'etichetta del tetto in «Piano».
+- **F11** Allo sviluppo: verificare sul modello le frasi descrittive «qui è al centro» (`roof.taisha`), «corpo più alto e porte allungate» (`struct.slanciata`), «qui è nell'apertura» (`inner.specchio`), «qui mancano» (`ext.masakaki`).
+
+### S5. Chiavi fuori schema
+
+- **`stagioni.ogni_mese`**: **ammessa**. Riprende D1 e D2, già ammessi; fonti giuste ([V1] [V8] [V15]); il titolo «Ogni giorno, e il 1 e il 15 del mese» è corretto. Solo F8 facoltativa.
+- **`luce.dicitura_insieme`**: **ammessa**. Applica la mia indicazione di § 4 d («Candele e lanterne insieme: scelta del gioco») e la motiva con la fonte (E1). Solo F9 facoltativa.
+
+### S6. Risposte alle domande del redattore
+
+1. **Glosse brevi.** Reggono tutte. *Jinjachō* «associazione dei santuari della regione»: accettabile per Hokkaidō, preferibile «di Hokkaidō» (F2). *Mochi* «panetti di riso pestato»: regge. *Chigi* «assi incrociate alle estremità»: regge (JAANUS, *chigi*: «Forked finials, which are found on most Shinto shrines», B). *Katsuogi* «tronchetti sul colmo»: regge (JAANUS, *katsuogi*: «Wooden billets placed atop and at right angle to a roof ridge, especially in shrine and palace architecture», B). *Ujigami* «kami tutelare del luogo»: meglio la dizione del glossario (F3).
+2. **`inner.ofuda` con la definizione del glossario**: va bene. È la definizione registrata (`ofuda`, 御札, «talismano del santuario da tenere in casa»). Il giapponese della voce scrive お神札, la grafia di Jinja Honchō: corretto; proposta al glossario di registrare お神札 come variante.
+3. **`ext.sake`**: «se possibile» → Jinja Honchō, **pagina sul kamidana** [V1]; «ogni giorno» → Jinjachō di Osaka [V15]; «1 e 15 e ricorrenze» → Jinjachō di Hokkaidō [V8]. La precisazione «nella pagina sul kamidana» è obbligatoria (C2). Se si vuole essere completi: «(nella pagina sulle offerte lo mette fra quelle di base)» [V20], facoltativo.
+4. **`ext.kitsune`, volpe ingannatrice**: **no, non si tiene** (C3). La frase era un'indicazione di metodo per l'autore («il taccuino non deve fondere i due registri»), non un testo con fonte; e in forma di divieto («non vanno confuse») cancella la sovrapposizione che la regola 5 chiede di segnalare. Il modo corretto di non fondere i registri è quello che la voce già fa: dire che per Fushimi le volpi sono il seguito del kami. Per segnalare la sovrapposizione: F1.
+5. **Passo 3, luoghi evitati**: il riassunto va corretto (C4): «sotto le scale» e «sopra le porte dove si passa», non «le scale» e «i passaggi»; e «sconsiglia», non «evita».
+6. **«Osaka» senza macron**: corretto, come da `glossario.json` («Osaka (senza macron)»); «Ōsaka-fu Jinjachō» solo nell'elenco fonti come nome dell'ente. «Ōkami», «Jingū», «Hokkaidō», «Kantō» con macron: corretti. Fonti delle date (domanda 6 delle note): 13 dicembre = [V18] con [V24]; restituzione fino a circa il 15 gennaio = [V13] e [V2]: confermato (righe 2, 40, 44).
+
+### S7. Testo pubblicato di `inner.inari` in `kamidana.html`
+
+**Confermo**: la descrizione oggi pubblicata (riga 544) «Ofuda di Inari Ōkami, kami legato al riso e alla prosperità. Nei suoi santuari si incontrano le volpi, sue messaggere, e i torii vermigli.» va sostituita con la voce `taccuino.inner.inari.testo` **nella versione corretta** (C1, «le fonti consultate»). Motivo: lega all'ofuda l'immagine di volpi e torii, cioè proprio la riduzione di Inari a icona che § 4 a chiede di evitare, e non dice che l'allestimento non è documentato. «Messaggere» in sé non è errato ([V25] 「お使い(眷族)」): nella nota generale (riga 450) «volpi, messaggere di Inari» può restare; facoltativo «messaggere, anzi il seguito (kenzoku), di Inari», in linea con `ext.kitsune`. Non ho modificato il file.
+
+### S8. Termini e glossario
+
+- Proposte di aggiunta (oltre a quelle del § 6): chigi (千木, «assi incrociate alle estremità del colmo», JAANUS), katsuogi (堅魚木 / 鰹木, «tronchetti posti di traverso sul colmo», JAANUS), Jinjachō (神社庁, «associazione dei santuari di una prefettura»; fonte A da trovare, oggi solo Wikipedia D), variante お神札 alla voce ofuda.
+- Santuario ≠ tempio: nel JSON «templi buddhisti» solo per tōrō e ofuda di altri culti: corretto. Kami ≠ yōkai: corretto dopo C3.
+- Regola 8: le schermate del gioco, se usate su sito o social, vanno registrate come `ai` (registro non controllato).
+
+### S9. Per sbloccare
+
+Non applicabile: esito `da correggere`. Applicate C1–C7, il file dei testi passa ad `approvato` con un controllo di conformità delle sette chiavi; C6 (`inari-devozione`) resta comunque `in_attesa` finché manca la variante del modello.
