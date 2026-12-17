@@ -91,25 +91,25 @@
   "normalScale": 1.0,
   "rough": 1.0,
   "metal": 1,
-  "avg": "#cf8c6d",
-  "rep": 1.0,
-  "fonte": "procedurale"
+  "avg": "#c3774e",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal047A"
  },
  "verderame": {
   "normalScale": 1.0,
   "rough": 1.0,
   "metal": 1,
-  "avg": "#667262",
-  "rep": 1.0,
-  "fonte": "procedurale"
+  "avg": "#c7af99",
+  "rep": 0.6,
+  "fonte": "ambientCG: Metal058B"
  },
  "washi": {
-  "normalScale": 1.0,
+  "normalScale": 0.8,
   "rough": 1.0,
   "metal": 0,
-  "avg": "#ede6cf",
-  "rep": 1.0,
-  "fonte": "procedurale"
+  "avg": "#f4efe2",
+  "rep": 0.6,
+  "fonte": "ambientCG: Paper001"
  },
  "bianco": {
   "normalScale": 0.5,
@@ -120,12 +120,12 @@
   "fonte": "Poly Haven: white_stucco"
  },
  "oro": {
-  "normalScale": 1.0,
+  "normalScale": 1.2,
   "rough": 1.0,
   "metal": 1,
-  "avg": "#dbb248",
-  "rep": 1.0,
-  "fonte": "procedurale"
+  "avg": "#e5b042",
+  "rep": 0.6,
+  "fonte": "ambientCG: Foil002"
  },
  "murasaki": {
   "normalScale": 1.0,
@@ -155,9 +155,9 @@
   "normalScale": 1.0,
   "rough": 1.0,
   "metal": 1,
-  "avg": "#d1af56",
-  "rep": 1.0,
-  "fonte": "procedurale"
+  "avg": "#c59751",
+  "rep": 0.5,
+  "fonte": "ambientCG: Metal007"
  },
  "pietra": {
   "normalScale": 1.2,

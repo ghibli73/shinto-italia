@@ -271,6 +271,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "modelli ad alta definizione (tavole vere, tinte per tavola, kayabuki a corsi, animali rifatti; corretto il difetto delle UV) e texture PBR: 16 materiali da scansioni Poly Haven (CC0), 6 generati. Aggiunta in pagina la riga dei crediti delle texture: frase nuova, non passata dal Fact Checker (è un credito, non un contenuto culturale)."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "anche rame, rame ossidato, ottone, foglia d'oro e washi ora da scansioni (ambientCG, CC0); resta generato solo il broccato. Riga dei crediti aggiornata."
         }
       ]
     }

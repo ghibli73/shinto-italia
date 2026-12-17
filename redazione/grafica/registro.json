@@ -2613,13 +2613,58 @@
       "uso": "kamidana.html: materiale «parete» del gioco"
     },
     {
-      "file": "media/kamidana/tex/ (rame, verderame, ottone, oro, washi, kinran)",
+      "file": "media/kamidana/tex/rame_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal047A»: https://ambientcg.com/view?id=Metal047A (mappe colore, normali, ruvidità e metallicità a 1K; ridimensionate, convertite in WebP e in alcuni casi ricolorate con tools/kamidana_texture_foto_acg.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «rame» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/verderame_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal058B»: https://ambientcg.com/view?id=Metal058B (mappe colore, normali, ruvidità e metallicità a 1K; ridimensionate, convertite in WebP e in alcuni casi ricolorate con tools/kamidana_texture_foto_acg.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «verderame» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/ottone_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Metal007»: https://ambientcg.com/view?id=Metal007 (mappe colore, normali, ruvidità e metallicità a 1K; ridimensionate, convertite in WebP e in alcuni casi ricolorate con tools/kamidana_texture_foto_acg.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «ottone» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/oro_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Foil002»: https://ambientcg.com/view?id=Foil002 (mappe colore, normali, ruvidità e metallicità a 1K; ridimensionate, convertite in WebP e in alcuni casi ricolorate con tools/kamidana_texture_foto_acg.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «oro» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/washi_*.webp",
+      "tipo": "documento",
+      "origine": "ambientCG, materiale «Paper001»: https://ambientcg.com/view?id=Paper001 (mappe colore, normali, ruvidità e metallicità a 1K; ridimensionate, convertite in WebP e in alcuni casi ricolorate con tools/kamidana_texture_foto_acg.py)",
+      "licenza": "CC0",
+      "autore": "ambientCG (Lennart Demes)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «washi» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/kinran_*.webp",
       "tipo": "ai",
-      "origine": "Texture procedurali generate con tools/kamidana_texture.py, scritto con un'AI (Claude). Nessuna immagine di terzi.",
+      "origine": "Texture procedurale generata con tools/kamidana_texture.py, scritto con un'AI (Claude). Nessuna immagine di terzi. Lo stesso script produce le versioni di ripiego degli altri materiali, non più usate.",
       "licenza": "Opera originale di Shinto in Italia",
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
-      "uso": "kamidana.html: materiali metallici, foglia d'oro, carta washi e broccato del gioco"
+      "uso": "kamidana.html: broccato kinran del gioco"
     }
   ]
 }
