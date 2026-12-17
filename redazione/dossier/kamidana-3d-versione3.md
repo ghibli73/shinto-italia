@@ -37,3 +37,10 @@ Ogni testo nuovo passa da dossier e verbale prima della pubblicazione. Impegno: 
 
 ## Ordine suggerito
 Primo blocco: 1, 2, 8, 11, 16. Secondo: 6, 7, 10. Poi la prova di fattibilità per la 3.
+
+## F. Richieste del proprietario del 17 dicembre (ore 14)
+Il proprietario ha chiesto di realizzare tutte le voci sopra e in più:
+20. **Usabilità**: revisione complessiva dell'interfaccia, soprattutto su telefono.
+21. **Più colori e materiali** per ogni parte.
+22. **Più poligoni** nei modelli, per un dettaglio maggiore.
+23. **Legno invecchiato meglio**, fino a veri segni di usura (spigoli consumati, graffi, macchie, zone lucidate dall'uso).
