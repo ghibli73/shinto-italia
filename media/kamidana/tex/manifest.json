@@ -1,0 +1,178 @@
+{
+ "hinoki": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#b48d5e",
+  "rep": 0.5,
+  "fonte": "Poly Haven: hinoki_planks"
+ },
+ "hinokiAntico": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#af8256",
+  "rep": 0.5,
+  "fonte": "Poly Haven: teak_veneer"
+ },
+ "sugi": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#a06421",
+  "rep": 0.55,
+  "fonte": "Poly Haven: japanese_cedar_planks"
+ },
+ "keyaki": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#9e6535",
+  "rep": 0.45,
+  "fonte": "Poly Haven: oak_veneer_01"
+ },
+ "kiri": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#dbc9a9",
+  "rep": 0.5,
+  "fonte": "Poly Haven: white_maple_veneer"
+ },
+ "noce": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#483125",
+  "rep": 0.5,
+  "fonte": "Poly Haven: wood_table_001"
+ },
+ "yakisugi": {
+  "normalScale": 1.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#1e1b1a",
+  "rep": 0.5,
+  "fonte": "Poly Haven: flamed_black_veneer"
+ },
+ "kaya": {
+  "normalScale": 1.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#b79c5f",
+  "rep": 0.8,
+  "fonte": "Poly Haven: thatch_roof_angled"
+ },
+ "hiwada": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#433222",
+  "rep": 0.6,
+  "fonte": "Poly Haven: japanese_cedar_bark"
+ },
+ "kokera": {
+  "normalScale": 1.3,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#917757",
+  "rep": 1.1,
+  "fonte": "Poly Haven: roof_slates_02"
+ },
+ "kawara": {
+  "normalScale": 1.4,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#575b5e",
+  "rep": 1.0,
+  "fonte": "Poly Haven: roof_tiles_14"
+ },
+ "rame": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#cf8c6d",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "verderame": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#667262",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "washi": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#ede6cf",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "bianco": {
+  "normalScale": 0.5,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#eae6dc",
+  "rep": 0.5,
+  "fonte": "Poly Haven: white_stucco"
+ },
+ "oro": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#dbb248",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "murasaki": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#592f6b",
+  "rep": 1.5,
+  "fonte": "Poly Haven: crepe_satin"
+ },
+ "indaco": {
+  "normalScale": 1.2,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#253e66",
+  "rep": 1.5,
+  "fonte": "Poly Haven: rough_linen"
+ },
+ "kinran": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#9b562a",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "ottone": {
+  "normalScale": 1.0,
+  "rough": 1.0,
+  "metal": 1,
+  "avg": "#d1af56",
+  "rep": 1.0,
+  "fonte": "procedurale"
+ },
+ "pietra": {
+  "normalScale": 1.2,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#979795",
+  "rep": 0.6,
+  "fonte": "Poly Haven: rock_surface"
+ },
+ "parete": {
+  "normalScale": 0.6,
+  "rough": 1.0,
+  "metal": 0,
+  "avg": "#d6cec2",
+  "rep": 0.25,
+  "fonte": "Poly Haven: white_stucco"
+ }
+}

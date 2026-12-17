@@ -2467,6 +2467,159 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: pezzi del gioco «Costruisci il tuo kamidana». Dichiarati nella pagina come ricostruzioni stilizzate generate con un'AI."
+    },
+    {
+      "file": "media/kamidana/tex/hinoki_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Hinoki Planks»: https://polyhaven.com/a/hinoki_planks (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Charlotte Baglioni",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «hinoki» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/hinokiAntico_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Teak Veneer»: https://polyhaven.com/a/teak_veneer (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «hinokiAntico» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/sugi_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Japanese Cedar Planks»: https://polyhaven.com/a/japanese_cedar_planks (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Charlotte Baglioni, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «sugi» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/keyaki_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Oak Veneer 01»: https://polyhaven.com/a/oak_veneer_01 (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «keyaki» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/kiri_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «White Maple Veneer»: https://polyhaven.com/a/white_maple_veneer (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «kiri» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/noce_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Wood Table 001»: https://polyhaven.com/a/wood_table_001 (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Dimitrios Savva, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «noce» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/yakisugi_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Flamed Black Veneer»: https://polyhaven.com/a/flamed_black_veneer (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Jenelle van Heerden",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «yakisugi» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/kaya_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «thatch_roof_angled»: https://polyhaven.com/a/thatch_roof_angled (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Poly Haven",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «kaya» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/hiwada_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Japanese Cedar Bark»: https://polyhaven.com/a/japanese_cedar_bark (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Charlotte Baglioni",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «hiwada» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/kokera_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Roof Slates 02»: https://polyhaven.com/a/roof_slates_02 (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Rob Tuytel",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «kokera» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/kawara_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Roof Tiles 14»: https://polyhaven.com/a/roof_tiles_14 (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Rob Tuytel",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «kawara» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/bianco_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «White Stucco»: https://polyhaven.com/a/white_stucco (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «bianco» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/murasaki_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Crepe Satin»: https://polyhaven.com/a/crepe_satin (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "colormass, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «murasaki» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/indaco_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Rough Linen»: https://polyhaven.com/a/rough_linen (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "colormass, Rico Cilliers",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «indaco» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/pietra_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «Rock Surface»: https://polyhaven.com/a/rock_surface (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «pietra» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/parete_*.webp",
+      "tipo": "documento",
+      "origine": "Poly Haven, scansione «White Stucco»: https://polyhaven.com/a/white_stucco (mappe colore, normali e ruvidità a 1K; ridimensionate, convertite in WebP e in alcuni casi ruotate o ricolorate con tools/kamidana_texture_foto.py)",
+      "licenza": "CC0",
+      "autore": "Amal Kumar",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiale «parete» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/ (rame, verderame, ottone, oro, washi, kinran)",
+      "tipo": "ai",
+      "origine": "Texture procedurali generate con tools/kamidana_texture.py, scritto con un'AI (Claude). Nessuna immagine di terzi.",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: materiali metallici, foglia d'oro, carta washi e broccato del gioco"
     }
   ]
 }

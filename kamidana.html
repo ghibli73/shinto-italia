@@ -266,6 +266,7 @@ a.pie-dona:hover, a.btn-dona:hover{ background:#9c2e1d; transform:translateY(-2p
 <section class="kd-info">
   <h2>Che cosa stai guardando</h2>
   <p>I modelli 3D sono originali di Shinto in Italia: sono stati generati con Blender insieme a un'intelligenza artificiale e sono ricostruzioni stilizzate, non la copia di un kamidana preciso. La disposizione degli ofuda e delle offerte di riso, sale e acqua segue le indicazioni di Jinja Honchō e di Ise Jingū; le usanze, però, cambiano da zona a zona e da santuario a santuario. Il resto è in parte gioco: molti materiali (lacche, foglia d'oro, tegole, legno bruciato, celadon e altri) sono scelte estetiche, non usi documentati per un kamidana di casa; komainu, torii e volpi, messaggere di Inari, sono elementi dei santuari portati qui in miniatura; il gohei al posto dell'ofuda, le tende e le forme «slanciata» e «moderna» sono soluzioni di disegno. Anche gli ofuda sono stilizzati: su quelli laterali si leggono 氏神神社 (santuario dell'ujigami) e 崇敬神社 (santuario di devozione), che sono nomi di categoria e non di santuari reali.</p>
+  <p style="margin-top:12px">Legni, coperture, pietra, intonaco e tessuti usano scansioni fotografiche di materiali reali pubblicate da Poly Haven con licenza CC0; metalli, foglia d'oro, carta washi e broccato sono texture generate.</p>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -308,7 +309,9 @@ var MATS={
   porcellana:{n:'Ceramica bianca',k:LQ,a:'#f4f2ec',cr:.05},
   celadon:{n:'Celadon',k:LQ,a:'#a9c9b4'},
   ottone:{n:'Ottone',k:'brass'},
-  ceramicaNera:{n:'Ceramica nera',k:LQ,a:'#1b1b1d',rough:.4}
+  ceramicaNera:{n:'Ceramica nera',k:LQ,a:'#1b1b1d',rough:.4},
+  pietra:{n:'Pietra',k:'stone'},
+  parete:{n:'Parete',k:'washi',a:'#efe9da',b:'#d8cfbb',r:.95}
 };
 var SW={rame:'linear-gradient(135deg,#e7a377,#a85c34)',verderame:'linear-gradient(135deg,#7fb3a1,#8a5a3c)',oro:'linear-gradient(135deg,#f4d67a,#b98a22)',ottone:'linear-gradient(135deg,#e8cf86,#a58436)',kinran:'linear-gradient(135deg,#8f1d1d 55%,#dcb44e)'};
 var MODS={
@@ -445,8 +448,22 @@ var FN={
   straw:function(){var a=rgb('#d3b872'),b=rgb('#93793f');return function(u,v,o){var s=u*4+v*6,f=s-Math.floor(s);mixTo(o,a,b,clamp(Math.abs(f-.5)*1.6+noise(u*60,v*200,60,200)*.3));o[3]=1-Math.abs(f-.5)*2}},
   stone:function(){var a=rgb('#a3a5a0'),b=rgb('#6f716e');return function(u,v,o){mixTo(o,a,b,clamp(fbm(u,v,8,8)*.6+noise(u*300,v*300,300,300)*.5));o[3]=noise(u*120,v*120,120,120)}}
 };
-var matCache={};
+var matCache={},matP={},manifest=null,manP=null,texLoader=null;
+var TEXSZ=(Math.min(screen.width,screen.height)<700||(navigator.deviceMemory&&navigator.deviceMemory<=4))?'_512':'';
+var NOTEX={vermiglio:1,nera:1,porcellana:1,celadon:1,ceramicaNera:1};
 function col(h){return new THREE.Color(h).convertSRGBToLinear()}
+function loadTex(file,srgb){return new Promise(function(res,rej){texLoader.load(BASE+'tex/'+file,function(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(srgb)t.encoding=THREE.sRGBEncoding;res(t)},undefined,function(){rej(new Error('texture '+file))})})}
+/* carica le texture cotte (colore, normale, ruvidita/metallo) di un materiale; se mancano usa la versione calcolata nel browser */
+function loadMat(id){
+  if(matP[id])return matP[id];
+  if(!MATS[id]||NOTEX[id])return matP[id]=Promise.resolve(getMat(id));
+  if(!manP)manP=fetch(BASE+'tex/manifest.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){manifest=j;return j});
+  return matP[id]=manP.then(function(man){
+    var k=man[id];if(!k)throw new Error('manifest '+id);
+    return Promise.all([loadTex(id+'_c'+TEXSZ+'.webp',true),loadTex(id+'_n'+TEXSZ+'.webp'),loadTex(id+'_r'+TEXSZ+'.webp')]).then(function(t){
+      var rp=k.rep||1;t.forEach(function(x){x.repeat.set(rp,rp)});var ns=k.normalScale==null?1:k.normalScale,m=new THREE.MeshStandardMaterial({map:t[0],normalMap:t[1],normalScale:new THREE.Vector2(ns,ns),roughnessMap:t[2],roughness:k.rough==null?1:k.rough,metalness:k.metal?1:0,vertexColors:true});
+      if(k.metal)m.metalnessMap=t[2];m.envMapIntensity=k.metal?1:.8;m.name=id;matCache[id]=m;dbg('texture '+id+TEXSZ);return m})
+  }).catch(function(e){dbg('ripiego procedurale: '+id+' ('+e.message+')');return getMat(id)})}
 function getMat(id){
   if(matCache[id])return matCache[id];
   var d=MATS[id],m,t,t0=performance.now();
@@ -458,17 +475,23 @@ function getMat(id){
     else if(d.k==='brass')m=new THREE.MeshStandardMaterial({map:t.map,metalness:1,roughness:.3});
     else m=new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:d.k==='brocade'?.001:d.bump||.004,roughness:d.r||.7,metalness:d.metal||0});
     dbg('texture '+id+' '+Math.round(performance.now()-t0)+' ms')}
-  m.envMapIntensity=d.k===LQ?.45:.85;m.name=id;return matCache[id]=m}
+  m.envMapIntensity=d.k===LQ?.45:.85;m.vertexColors=true;m.name=id;return matCache[id]=m}
 var fixed={};
 function fx(name,make){return fixed[name]||(fixed[name]=make())}
 function std(name,opt){return fx(name,function(){return new THREE.MeshStandardMaterial(opt)})}
 function txtTex(key,w,h,draw){return fx('t'+key,function(){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t})}
 function paperMat(){return std('paper',{color:0xfbf9f2,roughness:.85,side:THREE.DoubleSide})}
 /* materiale per ogni slot dei modelli */
+function slotId(slot){
+  switch(slot){
+    case 'MAIN':return state.front.m;case 'ROOF':return state.roof.m;case 'INNER':return state.inner.m;case 'SHELF':return state.struct.m;case 'VESSEL':return state.ext.m;
+    case 'BRASS':return 'ottone';case 'RED':return 'vermiglio';case 'BLACK':return 'nera';case 'BARK':return 'hiwada';case 'BAMBOO':return 'hinoki';case 'STEM':return 'noce';
+    case 'ROPE':return 'kaya';case 'STONE':return 'pietra';case 'CLOTH':return 'murasaki'}
+  return null}
 function slotMat(slot){
   switch(slot){
     case 'MAIN':return getMat(state.front.m);
-    case 'ROOF':return getMat(state.roof.m);
+    case 'ROOF':return fx('tetto2_'+state.roof.m,function(){var m=getMat(state.roof.m).clone();m.side=THREE.DoubleSide;return m}); /* doppia faccia per la frangia di steli */
     case 'INNER':return getMat(state.inner.m);
     case 'SHELF':return getMat(state.struct.m);
     case 'VESSEL':return getMat(state.ext.m);
@@ -486,8 +509,8 @@ function slotMat(slot){
     case 'MIRROR':return std('mir',{color:0xe9eef0,metalness:1,roughness:.04});
     case 'GLASS':return fx('glass',function(){return new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.02,clearcoat:1,depthWrite:false})});
     case 'CLOTH':return fx('cloth',function(){var m=getMat('murasaki').clone();m.side=THREE.DoubleSide;return m});
-    case 'ROPE':return fx('rope',function(){var t=gen(FN.straw(),256);return new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.004,roughness:.95})});
-    case 'STONE':return fx('stone',function(){var t=gen(FN.stone(),256);return new THREE.MeshStandardMaterial({map:t.map,bumpMap:t.bump,bumpScale:.003,roughness:.92})});
+    case 'ROPE':return getMat('kaya');
+    case 'STONE':return getMat('pietra');
   }
   return getMat('hinoki')}
 
@@ -496,9 +519,10 @@ var loader,cache={};
 function load(name){
   if(cache[name])return cache[name];
   return cache[name]=new Promise(function(res,rej){loader.load(BASE+name+'.glb',function(g){res(g.scene)},undefined,function(e){dbg('ERRORE modello '+name);delete cache[name];rej(new Error('modello '+name))})})}
+function bianco(geo){if(!geo.attributes.color){var n=geo.attributes.position.count,a=new Float32Array(n*3);a.fill(1);geo.setAttribute('color',new THREE.BufferAttribute(a,3))}return geo}
 function put(src,x,y,z,parent){
   var g=src.clone(true);g.position.set(x||0,y||0,z||0);
-  g.traverse(function(o){if(o.isMesh){var s=o.material.name;o.material=slotMat(s);o.castShadow=!(s==='GLASS'||s==='FLAME'||s==='GLOW');o.receiveShadow=s!=='GLASS';if(s==='GLASS')o.renderOrder=5}});
+  g.traverse(function(o){if(o.isMesh){var s=o.userData.slot||(o.userData.slot=o.material.name);bianco(o.geometry);o.material=slotMat(s);o.castShadow=!(s==='GLASS'||s==='FLAME'||s==='GLOW');o.receiveShadow=s!=='GLASS';if(s==='GLASS')o.renderOrder=5}});
   (parent||kami).add(g);return g}
 
 /* ---------- scena ---------- */
@@ -513,7 +537,7 @@ function init3D(){
   scene=new THREE.Scene();scene.background=col('#e9e3d4');
   TARGET=new THREE.Vector3(0,.46,0);
   camera=new THREE.PerspectiveCamera(32,1,.1,50);
-  loader=new THREE.GLTFLoader();
+  loader=new THREE.GLTFLoader();texLoader=new THREE.TextureLoader();
   var env=new THREE.Scene(),room=new THREE.Mesh(new THREE.BoxGeometry(20,12,20),new THREE.MeshBasicMaterial({color:'#b9b2a4',side:THREE.BackSide}));env.add(room);
   [['#ffffff',8,.2,8,0,5.5,0],['#fff4dc',.2,5,7,-9,1,2],['#dfe8f2',6,4,.2,3,1,9],['#3a342c',20,.2,20,0,-5.8,0]].forEach(function(a){
     var m=new THREE.Mesh(new THREE.BoxGeometry(a[1],a[2],a[3]),new THREE.MeshBasicMaterial({color:a[0]}));m.position.set(a[4],a[5],a[6]);env.add(m)});
@@ -522,9 +546,9 @@ function init3D(){
   var sun=new THREE.DirectionalLight(0xfff1d8,1.15);sun.position.set(1.6,2.8,2.6);sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-1.7;sc.right=1.7;sc.top=1.9;sc.bottom=-1;sc.near=.5;sc.far=8;sun.shadow.bias=-.0003;sun.shadow.normalBias=.008;sun.shadow.radius=3;scene.add(sun);
   var fill=new THREE.DirectionalLight(0xdfe8ff,.25);fill.position.set(-2,1,2);scene.add(fill);
-  var wallT=gen(FN.washi({a:'#efe9da',b:'#d8cfbb'}),256);wallT.map.repeat.set(8,5);wallT.bump.repeat.set(8,5);
-  var wall=new THREE.Mesh(new THREE.PlaneGeometry(16,10),new THREE.MeshStandardMaterial({map:wallT.map,bumpMap:wallT.bump,bumpScale:.003,roughness:.95}));
-  wall.position.set(0,.6,-.4);wall.receiveShadow=true;scene.add(wall);
+  var wg=new THREE.PlaneGeometry(16,10),wuv=wg.attributes.uv;for(var wi=0;wi<wuv.count;wi++)wuv.setXY(wi,wuv.getX(wi)*20,wuv.getY(wi)*12.5);
+  var wall=new THREE.Mesh(bianco(wg),new THREE.MeshStandardMaterial({color:col('#efe9da'),roughness:.95}));
+  wall.position.set(0,.6,-.4);wall.receiveShadow=true;scene.add(wall);loadMat('parete').then(function(m){wall.material=m});
   kami=new THREE.Group();scene.add(kami);
   controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.enablePan=false;controls.enableDamping=true;controls.dampingFactor=.08;controls.rotateSpeed=.6;
@@ -559,7 +583,7 @@ function foto(){
 var D=.36,ZF=-.03,ZC=ZF-D/2,Y0=.05,H=.46,TOP=Y0+H;
 var FR={issha:{W:.62,ops:[{x:0,w:.3}],yb:.07,oh:.3},sansha:{W:1.1,ops:[{x:-.335,w:.24},{x:0,w:.24},{x:.335,w:.24}],yb:.07,oh:.3},
   scala:{W:.7,ops:[{x:0,w:.2}],yb:.1,oh:.28},moderno:{W:.84,ops:[{x:0,w:.68}],yb:.04,oh:.36}};
-function M(geo,mat,x,y,z,parent){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;(parent||kami).add(m);return m}
+function M(geo,mat,x,y,z,parent){var m=new THREE.Mesh(bianco(geo),mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;(parent||kami).add(m);return m}
 function B(w,h,d,mat,x,y,z,parent){return M(new THREE.BoxGeometry(w,h,d),mat,x,y,z,parent)}
 
 function ofuda(label,h,x,z,y,wood){
@@ -625,8 +649,14 @@ function build(){
   if(has('shimenawa')||has('gobo')||has('izumo'))need.shide='shide';
   [['sakaki','sakaki'],['shinsen','shinsen'],['sake','sake'],['toro','lanterna'],['candele','candela'],['kitsune','kitsune'],['komainu','komainu'],['torii','torii']].forEach(function(p){if(has(p[0]))need[p[1]]=p[1]});
   var keys=Object.keys(need),car=$('kdCarica'),timer=setTimeout(function(){car.classList.add('on')},180);pronti=false;
+  var lista=null;
   Promise.all(keys.map(function(k){return load(need[k])})).then(function(list){
-    clearTimeout(timer);if(id!==seq)return;car.classList.remove('on');
+    lista=list;var ids={hinoki:1,vermiglio:1};
+    list.forEach(function(sc){sc.traverse(function(o){if(o.isMesh){var q=slotId(o.userData.slot||o.material.name);if(q)ids[q]=1}})});
+    ids[state.front.m]=1;
+    return Promise.all(Object.keys(ids).map(loadMat))
+  }).then(function(){
+    var list=lista;clearTimeout(timer);if(id!==seq)return;car.classList.remove('on');
     var G={};keys.forEach(function(k,i){G[k]=list[i]});
     for(var i=kami.children.length-1;i>=0;i--){var c=kami.children[i];c.traverse(function(o){if(o.geometry&&o.geometry.type!=='BufferGeometry')o.geometry.dispose()});kami.remove(c)}
     H=v==='t'?.6:.46;Y0=v==='r'?.17:.05;TOP=Y0+H;

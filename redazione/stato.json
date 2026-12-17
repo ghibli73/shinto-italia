@@ -249,7 +249,10 @@
         "sitemap.xml",
         "redazione/dossier/kamidana-3d.md",
         "redazione/verifiche/kamidana-3d.md",
-        "redazione/dossier/kamidana-3d-game-design.md"
+        "redazione/dossier/kamidana-3d-game-design.md",
+        "media/kamidana/tex/",
+        "tools/kamidana_texture.py",
+        "tools/kamidana_texture_foto.py"
       ],
       "pagina": "kamidana.html",
       "uscita_prevista": null,
@@ -263,6 +266,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "dossier (54 fonti) e verbale del Fact Checker: prima verifica «da correggere», applicate 24 stringhe obbligatorie e 4 facoltative, seconda verifica «approvato». Testi a posto; restano in lavorazione texture e modelli ad alta definizione prima di passare a «Da approvare». Da fare: aggiornare fonti.json e glossario con le voci proposte."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "modelli ad alta definizione (tavole vere, tinte per tavola, kayabuki a corsi, animali rifatti; corretto il difetto delle UV) e texture PBR: 16 materiali da scansioni Poly Haven (CC0), 6 generati. Aggiunta in pagina la riga dei crediti delle texture: frase nuova, non passata dal Fact Checker (è un credito, non un contenuto culturale)."
         }
       ]
     }
