@@ -865,46 +865,137 @@ def irimoya(p, Wd):
     p.export()
 
 # ================= STANZA =================
+# v5: sala giapponese ampia e alta attorno alla mensola. Scala: 1 unita' ~ 0,47 m (mensola 1,9 = circa 90 cm).
+# La parete di fondo e' quella scelta nel gioco (piano a z = -0.4, largo 16): qui solo pilastri, kamoi, nageshi, cornice del soffitto,
+# battiscopa e, nelle due campate esterne, fusuma con intonaco sopra (coprono anche la fine del piano della parete, a x = +-8).
+# Misure scelte sui limiti della telecamera del gioco (OrbitControls: distanza 0,35-1,2 fitDist, azimut +-1,15, polare 0,85-1,78):
+#  - pareti laterali oltre ogni posizione della camera, anche con l'area di gioco in verticale 9:16 (x della camera fino a 8,3);
+#  - soffitto fuori campo anche nello sfondo per il telefono 9:19,5; facce del soffitto solo verso il basso (dall'alto non si vede);
+#  - tatami molto sotto la mensola: non entra nelle inquadrature frontali.
+ST_XW = 8.8     # filo interno delle pareti laterali (stanza larga circa 8,3 m = 9 moduli di tatami)
+ST_ZB = -.4     # parete di fondo (piano della parete del gioco)
+ST_ZF = -.4 + 6 * 2 * 8.8 / 9   # fine della stanza verso chi guarda (6 file di tatami, circa 11,3: sempre alle spalle della camera)
+ST_YF = -4.40   # piano del tatami: mensola a circa 2,07 m dal pavimento
+ST_YC = 4.50    # soffitto: circa 4,2 m dal pavimento, 2,1 m sopra la mensola
+ST_KB = -.66    # sotto del kamoi = altezza delle aperture (circa 1,76 m dal tatami)
+ST_NG = (-.57, -.36)   # nageshi: sotto e sopra (i bracci della mensola arrivano a -0.34)
+ST_KEN = 4.0    # passo dei pilastri: circa 1,88 m
 def stanza():
     if not want('stanza'): return
-    p = Piece('stanza'); p.cmax = 4; RWD = 'ROOMWOOD'; X0, X1, Z0, Z1 = -2.6, 2.6, -.4, 1.6; YC = 1.45; YF = -2.0; zc = (Z0 + Z1) / 2; dz = Z1 - Z0
-    # soffitto a listelli (saobuchi tenjo): tavole lungo x, listelli lungo z
-    p.planks(X1 - X0, .012, dz, 0, YC + .006, zc, RWD, L=0, A=2, n=6, bev=.002, gap=.002)
-    for i in range(13): p.box(.03, .028, dz - .04, -2.4 + i * .4, YC - .014, zc + .02, RWD, grain=2, bev=.003)
-    p.box(X1 - X0, .05, .04, 0, YC - .025, Z0 + .02, RWD, grain=0, bev=.004)            # mawaribuchi lungo la parete
-    # pilastri (hashira) e trave a parete (nageshi)
-    for sx in (-1, 1): p.box(.12, YC - .05 - YF, .07, sx * 1.75, (YC - .05 + YF) / 2, Z0 + .035, RWD, grain=1, bev=.006)
-    p.prism([(Z0, -.6), (Z0 + .085, -.6), (Z0 + .085, -.52), (Z0 + .07, -.5), (Z0, -.5)], X0, X1, RWD, swap=True)
-    med = [(.0001, .0045), (.006, .0045), (.009, .003), (.013, .003), (.016, .0052), (.024, .0052), (.027, .004), (.03, .003), (.03, 0)]
-    for x in (-1.75, 0, 1.75): p.lathe(med, 0, 0, 0, 'BRASS', seg=32, M=T(x, -.56, Z0 + .085) @ R(PI / 2, 'X'))   # coprichiodi (kugikakushi)
-    # shoji a sinistra: porta sotto il nageshi e sopraluce sopra
-    def shoji(x0, x1, y0, y1, nv, nh, koshi=0.):
-        w = x1 - x0; h = y1 - y0; xc = (x0 + x1) / 2; zf = Z0 + .024; st = .034
-        p.box(w - .01, h - .01, .004, xc, (y0 + y1) / 2, Z0 + .008, 'PAPER', bev=0, grain=1)
-        for x in (x0 + st / 2, x1 - st / 2): p.box(st, h, .03, x, (y0 + y1) / 2, zf, RWD, grain=1, bev=.003)
-        p.box(w - 2 * st, .04, .028, xc, y1 - .02, zf, RWD, grain=0, bev=.003); p.box(w - 2 * st, .05, .028, xc, y0 + .025, zf, RWD, grain=0, bev=.003)
-        yb = y0 + .05
-        if koshi:
-            p.planks(w - 2 * st, koshi, .01, xc, yb + koshi / 2, zf - .004, RWD, L=1, A=0, n=4, bev=.0015)
-            p.box(w - 2 * st, .03, .026, xc, yb + koshi + .015, zf, RWD, grain=0, bev=.003); yb += koshi + .03
-        yt = y1 - .04; iw = w - 2 * st
-        for i in range(1, nv): p.box(.009, yt - yb, .014, x0 + st + iw * i / nv, (yb + yt) / 2, zf - .004, RWD, grain=1, bev=.0015)
-        for i in range(1, nh): p.box(iw, .009, .012, xc, yb + (yt - yb) * i / nh, zf - .003, RWD, grain=0, bev=.0015)
-    shoji(X0, -1.85, YF + .03, -.6, 4, 6, koshi=.3)
-    shoji(X0, -1.85, -.5, YC - .05, 4, 9)
-    p.box(-1.81 - X0, .03, .075, (X0 - 1.81) / 2, YF + .015, Z0 + .0375, RWD, grain=0, bev=.003)   # shikii (soglia)
-    # tatami: stuoia con la fibra lungo il lato corto, bordi di stoffa (heri) sui lati lunghi
-    mw = (X1 - X0) / 5
-    mats = [(X0 + mw / 2, zc, mw, dz), (X0 + 2 * mw, Z0 + dz / 4, 2 * mw, dz / 2), (X0 + 2 * mw, Z0 + dz * 3 / 4, 2 * mw, dz / 2), (X0 + 3.5 * mw, zc, mw, dz), (X0 + 4.5 * mw, zc, mw, dz)]
-    for (cx, cz, w, d) in mats:
-        lg = 0 if w > d else 2; k = (.93 + .07 * rnd()); col = (k, k, k * (.96 + .04 * rnd()), 1.0)
+    p = Piece('stanza'); p.cmax = 3; RWD = 'ROOMWOOD'
+    XW, ZB, ZF, YF, YC, KB = ST_XW, ST_ZB, ST_ZF, ST_YF, ST_YC, ST_KB; NB, NT = ST_NG
+    YW = YC + .6   # pareti e pilastri continuano un poco sopra il soffitto (vista dall'alto: niente bordi)
+    PLASTER = (.955, .935, .885, 1.0)    # intonaco chiaro (slot PAPER, tinta per vertice)
+    FUSUMA = (.93, .905, .845, 1.0)      # carta dei fusuma, appena piu' calda
+    DARK = (.5, .46, .44, 1.0)           # cornici dei fusuma (legno scurito; si somma alla tinta del legno della stanza)
+    WOODK = (.78, .72, .66)              # legno della stanza piu' scuro e meno aranciato del legno del kamidana
+    def quad(vs, slot, nrm, g=0, col=None, M=None):
+        # faccia singola, visibile solo verso nrm; UV in scala reale
+        tb = newbm(); v = [tb.verts.new(c) for c in vs]; f = tb.faces.new(v); tb.normal_update()
+        if f.normal.dot(Vector(nrm)) < 0: f.normal_flip()
+        tb.normal_update(); boxuv(tb, uvs(slot), g); p.merge(tb, slot, M, smooth=False, col=col)
+    def plain(w, h, d, x, y, z, slot, g, col, M=None, drop_top=False):
+        # scatola semplice (senza smussi), con tinta data; drop_top: senza la faccia in alto (dall'alto non si vede)
         tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
-        for v in tb.verts: v.co.x *= w - .002; v.co.y *= .03; v.co.z *= d - .002
-        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=.003, segments=1, affect='EDGES', profile=.5); tb.normal_update(); boxuv(tb, uvs('TATAMI'), 2 if lg == 0 else 0)
-        p.merge(tb, 'TATAMI', T(cx, YF - .015, cz), col=col)
-        for e in (-1, 1):
-            if lg == 0: p.box(w - .002, .004, .04, cx, YF - .0012, cz + e * (d / 2 - .021), 'CLOTH', bev=0, grain=0)
-            else: p.box(.04, .004, d - .002, cx + e * (w / 2 - .021), YF - .0012, cz, 'CLOTH', bev=0, grain=2)
+        for v in tb.verts: v.co.x *= w; v.co.y *= h; v.co.z *= d
+        tb.normal_update()
+        if drop_top: bmesh.ops.delete(tb, geom=[f for f in tb.faces if f.normal.y > .9], context='FACES'); tb.normal_update()
+        boxuv(tb, uvs(slot), g); m = T(x, y, z); p.merge(tb, slot, (M @ m) if M is not None else m, smooth=False, col=col)
+    def wallrect(a0, a1, y0, y1, col, M, z=-.004):
+        # intonaco piano nella cornice locale della parete: x da a0 ad a1, y da y0 a y1, sul piano z
+        a0, a1 = sorted((a0, a1)); quad([(a0, y0, z), (a1, y0, z), (a1, y1, z), (a0, y1, z)], 'PAPER', (0, 0, 1), g=0, col=col, M=M)
+    def anta(kind, M, x0, x1, zf):
+        # un'anta scorrevole fra shikii e kamoi, nella cornice locale (x lungo la parete, z verso la stanza)
+        y0 = YF + .045; y1 = KB; h = y1 - y0; w = x1 - x0; xc = (x0 + x1) / 2
+        if kind.startswith('shoji'):   # telaio, zoccolo in legno (koshi-ita), carta, kumiko 3 x 8
+            st = .05
+            for xx in (x0 + st / 2, x1 - st / 2): p.box(st, h, .04, xx, (y0 + y1) / 2, zf, RWD, grain=1, bev=.004, M=M)
+            p.box(w - 2 * st, .06, .035, xc, y1 - .03, zf, RWD, grain=0, bev=.003, M=M)
+            p.box(w - 2 * st, .07, .035, xc, y0 + .035, zf, RWD, grain=0, bev=.003, M=M)
+            ko = .5; p.box(w - 2 * st, ko, .012, xc, y0 + .07 + ko / 2, zf - .004, RWD, grain=0, bev=0, M=M)
+            p.box(w - 2 * st, .045, .035, xc, y0 + .07 + ko + .0225, zf, RWD, grain=0, bev=.003, M=M)
+            yb = y0 + .07 + ko + .045; yt = y1 - .06; iw = w - 2 * st
+            plain(iw, yt - yb, .004, xc, (yb + yt) / 2, zf - .012, 'PAPER', 1, WHITE, M=M)
+            for i in range(1, 4): p.box(.018, yt - yb, .026, x0 + st + iw * i / 4, (yb + yt) / 2, zf - .002, RWD, grain=1, bev=0, M=M)
+            for i in range(1, 9): p.box(iw, .018, .024, xc, yb + (yt - yb) * i / 9, zf - .002, RWD, grain=0, bev=0, M=M)
+        else:                          # fusuma: carta liscia, cornice scura, maniglia incassata in ottone
+            st = .045; hx = x1 - .16 if kind.endswith('_d') else x0 + .16
+            plain(w - .01, h - .01, .03, xc, (y0 + y1) / 2, zf, 'PAPER', 1, FUSUMA, M=M)
+            for xx in (x0 + st / 2, x1 - st / 2): plain(st, h, .036, xx, (y0 + y1) / 2, zf, RWD, 1, DARK, M=M)
+            for yy in (y1 - .025, y0 + .025): plain(w - 2 * st, .05, .036, xc, yy, zf, RWD, 0, DARK, M=M)
+            p.lathe([(.0001, .004), (.03, .004), (.034, .0), (.024, 0), (.0001, -.003)], 0, 0, 0, 'BRASS', seg=12, raw=True,
+                    M=M @ T(hx, (y0 + y1) / 2 + .05, zf + .018) @ R(PI / 2, 'X'))
+    def coppia(kind, M, a0, a1):
+        # due ante su binari diversi, sovrapposte di 4 cm, fra le coordinate a0 e a1 della parete
+        a0, a1 = sorted((a0, a1)); wp = (a1 - a0) / 2 + .02
+        anta(kind + '_d', M, a0, a0 + wp, .03); anta(kind + '_s', M, a1 - wp, a1, .065)
+    # ---- parete di fondo (cornice locale = mondo spostato sul piano della parete)
+    MB = T(0, 0, ZB)
+    PX = (-XW, -6.0, -ST_KEN / 2, ST_KEN / 2, 6.0, XW)
+    for x in PX:   # pilastri (hashira): sporgono 5 cm dalla parete; quelli d'angolo entrano anche nelle pareti laterali
+        w = .25; xc = x if abs(x) < XW - .01 else math.copysign(XW - w / 2 + .06, x)
+        p.box(w, YW - YF, .12, xc, (YW + YF) / 2, ZB + .05 - .06, RWD, grain=1, bev=.008)
+    p.box(2 * XW, .09, .07, 0, KB + .045, ZB + .035, RWD, grain=0, bev=.004)                      # kamoi (applicato dove non ci sono aperture)
+    nag = [(ZB, NB), (ZB + .10, NB), (ZB + .105, NB + .012), (ZB + .075, NT - .008), (ZB + .06, NT), (ZB, NT)]
+    p.prism(nag, -XW, XW, RWD, swap=True)                                                        # nageshi
+    med = [(.0001, .0045), (.006, .0045), (.009, .003), (.013, .003), (.016, .0052), (.024, .0052), (.027, .004), (.03, .003), (.03, 0)]
+    for x in PX[2:4]: p.lathe(med, 0, 0, 0, 'BRASS', seg=24, raw=True, M=T(x, (NB + NT) / 2, ZB + .088) @ R(PI / 2, 'X'))   # coprichiodi (kugikakushi)
+    p.box(2 * XW, .045, .035, 0, YF + .0225, ZB + .0175, RWD, grain=0, bev=.003)                    # tatami-yose
+    plain(2 * XW, .11, .11, 0, YC - .055, ZB + .055, RWD, 0, None, drop_top=True)                 # mawaribuchi
+    for sx in (-1, 1):   # campate esterne: fusuma sotto, intonaco sopra il nageshi
+        a0, a1 = sx * 6.125, sx * (XW - .19)
+        coppia('fusuma', MB, a0, a1)
+        p.box(abs(a1 - a0) + .1, .05, .10, (a0 + a1) / 2, YF + .02, ZB + .05, RWD, grain=0, bev=.004)   # shikii
+        wallrect(a0, sx * (XW + .05), NT - .02, YW, PLASTER, MB, z=.004)
+    # ---- pareti laterali: sinistra shoji, destra fusuma; sopra il nageshi intonaco (kokabe)
+    for sx in (-1, 1):
+        # cornice locale destrorsa: x lungo la parete, y in alto, z verso l'interno della stanza (a sinistra x locale = -z del mondo)
+        M = T(sx * XW, 0, 0) @ R(-sx * PI / 2, 'Y')
+        def L(zw, sx=sx): return zw if sx > 0 else -zw
+        for zp in (ZB + ST_KEN, ZB + 2 * ST_KEN):
+            p.box(.25, YW - YF, .12, L(zp), (YW + YF) / 2, -.01, RWD, grain=1, bev=.008, M=M)
+        p.box(ZF - ZB, .09, .10, L((ZF + ZB) / 2), KB + .045, .05, RWD, grain=0, bev=.004, M=M)    # kamoi
+        nl = [(-.01, NB), (.10, NB), (.105, NB + .012), (.075, NT - .008), (.06, NT), (-.01, NT)]
+        a_, b_ = sorted((L(ZB + .05), L(ZF))); p.prism(nl, a_, b_, RWD, M=M, swap=True)          # nageshi
+        plain(ZF - ZB, .11, .11, L((ZF + ZB) / 2), YC - .055, .055, RWD, 0, None, M=M, drop_top=True)   # mawaribuchi
+        p.box(ZF - ZB, .05, .10, L((ZF + ZB) / 2), YF + .02, .05, RWD, grain=0, bev=.004, M=M)     # shikii
+        wallrect(L(ZB - .05), L(ZF), NT - .02, YW, PLASTER, M)                                        # kokabe
+        wallrect(L(ZB + ST_KEN), L(ZF), YF, KB + .01, PLASTER, M)                                     # oltre il primo ken: intonaco (mai inquadrato)
+        for b in range(1):
+            za = ZB + b * ST_KEN + (-.02 if b == 0 else .125); zb = ZB + (b + 1) * ST_KEN - .125
+            coppia('shoji' if sx < 0 else 'fusuma', M, L(za), L(zb))
+    # ---- soffitto (saobuchi tenjo): tavole lungo z, listelli lungo x; tutte facce verso il basso, nessuna verso l'alto
+    nb = 20; bw = 2 * (XW + .05) / nb
+    for i in range(nb):
+        xa = -XW - .05 + i * bw; k = .9 + .1 * rnd()
+        quad([(xa, YC, ZB - .05), (xa + bw, YC, ZB - .05), (xa + bw, YC, ZF), (xa, YC, ZF)], RWD, (0, -1, 0), g=2, col=(k, k * .985, k * .96, 1.))
+    zz = ZB + .48
+    while zz < ZF:
+        quad([(-XW, YC - .03, zz - .02), (XW, YC - .03, zz - .02), (XW, YC - .03, zz + .02), (-XW, YC - .03, zz + .02)], RWD, (0, -1, 0), g=0, col=(.72, .66, .6, 1.))
+        zz += .96
+    # ---- tatami (modulo circa 0,92 x 1,84 m), a file sfalsate: mai quattro angoli in un punto; heri scuri sui lati lunghi
+    nm = 9; m1 = 2 * XW / nm; m2 = 2 * m1; th = .12
+    row = 0; z0 = ZB
+    while z0 < ZF - .01:
+        xs = [-XW]
+        if row % 2: xs.append(-XW + m1)
+        while xs[-1] + m2 <= XW + 1e-6: xs.append(xs[-1] + m2)
+        if xs[-1] < XW - 1e-6: xs.append(XW)
+        for xa, xb in zip(xs[:-1], xs[1:]):
+            w = xb - xa; d = m1; cx = (xa + xb) / 2; cz = z0 + d / 2; kk = .93 + .07 * rnd(); col = (kk, kk, kk * (.96 + .04 * rnd()), 1.0)
+            tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
+            for v in tb.verts: v.co.x *= w - .004; v.co.y *= th; v.co.z *= d - .004
+            bmesh.ops.bevel(tb, geom=tb.edges[:], offset=.006, segments=1, affect='EDGES', profile=.5)
+            bmesh.ops.delete(tb, geom=[f for f in tb.faces if f.calc_center_median().y < -th / 2 + .001], context='FACES'); tb.normal_update()
+            boxuv(tb, uvs('TATAMI'), 2); p.merge(tb, 'TATAMI', T(cx, YF - th / 2, cz), col=col)
+            for e in (-1, 1):   # heri sui lati lunghi (lungo x); sulle mezze stuoie su due lati opposti
+                plain(w - .006, .006, .06, cx, YF - .001, cz + e * (d / 2 - .032), 'CLOTH', 0, (.30, .27, .26, 1.0))
+        z0 += d; row += 1
+    # tinta del legno della stanza (moltiplica la tinta di ogni tavola)
+    iw_ = p.slots.index(RWD); C_ = p.bm.loops.layers.float_color['Col']
+    for f in p.bm.faces:
+        if f.material_index == iw_:
+            for l in f.loops: q = l[C_]; l[C_] = (q[0] * WOODK[0], q[1] * WOODK[1], q[2] * WOODK[2], q[3])
     p.export()
 
 # ================= OGGETTI =================
