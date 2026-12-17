@@ -252,7 +252,9 @@
         "redazione/dossier/kamidana-3d-game-design.md",
         "media/kamidana/tex/",
         "tools/kamidana_texture.py",
-        "tools/kamidana_texture_foto.py"
+        "tools/kamidana_texture_foto.py",
+        "redazione/dossier/kamidana-3d-livello2.md",
+        "tools/kamidana_texture_eta.py"
       ],
       "pagina": "kamidana.html",
       "uscita_prevista": null,
@@ -291,6 +293,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "cursore «Età dei materiali» (legni che ingrigiscono, rame che diventa verde, muschio sulle coperture) e mini video verticale 9:16 registrato dal browser, con anteprima, «Scarica» e «Condividi». In corso: nuovi modelli (tetti irimoya e taisha, frontale a cinque porte, stanza, oggetti rituali, animali rifatti) e dossier aggiuntivo kamidana-3d-livello2."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "invecchiamento rifatto e alleggerito (crepe sottili nel legno, ossido parziale sui metalli, poco muschio sulle coperture, da scansioni CC0); usabilità: schede nell'ordine di costruzione con puntino sulle schede riempite, scelte disattivate finché manca il frontale, «Annulla», rotella che non blocca lo scorrimento della pagina, riga dei pulsanti che entra nello schermo del telefono. Dossier aggiuntivo livello 2 consegnato, verifica in corso."
         }
       ]
     }

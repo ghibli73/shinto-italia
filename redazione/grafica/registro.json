@@ -2692,6 +2692,15 @@
       "autore": "Amal Kumar",
       "data": "2026-12-17",
       "uso": "kamidana.html: parete «bambu» del gioco"
+    },
+    {
+      "file": "media/kamidana/tex/eta_ossido.webp, eta_muschio.webp, eta_legno.webp",
+      "tipo": "documento",
+      "origine": "Texture di invecchiamento: ossido ricavato dalla scansione ambientCG «Metal058B» (https://ambientcg.com/view?id=Metal058B), muschio dalla scansione ambientCG «Moss003» (https://ambientcg.com/view?id=Moss003), crepe del legno disegnate proceduralmente; elaborate con tools/kamidana_texture_eta.py",
+      "licenza": "CC0 (scansioni) e opera originale (crepe)",
+      "autore": "ambientCG (Lennart Demes); Shinto in Italia (elaborazione assistita da AI)",
+      "data": "2026-12-17",
+      "uso": "kamidana.html: cursore «Età dei materiali»"
     }
   ]
 }
