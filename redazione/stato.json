@@ -233,6 +233,73 @@
           "nota": "pull request sul ramo manga/revisione-compendio; verbale con esito «approvato con riserve dichiarate»"
         }
       ]
+    },
+    {
+      "slug": "kamidana-3d",
+      "titolo": "Gioco «Costruisci il tuo kamidana»: pagina 3D con modelli Blender (strutture, tetti, frontali, interni, oggetti)",
+      "tipo": "pagina",
+      "stato": "In lavorazione",
+      "responsabile": "sviluppo",
+      "file": [
+        "kamidana.html",
+        "media/kamidana/",
+        "tools/kamidana_modelli.py",
+        "index.html",
+        "tools/controlla_sito.py",
+        "sitemap.xml",
+        "redazione/dossier/kamidana-3d.md",
+        "redazione/verifiche/kamidana-3d.md",
+        "redazione/dossier/kamidana-3d-game-design.md",
+        "media/kamidana/tex/",
+        "tools/kamidana_texture.py",
+        "tools/kamidana_texture_foto.py",
+        "redazione/dossier/kamidana-3d-livello2.md",
+        "tools/kamidana_texture_eta.py"
+      ],
+      "pagina": "kamidana.html",
+      "uscita_prevista": null,
+      "storico": [
+        {
+          "data": "2026-12-17",
+          "stato": "Da verificare",
+          "nota": "pull request in bozza sul ramo gioco/kamidana-3d; i testi del gioco (nomi, descrizioni, scritte sugli ofuda) non hanno ancora dossier né verbale di verifica"
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "dossier (54 fonti) e verbale del Fact Checker: prima verifica «da correggere», applicate 24 stringhe obbligatorie e 4 facoltative, seconda verifica «approvato». Testi a posto; restano in lavorazione texture e modelli ad alta definizione prima di passare a «Da approvare». Da fare: aggiornare fonti.json e glossario con le voci proposte."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "modelli ad alta definizione (tavole vere, tinte per tavola, kayabuki a corsi, animali rifatti; corretto il difetto delle UV) e texture PBR: 16 materiali da scansioni Poly Haven (CC0), 6 generati. Aggiunta in pagina la riga dei crediti delle texture: frase nuova, non passata dal Fact Checker (è un credito, non un contenuto culturale)."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "anche rame, rame ossidato, ottone, foglia d'oro e washi ora da scansioni (ambientCG, CC0); resta generato solo il broccato. Riga dei crediti aggiornata."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "foto del kamidana con anteprima, «Scarica» e «Condividi» (dove il browser lo consente); istruzioni spostate in un riquadro che si apre dall'icona «?». Testi d'interfaccia nuovi, senza contenuto culturale."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "il gioco parte dalla sola mensola (forme «Nessuno» e pulsante «Svuota»); sei pareti a scelta (tre nuove scansioni Poly Haven); ombre più marcate con seconda luce; testo finale ridotto a una riga, con le dichiarazioni approvate dal Fact Checker dentro un riquadro richiudibile. Tolto il contatore delle combinazioni."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "cursore «Età dei materiali» (legni che ingrigiscono, rame che diventa verde, muschio sulle coperture) e mini video verticale 9:16 registrato dal browser, con anteprima, «Scarica» e «Condividi». In corso: nuovi modelli (tetti irimoya e taisha, frontale a cinque porte, stanza, oggetti rituali, animali rifatti) e dossier aggiuntivo kamidana-3d-livello2."
+        },
+        {
+          "data": "2026-12-17",
+          "stato": "In lavorazione",
+          "nota": "invecchiamento rifatto e alleggerito (crepe sottili nel legno, ossido parziale sui metalli, poco muschio sulle coperture, da scansioni CC0); usabilità: schede nell'ordine di costruzione con puntino sulle schede riempite, scelte disattivate finché manca il frontale, «Annulla», rotella che non blocca lo scorrimento della pagina, riga dei pulsanti che entra nello schermo del telefono. Dossier aggiuntivo livello 2 consegnato, verifica in corso."
+        }
+      ]
     }
   ]
 }
