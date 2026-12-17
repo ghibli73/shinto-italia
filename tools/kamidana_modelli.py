@@ -444,6 +444,7 @@ def teca():
 FR = {'issha': (.62, [(0, .3)], True, .07, .3), 'sansha': (1.1, [(-.335, .24), (0, .24), (.335, .24)], True, .07, .3),
       'scala': (.7, [(0, .2)], True, .1, .28), 'moderno': (.84, [(0, .68)], False, .04, .36),
       'gosha': (1.5, [(-.56, .2), (-.28, .2), (0, .2), (.28, .2), (.56, .2)], True, .07, .3)}
+KASUGA_TOP = .51; KASUGA_Z = .12   # v4: sommita' delle pareti nella struttura classica (Y0 + H) e asse z dei pilastrini della tettoia kasuga
 ANTE = {'gosha': 1.66}   # angolo di apertura delle ante (rad); gli altri frontali 1.83
 KNOB = [(.0001, .011), (.003, .0105), (.0052, .008), (.0058, .0055), (.004, .003), (.0035, .0015), (.0065, .001), (.007, 0)]
 
@@ -538,6 +539,15 @@ def mkpt(a, L, c):
     return pt
 def lin(a, b, n): return [a + (b - a) * i / (n - 1) for i in range(n)]
 
+def intradosso(bvh, x, z, ymin=-.02):
+    # v4: quota della superficie piu' bassa del tetto sopra y = ymin nel punto (x, z), None se non c'e' tetto
+    o = Vector((x, 1.5, z)); yb = None
+    for _ in range(80):
+        h = bvh.ray_cast(o, Vector((0, -1, 0)), 3.)
+        if h[0] is None or h[0].y < ymin: break
+        yb = h[0].y; o = h[0] - Vector((0, 1e-4, 0))
+    return yb
+
 def spike(tb, L, base, d, ln, w, sc, out=(0, 1, 0)):
     # stelo: lama a V (2 triangoli) con la costa verso l'esterno
     d = Vector(d).normalized(); base = Vector(base); o = Vector(out); o = (o - d * o.dot(d)).normalized(); sd = d.cross(o); u0 = rnd()
@@ -604,8 +614,16 @@ def roof(shape, fshape):
         p.box(Wd + .28, .03, D + .26, 0, 0, 0, 'ROOF', M=M, bev=.004, grain=2)
         p.box(Wd + .3, .012, .02, 0, -.005, (D + .26) / 2 + .008, 'MAIN', M=M, grain=0, bev=.002)
         for sx in (-1, 1): p.box(.014, .034, D + .27, sx * (Wd + .28 + .014) / 2, 0, .002, 'MAIN', M=M, grain=2, bev=.002)
-        p.planks(Wd + .14, .03, D - .02, 0, .012, ZC, 'MAIN', L=0, A=2, n=3)
+        # v4: il tavolato d'appoggio copre tutto il cappello delle pareti (prima era 5 cm meno profondo e lasciava luce davanti e ai lati)
+        p.planks(Wd + .14, .03, D + .04, 0, .012, ZC, 'MAIN', L=0, A=2, n=3)
         for i in range(7): p.box(.014, .02, D + .2, (i / 6 - .5) * (Wd + .1), -.024, 0, 'MAIN', M=M, bev=.002)
+        # v4: fianchi chiusi: tavola sagomata tra il tavolato e l'intradosso inclinato della copertura
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromBMesh(p.bm); zs = lin(ZC - (D + .04) / 2 + .004, ZC + (D + .04) / 2 - .004, 13)
+        for sx in (-1, 1):
+            xc = sx * ((Wd + .14) / 2 - .008)
+            top = [min(intradosso(bvh, xc + dx, z, ymin=.028) or 9 for dx in (-.006, .006)) + .003 for z in zs]
+            p.prism([(zs[0] - ZC, .02), (zs[-1] - ZC, .02)] + [(z - ZC, y) for z, y in zip(zs[::-1], top[::-1])], xc - .006, xc + .006, 'MAIN', M=T(0, 0, ZC), gdir=(1, 0))
         p.export(); return
     if shape == 'irimoya': return irimoya(p, Wd)
     P = {'shinmei': dict(a=.7, t=.032, ov=.12, ff=1, c=0, orn=1), 'nagare': dict(a=.49, t=.036, ov=.1, ff=1.5, c=.022),
@@ -654,9 +672,17 @@ def roof(shape, fshape):
                 p.prism(rb, x - .006, x + .006, 'MAIN', M=Mk, gdir=(ca, -sa))
             else: p.box(.012, .014, s1 - s0, x, -t - .0072, (s0 + s1) / 2, 'MAIN', M=Mk @ R(a, 'X'), bev=.0015)
     tri = [(-span / 2, 0), (span / 2, 0), (0, rise)]
+    if shape == 'kayabuki':
+        # v4: la paglia e' spessa e bombata: il timpano segue l'intradosso vero (misurato sulla geometria) invece del triangolo
+        # teorico, cosi' tra timpano e paglia non resta una fessura di 3-4 cm lungo le falde
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromBMesh(p.bm); zs = lin(-span / 2, span / 2, 41)
+        def tim(x0):
+            q = [min(intradosso(bvh, x0 + dx, zr + z) for dx in (.001, .01, .019)) + .004 for z in zs]
+            return [(-span / 2, 0), (span / 2, 0)] + [(z, y) for z, y in zip(zs[::-1], q[::-1])]
     gg = [(0, -.05), (.012, -.036), (.03, -.022), (.034, -.004), (.02, .012), (0, .02), (-.02, .012), (-.034, -.004), (-.03, -.022), (-.012, -.036)]
     for sx in (-1, 1):
-        x0 = off + (ln / 2 - .02 if sx > 0 else -ln / 2); p.prism(tri, x0, x0 + .02, 'MAIN', M=Mr, gdir=(1, 0))
+        x0 = off + (ln / 2 - .02 if sx > 0 else -ln / 2); p.prism(tim(x0) if shape == 'kayabuki' else tri, x0, x0 + .02, 'MAIN', M=Mr, gdir=(1, 0))
         if shape != 'kayabuki':
             p.prism([(z, y + ry - .058) for (z, y) in gg], sx * (RW / 2 + .012) - .005, sx * (RW / 2 + .012) + .005, 'MAIN', M=Mr)
     top_y = ry
@@ -705,6 +731,15 @@ def roof(shape, fshape):
                 p.prism([(z1, -h / 2), (z1, h / 2), (z0 + ct, h / 2), (z0, -h / 2)], -th, th, 'MAIN', M=Mc, gdir=(1, 0))
                 zb = z0 + ct + .024; zt = z0 - .003
                 p.prism([(zb, -hh), (zb, hh), (zt + 2 * hh / math.tan(a), hh), (zt, -hh)], -th - .0015, th + .0015, 'BRASS', M=Mc)
+    if shape == 'kayabuki':
+        # v4: trave di banchina (keta) davanti e dietro, sopra il cappello delle pareti, alta fino all'intradosso della paglia:
+        # chiude la luce di ~4 cm tra pareti e gronda
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromBMesh(p.bm)
+        for e in (-1, 1):
+            zi = ZC + e * (D / 2 - .005); zo = ZC + e * (D / 2 + .021)   # sporge 6 mm oltre il cappello delle pareti
+            yt = max(intradosso(bvh, x, z) for x in lin(-ln / 2, ln / 2, 25) for z in (zi, (zi + zo) / 2)) + .004
+            p.box(ln + .012, yt, abs(zo - zi), 0, yt / 2, (zi + zo) / 2, 'MAIN', grain=0, bev=.003)
     if shape == 'kasuga':
         Lc = .22; pt = mkpt(.35, Lc, .008); tc = .022; Mc = T(0, -.02, ZF - .005)
         poly = [pt(s) for s in lin(0, Lc, 13)] + [pt(Lc, tc * .5), pt(Lc - .014, tc * .5)] + [pt(s, tc) for s in lin(Lc - .014, 0, 13)]
@@ -715,18 +750,35 @@ def roof(shape, fshape):
             rb = [pt(s, tc + .0005) for s in lin(.0, Lc - .02, 6)] + [pt(s, tc + .0145) for s in lin(Lc - .02, .0, 6)]
             p.prism(rb, sx * Wd * .33 - .007, sx * Wd * .33 + .007, 'MAIN', M=Mc, gdir=(.94, -.34))
             p.prism(rb, sx * Wd * .11 - .006, sx * Wd * .11 + .006, 'MAIN', M=Mc, gdir=(.94, -.34))
+        # v4: la tettoia (kohai) non e' piu' sospesa: due pilastrini sotto i travetti esterni, con la traversa
+        # (kashiranuki) che porta i travetti; i pilastrini scendono fino alla mensola per la struttura classica
+        # (sommita' delle pareti a KASUGA_TOP sopra la mensola). Per «slanciata» e «rialzata» il gioco aggiunge il tratto
+        # mancante sotto (vedi nota nel rapporto v4). Asse dei pilastrini: z = KASUGA_Z davanti al corpo, fuori da
+        # gradini, balaustra e ballatoio della facciata «scala».
+        from mathutils.bvhtree import BVHTree
+        bvh = BVHTree.FromBMesh(p.bm); xp = Wd * .33; zp = KASUGA_Z; ps = .022
+        def basso(x, z):
+            h = bvh.ray_cast(Vector((x, -.4, z)), Vector((0, 1, 0)), 1.); return h[0].y
+        yr = min(basso(sx * xp + dx, zp + dz) for sx in (-1, 1) for dx in (-.005, .005) for dz in (-.008, .008))   # fondo dei travetti
+        yb = -KASUGA_TOP; Lp = yr - yb
+        for sx in (-1, 1):
+            p.box(ps, Lp, ps, sx * xp, yb + Lp / 2, zp, 'MAIN', grain=1, bev=.003)
+            p.box(.03, .008, .03, sx * xp, yr - .004, zp, 'MAIN', grain=0, bev=.002, cuts=False)          # dado sotto i travetti
+        p.box(2 * xp + .06, .018, .018, 0, yr - .008 - .009, zp, 'MAIN', grain=0, bev=.003)            # traversa con le teste sporgenti
     p.export()
 
 def irimoya(p, Wd):
     # irimoya-zukuri: gonna a quattro falde in basso, due falde con timpani laterali in alto, gronde rialzate agli angoli.
     # Il dietro del tetto e' tagliato sul piano della parete (z = -0.398).
-    a = .7; ca, sa = math.cos(a), math.sin(a); ta = sa / ca; ov = .11; t = .03; tv = t / ca; m1 = .14; cq = .012; og = .035
+    # v4: sporgenza ridotta (0.11 -> 0.075: ~21% della profondita' del corpo, 5-12% della larghezza), gonna piu' sottile,
+    # angoli meno rialzati, intradosso a filo della sommita' delle pareti (niente luce), trave perimetrale e travetti fitti sotto la gronda
+    a = .7; ca, sa = math.cos(a), math.sin(a); ta = sa / ca; ov = .075; t = .026; tv = t / ca; m1 = .115; cq = .01; og = .035
     ex = Wd / 2 + ov; ez = D / 2 + ov; gx = ex - m1; zg = ez - m1; sc = uvs('ROOF'); Mz = T(0, 0, ZC)
     def g(d): return ta * d - cq * math.sin(PI * min(max(d, 0), ez) / ez)
-    ye = .004 + tv - g(ov); w1, w2, w3 = 6 + 4 * rnd(), 10 + 5 * rnd(), rnd() * 6
+    ye = tv - g(ov) - .001; w1, w2, w3 = 6 + 4 * rnd(), 10 + 5 * rnd(), rnd() * 6
     def top(x, zl):
         dx = ex - abs(x); dz = ez - abs(zl); m = min(dx, dz, m1)
-        return ye + g(m) + .034 * max(0, 1 - max(dx, dz) / .26) ** 2 * max(0, 1 - max(m, 0) / m1) + .0006 * math.sin(x * w1 + zl * 9 + w3) * math.sin(x * w2 - zl * 6) * min(1, dx / .05)
+        return ye + g(m) + .022 * max(0, 1 - max(dx, dz) / .2) ** 2 * max(0, 1 - max(m, 0) / m1) + .0006 * math.sin(x * w1 + zl * 9 + w3) * math.sin(x * w2 - zl * 6) * min(1, dx / .05)
     # --- gonna a quattro falde: guscio con faccia sopra, frontalino di gronda e faccia sotto
     nx = max(18, int(round(2 * ex / .036))); nz = 14; nm = 10
     def ring(m):
@@ -782,18 +834,23 @@ def irimoya(p, Wd):
             p.rail([(sx * (ex - m), top(sx * (ex - m), e * (ez - m)) + .006, e * (ez - m)) for m in lin(-.004, m1 - .004, 10)], .02, .016, 'MAIN', M=Mz)
         # listello sotto la gronda e travetti dei lati
         p.rail([(sx * (ex - .013), top(sx * (ex - .013), z) - tv - .006, z) for z in lin(ez - .006, -ez + .006, 15)], .016, .014, 'MAIN', M=Mz)
-        nr = max(2, int((2 * (ez - ov)) / .06)); Ms = Mz @ R(PI / 2, 'Y')
+        nr = max(3, int((2 * (ez - ov)) / .045)); Ms = Mz @ R(PI / 2, 'Y')
         for i in range(nr + 1):
-            zl = (i / nr - .5) * 2 * (ez - ov - .012); ms = lin(.022, ov + .004, 5)
+            zl = (i / nr - .5) * 2 * (ez - ov - .012); ms = lin(.012, ov + .004, 5)
             rb = [(sx * (ex - m), top(sx * (ex - m), zl) - tv + .0005) for m in ms] + [(sx * (ex - m), top(sx * (ex - m), zl) - tv - .014) for m in ms[::-1]]
             p.prism(rb, -zl - .006, -zl + .006, 'MAIN', M=Ms, gdir=(sx * ca, -sa))
     # listello sotto la gronda davanti e travetti davanti
     p.rail([(x, top(x, ez - .013) - tv - .006, ez - .013) for x in lin(-ex + .006, ex - .006, max(15, nx))], .016, .014, 'MAIN', M=Mz)
-    nr = max(4, int((2 * (ex - ov)) / .06))
+    nr = max(4, int((2 * (ex - ov)) / .045))
     for i in range(nr + 1):
-        x = (i / nr - .5) * 2 * (ex - ov - .012); ms = lin(.022, ov + .004, 5)
+        x = (i / nr - .5) * 2 * (ex - ov - .012); ms = lin(.012, ov + .004, 5)
         rb = [(ez - m, top(x, ez - m) - tv + .0005) for m in ms] + [(ez - m, top(x, ez - m) - tv - .014) for m in ms[::-1]]
         p.prism(rb, x - .006, x + .006, 'MAIN', M=Mz, gdir=(ca, -sa))
+    # v4: trave perimetrale d'appoggio (keta) contro le pareti, subito sotto il cappello del corpo (y da -0.044 a -0.024):
+    # i travetti escono dal cappello e appoggiano su di essa; davanti e sui due fianchi, fino al piano della parete di fondo
+    kw, kh = .02, .02; kx = Wd / 2 + .008; kz = D / 2 + .008; ky = -.024 - kh / 2
+    p.box(2 * kx + kw, kh, kw, 0, ky, kz, 'MAIN', M=Mz, grain=0, bev=.003)
+    for sx in (-1, 1): p.box(kw, kh, (kz + kw / 2) - (-.398 - ZC), sx * kx, ky, ((kz + kw / 2) + (-.398 - ZC)) / 2, 'MAIN', M=Mz, grain=2, bev=.003)
     # colmo: trave, tavola e terminali
     Lr = 2 * xr + .05
     p.box(Lr, .03, .07, 0, ytop + .006, 0, 'MAIN', M=Mz, grain=0, bev=.004); p.box(Lr + .02, .014, .05, 0, ytop + .028, 0, 'MAIN', M=Mz, grain=0, bev=.003)

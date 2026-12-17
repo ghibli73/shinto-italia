@@ -703,7 +703,8 @@ var MODS={
       {id:'kifuda',n:'Ofuda in legno',d:'Kifuda («tavoletta di legno»): un ofuda di legno invece che di carta, con l\'iscrizione scritta o stampata.'},
       {id:'inari',n:'Ofuda di Inari',d:TESTI.taccuino['inner.inari'].testo},
       {id:'gohei',n:'Gohei',d:'Gohei: l\'asta con le strisce di carta a zigzag. Nata come offerta al kami, è usata anche come oggetto in cui il kami risiede e per purificare.'},
-      {id:'tobari',n:'Tende',d:'Tende di stoffa aperte ai lati, davanti all\'ofuda: qui la forma è una scelta del gioco.'}],
+      {id:'tobari',n:'Tende',d:'Tende di stoffa aperte ai lati, davanti all\'ofuda: qui la forma è una scelta del gioco.'},
+      {id:'treInari',n:'Tre ofuda con Inari',d:''}],
     mats:['washi','oro','hinoki','murasaki','vermiglio','indaco','kinran','nera','avorio','rosso','verde','cartaFibre','frassino']},
   ext:{label:'Oggetti',multi:true,
     shapes:[
@@ -732,7 +733,9 @@ var MOTO=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
 /* Composizioni pronte, dai testi della redazione (nome, nota, stato). «stato» elenca le cinque parti; wall, eta e stanza sono facoltativi.
    Quelle «in_attesa» non si mostrano. «inari-devozione» aspetta il modello media/kamidana/tre_inari.glb (interno con 稲荷大神 a sinistra):
    quando c'è, si aggiunge l'interno «treInari» in coda al catalogo e TRE_INARI diventa true. */
-var TRE_INARI=false;
+var TRE_INARI=true;
+TESTI.taccuino['inner.treInari']=TESTI.taccuino['inner.inari'];
+(function(){var e=TESTI.esempi.filter(function(x){return x.id==='inari-devozione'})[0];if(e){e.stato.inner.s='treInari';MODS.inner.shapes[MODS.inner.shapes.length-1].d=e.nota}})();
 var ESEMPI=TESTI.esempi.filter(function(e){return !e.in_attesa||(e.id==='inari-devozione'&&TRE_INARI)});
 
 /* ---------- interfaccia ---------- */
@@ -1554,6 +1557,7 @@ function ofuda(label,h,x,z,y,wood){
 function buildInner(shape,F,G){
   var y=Y0+F.yb,zc=ZC-.03,h=F.oh*.78,ops=F.ops,mid=ops[Math.floor(ops.length/2)];
   var L=['天照皇大神宮','氏神神社','崇敬神社'];
+  if(shape==='treInari'){L[2]='稲荷大神';shape='tre'}
   if(shape==='tre'){
     if(ops.length>=3){var ci=Math.floor(ops.length/2);ofuda(L[0],h,ops[ci].x,zc,y);ofuda(L[1],h,ops[ci+1].x,zc,y);ofuda(L[2],h,ops[ci-1].x,zc,y)}
     else if(F.W>.8){ofuda(L[0],h,0,zc,y);ofuda(L[1],h,.14,zc,y);ofuda(L[2],h,-.14,zc,y)}
@@ -1630,7 +1634,8 @@ function build(){
     var f=FR[cf?fs:'issha'],F={W:f.W,ops:f.ops,yb:f.yb,oh:f.oh+H-.46,scala:cf&&fs==='scala'};
     var prima=firme;firme={};parti={};fiamme=[];lumi=[];anim=[];dove=null;doveK=null;
     pezzo('mensola');put(G.mensola);if(G.extra){pezzo('extra',ss);put(G.extra)}if(G.stanza){pezzo('stanza');put(G.stanza,0,0,0,null,null,true)}if(cf){pezzo('fronte',need.fronte);put(G.fronte)}if(ct){pezzo('tetto',need.tetto+TOP);put(G.tetto,0,TOP,0)}
-    if(ct&&rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m);B(.022,H*.62,.022,wm,sx*(F.W/2+.06),Y0+H*.31,ZF+.13)});
+    if(ct&&rs==='nagare')[-1,1].forEach(function(sx){var wm=getMat(state.front.m),hp=TOP-.08;B(.022,hp,.022,wm,sx*(F.W/2+.06),hp/2,ZF+.13)});
+    if(ct&&rs==='kasuga'&&TOP>.511)[-1,1].forEach(function(sx){B(.022,TOP-.51,.022,getMat(state.front.m),sx*F.W*.33,(TOP-.51)/2,.12)});
     if(is!=='nessuno'){pezzo('interno',is+need.fronte);buildInner(is,F,G)}buildExt(on,F,G);dove=null;doveK=null;entra(prima);aggiornaLuci();pronti=true;misure={W:F.W,top:TOP+(ct?.25:0),cf:cf};anticipa();
     dbg('ok: '+keys.map(function(k){return need[k]}).join(', '));
   }).catch(function(e){clearTimeout(timer);car.classList.remove('on');dbg('ERRORE: '+e.message);if(!kami.children.length)$('kdErr').style.display='flex'});

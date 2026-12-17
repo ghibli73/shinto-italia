@@ -354,7 +354,7 @@ KB = 1.0 / _calib()
 from mathutils import Euler
 from mathutils.bvhtree import BVHTree
 SLOT_OK = {'MAIN', 'BRASS', 'PAPER', 'VESSEL', 'LEAF', 'STEM', 'STONE', 'RED', 'BLACK', 'ROPE', 'RICE', 'MIRROR', 'CLOTH', 'EYE', 'GOLD', 'ORANGE'}
-ATTESI = ('kitsune', 'komainu', 'komainu_un', 'sanbo', 'kagamimochi', 'specchio_grande', 'masakaki')
+ATTESI = ('kitsune', 'komainu', 'komainu_un', 'sanbo', 'kagamimochi', 'specchio_grande', 'masakaki', 'tre_inari')
 WEAR = True        # v3: maschera di esposizione all'usura in COLOR_0.a (False = alfa 1 come prima)
 AO = True          # ombra di contatto/cavita' cotta in COLOR_0 sui due animali (False = COLOR_0 bianco)
 ZAX = Vector((0, 0, 1)); XAX = Vector((1, 0, 0)); YAX = Vector((0, 1, 0))
@@ -731,14 +731,15 @@ def sanbo():
     p = Piece('sanbo'); sanbo_build(p, .16, .11, .105, .028); p.export()
 
 # ================= FOGLIE E RAMI =================
+LOD = {}   # v4: risoluzione ridotta di foglie, rami e drappi (solo masakaki); vuoto = come prima
 def foglia(p, o, d, nrm, Lf, wk=.2, bend=.2, pet=.16):
-    M = frame(o, d, nrm); w = Lf * (wk + rnd() * .04); lp = Lf * pet
+    M = frame(o, d, nrm); w = Lf * (wk + rnd() * .04); lp = Lf * pet; nu, nv, nn, sn, sp = LOD.get('foglia', (6, 10, 7, 4, 5))
     def lf(u, v):
         prof = math.sin(PI * min(1, v * 1.03) ** .8) ** .7; x = (u - .5) * 2 * w * prof
         return (x, lp + v * Lf, abs(x) * .4 - bend * Lf * v * v + .0014 * math.sin(v * 11) * abs(u - .5) * 2)
-    p.grid(lf, 6, 10, 'LEAF', M=M, su=2 * w, sv=Lf)
-    p.tube([(0, lp + v * Lf, -bend * Lf * v * v + w * .03) for v in lin(0, .93, 7)], lambda t: w * .075 * (1 - .8 * t), 'LEAF', seg=4, M=M)   # nervatura
-    p.tube([(0, -.001, 0), (0, lp * .5, w * .01), (0, lp * 1.1, w * .03)], w * .07, 'STEM', seg=5, M=M)                                      # picciolo
+    p.grid(lf, nu, nv, 'LEAF', M=M, su=2 * w, sv=Lf)
+    p.tube([(0, lp + v * Lf, -bend * Lf * v * v + w * .03) for v in lin(0, .93, nn)], lambda t: w * .075 * (1 - .8 * t), 'LEAF', seg=sn, M=M)   # nervatura
+    p.tube([(0, -.001, 0), (0, lp * .5, w * .01), (0, lp * 1.1, w * .03)], w * .07, 'STEM', seg=sp, M=M)                                      # picciolo
 
 def ramo(p, o, d, ln, r0, nl, up=.25, plane=None, lf=.05):
     o = Vector(o); d = Vector(d).normalized(); n = 9; side = d.cross(YAX)
@@ -747,7 +748,7 @@ def ramo(p, o, d, ln, r0, nl, up=.25, plane=None, lf=.05):
     if plane is not None: nrm = Vector(plane).normalized(); side = d.cross(nrm).normalized()
     wob = (rnd() - .5) * .25
     pts = [o + d * ln * t + YAX * up * ln * t * t + side * wob * ln * math.sin(t * PI) for t in lin(0, 1, n)]
-    p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=8)
+    p.tube(pts, lambda t: r0 * (1 - .65 * t), 'STEM', seg=LOD.get('ramo', 8))
     for i in range(nl):
         t = .2 + .8 * i / (nl - 1); k = min(int(t * (n - 1)), n - 2); f = t * (n - 1) - k
         q = pts[k].lerp(pts[k + 1], f); tg = (pts[k + 1] - pts[k]).normalized(); sg = 1 if i % 2 else -1
@@ -809,9 +810,12 @@ def specchio_grande():
 # ================= MASAKAKI =================
 SETA = (('blu', (.12, .27, .62)), ('giallo', (.95, .78, .16)), ('rosso', (.80, .12, .12)), ('bianco', (.96, .95, .92)), ('viola', (.42, .18, .56)))
 def masakaki():
+    # v4: da ~20.500 a meno di 9.000 triangoli: drappi 4x24 riquadri (erano 8x48), foglie 4x6 con nervatura a 3 lati,
+    # rami a 6 lati, asta a 32 lati. Posizioni, sagome e sequenza casuale invariate.
+    global LOD; LOD = {'foglia': (4, 6, 5, 3, 4), 'ramo': 6}
     p = Piece('masakaki')
     p.box(.085, .02, .085, 0, .01, 0, bev=.003, seg=3, grain=0); p.box(.056, .014, .056, 0, .027, 0, bev=.0025, seg=3, grain=0)
-    p.lathe([(.0095, 0), (.0095, .004), (.0075, .007), (.0062, .012), (.0058, .03), (.0054, .32), (.0054, .333), (.004, .336), (.0001, .3365)], 0, .034, 0, 'MAIN', seg=64)
+    p.lathe([(.0095, 0), (.0095, .004), (.0075, .007), (.0062, .012), (.0058, .03), (.0054, .32), (.0054, .333), (.004, .336), (.0001, .3365)], 0, .034, 0, 'MAIN', seg=32)
     yb = .334; zb = .0092
     p.lathe([(.0001, -.066), (.0028, -.0655), (.0036, -.064), (.0036, .064), (.0028, .0655), (.0001, .066)], 0, 0, 0, 'MAIN', seg=24, M=T(0, yb, zb) @ R(PI / 2, 'Z'))   # traversa
     for i, (nome, c) in enumerate(SETA):
@@ -821,17 +825,82 @@ def masakaki():
             z = zb + .0042 + .0032 * min(1, v * 4) * math.sin((u * 1.3 + .2) * PI + f2) * (.4 + .6 * v) + .0045 * v * math.sin(v * 5 + f1) + .004 * v * v * math.sin(f2)
             if v < .06: z = zb + .0042 * math.sin(v / .06 * PI / 2); return (x, yb + .0038 * math.cos(v / .06 * PI / 2), z)
             return (x, yb - (v - .06) / .94 * ln, z)
-        rows = [[pt(u, v) for u in lin(0, 1, 9)] for v in lin(0, 1, 49)]
+        rows = [[pt(u, v) for u in lin(0, 1, 5)] for v in lin(0, 1, 25)]
         sheet(p, rows, 'CLOTH', col=srgb(*c), flip_to=(0, 0, 1), two=True)
     main = ramo(p, (0, .366, 0), (.02, 1, .02), .05, .0042, 8, up=0, plane=(0, 0, 1), lf=.027)
     for (t, ya, pa, ln, nl) in ((.05, .4, 1.0, .05, 7), (.12, 2.6, 1.0, .048, 7), (.2, 4.5, .9, .046, 7), (.35, 1.5, .8, .042, 6), (.5, 5.6, .7, .038, 6), (.65, 3.5, .6, .033, 5), (.8, .9, .5, .029, 5)):
         q = main[0].lerp(main[-1], t); d = Vector((math.sin(pa) * math.cos(ya), math.cos(pa), math.sin(pa) * math.sin(ya)))
         ramo(p, q, d, ln, .0026, nl, up=.3, lf=.027)
+    p.export(); LOD = {}
+
+# ================= TRE OFUDA CON INARI =================
+# v4: i tre ofuda dell'interno «tre» del gioco (che li disegna nel browser: tavoletta 0,068 x h x 0,008 inclinata di -0,06 rad,
+# zoccolo 0,085 x 0,012 x 0,03, scritta su tela 128 x 512 px in Shippori Mincho B1 / Noto Serif CJK JP grassetto, sigillo rosso),
+# con 稲荷大神 nel posto di sinistra (di chi guarda) al posto di 崇敬神社. Disposizione del frontale «issha» (una porta, h = 0,3 x 0,78):
+# centro 天照皇大神宮 davanti, destra 氏神神社 2,5 cm dietro, sinistra 稲荷大神 5 cm dietro, a +-0,0425 dal centro.
+# Origine = base dello zoccolo dell'ofuda centrale (dove il gioco chiama ofuda(L[0], h, mid.x, zc, y)). Scritte e sigillo sono
+# geometria (niente texture nel GLB): faccine sopra la carta, colore nel COLOR_0 dello slot PAPER.
+FONT_CJK = [f for f in ('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc', 'C:/Windows/Fonts/NotoSerifCJKjp-Bold.otf',
+                        'C:/Windows/Fonts/YuMincho.ttc') if os.path.exists(f)]
+OFUDA_H = .3 * .78
+def lin_c(h): return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
+def _sopra_carta(hexcol):   # colore lineare voluto / colore del materiale carta del gioco (0xfbf9f2)
+    c = lin_c(hexcol); k = (0xfb / 255, 0xf9 / 255, 0xf2 / 255); return (c[0] / k[0], c[1] / k[1], c[2] / k[2], 1.0)
+_GLIFI = {}
+def _em():
+    # larghezza dell'em in unita' Blender (i caratteri CJK sono a passo pieno: avanzamento = 1 em)
+    if 'em' not in _GLIFI:
+        a = glifo('一', raw=True); b = glifo('一一', raw=True)
+        _GLIFI['em'] = max(v.co.x for v in b.vertices) - max(v.co.x for v in a.vertices)
+    return _GLIFI['em']
+def glifo(ch, raw=False):
+    # contorno pieno del carattere (dimensione 1 em), linea di base a y = 0
+    if ch in _GLIFI: return _GLIFI[ch]
+    if not FONT_CJK: raise SystemExit('Manca un carattere giapponese (Noto Serif CJK JP Bold): impossibile generare tre_inari')
+    cu = bpy.data.curves.new('g', 'FONT'); cu.body = ch; cu.font = bpy.data.fonts.load(FONT_CJK[0], check_existing=True)
+    cu.size = 1.; cu.resolution_u = 2; cu.fill_mode = 'BOTH'
+    ob = bpy.data.objects.new('g', cu); bpy.context.collection.objects.link(ob); dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); bpy.data.objects.remove(ob); bpy.data.curves.remove(cu)
+    if raw: return me
+    em = _em()
+    for v in me.vertices: v.co /= em      # 1 em = 1 unita', linea di base a y = 0
+    _GLIFI[ch] = me; return me
+def ofuda_glb(p, label, x, z, h):
+    M = T(x, .012 + h / 2, z) @ R(-.06, 'X')          # come m.position / m.rotation.x nel gioco
+    tb = newbm(); bmesh.ops.create_cube(tb, size=1.0)
+    for v in tb.verts: v.co.x *= .068; v.co.y *= h; v.co.z *= .008
+    tb.normal_update(); boxuv(tb, uvs('PAPER'), 1); p.merge(tb, 'PAPER', M, smooth=False, col=_sopra_carta('f3eee0'))
+    def quad(x0, x1, y0, y1, zz, col):
+        tb = newbm(); L = tb.loops.layers.uv.verify(); vs = [tb.verts.new((a, b, zz)) for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        f = tb.faces.new(vs)
+        for l in f.loops: l[L].uv = (l.vert.co.x * 2, l.vert.co.y * 2)
+        p.merge(tb, 'PAPER', M, smooth=False, col=col)
+    W, Hp = 128., 512.; ku, kv = .068 / W, h / Hp      # da pixel della tela a unita' (la tela e' stirata come nel gioco)
+    def px(cx, cy): return ((cx - W / 2) * ku, (Hp / 2 - cy) * kv)
+    quad(-.034, .034, -h / 2, h / 2, .004 + .0002, _sopra_carta('f8f4e9'))   # faccia davanti color carta della tela
+    n = len(label); fs = min(84, (Hp - 150) / n)
+    for i, ch in enumerate(label):
+        cx, cy = px(W / 2, 50 + fs / 2 + i * fs); me = glifo(ch)
+        tb = newbm(); tb.from_mesh(me); L = tb.loops.layers.uv.verify()
+        # textBaseline 'middle' = centro del quadrato em; per Noto CJK l'em va da -0,12 a 0,88 sopra la linea di base
+        for v in tb.verts: v.co.x = cx + (v.co.x - .5) * fs * ku; v.co.y = cy + (v.co.y - .38) * fs * kv; v.co.z = .004 + .0008
+        bmesh.ops.triangulate(tb, faces=tb.faces[:])
+        for f in tb.faces:
+            for l in f.loops: l[L].uv = (l.vert.co.x * 2, l.vert.co.y * 2)
+        p.merge(tb, 'PAPER', M, smooth=False, col=_sopra_carta('17140f'))
+    x0, y0 = px(W / 2 - 26, Hp - 88); x1, y1 = px(W / 2 + 26, Hp - 36)
+    quad(x0, x1, y1, y0, .004 + .0006, _sopra_carta('b8382a'))                   # sigillo
+    p.box(.085, .012, .03, x, .006, z, 'MAIN', bev=.002, grain=0)                  # zoccolo (nel gioco: hinoki)
+def tre_inari():
+    p = Piece('tre_inari'); h = OFUDA_H; dx = .085
+    ofuda_glb(p, '稲荷大神', -dx * .5, -.05, h)        # sinistra di chi guarda (nel gioco era 崇敬神社)
+    ofuda_glb(p, '氏神神社', dx * .5, -.025, h)        # destra
+    ofuda_glb(p, '天照皇大神宮', 0, 0, h)               # centro, davanti
     p.export()
 
 # ================= MAIN =================
 GEN = {'kitsune': kitsune, 'komainu': lambda: komainu(False), 'komainu_un': lambda: komainu(True), 'sanbo': sanbo, 'kagamimochi': kagamimochi,
-       'specchio_grande': specchio_grande, 'masakaki': masakaki}
+       'specchio_grande': specchio_grande, 'masakaki': masakaki, 'tre_inari': tre_inari}
 for k, f in GEN.items():
     if (not ONLY) or k in ONLY.split(','): f()
 fl = [f for f in os.listdir(OUT) if f.endswith('.glb')]
