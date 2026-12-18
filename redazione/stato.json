@@ -328,7 +328,7 @@
       "slug": "kamidana-3d-reel",
       "titolo": "Reel di lancio: Costruisci il tuo kamidana",
       "tipo": "reel",
-      "stato": "In lavorazione",
+      "stato": "Approvato",
       "responsabile": "video",
       "file": [
         "redazione/video/kamidana-3d-reel.md",
@@ -356,6 +356,11 @@
           "data": "2026-12-17",
           "stato": "In lavorazione",
           "nota": "su richiesta del proprietario il reel programmato per il 18 dicembre è stato tolto dalla pubblicazione (trasformato in bozza su Metricool, da qui non si può cancellare): verrà rifatto quando la versione 4 è online."
+        },
+        {
+          "data": "2026-12-18",
+          "stato": "Approvato",
+          "nota": "reel rifatto sulla versione 4: riprese nuove (otto modelli completi con più colori e pareti, primi piani di porte chiuse, paglia, tegole e scandole, età dei materiali, passaggio da giorno a sera); voce, musica e testi a schermo invariati rispetto al montaggio verificato; didascalia quella con le correzioni O1–O3. Video approvato dal proprietario, che ha scelto l'uscita di oggi alle 18:00: programmato su Metricool (id 474003742). Non fatto: seconda verifica del Fact Checker sulla didascalia corretta; ascolto dell'audio da parte dell'orchestratore."
         }
       ]
     },
@@ -432,7 +437,7 @@
       "slug": "menu-kamidana-icona",
       "titolo": "Kamidana nel menu e icona del sito (torii rosso)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "favicon.svg",
@@ -445,6 +450,11 @@
           "data": "2026-12-18",
           "stato": "Da approvare",
           "nota": "richiesta del proprietario: voce Kamidana nel menu e nel piè di pagina di tutte le pagine pubblicate; icona del sito come file veri (prima era un'emoji incorporata, non leggibile da Google); soglia del menu a tendina portata da 1100 a 1240 px perché undici voci restino su una riga. La comparsa dell'icona su Google dipende da Google e non è garantita."
+        },
+        {
+          "data": "2026-12-18",
+          "stato": "Pubblicato",
+          "nota": "pull request #41 unita dal proprietario"
         }
       ]
     }

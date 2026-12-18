@@ -3034,6 +3034,15 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-18",
       "uso": "icona del sito su tutte le pagine pubblicate (scheda del browser, risultati di ricerca, schermata Home del telefono); sostituisce l'emoji ⛩️ usata prima"
+    },
+    {
+      "file": "shinto-italia-social/media/kamidana_3d_reel_v4.mp4, shinto-italia-social/media/kamidana_3d_copertina_v4.jpg",
+      "tipo": "ai",
+      "origine": "Reel e copertina rifatti sulla versione 4: fotogrammi resi dalla pagina kamidana.html (modelli 3D generati con Blender insieme a un'AI), titoli aggiunti in montaggio; voce sintetica e musica generata con ElevenLabs, le stesse del montaggio precedente",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-18",
+      "uso": "reel Instagram e Facebook del 18 dicembre 2026, con flag AI attivo e dichiarazione in didascalia"
     }
   ]
 }

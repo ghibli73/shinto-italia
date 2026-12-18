@@ -165,3 +165,10 @@ Cosa evitare
 - [ ] Voce ascoltata e approvata dal proprietario (accento).
 - [ ] Etichetta AI a schermo, nota in caption, flag AI di Meta attivo.
 - [ ] Bozza Metricool in revisione (`createScheduledPostForReview`); pubblicazione solo dopo l'approvazione del proprietario.
+
+## Versione 4 (18 dicembre 2026)
+- Riprese rifatte sul gioco in versione 4; durata 23,0 s. Voce, musica e testi a schermo sono quelli del montaggio precedente; niente etichetta in basso (dichiarazione AI in didascalia e flag di Instagram), niente effetto di rimbalzo, come chiesto dal proprietario.
+- 0–1,75 mensola vuota · 1,75–3,0 raffica di cinque kamidana completi · 3,0–8,0 i pezzi compaiono · 8,0–12,0 otto stacchi che alternano modello intero e primo piano (porte chiuse con ferramenta, paglia, tegole, scandole) · 12,0–15,5 età dei materiali da vicino · 15,5–19,5 da giorno a sera con le lanterne accese, poi lo scatto · chiusura.
+- Nei primi piani e nella scena dell'età l'interno è «Un ofuda», per non rendere leggibili gli ofuda laterali.
+- File: `shinto-italia-social/media/kamidana_3d_reel_v4.mp4` e `kamidana_3d_copertina_v4.jpg`.
+- Uscita: 18 dicembre 2026 alle 18:00, scelta dal proprietario; Metricool id 474003742.
