@@ -3025,6 +3025,15 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-17",
       "uso": "kamidana.html: gioco «Costruisci il tuo kamidana»"
+    },
+    {
+      "file": "favicon.svg, favicon.ico, apple-touch-icon.png",
+      "tipo": "ai",
+      "origine": "Icona del sito: torii rosso stilizzato disegnato in vettoriale (favicon.svg); le versioni .ico (16, 32, 48 px) e .png (180 px, fondo crema) sono ricavate dallo stesso disegno",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-18",
+      "uso": "icona del sito su tutte le pagine pubblicate (scheda del browser, risultati di ricerca, schermata Home del telefono); sostituisce l'emoji ⛩️ usata prima"
     }
   ]
 }
