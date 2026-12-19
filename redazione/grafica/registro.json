@@ -3074,7 +3074,7 @@
     {
       "file": "media/rituali-anno-3d.webm, media/rituali-anno-3d.mp4, media/rituali-anno-3d.jpg",
       "tipo": "ai",
-      "origine": "Scena 3D «Un santuario nell'anno dei riti»: lo stesso santuario immaginario in cinque momenti (Hatsumōde, Aoi Matsuri, Nagoshi no Harae con il chinowa, Shichi-Go-San, Ōharae), con persone stilizzate viste di spalle. Modellata e renderizzata con Blender (Cycles, sulla GPU dello studio SHINTO 3D) insieme a un'AI con tools/rituali_3d.py; abeti dal modello fir_tree_01 di Poly Haven (CC0). Non è la ripresa di un rito reale",
+      "origine": "Scena 3D «Un santuario nell'anno dei riti»: lo stesso santuario immaginario in cinque momenti (Hatsumōde, Aoi Matsuri, Nagoshi no Harae con il chinowa, Shichi-Go-San, Ōharae), con persone stilizzate viste di spalle. Modellata e renderizzata con Blender (Cycles, sulla GPU dello studio SHINTO 3D) insieme a un'AI con tools/rituali_3d.py; abeti, felci, erba, sassi e texture del terreno da modelli e texture scansionati di Poly Haven (CC0). Non è la ripresa di un rito reale",
       "licenza": "Opera originale di Shinto in Italia",
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-19",

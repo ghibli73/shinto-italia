@@ -531,7 +531,7 @@
       "slug": "apertura-3d-rituali",
       "titolo": "Rituali: scena di apertura in 3D (cinque riti in un video)",
       "tipo": "sviluppo",
-      "stato": "Pubblicato",
+      "stato": "Da approvare",
       "responsabile": "sviluppo",
       "file": [
         "rituali.html",
@@ -551,6 +551,11 @@
           "data": "2026-12-19",
           "stato": "Pubblicato",
           "nota": "pull request #48 unita dal proprietario"
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Da approvare",
+          "nota": "rifinitura scelta dal proprietario: terreno con texture scansionate, felci, erba e sassi (Poly Haven, CC0); figure con vesti più slanciate e maniche a pannello. La pagina non cambia: solo i file video e lo script."
         }
       ]
     },
@@ -558,7 +563,7 @@
       "slug": "aperture-3d-rifinitura",
       "titolo": "Aperture 3D: rifinitura di terreno e sottobosco (Storia, Kami, Templi)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "media/storia-via-3d.webm",
@@ -579,6 +584,11 @@
           "data": "2026-12-19",
           "stato": "Da approvare",
           "nota": "scelta del proprietario: rifinire le cinque scene. Terreno con texture scansionate Poly Haven (forest_ground_04, gravel_ground_01, CC0), felci, erba e sassi con muschio (fern_02, grass_medium_01, rock_moss_set_01, CC0). Le pagine non cambiano: solo i file video e gli script. Leggende nella #47; Rituali in un passaggio successivo."
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Pubblicato",
+          "nota": "pull request unita dal proprietario"
         }
       ]
     },
@@ -586,7 +596,7 @@
       "slug": "apertura-3d-leggende",
       "titolo": "Leggende: scena di apertura in 3D (prova con le figure)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "leggende.html",
@@ -601,6 +611,11 @@
           "data": "2026-12-19",
           "stato": "Da approvare",
           "nota": "prova chiesta dal proprietario: scena con le figure di Izanagi e Izanami in 3D, stilizzate, di spalle e senza volto come nel disegno. Le dieci stelle cliccabili restano quelle del disegno, sopra il video. Nessun testo culturale nuovo."
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Pubblicato",
+          "nota": "pull request unita dal proprietario"
         }
       ]
     }
