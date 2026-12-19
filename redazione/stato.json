@@ -478,6 +478,16 @@
           "data": "2026-12-19",
           "stato": "Da approvare",
           "nota": "richiesta del proprietario: trasformare le illustrazioni animate delle pagine in animazioni 3D renderizzate. Scelte: video renderizzati con Blender, resa realistica, prova sulla sola Storia prima di estendere. Le lanterne restano collegamenti alle ere. Nessun testo culturale nuovo."
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Pubblicato",
+          "nota": "pull request #44 unita dal proprietario"
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Da approvare",
+          "nota": "seconda versione su richiesta del proprietario: abeti scansionati Poly Haven (CC0) al posto degli alberi generati, scena leggermente schiarita; render completo sulla GPU dello studio (73 fotogrammi, 160 campioni)"
         }
       ]
     }
