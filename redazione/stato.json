@@ -462,7 +462,7 @@
       "slug": "storia-scena-3d",
       "titolo": "Storia: scena di apertura in 3D (prova per le altre pagine)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "storia.html",
@@ -488,6 +488,37 @@
           "data": "2026-12-19",
           "stato": "Da approvare",
           "nota": "seconda versione su richiesta del proprietario: abeti scansionati Poly Haven (CC0) al posto degli alberi generati, scena leggermente schiarita; render completo sulla GPU dello studio (73 fotogrammi, 160 campioni)"
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Pubblicato",
+          "nota": "pull request #45 unita dal proprietario"
+        }
+      ]
+    },
+    {
+      "slug": "aperture-3d-kami-templi",
+      "titolo": "Kami e Templi: scene di apertura in 3D",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "kami.html",
+        "templi.html",
+        "media/kami-notte-3d.webm",
+        "media/kami-notte-3d.mp4",
+        "media/kami-notte-3d.jpg",
+        "media/templi-notte-3d.webm",
+        "media/templi-notte-3d.mp4",
+        "media/templi-notte-3d.jpg",
+        "tools/aperture_3d.py"
+      ],
+      "pagina": "kami.html, templi.html",
+      "storico": [
+        {
+          "data": "2026-12-19",
+          "stato": "Da approvare",
+          "nota": "richiesta del proprietario dopo la prova sulla Storia: stesso metodo sulle altre aperture. Fatte Kami e Templi; restano Rituali (carosello di più scene con persone) e Leggende (figure di Izanagi e Izanami, dieci stelle cliccabili). Nessun testo culturale nuovo, salvo le descrizioni delle scene. La sala del santuario è resa con ingresso sul timpano e chigi incrociati: ricostruzione generica, non un santuario preciso."
         }
       ]
     }
