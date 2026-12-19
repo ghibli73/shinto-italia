@@ -531,7 +531,7 @@
       "slug": "apertura-3d-rituali",
       "titolo": "Rituali: scena di apertura in 3D (cinque riti in un video)",
       "tipo": "sviluppo",
-      "stato": "Da approvare",
+      "stato": "Pubblicato",
       "responsabile": "sviluppo",
       "file": [
         "rituali.html",
@@ -546,6 +546,39 @@
           "data": "2026-12-19",
           "stato": "Da approvare",
           "nota": "richiesta del proprietario («prosegui»): il carosello disegnato diventa un video 3D di 20 secondi con le stesse cinque scene, la stessa didascalia e gli stessi mesi cliccabili. Persone stilizzate di spalle, come nella prova delle Leggende. Testi delle didascalie invariati."
+        },
+        {
+          "data": "2026-12-19",
+          "stato": "Pubblicato",
+          "nota": "pull request #48 unita dal proprietario"
+        }
+      ]
+    },
+    {
+      "slug": "aperture-3d-rifinitura",
+      "titolo": "Aperture 3D: rifinitura di terreno e sottobosco (Storia, Kami, Templi)",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "media/storia-via-3d.webm",
+        "media/storia-via-3d.mp4",
+        "media/storia-via-3d.jpg",
+        "media/kami-notte-3d.webm",
+        "media/kami-notte-3d.mp4",
+        "media/kami-notte-3d.jpg",
+        "media/templi-notte-3d.webm",
+        "media/templi-notte-3d.mp4",
+        "media/templi-notte-3d.jpg",
+        "tools/storia_scena_3d.py",
+        "tools/aperture_3d.py"
+      ],
+      "pagina": "storia.html, kami.html, templi.html",
+      "storico": [
+        {
+          "data": "2026-12-19",
+          "stato": "Da approvare",
+          "nota": "scelta del proprietario: rifinire le cinque scene. Terreno con texture scansionate Poly Haven (forest_ground_04, gravel_ground_01, CC0), felci, erba e sassi con muschio (fern_02, grass_medium_01, rock_moss_set_01, CC0). Le pagine non cambiano: solo i file video e gli script. Leggende nella #47; Rituali in un passaggio successivo."
         }
       ]
     }
