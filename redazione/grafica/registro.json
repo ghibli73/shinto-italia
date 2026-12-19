@@ -3070,6 +3070,15 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-19",
       "uso": "apertura di templi.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, dichiarato nelle note in fondo alla pagina"
+    },
+    {
+      "file": "media/leggende-notte-3d.webm, media/leggende-notte-3d.mp4, media/leggende-notte-3d.jpg",
+      "tipo": "ai",
+      "origine": "Scena 3D «La notte prima della luce»: Izanagi e Izanami, figure stilizzate di spalle e senza volto, sul ponte fluttuante del cielo con la lancia; una goccia cade sulla prima isola che affiora dal mare. Modellata e renderizzata con Blender (Cycles, sulla GPU dello studio SHINTO 3D) insieme a un'AI con tools/leggende_3d.py. Immagine del sito, non una raffigurazione tradizionale",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-19",
+      "uso": "apertura di leggende.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, con le dieci stelle cliccabili del disegno originale sovrapposte; dichiarato nelle note in fondo alla pagina"
     }
   ]
 }
