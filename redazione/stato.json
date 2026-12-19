@@ -457,6 +457,29 @@
           "nota": "pull request #41 unita dal proprietario"
         }
       ]
+    },
+    {
+      "slug": "storia-scena-3d",
+      "titolo": "Storia: scena di apertura in 3D (prova per le altre pagine)",
+      "tipo": "sviluppo",
+      "stato": "Da approvare",
+      "responsabile": "sviluppo",
+      "file": [
+        "storia.html",
+        "media/storia-via-3d.webm",
+        "media/storia-via-3d.mp4",
+        "media/storia-via-3d.jpg",
+        "tools/storia_scena_3d.py",
+        "tools/storia_scena_post.py"
+      ],
+      "pagina": "storia.html",
+      "storico": [
+        {
+          "data": "2026-12-19",
+          "stato": "Da approvare",
+          "nota": "richiesta del proprietario: trasformare le illustrazioni animate delle pagine in animazioni 3D renderizzate. Scelte: video renderizzati con Blender, resa realistica, prova sulla sola Storia prima di estendere. Le lanterne restano collegamenti alle ere. Nessun testo culturale nuovo."
+        }
+      ]
     }
   ]
 }

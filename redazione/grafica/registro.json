@@ -3043,6 +3043,15 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-18",
       "uso": "reel Instagram e Facebook del 18 dicembre 2026, con flag AI attivo e dichiarazione in didascalia"
+    },
+    {
+      "file": "media/storia-via-3d.webm, media/storia-via-3d.mp4, media/storia-via-3d.jpg",
+      "tipo": "ai",
+      "origine": "Scena 3D «La via nel tempo»: sentiero notturno verso un torii con cinque lanterne (kanji delle cinque ere), modellata e renderizzata con Blender (Cycles) insieme a un'AI con tools/storia_scena_3d.py; alone delle luci aggiunto in rifinitura con tools/storia_scena_post.py. Luogo immaginario, non riproduce un santuario reale",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-19",
+      "uso": "apertura di storia.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, dichiarato nelle note in fondo alla pagina"
     }
   ]
 }
