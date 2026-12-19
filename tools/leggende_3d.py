@@ -99,19 +99,19 @@ def m_seta():
 def figure(x, y, kind, sash_col, hands):
     S_ = 2.9/1.74; z0 = zc(x) + .17
     cloth = bmesh.new(); hair = bmesh.new(); sash = bmesh.new(); skin = bmesh.new()
-    lathe(cloth, [(0, .36), (.06, .37), (.3, .31), (.7, .235), (.98, .2), (1.12, .205), (1.3, .245), (1.4, .22), (1.46, .12), (1.5, .07)], sy=.7)
+    lathe(cloth, [(0, .33), (.05, .34), (.3, .285), (.7, .215), (.98, .182), (1.12, .188), (1.3, .222), (1.39, .2), (1.455, .11), (1.5, .066)], seg=40, sy=.68)
     # pieghe della veste: leggere ondulazioni verticali
     for v in cloth.verts:
         if v.co.z < .95:
-            a = math.atan2(v.co.y, v.co.x); k = 1 + .045*math.sin(a*9 + x*3)*(1 - v.co.z/.95)
+            a = math.atan2(v.co.y, v.co.x); k = 1 + .06*math.sin(a*11 + x*3)*(1 - v.co.z/.95)**1.3
             v.co.x *= k; v.co.y *= k
     for sx in (-1, 1):
         sh = (sx*.225, .0, 1.37); el = (sx*.31, .15, 1.12)
         ha = ((hands[0] - x)/S_ + sx*.04, (hands[1] - y)/S_, (hands[2] - z0)/S_ + sx*.05)
-        limb(cloth, sh, el, .078, .082); limb(cloth, el, ha, .08, .055)
+        limb(cloth, sh, el, .066, .062); limb(cloth, el, ha, .06, .046)
         # manica larga che pende dal braccio: un telo piatto e allungato
         mid = ((el[0]+ha[0])/2, (el[1]+ha[1])/2, (el[2]+ha[2])/2)
-        ellips(cloth, (el[0]*.85 + mid[0]*.15, mid[1]*.6, mid[2] - .2), (.05, .2, .27), 3)
+        box(cloth, .035, .24, .40, loc=(el[0]*.7 + mid[0]*.3, mid[1]*.55, mid[2] - .2))
         ellips(skin, ha, (.045, .05, .05), 2)
     lathe(sash, [(.94, .212), (.96, .222), (1.04, .222), (1.06, .212)], sy=.71)
     limb(skin, (0, 0, 1.47), (0, 0, 1.56), .05, .048)
