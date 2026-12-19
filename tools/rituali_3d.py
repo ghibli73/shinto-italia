@@ -33,16 +33,22 @@ def pmat(name, col, rough=.6, **kw):
 
 # ---------- persone, di spalle e senza volto ----------
 PEOPLE = []
-def person(x, y, h, robe, hair='corti', sash=None, hat=None, name='persona', arm=None):
+def person(x, y, h, robe, hair='corti', sash=None, hat=None, name='persona', arm=None, manica=.22):
     S_ = h/1.74
     cloth = bmesh.new(); hb = bmesh.new(); sb = bmesh.new(); skin = bmesh.new()
-    lathe(cloth, [(0, .27), (.05, .28), (.4, .25), (.8, .215), (1.0, .2), (1.15, .205), (1.31, .24), (1.4, .215), (1.46, .12), (1.5, .07)], sy=.68)
+    lathe(cloth, [(0, .255), (.04, .265), (.4, .225), (.8, .19), (1.0, .178), (1.15, .185), (1.30, .218), (1.39, .2), (1.455, .11), (1.5, .066)], seg=40, sy=.66)
+    for v in cloth.verts:                      # pieghe verticali della veste, piu' marcate verso l'orlo
+        if v.co.z < 1.0:
+            a_ = math.atan2(v.co.y, v.co.x); kf = 1 + .05*math.sin(a_*11 + x*5)*(1 - v.co.z)**1.3
+            v.co.x *= kf; v.co.y *= kf
     for sx in (-1, 1):
         sh = (sx*.225, 0, 1.36)
         if arm and sx == arm[0]: el = (sx*.34, .12, 1.22); ha = (sx*.40, .30, 1.42)
-        else: el = (sx*.275, .02, 1.06); ha = (sx*.27, .06, .80)
-        limb(cloth, sh, el, .075, .07); limb(cloth, el, ha, .07, .055); ellips(skin, ha, (.04, .045, .05), 2)
-    limb(skin, (0, 0, 1.47), (0, 0, 1.56), .05, .048); ellips(skin, (0, .01, 1.645), (.098, .108, .118))
+        else: el = (sx*.262, .02, 1.07); ha = (sx*.262, .05, .80)
+        limb(cloth, sh, el, .066, .06); limb(cloth, el, ha, .058, .045); ellips(skin, ha, (.036, .04, .05), 2)
+        # manica: un pannello di stoffa che pende dall'avambraccio (maniche larghe del kimono e della veste del sacerdote)
+        if manica: box(cloth, .035, manica*.9, manica*1.5, loc=((el[0] + ha[0])/2, (el[1] + ha[1])/2 - .02, (el[2] + ha[2])/2 - manica*.55 + .1))
+    limb(skin, (0, 0, 1.47), (0, 0, 1.56), .046, .044); ellips(skin, (0, .01, 1.64), (.092, .102, .112))
     if hair == 'lunghi': ellips(hb, (0, -.012, 1.66), (.112, .118, .118)); ellips(hb, (0, -.12, 1.42), (.105, .045, .26))
     elif hair == 'raccolti': ellips(hb, (0, -.012, 1.66), (.112, .118, .118)); ellips(hb, (0, -.11, 1.72), (.06, .06, .055), 2)
     else: ellips(hb, (0, -.012, 1.665), (.11, .116, .112))
@@ -164,15 +170,18 @@ if not NOTTE:      # di giorno le lanterne sono spente e le colline lontane pren
     for o in D.objects:
         if o.name.startswith('colline'): o.active_material.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = rgb('#5d7a8f')
     # di giorno il sottobosco e' verde: schiarisce i colori del terreno fuori dal viale
-    _r = [n for n in D.materials['terreno'].node_tree.nodes if n.type == 'VALTORGB']
-    _r[0].color_ramp.elements[0].color = rgb('#4a5226' if SC != 3 else '#5a4a26'); _r[0].color_ramp.elements[1].color = rgb('#6f8a3a' if SC != 3 else '#7d7a36')
+    if not terreno_pbr(tinta={1: (.78, 1.0, .62), 2: (.82, 1.0, .66), 3: (1.0, .92, .68)}[SC]):
+        _r = [n for n in D.materials['terreno'].node_tree.nodes if n.type == 'VALTORGB']
+        _r[0].color_ramp.elements[0].color = rgb('#4a5226' if SC != 3 else '#5a4a26'); _r[0].color_ramp.elements[1].color = rgb('#6f8a3a' if SC != 3 else '#7d7a36')
+else: terreno_pbr()
+sottobosco(110, 900 if not NOTTE else 420, 20, xr=(-15, 15), yr=(-10, 30), escl=lambda x, y: (abs(x) < 5.2 and 17 < y < 27.5) or (abs(x) < 4.6 and y < 18), seme=3)
 
 CAM0 = Vector((0, -16.5, 1.5)); TGT = Vector((0, 14, 5.3))
 EXPO = 1.7
 if SC == 0:        # Hatsumode: notte di gennaio, luna, neve, quattro visitatori in fila
     mist_planes(); world(); moon(CAM0); flake_field(260, 'neve')
     for i, (x, y0, col, hair, hat) in enumerate(((-.55, -3.4, '#2f4f7a', 'corti', None), (.5, -1.6, '#7a3a2a', 'lunghi', None), (-.35, .4, '#3f6a4a', 'corti', 'berretto'), (.45, 2.4, '#2b2440', 'raccolti', None))):
-        walker(person(x, y0, 1.68 - .06*(i % 2), rgb(col), hair, None, hat, 'visitatore%d' % i), y0, y0 + 1.5, i*1.3)
+        walker(person(x, y0, 1.68 - .06*(i % 2), rgb(col), hair, None, hat, 'visitatore%d' % i, manica=0), y0, y0 + 1.5, i*1.3)
 elif SC == 1:      # Aoi Matsuri: mattina di maggio, foglie di aoi nell'aria
     sky('#dcebf5', '#a9cdec', '#3f7fc4', 1.5, 0); sun(48, 35, 4.2, (1.0, .96, .88)); flake_field(90, 'aoi'); EXPO = -.2
 elif SC == 2:      # Nagoshi no Harae: pomeriggio di fine giugno, una persona attraversa il chinowa
@@ -185,7 +194,7 @@ elif SC == 3:      # Shichi-Go-San: pomeriggio di novembre, foglie d'acero, una 
     walker(person(0, 2.1, 1.06, rgb('#c8392f'), 'raccolti', rgb('#f0d27a'), None, 'bambina'), -3.0, 0.0, 1.1)
 else:              # Oharae: crepuscolo di fine dicembre, neve, il sacerdote agita l'onusa
     sky('#4a5a96', '#232d5e', '#0c1030', .7, 2.5); sun(25, 20, .35, (.6, .7, 1.0), 20); flake_field(260, 'neve'); EXPO = 1.5
-    pr = person(-2.3, -6.5, 1.74, rgb('#f1eee6'), 'corti', None, 'eboshi', 'sacerdote', arm=(1,))
+    pr = person(-2.3, -6.5, 1.74, rgb('#f1eee6'), 'corti', None, 'eboshi', 'sacerdote', arm=(1,), manica=.3)
     # onusa: bacchetta con strisce di carta, imperniata sulla mano destra
     ONU = D.objects.new('onusa', None); S.collection.objects.link(ONU); ONU.parent = pr; ONU.location = (.40, .30, 1.42)
     ob = bmesh.new(); cyl(ob, .014, .012, 1.05, loc=(0, 0, -.12), seg=10)
