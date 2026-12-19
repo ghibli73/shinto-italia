@@ -3052,6 +3052,24 @@
       "autore": "Shinto in Italia (generazione assistita da AI)",
       "data": "2026-12-19",
       "uso": "apertura di storia.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, dichiarato nelle note in fondo alla pagina"
+    },
+    {
+      "file": "media/kami-notte-3d.webm, media/kami-notte-3d.mp4, media/kami-notte-3d.jpg",
+      "tipo": "ai",
+      "origine": "Scena 3D «La notte dei kami»: sentiero fra gli abeti verso un torii, con molte luci dorate che salgono (le luci stanno per i kami); modellata e renderizzata con Blender (Cycles, sulla GPU dello studio SHINTO 3D) insieme a un'AI con tools/aperture_3d.py; gli abeti sono il modello scansionato fir_tree_01 di Poly Haven (licenza CC0). Luogo immaginario, non riproduce un santuario reale",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-19",
+      "uso": "apertura di kami.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, dichiarato nelle note in fondo alla pagina"
+    },
+    {
+      "file": "media/templi-notte-3d.webm, media/templi-notte-3d.mp4, media/templi-notte-3d.jpg",
+      "tipo": "ai",
+      "origine": "Scena 3D «La notte del santuario»: torii, viale di ghiaia con lanterne di pietra e piccola sala di santuario con chigi, sotto la luna; modellata e renderizzata con Blender (Cycles, sulla GPU dello studio SHINTO 3D) insieme a un'AI con tools/aperture_3d.py; gli abeti sono il modello scansionato fir_tree_01 di Poly Haven (licenza CC0). Luogo immaginario, non riproduce un santuario reale",
+      "licenza": "Opera originale di Shinto in Italia",
+      "autore": "Shinto in Italia (generazione assistita da AI)",
+      "data": "2026-12-19",
+      "uso": "apertura di templi.html, al posto del disegno vettoriale; video in loop di 6 secondi senza audio, dichiarato nelle note in fondo alla pagina"
     }
   ]
 }
