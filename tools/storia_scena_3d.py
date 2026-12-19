@@ -1,16 +1,18 @@
 # Scena 3D «La via nel tempo» per storia.html — Shinto in Italia
-# Uso: python3 storia_scene.py <cartella_out> <frame_ini> <frame_fine> [campioni] [scala%]
+# Versione per SHINTO 3D STUDIO (Windows, GPU OptiX).
+# Uso: blender.exe -b -P C:\Shinto3D\Scripts\storia_via_3d.py -- <cartella_out> <frame_ini> <frame_fine> [campioni] [scala%]
 # Genera un sentiero notturno che sale a un torii, con cinque lanterne (kanji delle ere).
 import bpy, bmesh, math, random, sys, json, os
 from mathutils import Vector, noise, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 
-OUT = sys.argv[1]; F0 = int(sys.argv[2]); F1 = int(sys.argv[3])
-SAMPLES = int(sys.argv[4]) if len(sys.argv) > 4 else 48
-SCALE = int(sys.argv[5]) if len(sys.argv) > 5 else 100
+ARGS = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
+OUT = ARGS[0]; F0 = int(ARGS[1]); F1 = int(ARGS[2])
+SAMPLES = int(ARGS[3]) if len(ARGS) > 3 else 128
+SCALE = int(ARGS[4]) if len(ARGS) > 4 else 100
 NF = 72            # fotogrammi di mezza oscillazione (0..NF): il video va avanti e indietro
 RES = (960, 840)
-FONT = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
+FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Assets', 'Fonts', 'NotoSerifCJK-Bold.ttc')
 random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -325,8 +327,32 @@ def make_tree(seed, H):
     fol.parent = trunk
     return trunk
 
+def load_firs():
+    """Abeti scansionati di Poly Haven (CC0), se presenti in Assets: un livello di dettaglio per albero."""
+    import glob, re
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    files = glob.glob(os.path.join(root, 'Assets', 'PolyHaven', 'models', 'fir_tree_01', '*.blend'))
+    if not files: return []
+    with bpy.data.libraries.load(files[0], link=False) as (src, dst):
+        names = list(src.objects); pick = []
+        for lod in (int(os.environ.get('FIR_LOD', 1)), 2, 0):
+            pick = [n for n in names if re.match(r'^fir_tree_01_[abc]_LOD%d$' % lod, n)]
+            if pick: break
+        print('ABETI', pick, 'fra', len(names), 'oggetti', flush=True)
+        dst.objects = pick
+    out = []
+    for o in dst.objects:
+        if o is None or o.type != 'MESH': continue
+        o.parent = None; o.location = (0, 0, 0)
+        zs = [Vector(c).z*o.scale.z for c in o.bound_box]; h = max(max(zs)-min(zs), 1e-3)
+        c = D.collections.new('ABETE__' + o.name); c.objects.link(o)
+        out.append((c, h, min(zs)))
+        print('ABETE', o.name, 'altezza %.2f' % h, 'poligoni', len(o.data.polygons), flush=True)
+    return out
+
 def place_trees():
-    protos = [make_tree(3, 11.0), make_tree(11, 13.5), make_tree(23, 9.5)]
+    firs = load_firs()
+    protos = [] if firs else [make_tree(3, 11.0), make_tree(11, 13.5), make_tree(23, 9.5)]
     for p in protos: p.location = (0, -200, -50)
     spots = []
     rnd = random.Random(5)
@@ -340,12 +366,20 @@ def place_trees():
                 x = path_x(min(y, TORII_Y)) + side*gap
                 yy = y + rnd.uniform(-1.2, 1.2) + row*.9
                 if 19.5 < yy < 27 and abs(x) < 4.0: continue
-                spots.append((x, yy, rnd.choice(protos), rnd.uniform(.8, 1.25), rnd.uniform(0, 6.28)))
+                spots.append((x, yy, rnd.randrange(3), rnd.uniform(.8, 1.25), rnd.uniform(0, 6.28)))
         y += 3.4
-    for i, (x, yy, p, s, rz) in enumerate(spots):
-        t = D.objects.new('albero_%d' % i, p.data); S.collection.objects.link(t)
-        c = D.objects.new('chioma_%d' % i, p.children[0].data); S.collection.objects.link(c); c.parent = t
-        t.location = (x, yy, ground_h(x, yy) - .2); t.scale = (s, s, s); t.rotation_euler = (0, 0, rz)
+    for i, (x, yy, k, s, rz) in enumerate(spots):
+        if firs:
+            c, h, zmin = firs[k % len(firs)]
+            sc = 12.0*s/h
+            e = D.objects.new('abete_%d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = c
+            S.collection.objects.link(e)
+            e.location = (x, yy, ground_h(x, yy) - .15 - zmin*sc); e.scale = (sc, sc, sc); e.rotation_euler = (0, 0, rz)
+        else:
+            p = protos[k]
+            t = D.objects.new('albero_%d' % i, p.data); S.collection.objects.link(t)
+            c = D.objects.new('chioma_%d' % i, p.children[0].data); S.collection.objects.link(c); c.parent = t
+            t.location = (x, yy, ground_h(x, yy) - .2); t.scale = (s, s, s); t.rotation_euler = (0, 0, rz)
 
 # ---------- sassi lungo il sentiero ----------
 def place_stones():
@@ -426,11 +460,11 @@ def moon(cam_loc):
     em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.7
     nt.links.new(r.outputs['Color'], em.inputs['Color']); nt.links.new(em.outputs[0], out.inputs[0])
     o = obj_from_bm(bm, 'luna', m); o.location = pos; o.visible_shadow = False
-    sd = D.lights.new('chiaro_di_luna', 'SUN'); sd.color = (.55, .66, 1.0); sd.energy = 1.15; sd.angle = math.radians(2.5)
+    sd = D.lights.new('chiaro_di_luna', 'SUN'); sd.color = (.55, .66, 1.0); sd.energy = 1.45; sd.angle = math.radians(2.5)
     so = D.objects.new('chiaro_di_luna', sd); S.collection.objects.link(so)
     so.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
     # luce di riempimento fredda dal davanti, molto bassa
-    fd = D.lights.new('riemp', 'SUN'); fd.color = (.45, .5, .9); fd.energy = .22; fd.angle = math.radians(40)
+    fd = D.lights.new('riemp', 'SUN'); fd.color = (.45, .5, .9); fd.energy = .38; fd.angle = math.radians(40)
     fo = D.objects.new('riemp', fd); S.collection.objects.link(fo); fo.rotation_euler = (math.radians(55), 0, math.radians(-20))
 
 # ---------- lucciole ----------
@@ -458,19 +492,33 @@ tgt = D.objects.new('mira', None); S.collection.objects.link(tgt); tgt.location 
 tc_ = cam.constraints.new('TRACK_TO'); tc_.target = tgt; tc_.track_axis = 'TRACK_NEGATIVE_Z'; tc_.up_axis = 'UP_Y'
 moon(CAM0)
 
-S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SAMPLES
+S.render.engine = 'CYCLES'; S.cycles.samples = SAMPLES
+# GPU: OptiX se disponibile, altrimenti CUDA; se non c'e' nessuna GPU si resta su CPU
+S.cycles.device = 'CPU'
+try:
+    cp = bpy.context.preferences.addons['cycles'].preferences
+    for tipo in ('OPTIX', 'CUDA'):
+        try:
+            cp.compute_device_type = tipo; cp.get_devices()
+            gpu = [d for d in cp.devices if d.type == tipo]
+            if gpu:
+                for d in cp.devices: d.use = (d.type == tipo)
+                S.cycles.device = 'GPU'; print('GPU', tipo, [d.name for d in gpu], flush=True); break
+        except Exception as ex: print('gpu', tipo, ex)
+except Exception as ex: print('gpu', ex)
+print('DISPOSITIVO', S.cycles.device, flush=True)
 S.cycles.use_denoising = True
 try: S.cycles.denoiser = 'OPENIMAGEDENOISE'
 except Exception as ex: print('denoiser', ex)
-S.cycles.max_bounces = 4; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 2; S.cycles.transparent_max_bounces = 8
-S.cycles.sample_clamp_indirect = 4.0; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03
+S.cycles.max_bounces = 4; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 2; S.cycles.transparent_max_bounces = 24
+S.cycles.sample_clamp_indirect = 4.0; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .015
 S.render.threads_mode = 'AUTO'
 S.render.resolution_x, S.render.resolution_y = RES; S.render.resolution_percentage = SCALE
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
 S.view_settings.view_transform = 'AgX'
 try: S.view_settings.look = 'AgX - Medium High Contrast'
 except Exception as ex: print('look', ex)
-S.view_settings.exposure = float(os.environ.get('EXP', 1.4))
+S.view_settings.exposure = float(os.environ.get('EXP', 1.7))
 S.render.use_persistent_data = True
 
 def flick(i, ph):
