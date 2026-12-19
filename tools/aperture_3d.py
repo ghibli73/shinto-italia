@@ -217,6 +217,7 @@ if SCENA == 'kami':
                 spots.append((side*(6.2 + row*3.6 + rnd.uniform(-.6, 1.4)), y + rnd.uniform(-1.3, 1.3) + row, rnd.randrange(3), rnd.uniform(11, 16), rnd.uniform(0, 6.28)))
         y += 3.8
     firs_at(spots); place_stones(); far_hills(); mist_planes(); world(); build_orbs()
+    terreno_pbr(); sottobosco(130, 520, 26, xr=(-14, 14), yr=(-10, 16))
     LENS = 50; CAM0 = Vector((0, -15.5, 2.5)); TGT = Vector((0, 12, 4.9)); SWAY = .55; FULL = True
 else:
     TY = 4.0
@@ -239,6 +240,7 @@ else:
         y += 3.8
     spots = [s for s in spots if not (s[1] > 29.5 and s[1] < 37)]
     firs_at(spots); far_hills(); mist_planes(); world(); fireflies()
+    terreno_pbr(); sottobosco(120, 520, 22, xr=(-15, 15), yr=(-10, 30), escl=lambda x, y: (abs(x) < 5.2 and 17 < y < 27.5) or (abs(x) < 4.6 and y < 18))
     LENS = 50; CAM0 = Vector((0, -16.5, 1.5)); TGT = Vector((0, 14, 5.3)); SWAY = .5; FULL = False
 
 cam_d = D.cameras.new('cam'); cam = D.objects.new('cam', cam_d); S.collection.objects.link(cam); S.camera = cam

@@ -479,11 +479,77 @@ def fireflies():
         y = rnd.uniform(-3, 16); x = path_x(y) + rnd.choice((-1, 1))*rnd.uniform(.4, 4.2)
         FLIES.append((o, Vector((x, y, ground_h(x, y) + rnd.uniform(.4, 2.2))), [rnd.uniform(.3, .9) for _ in range(3)], [rnd.uniform(0, 6.28) for _ in range(3)], rnd.choice((1, 1, 2))))
 
+# ---------- rifinitura: terreno con texture Poly Haven e sottobosco (felci, erba, sassi con muschio) ----------
+def _ph(*p):
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Assets', 'PolyHaven', *p)
+def terreno_pbr(tinta=(1.0, 1.0, 1.0), scala_bosco=.30, scala_ghiaia=.55):
+    """Sostituisce i colori generati del terreno con le texture scansionate (CC0): sottobosco fuori dal viale, ghiaia sul viale."""
+    import glob
+    def tf(asset, key):
+        h = glob.glob(_ph('textures', asset, '*_%s_*' % key)); return h[0] if h else None
+    if not (tf('forest_ground_04', 'diff') and tf('gravel_ground_01', 'diff')): print('TEXTURE TERRENO MANCANTI', flush=True); return False
+    nt = D.materials['terreno'].node_tree; N = nt.nodes
+    for n in list(N): N.remove(n)
+    out = N.new('ShaderNodeOutputMaterial'); b = N.new('ShaderNodeBsdfPrincipled'); nt.links.new(b.outputs[0], out.inputs[0])
+    tc = N.new('ShaderNodeTexCoord'); vc = N.new('ShaderNodeVertexColor'); vc.layer_name = 'path'
+    def img(asset, key, color, sc):
+        mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (sc, sc, sc); nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+        n = N.new('ShaderNodeTexImage'); n.image = D.images.load(tf(asset, key), check_existing=True)
+        n.image.colorspace_settings.name = 'sRGB' if color else 'Non-Color'; nt.links.new(mp.outputs['Vector'], n.inputs['Vector']); return n
+    def mix(a, c):
+        m = N.new('ShaderNodeMixRGB'); nt.links.new(vc.outputs['Color'], m.inputs['Fac']); nt.links.new(a, m.inputs['Color1']); nt.links.new(c, m.inputs['Color2']); return m
+    fd = img('forest_ground_04', 'diff', True, scala_bosco); gd = img('gravel_ground_01', 'diff', True, scala_ghiaia)
+    ti = N.new('ShaderNodeMixRGB'); ti.blend_type = 'MULTIPLY'; ti.inputs['Fac'].default_value = 1.0; ti.inputs['Color2'].default_value = tuple(tinta) + (1,)
+    nt.links.new(fd.outputs['Color'], ti.inputs['Color1'])
+    nt.links.new(mix(ti.outputs['Color'], gd.outputs['Color']).outputs['Color'], b.inputs['Base Color'])
+    fr = img('forest_ground_04', 'rough', False, scala_bosco); gr = img('gravel_ground_01', 'rough', False, scala_ghiaia)
+    nt.links.new(mix(fr.outputs['Color'], gr.outputs['Color']).outputs['Color'], b.inputs['Roughness'])
+    fh = img('forest_ground_04', 'disp', False, scala_bosco); gh = img('gravel_ground_01', 'disp', False, scala_ghiaia)
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .7; bp.inputs['Distance'].default_value = .06
+    nt.links.new(mix(fh.outputs['Color'], gh.outputs['Color']).outputs['Color'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Specular IOR Level'].default_value = .15
+    return True
+
+def carica_modello(asset):
+    """Mesh di un modello Poly Haven al massimo dettaglio, ognuna in una sua collection (per le istanze)."""
+    import glob, re
+    files = glob.glob(_ph('models', asset, '*.blend'))
+    if not files: return []
+    with bpy.data.libraries.load(files[0], link=False) as (src, dst):
+        names = list(src.objects); pick = [n for n in names if not re.search(r'_LOD[1-9]$', n)]
+        dst.objects = pick
+    out = []
+    for o in dst.objects:
+        if o is None or o.type != 'MESH': continue
+        o.parent = None; o.location = (0, 0, 0)
+        zs = [Vector(c).z*o.scale.z for c in o.bound_box]; h = max(max(zs)-min(zs), 1e-3)
+        c = D.collections.new('PH__' + o.name); c.objects.link(o); out.append((c, h, min(zs)))
+    print('MODELLO', asset, len(out), 'pezzi', ['%.2f' % q[1] for q in out][:8], flush=True)
+    return out
+
+def sottobosco(n_felci=110, n_erba=420, n_rocce=22, xr=(-15, 15), yr=(-12, 30), escl=None, seme=3):
+    """Felci, ciuffi d'erba e sassi con muschio sparsi fuori dal viale."""
+    r = random.Random(seme); k = 0
+    for asset, n, hmin, hmax, marg in (('fern_02', n_felci, .45, .85, .7), ('grass_medium_01', n_erba, .22, .42, .35), ('rock_moss_set_01', n_rocce, .35, .9, 1.2)):
+        parti = carica_modello(asset) if n else []
+        if not parti: continue
+        fatti = 0; prove = 0
+        while fatti < n and prove < n*30:
+            prove += 1
+            x = r.uniform(*xr); y = r.uniform(*yr)
+            if abs(x - path_x(y)) < path_w(y) + marg: continue
+            if escl and escl(x, y): continue
+            c, h, zmin = r.choice(parti); sc = r.uniform(hmin, hmax)/h
+            e = D.objects.new('sb_%d' % k, None); k += 1; e.instance_type = 'COLLECTION'; e.instance_collection = c; S.collection.objects.link(e)
+            e.location = (x, y, ground_h(x, y) - zmin*sc - (.06 if asset.startswith('rock') else .0)); e.scale = (sc, sc, sc); e.rotation_euler = (0, 0, r.uniform(0, 6.28)); fatti += 1
+    print('SOTTOBOSCO', k, 'istanze', flush=True)
+
 # ---------- costruzione ----------
 KFONT = D.fonts.load(FONT)
 build_ground(); build_torii()
 for i, (kj, hid, y, side) in enumerate(ERE): build_lantern(kj, y, side, i)
 place_trees(); place_stones(); far_hills(); mist_planes(); world(); fireflies()
+terreno_pbr(); sottobosco(120, 420, 24, xr=(-13, 13), yr=(-14, 22), escl=lambda x, y: any(abs(x - L['centre'].x) < .8 and abs(y - L['centre'].y) < .8 for L in LAMPS))
 
 cam_d = D.cameras.new('cam'); cam = D.objects.new('cam', cam_d); S.collection.objects.link(cam); S.camera = cam
 cam_d.lens = float(os.environ.get('LENS', 80)); cam_d.sensor_width = 36; cam_d.clip_start = .5; cam_d.clip_end = 2000
